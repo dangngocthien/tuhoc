@@ -1,0 +1,43 @@
+{% from "macros.html" import do_kho_options %}
+{% for loi in flash %}<p class="error" role="alert">{{ loi }}</p>{% endfor %}
+
+<form class="add" hx-post="/tasks" hx-target="#main" hx-swap="innerHTML">
+  <input id="title" name="title" maxlength="200" placeholder="Thêm việc mới" autocomplete="off" required>
+  <select name="difficulty" aria-label="Độ khó">{{ do_kho_options(2, do_kho) }}</select>
+  <button type="submit">Thêm</button>
+</form>
+
+{% if viec %}
+<ul class="list">
+  {% for t in viec %}
+  <li class="task">
+    <button class="check" hx-post="/tasks/{{ t.id }}/done" hx-target="#main" hx-swap="innerHTML" aria-label="Hoàn thành: {{ t.title }}" title="Hoàn thành"><span aria-hidden="true">✓</span></button>
+    <div class="body">
+      <p class="name">{{ t.title }}</p>
+      <p class="meta">Độ khó: {{ do_kho[t.difficulty] }}</p>
+    </div>
+    <div class="acts">
+      <button class="text" hx-get="/tasks/{{ t.id }}/edit" hx-target="closest li" hx-swap="outerHTML">Sửa</button>
+      <button class="text danger" hx-delete="/tasks/{{ t.id }}" hx-confirm="Xóa việc này?" hx-target="#main" hx-swap="innerHTML">Xóa</button>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Chưa có việc nào. Nhập việc đầu tiên vào ô phía trên.</p>
+{% endif %}
+
+{% if xong %}
+<details class="done">
+  <summary>Đã hoàn thành ({{ xong | length }})</summary>
+  <ul class="list">
+    {% for t in xong %}
+    <li class="task">
+      <span class="tick" aria-hidden="true">✓</span>
+      <p class="name">{{ t.title }}</p>
+      <button class="text danger" hx-delete="/tasks/{{ t.id }}" hx-confirm="Xóa việc này?" hx-target="#main" hx-swap="innerHTML">Xóa</button>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}

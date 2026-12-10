@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Học Đạo</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='tu_tien.css') }}"
+    />
+    <script
+      src="{{ url_for('static', filename='htmx.min.js') }}"
+      defer
+    ></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div>
+          <h1>Học Đạo</h1>
+        </div>
+        <a class="back" href="{{ url_for('hoc') }}">Về trang học</a>
+      </div>
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 120 L0 70 L120 30 L210 62 L330 12 L450 66 L560 36 L690 80 L810 24 L930 68 L1050 38 L1200 74 L1200 120 Z"
+          fill="#2c7a68"
+          opacity=".10"
+        />
+        <path
+          d="M0 120 L0 92 L100 64 L220 88 L340 52 L470 90 L600 60 L740 96 L880 58 L1010 92 L1120 70 L1200 92 L1200 120 Z"
+          fill="#2c7a68"
+          opacity=".16"
+        />
+        <path
+          d="M0 120 L0 106 L160 90 L300 108 L460 86 L620 110 L790 92 L960 110 L1100 94 L1200 108 L1200 120 Z"
+          fill="#1f5c4e"
+          opacity=".22"
+        />
+      </svg>
+    </header>
+    <main id="main">{% include "_tu_tien_main.html" %}</main>
+  </body>
+</html>

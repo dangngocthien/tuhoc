@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Việc cần làm</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='hoc.css') }}">
+  <script src="{{ url_for('static', filename='htmx.min.js') }}" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <h1>Việc cần làm</h1>
+      <a class="leaf" href="{{ url_for('tu_tien') }}" aria-label="Vào cõi tu tiên" title="Vào cõi tu tiên">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21C4.5 10 11 3.5 21 3c-.5 9.5-7 16.500-18 18Z"/>
+          <path d="M3 21 15 9"/>
+        </svg>
+      </a>
+    </header>
+    <main id="main">{% include "_hoc_main.html" %}</main>
+  </div>
+</body>
+</html>

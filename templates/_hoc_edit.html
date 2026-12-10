@@ -1,0 +1,9 @@
+{% from "macros.html" import do_kho_options %}
+<li class="task editing">
+  <form class="edit" hx-post="/tasks/{{ t.id }}" hx-target="#main" hx-swap="innerHTML">
+    <input name="title" value="{{ t.title }}" maxlength="200" aria-label="Tên việc" autocomplete="off" required autofocus>
+    <select name="difficulty" aria-label="Độ khó">{{ do_kho_options(t.difficulty, do_kho) }}</select>
+    <button type="submit">Lưu</button>
+    <button type="button" class="text" hx-get="/main" hx-target="#main" hx-swap="innerHTML">Hủy</button>
+  </form>
+</li>

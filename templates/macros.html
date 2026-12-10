@@ -1,0 +1,4 @@
+{% macro do_kho_options(chon, do_kho) %}
+{% for n, ten in do_kho.items() %}<option value="{{ n }}"{% if n == chon %} selected{% endif %}>Độ khó: {{ ten }}</option>
+{% endfor %}
+{% endmacro %}

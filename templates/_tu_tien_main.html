@@ -1,0 +1,27 @@
+{% if flash %}
+<div class="toasts" role="status">
+  {% for kind, text in flash %}<p class="toast {{ kind }}">{{ text }}</p>{% endfor %}
+</div>
+{% endif %}
+<div class="layout">
+  <aside class="scroll" aria-label="Đạo thân">
+    <p class="realm">{{ canh_gioi }}</p>
+    <p class="tang">Tầng {{ tang }}</p>
+    <div class="meter">
+      <div class="meter-head"><span>Tu vi</span><span>{{ tu_vi }} / {{ tu_vi_can }}</span></div>
+      <div class="bar" role="progressbar" aria-label="Tu vi" aria-valuemin="0" aria-valuemax="{{ tu_vi_can }}" aria-valuenow="{{ tu_vi }}">
+        <div class="fill{% if animar %} grow{% endif %}" style="width: {{ phan_tram }}%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="absorb">
+    <h2>Linh lực chờ hấp thụ</h2>
+    <p class="amount">{{ cho_hap_thu }}</p>
+    {% if cho_hap_thu %}
+    <button class="primary" hx-post="/tu-tien/hap-thu" hx-target="#main" hx-swap="innerHTML">Hấp thụ linh lực</button>
+    {% else %}
+    <p class="hint">Hoàn thành việc ở trang học, linh lực sẽ tụ về đây.</p>
+    {% endif %}
+  </section>
+</div>
