@@ -1,16 +1,13 @@
 """Logic tu luyện thuần Python: không phụ thuộc Flask hay database."""
-import json
-from pathlib import Path
+from game import cau_hinh
 
-REALMS_FILE = Path(__file__).resolve().parent.parent / "data" / "realms.json"
-
-LINH_LUC_MOI_DO_KHO = 10  # linh lực gốc của một việc = độ khó × số này
-HE_SO_TIEU_CANH = 1.12    # trong một cảnh giới, tầng sau cần gấp ngần này tầng trước
+_TU_LUYEN = cau_hinh.doc("tu_luyen")  # data/chi_so/tu_luyen.json
+LINH_LUC_MOI_DO_KHO = _TU_LUYEN["linh_luc_moi_do_kho"]  # linh lực gốc của một việc = độ khó × số này
+HE_SO_TIEU_CANH = _TU_LUYEN["he_so_tieu_canh"]          # trong một cảnh giới, tầng sau cần gấp ngần này tầng trước
 
 
-def load_realms(path=REALMS_FILE):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+def load_realms():
+    return cau_hinh.doc("canh_gioi")
 
 
 def max_level(realms):

@@ -24,26 +24,16 @@ Một web **chạy local, dùng một mình**, vừa là danh sách việc cần
 - [ ] Sự kiện: chỉ dùng dữ liệu viết sẵn, hay hybrid có API? (khuyên: bắt đầu bằng dữ liệu sẵn)
 - [x] Tên database / user / cổng MariaDB: `tuhoc` / `root` / 3306 (mật khẩu để trong file `.env`, không ghi ở đây)
 
-## 3. Cấu trúc thư mục dự kiến
+## 3. Cấu trúc thư mục
 
 ```
-tuvi/
-├── app.py              # khởi động Flask
-├── config.py           # cấu hình DB (mật khẩu để ở đây hoặc .env, không đưa lên git)
-├── models.py           # bảng DB
-├── game/               # logic thuần Python, không phụ thuộc web
-│   ├── cultivation.py  # linh lực, tu vi, đột phá
-│   ├── combat.py       # lực chiến, xác suất thắng
-│   └── events.py       # chọn và xử lý sự kiện
-├── data/               # nội dung game
-│   ├── realms.json     # cảnh giới
-│   ├── roots.json      # linh căn
-│   ├── techniques.json # công pháp
-│   ├── items.json      # pháp bảo, phù lục, trận pháp
-│   └── events.json     # sự kiện viết sẵn
-├── routes/             # các trang web
-├── templates/          # HTML
-└── tests/              # kiểm tra công thức game
+app.py, config.py, models.py
+game/           cultivation, linh_can, cong_phap, chi_so, su_kien, cau_hinh  (logic thuần Python)
+                combat.py sẽ thêm ở giai đoạn 4
+data/chi_so/    mọi con số chỉnh được (+ README.md giải thích từng số)
+data/noi_dung/  cong_phap/*.json, su_kien/*.json (chỉ là chữ)
+templates/, static/, tests/
+kiem_tra_chi_so.py, kiem_tra_cong_phap.py, kiem_tra_su_kien.py
 ```
 
 ## 4. Thiết kế hệ thống tu luyện
@@ -74,14 +64,8 @@ Mỗi món cũng có phẩm cấp Phàm → Thiên và có thể có hệ.
 - Khắc chế → lực chiến nhân hệ số (đề xuất ×1.2); bị khắc → ×0.8.
 - Hệ biến dị (Lôi, Băng...): **đã chốt** là giúp tăng linh lực nhận được khi hoàn thành việc và tăng sát thương (dmg). Mức tăng cụ thể chỉnh sau; quy tắc khắc riêng của hệ biến dị làm ở giai đoạn 4.
 
-### 4.5 Công thức ban đầu (có thể chỉnh)
-```
-linh lực mỗi task = độ khó (1-5) × hệ số công pháp × hệ số streak
-tu vi cần cho tầng kế = 100 × 1.3^(tầng - 1)
-xác suất thắng = lực_ta / (lực_ta + lực_địch)
-  nếu lực_ta ≥ 3 × lực_địch → thắng chắc
-  nếu lực_ta ≤ lực_địch / 3 → thua chắc
-```
+### 4.5 Công thức
+Công thức hiện hành nằm trong `TINH_TRANG.md` và `game/*.py`, số liệu ở `data/chi_so/` (linh lực = độ khó × 10 × hệ số linh căn × hệ số công pháp; tu vi cần theo `canh_gioi.json`). Chiến đấu sẽ tính theo lượt ở giai đoạn 4, không dùng một số lực chiến duy nhất.
 Không có trần linh lực mỗi ngày: người dùng tự giới hạn bản thân.
 
 ### 4.6 Tách trang học và trang chơi
@@ -112,7 +96,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - [x] Bảng `Task` và các thao tác thêm / sửa / xóa / hoàn thành
 - [x] Bảng `Character` (linh lực, tu vi, cảnh giới, tầng)
 - [x] Tính linh lực từ việc đã xong, hấp thụ ở trang tu tiên (không có trần)
-- [x] File `realms.json` và công thức đột phá
+- [x] File cảnh giới (`data/chi_so/canh_gioi.json`) và công thức đột phá
 - [x] Thanh tiến độ tu vi trên giao diện
 - [x] Unit test cho công thức tu vi
 - [x] Tách trang học và trang tu tiên (2 giao diện, nút lá trúc)
@@ -120,18 +104,18 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 
 ### Giai đoạn 2: Linh căn, công pháp, cửa hàng
 - [x] Chọn / ngẫu nhiên linh căn khi tạo nhân vật
-- [x] File `roots.json`
-- [x] Nội dung công pháp trong `data/cong_phap/` (đủ 4 phẩm, 21 mỗi phẩm)
+- [x] File linh căn (`data/chi_so/linh_can.json`)
+- [x] Nội dung công pháp trong `data/noi_dung/cong_phap/` (đủ 4 phẩm, 21 mỗi phẩm)
 - [x] Cửa hàng mua công pháp (trừ linh thạch hoặc linh lực)
 - [x] Công pháp đang tu luyện ảnh hưởng hệ số linh lực
 - [x] Hợp / không hợp linh căn ảnh hưởng đúng như thiết kế
 - **Kiểm tra:** mua công pháp hợp hệ → linh lực task sau tăng; công pháp không hợp → bị chặn hoặc giảm
 
 ### Giai đoạn 3: Sự kiện
-- [x] Định dạng sự kiện trong `data/su_kien/*.json` (chỉ lời kể; tỉ lệ và thưởng do `game/su_kien.py` quyết định, bỏ điều kiện cảnh giới/linh căn cho đơn giản)
+- [x] Định dạng sự kiện trong `data/noi_dung/su_kien/*.json` (chỉ lời kể; tỉ lệ và thưởng nằm trong `data/chi_so/su_kien.json`, bỏ điều kiện cảnh giới/linh căn cho đơn giản)
 - [x] Đột phá đại cảnh giới có thể thất bại, có bảo hiểm
 - [x] Sự kiện định kỳ: cứ 10 tháng tu luyện một sự kiện (thường hoặc cơ duyên 4 cấp)
-- [ ] Viết đủ nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá (đang có vài mục mẫu)
+- [x] Viết đủ nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá
 - [ ] (Tùy chọn) Thêm API sinh lời kể; code vẫn quyết định kết quả số liệu
 - **Kiểm tra:** mỗi lần đột phá hoặc xong nhiệm vụ ngày xuất hiện một sự kiện phù hợp
 
@@ -164,11 +148,12 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 | Ngày | Đã làm | Bước kế tiếp |
 |---|---|---|
 | 2026-12-11 | Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất (65 test qua) | Viết nội dung sự kiện, chạy `kiem_tra_su_kien.py`, dùng thử rồi chỉnh số liệu |
+| 2026-12-11 | Gom mọi con số vào `data/chi_so/`, chữ vào `data/noi_dung/`, thêm `cau_hinh.py` kiểm tra (71 test qua) | Dùng thử, chỉnh số liệu, rồi giai đoạn 4 |
 
 ## 7. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 3. Code đã xong, 65 test qua.
-- **Việc kế tiếp:** viết đủ nội dung sự kiện (ChatGPT), chạy thử trên máy, chỉnh số liệu, rồi sang giai đoạn 4 (chiến đấu).
+- **Đang ở:** Giai đoạn 3. Code và nội dung đã xong, 71 test qua.
+- **Việc kế tiếp:** chạy thử trên máy, chỉnh số liệu trong `data/chi_so/`, rồi sang giai đoạn 4 (chiến đấu).
 
 ---
 

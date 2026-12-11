@@ -1,14 +1,11 @@
 """Quay linh căn kiểu gacha (không bảo hiểm). Thuần Python."""
-import json
 import random
-from pathlib import Path
 
-ROOTS_FILE = Path(__file__).resolve().parent.parent / "data" / "roots.json"
+from game import cau_hinh
 
 
-def load_roots(path=ROOTS_FILE):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+def load_roots():
+    return cau_hinh.doc("linh_can")
 
 
 def quay(roots, rng=random):

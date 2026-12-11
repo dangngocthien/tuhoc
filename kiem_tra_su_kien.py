@@ -1,4 +1,4 @@
-"""Chạy sau khi dán nội dung vào data/su_kien/*.json:  python kiem_tra_su_kien.py"""
+"""Chạy sau khi dán nội dung vào data/noi_dung/su_kien/*.json:  python kiem_tra_su_kien.py"""
 import sys
 
 from game import su_kien as sk

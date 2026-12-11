@@ -1,4 +1,4 @@
-"""Chạy sau khi dán nội dung vào data/cong_phap/*.json:  python kiem_tra_cong_phap.py"""
+"""Chạy sau khi dán nội dung vào data/noi_dung/cong_phap/*.json:  python kiem_tra_cong_phap.py"""
 import sys
 
 from game import cong_phap as cp

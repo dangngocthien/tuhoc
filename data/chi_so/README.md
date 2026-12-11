@@ -1,0 +1,51 @@
+# Chỉ số game: nơi duy nhất để cân bằng
+
+Muốn game nhanh hơn, chậm hơn, dễ hơn, khó hơn thì chỉ sửa các file trong thư mục này.
+Nội dung chữ (lời kể, công pháp) nằm ở `data/noi_dung/`, không phải ở đây.
+
+Sửa xong: chạy `python kiem_tra_chi_so.py` (báo lỗi nếu gõ sai), rồi **khởi động lại web** để có hiệu lực.
+Nếu file sai thì web không khởi động và báo rõ file nào, chỗ nào.
+
+Quy ước: mọi tỉ lệ ghi theo **%** (30 nghĩa là 30%), trừ hệ số nhân (1.5 nghĩa là ×1.5).
+
+## tu_luyen.json
+- `linh_luc_moi_do_kho`: linh lực gốc của một việc = độ khó × số này.
+- `he_so_tieu_canh`: trong một cảnh giới, tầng sau cần tu vi gấp ngần này tầng trước.
+
+## canh_gioi.json
+Danh sách cảnh giới, từ thấp lên cao (đừng đổi thứ tự).
+- `tang`: số tầng. `diem`: số điểm độ khó cần để qua cả cảnh giới (khi tu đúng phẩm công pháp).
+- `he_so_chuan`: hệ số công pháp chuẩn của cảnh giới đó. Tu vi cần của cảnh giới = `diem` × 10 × `he_so_chuan`.
+- **Chỉnh tốc độ lên cảnh giới chủ yếu ở đây.**
+
+## linh_can.json
+- `gia_quay`: linh thạch mỗi lần quay (lần đầu miễn phí).
+- `bac`: các bậc linh căn. `ti_le` của các bậc cộng lại phải bằng 100. `he_so` là hệ số linh lực nhận được.
+  `so_he` là số hệ của bậc đó, `nhom` là lấy từ ngũ hành hay biến dị.
+
+## chi_so_nhan_vat.json
+- `chi_so`: chỉ số gốc (`goc`), nhân mỗi tầng (`nhan_moi_tang`) hoặc cộng mỗi cảnh giới (`cong_moi_canh_gioi`).
+- `thien_ve_he`: mỗi hệ linh căn thiên về chỉ số nào. `phan_tram_thien_ve`: mức tăng (%).
+
+## cong_phap.json
+Số liệu chuẩn mỗi phẩm công pháp: `canh_gioi` yêu cầu, `gia` (linh thạch),
+`tu_luyen` / `chien_dau` / `vo` là hệ số linh lực của công pháp tu luyện, chiến đấu, Vô hệ.
+Sau khi đổi, chạy thêm `python kiem_tra_cong_phap.py` để thấy công pháp nào lệch chuẩn.
+
+## su_kien.json
+- `thang_moi_su_kien`: cứ ngần này tháng tu luyện có một sự kiện. `co_duyen_phan_tram`: tỉ lệ sự kiện là cơ duyên (còn lại là thường).
+- `thuong`: sự kiện thường. `tu_vi_phan_tram`: thưởng tu vi bằng ngần này % tu vi của một tầng. `linh_thach`, `mat_linh_thach`: khoảng [nhỏ, lớn], nhân theo cảnh giới (Luyện Khí ×1, Trúc Cơ ×2...).
+- `can_than`: lựa chọn "Cẩn thận": dễ hơn `de_hon_phan_tram`%, chỉ nhận `thuong_phan_tram`% thưởng, tỉ lệ lấy không quá `lay_toi_da_phan_tram`.
+- `cap`: bốn cấp cơ duyên **theo thứ tự tieu, trung, dai, thien (đừng đổi)**:
+  - `ti_le_roi_phan_tram`: tỉ lệ rơi trong số cơ duyên (bốn cấp cộng lại phải bằng 100).
+  - `ti_le_lay_phan_tram`: tỉ lệ lấy được khi "Xông vào".
+  - `linh_thach`: khoảng thưởng linh thạch. `tu_vi_phan_tram`: thưởng tu vi so với một tầng.
+  - Trượt thì mất: `phat_linh_thach` (khoảng, hoặc `null` là không mất) và `phat_tu_vi_phan_tram` (% tu vi hiện có).
+  - `bien_mat`: `true` nghĩa là lấy được rồi thì cơ duyên đó biến mất.
+
+## dot_pha.json
+- `ti_le_phan_tram`: tỉ lệ thành công khi đột phá lên Trúc Cơ, Kim Đan, ..., Độ Kiếp (số phần tử = số cảnh giới trừ 1).
+- `bao_hiem_phan_tram`: mỗi lần trượt, các lần sau cộng thêm ngần này %, đột phá được thì về 0.
+- `mat_khi_truot_phan_tram`: trượt thì mất ngần này % tu vi cần của tầng 9.
+
+(Giai đoạn 4 sẽ thêm `chien_dau.json` vào đây.)

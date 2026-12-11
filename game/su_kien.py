@@ -1,44 +1,45 @@
 """Sự kiện, cơ duyên và đột phá có xác suất: logic thuần Python, không phụ thuộc Flask.
 
-Nội dung (lời kể) nằm trong data/su_kien/*.json; con số (tỉ lệ, phần thưởng) nằm ở đây.
+Nội dung (lời kể) nằm trong data/noi_dung/su_kien/*.json; con số (tỉ lệ, phần thưởng) nằm trong data/chi_so/.
 """
 import json
 from pathlib import Path
 
-from game import cultivation as cv
+from game import cau_hinh, cultivation as cv
 
-THU_MUC = Path(__file__).resolve().parent.parent / "data" / "su_kien"
+THU_MUC = cau_hinh.THU_MUC_NOI_DUNG / "su_kien"
 LOAI_TEP = ("thuong", "tieu", "trung", "dai", "thien", "dot_pha")
 LOAI_THUONG = ("tu_vi", "linh_thach", "mat_linh_thach", "khong")
 LOAI_CHUONG_NGAI = ("boss", "quai", "ke_thu", "bay")
 
-THANG_MOI_SU_KIEN = 10   # cứ ngần này tháng tu luyện thì có một sự kiện
-TI_LE_CO_DUYEN = 0.30    # còn lại là sự kiện thường
+# Mọi con số đọc từ data/chi_so/su_kien.json và dot_pha.json (tỉ lệ trong file ghi theo %).
+_SK = cau_hinh.doc("su_kien")
+_DP = cau_hinh.doc("dot_pha")
+
+THANG_MOI_SU_KIEN = _SK["thang_moi_su_kien"]   # cứ ngần này tháng tu luyện thì có một sự kiện
+TI_LE_CO_DUYEN = _SK["co_duyen_phan_tram"] / 100  # còn lại là sự kiện thường
 
 # Đột phá đại cảnh giới: tỉ lệ thành công (%) khi lên Trúc Cơ, Kim Đan, ..., Độ Kiếp.
-TI_LE_DOT_PHA = (90, 82, 74, 66, 58, 50, 42, 35)
-BAO_HIEM = 5             # mỗi lần trượt, các lần sau cộng thêm ngần này %, đột phá được thì về 0
-MAT_KHI_TRUOT = 0.30     # đột phá trượt: mất ngần này × tu vi cần của tầng 9
+TI_LE_DOT_PHA = tuple(_DP["ti_le_phan_tram"])
+BAO_HIEM = _DP["bao_hiem_phan_tram"]               # mỗi lần trượt, các lần sau cộng thêm ngần này %, đột phá được thì về 0
+MAT_KHI_TRUOT = _DP["mat_khi_truot_phan_tram"] / 100  # đột phá trượt: mất ngần này × tu vi cần của tầng 9
 
-THUONG_TU_VI = 0.06      # sự kiện thường "tu_vi": thưởng bằng ngần này × tu vi cần của tầng
-THUONG_LINH_THACH = (8, 20)
-THUONG_MAT_LINH_THACH = (5, 12)  # phạt nhẹ, không bao giờ âm
+THUONG_TU_VI = _SK["thuong"]["tu_vi_phan_tram"] / 100  # sự kiện thường "tu_vi": thưởng ngần này × tu vi cần của tầng
+THUONG_LINH_THACH = tuple(_SK["thuong"]["linh_thach"])
+THUONG_MAT_LINH_THACH = tuple(_SK["thuong"]["mat_linh_thach"])  # phạt nhẹ, không bao giờ âm
 
-CAN_THAN_DE = 0.15       # "Cẩn thận": dễ hơn ngần này nhưng chỉ nhận nửa thưởng
-CAN_THAN_THUONG = 0.5
-TI_LE_LAY_TOI_DA = 0.95
+CAN_THAN_DE = _SK["can_than"]["de_hon_phan_tram"] / 100  # "Cẩn thận": dễ hơn ngần này nhưng chỉ nhận nửa thưởng
+CAN_THAN_THUONG = _SK["can_than"]["thuong_phan_tram"] / 100
+TI_LE_LAY_TOI_DA = _SK["can_than"]["lay_toi_da_phan_tram"] / 100
 
 # Thứ tự từ thấp lên cao. trong = tỉ lệ rơi trong số cơ duyên (%), lay = tỉ lệ lấy được (%),
 # tu_vi = thưởng so với tu vi cần của một tầng, linh thạch nhân theo cảnh giới (Luyện Khí ×1, Trúc Cơ ×2...).
 CAP = {
-    "tieu": {"ten": "Tiểu cơ duyên", "trong": 60, "lay": 85, "linh_thach": (15, 25), "tu_vi": 0.10,
-             "phat_linh_thach": None, "phat_tu_vi": 0, "bien_mat": False},
-    "trung": {"ten": "Trung cơ duyên", "trong": 27, "lay": 70, "linh_thach": (40, 70), "tu_vi": 0.25,
-              "phat_linh_thach": (10, 20), "phat_tu_vi": 0, "bien_mat": False},
-    "dai": {"ten": "Đại cơ duyên", "trong": 10, "lay": 45, "linh_thach": (120, 200), "tu_vi": 0.60,
-            "phat_linh_thach": None, "phat_tu_vi": 0.10, "bien_mat": True},
-    "thien": {"ten": "Thiên đại cơ duyên", "trong": 3, "lay": 25, "linh_thach": (400, 600), "tu_vi": 1.50,
-              "phat_linh_thach": None, "phat_tu_vi": 0.20, "bien_mat": True},
+    ma: {"ten": c["ten"], "trong": c["ti_le_roi_phan_tram"], "lay": c["ti_le_lay_phan_tram"],
+         "linh_thach": tuple(c["linh_thach"]), "tu_vi": c["tu_vi_phan_tram"] / 100,
+         "phat_linh_thach": tuple(c["phat_linh_thach"]) if c["phat_linh_thach"] else None,
+         "phat_tu_vi": c["phat_tu_vi_phan_tram"] / 100, "bien_mat": c["bien_mat"]}
+    for ma, c in _SK["cap"].items()
 }
 
 

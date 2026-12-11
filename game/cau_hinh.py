@@ -1,0 +1,234 @@
+"""Đọc và kiểm tra mọi file chỉ số trong data/chi_so/. Thuần Python.
+
+Mọi con số chỉnh được của game nằm ở data/chi_so/ (xem README.md ở đó). Sai định dạng thì
+`doc()` báo rõ file nào, chỗ nào, thay vì để game chạy sai âm thầm.
+"""
+import json
+from pathlib import Path
+
+GOC = Path(__file__).resolve().parent.parent / "data"
+THU_MUC_CHI_SO = GOC / "chi_so"
+THU_MUC_NOI_DUNG = GOC / "noi_dung"
+THU_TU_CAP = ("tieu", "trung", "dai", "thien")  # cơ duyên từ thấp lên cao, phải đúng thứ tự trong su_kien.json
+
+
+class LoiChiSo(Exception):
+    """File chỉ số sai hoặc thiếu."""
+
+
+def _la_so(x, lo=None, hi=None, nguyen=False):
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or (nguyen and not isinstance(x, int)):
+        return False
+    return (lo is None or x >= lo) and (hi is None or x <= hi)
+
+
+def _so(loi, duong, x, lo=None, hi=None, nguyen=False):
+    if not _la_so(x, lo, hi, nguyen):
+        gioi_han = (f" từ {lo}" if lo is not None else "") + (f" đến {hi}" if hi is not None else "")
+        loi.append(f"{duong}: {x!r} không hợp lệ (cần số{' nguyên' if nguyen else ''}{gioi_han})")
+
+
+def _doan(loi, duong, x, nguyen=False):
+    if not (isinstance(x, list) and len(x) == 2 and all(_la_so(v, 0, nguyen=nguyen) for v in x) and x[0] <= x[1]):
+        loi.append(f"{duong}: cần dạng [nhỏ, lớn] gồm hai số không âm, nhỏ ≤ lớn; đang là {x!r}")
+
+
+def _dt(loi, duong, x, khoa):
+    """True nếu x là đối tượng có đủ các khóa."""
+    if not isinstance(x, dict):
+        loi.append(f"{duong}: phải là đối tượng {{...}}")
+        return False
+    thieu = [k for k in khoa if k not in x]
+    if thieu:
+        loi.append(f"{duong}: thiếu {', '.join(thieu)}")
+    return not thieu
+
+
+def _chuoi(loi, duong, x):
+    if not isinstance(x, str) or not x.strip():
+        loi.append(f"{duong}: cần là chữ không rỗng")
+
+
+def _ds(loi, duong, x):
+    if not isinstance(x, list) or not x:
+        loi.append(f"{duong}: phải là danh sách không rỗng")
+        return False
+    return True
+
+
+# ---------- Kiểm tra từng file ----------
+
+def _loi_tu_luyen(d):
+    loi = []
+    if _dt(loi, "tu_luyen", d, ("linh_luc_moi_do_kho", "he_so_tieu_canh")):
+        _so(loi, "linh_luc_moi_do_kho", d["linh_luc_moi_do_kho"], 1, nguyen=True)
+        _so(loi, "he_so_tieu_canh", d["he_so_tieu_canh"], 0.01)
+    return loi
+
+
+def _loi_canh_gioi(d):
+    loi = []
+    if _ds(loi, "canh_gioi", d):
+        for i, r in enumerate(d, 1):
+            if _dt(loi, f"cảnh giới {i}", r, ("name", "tang", "diem", "he_so_chuan")):
+                _chuoi(loi, f"cảnh giới {i}: name", r["name"])
+                _so(loi, f"cảnh giới {i}: tang", r["tang"], 1, nguyen=True)
+                _so(loi, f"cảnh giới {i}: diem", r["diem"], 1)
+                _so(loi, f"cảnh giới {i}: he_so_chuan", r["he_so_chuan"], 0.01)
+        ten = [r.get("name") for r in d if isinstance(r, dict)]
+        loi += [f"trùng tên cảnh giới: {t}" for t in sorted({t for t in ten if ten.count(t) > 1}, key=str)]
+    return loi
+
+
+def _loi_linh_can(d):
+    loi = []
+    if not _dt(loi, "linh_can", d, ("gia_quay", "ngu_hanh", "bien_di", "bac")):
+        return loi
+    _so(loi, "gia_quay", d["gia_quay"], 0, nguyen=True)
+    for nhom in ("ngu_hanh", "bien_di"):
+        if _ds(loi, nhom, d[nhom]) and not all(isinstance(x, str) for x in d[nhom]):
+            loi.append(f"{nhom}: mỗi phần tử phải là chữ")
+    if _ds(loi, "bac", d["bac"]):
+        tong = 0
+        for i, b in enumerate(d["bac"], 1):
+            if not _dt(loi, f"bậc {i}", b, ("sao", "ten", "ti_le", "he_so", "nhom", "so_he")):
+                continue
+            _so(loi, f"bậc {i}: ti_le", b["ti_le"], 0.0001)
+            _so(loi, f"bậc {i}: he_so", b["he_so"], 0.01)
+            _so(loi, f"bậc {i}: sao", b["sao"], 1, nguyen=True)
+            if b["nhom"] not in ("ngu_hanh", "bien_di"):
+                loi.append(f"bậc {i}: nhom phải là ngu_hanh hoặc bien_di")
+            elif isinstance(d[b["nhom"]], list):
+                _so(loi, f"bậc {i}: so_he", b["so_he"], 1, len(d[b["nhom"]]), nguyen=True)
+            tong += b["ti_le"] if _la_so(b["ti_le"]) else 0
+        if abs(tong - 100) > 0.01:
+            loi.append(f"ti_le của các bậc cộng lại là {tong}, phải bằng 100")
+    return loi
+
+
+def _loi_chi_so_nhan_vat(d):
+    loi = []
+    if not _dt(loi, "chi_so_nhan_vat", d, ("chi_so", "thien_ve_he", "phan_tram_thien_ve")):
+        return loi
+    _so(loi, "phan_tram_thien_ve", d["phan_tram_thien_ve"], 0)
+    ma = set()
+    if _ds(loi, "chi_so", d["chi_so"]):
+        for i, c in enumerate(d["chi_so"], 1):
+            if _dt(loi, f"chỉ số {i}", c, ("ma", "ten", "goc")):
+                ma.add(c["ma"])
+                _so(loi, f"chỉ số {i}: goc", c["goc"], 0)
+    if not isinstance(d["thien_ve_he"], dict):
+        loi.append("thien_ve_he: phải là đối tượng {...}")
+    else:
+        for he, ds in d["thien_ve_he"].items():
+            if not isinstance(ds, list) or not set(ds) <= ma:
+                loi.append(f"thien_ve_he[{he}]: phải là danh sách mã chỉ số có trong 'chi_so'")
+    return loi
+
+
+def _loi_cong_phap(d):
+    loi = []
+    if _dt(loi, "cong_phap", d, ("pham",)) and isinstance(d["pham"], dict) and d["pham"]:
+        for ten, p in d["pham"].items():
+            if _dt(loi, f"phẩm {ten}", p, ("canh_gioi", "gia", "tu_luyen", "chien_dau", "vo")):
+                _chuoi(loi, f"phẩm {ten}: canh_gioi", p["canh_gioi"])
+                for k in ("gia", "tu_luyen", "chien_dau", "vo"):
+                    _so(loi, f"phẩm {ten}: {k}", p[k], 0.0001)
+    elif not loi:
+        loi.append("pham: phải là đối tượng không rỗng")
+    return loi
+
+
+def _loi_su_kien(d):
+    loi = []
+    if not _dt(loi, "su_kien", d, ("thang_moi_su_kien", "co_duyen_phan_tram", "thuong", "can_than", "cap")):
+        return loi
+    _so(loi, "thang_moi_su_kien", d["thang_moi_su_kien"], 1, nguyen=True)
+    _so(loi, "co_duyen_phan_tram", d["co_duyen_phan_tram"], 0, 100)
+    if _dt(loi, "thuong", d["thuong"], ("tu_vi_phan_tram", "linh_thach", "mat_linh_thach")):
+        _so(loi, "thuong.tu_vi_phan_tram", d["thuong"]["tu_vi_phan_tram"], 0)
+        _doan(loi, "thuong.linh_thach", d["thuong"]["linh_thach"], True)
+        _doan(loi, "thuong.mat_linh_thach", d["thuong"]["mat_linh_thach"], True)
+    if _dt(loi, "can_than", d["can_than"], ("de_hon_phan_tram", "thuong_phan_tram", "lay_toi_da_phan_tram")):
+        _so(loi, "can_than.de_hon_phan_tram", d["can_than"]["de_hon_phan_tram"], 0, 100)
+        _so(loi, "can_than.thuong_phan_tram", d["can_than"]["thuong_phan_tram"], 0, 100)
+        _so(loi, "can_than.lay_toi_da_phan_tram", d["can_than"]["lay_toi_da_phan_tram"], 1, 100)
+    cap = d["cap"]
+    if not isinstance(cap, dict) or tuple(cap) != THU_TU_CAP:
+        loi.append(f"cap: phải có đúng các cấp {', '.join(THU_TU_CAP)} theo thứ tự thấp đến cao")
+        return loi
+    for ma, c in cap.items():
+        khoa = ("ten", "ti_le_roi_phan_tram", "ti_le_lay_phan_tram", "linh_thach", "tu_vi_phan_tram",
+                "phat_linh_thach", "phat_tu_vi_phan_tram", "bien_mat")
+        if not _dt(loi, f"cap.{ma}", c, khoa):
+            continue
+        _chuoi(loi, f"cap.{ma}.ten", c["ten"])
+        _so(loi, f"cap.{ma}.ti_le_roi_phan_tram", c["ti_le_roi_phan_tram"], 0, 100)
+        _so(loi, f"cap.{ma}.ti_le_lay_phan_tram", c["ti_le_lay_phan_tram"], 0, 100)
+        _doan(loi, f"cap.{ma}.linh_thach", c["linh_thach"], True)
+        _so(loi, f"cap.{ma}.tu_vi_phan_tram", c["tu_vi_phan_tram"], 0)
+        if c["phat_linh_thach"] is not None:
+            _doan(loi, f"cap.{ma}.phat_linh_thach", c["phat_linh_thach"], True)
+        _so(loi, f"cap.{ma}.phat_tu_vi_phan_tram", c["phat_tu_vi_phan_tram"], 0, 100)
+        if not isinstance(c["bien_mat"], bool):
+            loi.append(f"cap.{ma}.bien_mat: phải là true hoặc false")
+    tong = sum(c["ti_le_roi_phan_tram"] for c in cap.values() if isinstance(c, dict) and _la_so(c.get("ti_le_roi_phan_tram")))
+    if abs(tong - 100) > 0.01:
+        loi.append(f"ti_le_roi_phan_tram của các cấp cộng lại là {tong}, phải bằng 100")
+    return loi
+
+
+def _loi_dot_pha(d):
+    loi = []
+    if _dt(loi, "dot_pha", d, ("ti_le_phan_tram", "bao_hiem_phan_tram", "mat_khi_truot_phan_tram")):
+        if _ds(loi, "ti_le_phan_tram", d["ti_le_phan_tram"]):
+            for i, x in enumerate(d["ti_le_phan_tram"], 1):
+                _so(loi, f"ti_le_phan_tram[{i}]", x, 0, 100)
+        _so(loi, "bao_hiem_phan_tram", d["bao_hiem_phan_tram"], 0, 100)
+        _so(loi, "mat_khi_truot_phan_tram", d["mat_khi_truot_phan_tram"], 0, 100)
+    return loi
+
+
+KIEM = {"tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+        "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
+        "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha}
+
+
+# ---------- Đọc ----------
+
+def _doc_tho(ten, thu_muc):
+    """Trả về (dữ liệu hoặc None, danh sách lỗi)."""
+    duong_dan = Path(thu_muc) / f"{ten}.json"
+    try:
+        d = json.loads(duong_dan.read_text(encoding="utf-8-sig"))
+    except OSError as e:
+        return None, [f"không đọc được file ({e.strerror or e})"]
+    except ValueError as e:
+        return None, [f"JSON hỏng ({e})"]
+    loi = KIEM[ten](d)
+    return (None if loi else d), loi
+
+
+def doc(ten, thu_muc=THU_MUC_CHI_SO):
+    """Đọc data/chi_so/<ten>.json. Sai thì ném LoiChiSo nói rõ chỗ sai."""
+    d, loi = _doc_tho(ten, thu_muc)
+    if loi:
+        raise LoiChiSo(f"data/chi_so/{ten}.json có lỗi:\n- " + "\n- ".join(loi))
+    return d
+
+
+def kiem_tra_tat_ca(thu_muc=THU_MUC_CHI_SO):
+    """Danh sách lỗi của mọi file chỉ số, kể cả các chỗ phải khớp giữa các file. Rỗng = ổn."""
+    loi, du_lieu = [], {}
+    for ten in KIEM:
+        du_lieu[ten], l = _doc_tho(ten, thu_muc)
+        loi += [f"{ten}.json: {x}" for x in l]
+    if du_lieu["canh_gioi"] and du_lieu["cong_phap"]:
+        ten_canh = {r["name"] for r in du_lieu["canh_gioi"]}
+        loi += [f"cong_phap.json: phẩm {p} yêu cầu cảnh giới '{v['canh_gioi']}' không có trong canh_gioi.json"
+                for p, v in du_lieu["cong_phap"]["pham"].items() if v["canh_gioi"] not in ten_canh]
+    if du_lieu["canh_gioi"] and du_lieu["dot_pha"]:
+        can, co = len(du_lieu["canh_gioi"]) - 1, len(du_lieu["dot_pha"]["ti_le_phan_tram"])
+        if can != co:
+            loi.append(f"dot_pha.json: ti_le_phan_tram có {co} số, nhưng có {can} lần đột phá giữa các cảnh giới")
+    return loi

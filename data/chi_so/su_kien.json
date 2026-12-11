@@ -1,0 +1,77 @@
+{
+  "thang_moi_su_kien": 10,
+  "co_duyen_phan_tram": 30,
+  "thuong": {
+    "tu_vi_phan_tram": 6,
+    "linh_thach": [
+      8,
+      20
+    ],
+    "mat_linh_thach": [
+      5,
+      12
+    ]
+  },
+  "can_than": {
+    "de_hon_phan_tram": 15,
+    "thuong_phan_tram": 50,
+    "lay_toi_da_phan_tram": 95
+  },
+  "cap": {
+    "tieu": {
+      "ten": "Tiểu cơ duyên",
+      "ti_le_roi_phan_tram": 60,
+      "ti_le_lay_phan_tram": 85,
+      "linh_thach": [
+        15,
+        25
+      ],
+      "tu_vi_phan_tram": 10,
+      "phat_linh_thach": null,
+      "phat_tu_vi_phan_tram": 0,
+      "bien_mat": false
+    },
+    "trung": {
+      "ten": "Trung cơ duyên",
+      "ti_le_roi_phan_tram": 27,
+      "ti_le_lay_phan_tram": 70,
+      "linh_thach": [
+        40,
+        70
+      ],
+      "tu_vi_phan_tram": 25,
+      "phat_linh_thach": [
+        10,
+        20
+      ],
+      "phat_tu_vi_phan_tram": 0,
+      "bien_mat": false
+    },
+    "dai": {
+      "ten": "Đại cơ duyên",
+      "ti_le_roi_phan_tram": 10,
+      "ti_le_lay_phan_tram": 45,
+      "linh_thach": [
+        120,
+        200
+      ],
+      "tu_vi_phan_tram": 60,
+      "phat_linh_thach": null,
+      "phat_tu_vi_phan_tram": 10,
+      "bien_mat": true
+    },
+    "thien": {
+      "ten": "Thiên đại cơ duyên",
+      "ti_le_roi_phan_tram": 3,
+      "ti_le_lay_phan_tram": 25,
+      "linh_thach": [
+        400,
+        600
+      ],
+      "tu_vi_phan_tram": 150,
+      "phat_linh_thach": null,
+      "phat_tu_vi_phan_tram": 20,
+      "bien_mat": true
+    }
+  }
+}

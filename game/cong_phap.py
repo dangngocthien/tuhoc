@@ -1,4 +1,4 @@
-"""Đọc và kiểm tra công pháp trong data/cong_phap/*.json. Thuần Python.
+"""Đọc và kiểm tra công pháp trong data/noi_dung/cong_phap/*.json. Thuần Python.
 
 Nội dung do người dùng dán vào (AI khác viết), nên mục nào sai thì bỏ qua
 và ghi lại lỗi, không làm sập trang.
@@ -6,20 +6,17 @@ và ghi lại lỗi, không làm sập trang.
 import json
 from pathlib import Path
 
-THU_MUC = Path(__file__).resolve().parent.parent / "data" / "cong_phap"
+from game import cau_hinh
+
+THU_MUC = cau_hinh.THU_MUC_NOI_DUNG / "cong_phap"
 TEP = ["pham.json", "hoang.json", "huyen.json", "dia.json"]
 VO_HE = "Vô"
 PHAI = {"tu_luyen": "Tu luyện", "chien_dau": "Chiến đấu"}
 HE = ["Kim", "Mộc", "Thủy", "Hỏa", "Thổ", "Lôi", "Băng", "Phong", "Quang", "Ám", VO_HE]
 CHI_SO = {"khi_huyet", "cong", "thu", "toc_danh", "ti_le_chi_mang", "st_chi_mang", "ne"}
 
-# Số liệu chuẩn theo phẩm (giống prompt đã đưa cho AI viết nội dung).
-PHAM = {
-    "Phàm":  {"canh_gioi": "Luyện Khí",  "gia": 30,   "tu_luyen": 1.5, "chien_dau": 1.3, "vo": 1.2},
-    "Hoàng": {"canh_gioi": "Trúc Cơ",    "gia": 150,  "tu_luyen": 5,   "chien_dau": 4,   "vo": 3},
-    "Huyền": {"canh_gioi": "Kim Đan",    "gia": 500,  "tu_luyen": 18,  "chien_dau": 14,  "vo": 10},
-    "Địa":   {"canh_gioi": "Nguyên Anh", "gia": 1500, "tu_luyen": 60,  "chien_dau": 45,  "vo": 30},
-}
+# Số liệu chuẩn theo phẩm: data/chi_so/cong_phap.json
+PHAM = cau_hinh.doc("cong_phap")["pham"]
 
 
 def _doc_tep(path):

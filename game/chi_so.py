@@ -1,13 +1,9 @@
 """Bảng chỉ số nhân vật: gốc theo cảnh giới, thiên về theo hệ, cộng buff công pháp."""
-import json
-from pathlib import Path
-
-STATS_FILE = Path(__file__).resolve().parent.parent / "data" / "stats.json"
+from game import cau_hinh
 
 
-def load_stats(path=STATS_FILE):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+def load_stats():
+    return cau_hinh.doc("chi_so_nhan_vat")
 
 
 def bang_chi_so(stats, level, chi_so_canh_gioi, linh_can=None, cong_phap=None):

@@ -35,12 +35,12 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 |---|---|
 | `app.py` | Toàn bộ route, hàm `create_app()` |
 | `models.py` | `Task`, `Character`, `HoSo` (linh thạch, linh căn, tháng tu luyện), `CongPhapSoHuu`, `TienTrinhSuKien` (tháng chờ sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá) |
-| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py`, `su_kien.py` (sự kiện, cơ duyên, tỉ lệ đột phá; mọi con số nằm ở đây) |
-| `data/realms.json` | 9 cảnh giới, điểm độ khó và hệ số chuẩn mỗi cảnh giới (chỉnh tốc độ ở đây) |
-| `data/roots.json`, `data/stats.json` | Tỉ lệ quay linh căn, giá quay; bảng chỉ số |
-| `data/cong_phap/*.json` | Nội dung công pháp, mỗi phẩm một tệp (người dùng dán vào, do AI khác viết) |
-| `data/su_kien/*.json` | Lời kể sự kiện: `thuong`, `tieu`, `trung`, `dai`, `thien`, `dot_pha` (không có con số). Thiếu tệp hay mục lỗi thì bỏ qua, game vẫn chạy |
-| `kiem_tra_su_kien.py` | Đếm số mục và báo lỗi, trùng mã, thiếu biến thể trong `data/su_kien/` |
+| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py`, `su_kien.py` (sự kiện, cơ duyên, đột phá), `cau_hinh.py` (đọc và kiểm tra `data/chi_so/`) |
+| `data/chi_so/*.json` | **Mọi con số chỉnh được** (tốc độ cảnh giới, linh căn, công pháp theo phẩm, sự kiện, đột phá...). Đọc `data/chi_so/README.md` để biết từng số nghĩa gì. Sai định dạng thì web không khởi động và báo rõ chỗ sai |
+| `data/noi_dung/cong_phap/*.json` | Nội dung công pháp, mỗi phẩm một tệp (người dùng dán vào, do AI khác viết) |
+| `data/noi_dung/su_kien/*.json` | Lời kể sự kiện: `thuong`, `tieu`, `trung`, `dai`, `thien`, `dot_pha` (không có con số). Thiếu tệp hay mục lỗi thì bỏ qua, game vẫn chạy |
+| `kiem_tra_chi_so.py` | Kiểm tra mọi file trong `data/chi_so/` (khóa, khoảng giá trị, tỉ lệ cộng đủ 100, khớp giữa các file) |
+| `kiem_tra_su_kien.py` | Đếm số mục và báo lỗi, trùng mã, thiếu biến thể trong `data/noi_dung/su_kien/` |
 | `kiem_tra_cong_phap.py` | Báo mục thiếu, sai, trùng trong nội dung công pháp |
 | `templates/`, `static/tu_tien.js`, `static/*.css` | Giao diện; hiệu ứng và âm thanh chỉ ở trang tu tiên |
 | `templates/_tu_tien_main.html`, `templates/tu_tien_trang/` | Khung chung (thanh trạng thái, thanh tab) và 5 trang: Động Phủ, Đạo Thân, Linh Căn, Công Pháp, Phường Thị |
@@ -50,11 +50,11 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Trạng thái
 
-**Đã xong (65 test qua):** Giai đoạn 1, 2 và 3 (sự kiện, cơ duyên, đột phá có xác suất). Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
+**Đã xong (71 test qua):** Giai đoạn 1, 2 và 3 (sự kiện, cơ duyên, đột phá có xác suất). Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
 
 **Chưa xác nhận:** chạy trên máy người dùng; nghe âm thanh; cân bằng số liệu sau khi dùng thật.
 
-**Đang chờ:** nội dung sự kiện do ChatGPT viết (hiện chỉ có vài mục mẫu; cần 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21.
+**Đang chờ:** không có. Nội dung sự kiện đã đủ (10, 8, 6, 5, 4, 8). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21.
 
 **Chưa làm:** gọi API viết lời kể, lịch sử sự kiện, chiến đấu, trang bị, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
 
@@ -76,7 +76,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 ## Quy ước khi sửa code
 
 - Thay đổi tối thiểu, đúng yêu cầu; không refactor phần không liên quan.
-- Logic game nằm trong `game/`, không import Flask. Nội dung game (công pháp, sự kiện...) nằm trong `data/*.json`.
+- Logic game nằm trong `game/`, không import Flask. Nội dung chữ (công pháp, sự kiện...) nằm trong `data/noi_dung/`. **Con số chỉnh được nằm trong `data/chi_so/`, không viết cứng trong code.** Thêm con số mới thì thêm vào file ở đó, thêm kiểm tra trong `game/cau_hinh.py` và ghi chú vào `data/chi_so/README.md`.
 - Trang học không được đọc hay ghi dữ liệu `Character`.
 - Mỗi công thức mới phải có test trong `tests/`.
 - Tên biến và chữ hiển thị dùng tiếng Việt (không dấu trong tên biến).
@@ -84,6 +84,6 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Việc kế tiếp
 
-1. Người dùng cho ChatGPT viết nội dung sự kiện vào `data/su_kien/`, chạy `python kiem_tra_su_kien.py`.
-2. Dùng thật khoảng một tuần rồi chỉnh tốc độ trong `data/realms.json` và các hằng số trong `game/su_kien.py`.
+1. Dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/` (xem README ở đó), chạy `python kiem_tra_chi_so.py`.
+2. Nội dung sự kiện còn thiếu thì chạy `python kiem_tra_su_kien.py` để xem.
 3. Giai đoạn 4: chiến đấu (đánh theo lượt, mô phỏng nhiều trận để báo tỉ lệ thắng).
