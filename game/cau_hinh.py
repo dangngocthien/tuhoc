@@ -4,6 +4,7 @@ Mọi con số chỉnh được của game nằm ở data/chi_so/ (xem README.md
 `doc()` báo rõ file nào, chỗ nào, thay vì để game chạy sai âm thầm.
 """
 import json
+import re
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent / "data"
@@ -189,6 +190,26 @@ def _loi_dot_pha(d):
     return loi
 
 
+def _loi_loi_ke_api(d):
+    loi = []
+    khoa = ("bat", "model", "thoi_gian_cho_giay", "so_tu_toi_da", "token_toi_da", "muc_suy_nghi", "dot_pha", "co_duyen")
+    if not _dt(loi, "loi_ke_api", d, khoa):
+        return loi
+    for k in ("bat", "dot_pha"):
+        if not isinstance(d[k], bool):
+            loi.append(f"{k}: phải là true hoặc false")
+    if not isinstance(d["model"], str) or not re.fullmatch(r"[A-Za-z0-9._-]+", d["model"]):
+        loi.append("model: cần là tên model, chỉ gồm chữ, số, dấu chấm, gạch ngang, gạch dưới")
+    _so(loi, "thoi_gian_cho_giay", d["thoi_gian_cho_giay"], 1, 60)
+    _so(loi, "so_tu_toi_da", d["so_tu_toi_da"], 10, nguyen=True)
+    _so(loi, "token_toi_da", d["token_toi_da"], 64, nguyen=True)
+    if not isinstance(d["muc_suy_nghi"], str):
+        loi.append("muc_suy_nghi: phải là chữ (để rỗng nếu model không nhận)")
+    if not isinstance(d["co_duyen"], list) or not set(d["co_duyen"]) <= set(THU_TU_CAP):
+        loi.append(f"co_duyen: phải là danh sách gồm các cấp trong {', '.join(THU_TU_CAP)} (có thể rỗng)")
+    return loi
+
+
 def _loi_chien_dau(d):
     loi = []
     so = ("thang_moi_luot", "luot_toi_da", "thang_duong_thuong", "don_toi_da", "so_tran_mo_phong")
@@ -251,7 +272,7 @@ def _loi_vat_pham(d):
 
 KIEM = {"vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
-        "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha}
+        "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha, "loi_ke_api": _loi_loi_ke_api}
 
 
 # ---------- Đọc ----------

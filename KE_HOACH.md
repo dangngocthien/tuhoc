@@ -116,7 +116,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - [x] Đột phá đại cảnh giới có thể thất bại, có bảo hiểm
 - [x] Sự kiện định kỳ: cứ 10 tháng tu luyện một sự kiện (thường hoặc cơ duyên 4 cấp)
 - [x] Viết đủ nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá
-- [ ] (Tùy chọn) Thêm API sinh lời kể; code vẫn quyết định kết quả số liệu
+- [x] API sinh lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (`game/loi_ke_api.py`); code quyết định kết quả trước, lỗi thì dùng lời viết sẵn. Chưa thử với key thật
 - **Kiểm tra:** mỗi lần đột phá đại cảnh giới có lời kể; cứ 10 tháng tu luyện có một sự kiện chờ chọn
 
 ### Giai đoạn 4: Chiến đấu và trang bị
@@ -143,6 +143,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 | 2026-12-11 | Gom mọi con số vào `data/chi_so/`, chữ vào `data/noi_dung/`, thêm `cau_hinh.py` kiểm tra (71 test qua) | Dùng thử, chỉnh số liệu, rồi giai đoạn 4 |
 | 2026-12-11 | Thiết kế giai đoạn 4, sửa các chỗ lệch trong tài liệu | Duyệt thiết kế rồi mới viết code |
 | 2026-12-11 | Giai đoạn 4: Lịch Luyện, pháp bảo, phù lục, Kho Đồ, rơi đồ; chia tab Phường Thị và Kho Đồ | Dùng thử, chạy `pytest`, chỉnh số liệu |
+| 2026-12-11 | API Gemini viết lời kể đột phá và cơ duyên Đại/Thiên (113 test qua, mock) | Thử với key thật; đổi phù Né, chí mạng sang cộng thẳng |
 
 ## 7. Tiến độ hiện tại
 
@@ -162,7 +163,8 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 ### 9.1 Tông môn của mình
 - Chức vị: Tạp dịch → Ngoại môn → Nội môn → Chân truyền → Thánh tử (cảnh giới + cống hiến + khảo hạch).
 - Nhiệm Vụ Đường (chứa Lịch Luyện), Diễn Võ Trường, Bảo Khố.
-- Khoảng 5 NPC chính (tên, tính cách, thân thiết, nhớ chuyện); người thường chỉ ghi chức danh.
+- Từ 10 nhân vật cốt lõi trở lên (tên, tính cách, thân thiết, nhớ chuyện), mỗi người có thẻ nhân vật (tính cách, cách xưng hô, câu cửa miệng, điều không nói) và lời thoại dự phòng viết sẵn; người thường chỉ ghi chức danh.
+- API (Gemini) chỉ viết lời thoại của nhân vật cốt lõi ở mốc quan trọng (gặp lần đầu, thân thiết tăng, sau đột phá, Đại Bỉ) và đoạn nối chuyện nhiều hồi; code quyết định kết quả. Chọn bằng nút, không gõ tự do. Cần bảng lưu vài câu gần nhất và trần số lượt gọi mỗi ngày. NPC thường không dùng API.
 - Không hết nội dung: nhiệm vụ ghép ngẫu nhiên, NPC cũng tu luyện, chuyện nhiều hồi, sự kiện theo chu kỳ.
 - Tông Môn Đại Bỉ mỗi 60 tháng: 3 vòng, bảng xếp hạng với NPC.
 

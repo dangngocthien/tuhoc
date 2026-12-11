@@ -1,0 +1,10 @@
+{
+  "bat": true,
+  "model": "gemini-3.5-flash-lite",
+  "thoi_gian_cho_giay": 8,
+  "so_tu_toi_da": 150,
+  "token_toi_da": 1024,
+  "muc_suy_nghi": "minimal",
+  "dot_pha": true,
+  "co_duyen": ["dai", "thien"]
+}

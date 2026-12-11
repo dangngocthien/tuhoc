@@ -24,8 +24,10 @@ Python + Flask, Flask-SQLAlchemy, PyMySQL, MariaDB (database `tuhoc`, cổng 330
 pip install -r requirements.txt
 # sao chép .env.example thành .env rồi điền DB_PASSWORD
 python app.py        # mở http://127.0.0.1:5000
-pytest               # test dùng SQLite, không cần MariaDB
+pytest               # test dùng SQLite, không cần MariaDB, không bao giờ gọi API thật
 ```
+
+Tùy chọn: điền `GEMINI_API_KEY` trong `.env` để đột phá và cơ duyên Đại/Thiên được viết lời kể riêng (model và cách dùng ở `data/chi_so/loi_ke_api.json`). Không có key thì game y như cũ. Lỗi API được ghi cảnh báo `loi_ke_api: ...` ra màn hình chạy `python app.py`.
 
 Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng mới, không cần xóa bảng cũ). **Chưa có migration**: nếu đổi cột trong `models.py`, phải `DROP TABLE` bảng cũ rồi chạy lại.
 
@@ -41,6 +43,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 | `data/noi_dung/su_kien/*.json` | Lời kể sự kiện: `thuong`, `tieu`, `trung`, `dai`, `thien`, `dot_pha` (không có con số). Thiếu tệp hay mục lỗi thì bỏ qua, game vẫn chạy |
 | `data/noi_dung/chien_dau/*.json` | Địch (`dich.json`) và lời kể thắng thua (`loi_ke.json`) |
 | `data/noi_dung/vat_pham/*.json` | Pháp bảo (kèm `buff`) và phù lục |
+| `game/loi_ke_api.py` | Nhờ Gemini viết lại lời kể kết quả (đột phá, cơ duyên Đại/Thiên); lỗi thì trả `None` để dùng lời viết sẵn. Chỉ dùng thư viện chuẩn |
 | `kiem_tra_chi_so.py` | Kiểm tra mọi file trong `data/chi_so/` (khóa, khoảng giá trị, tỉ lệ cộng đủ 100, khớp giữa các file) |
 | `kiem_tra_su_kien.py` | Đếm số mục và báo lỗi, trùng mã, thiếu biến thể trong `data/noi_dung/su_kien/` |
 | `kiem_tra_cong_phap.py` | Báo mục thiếu, sai, trùng trong nội dung công pháp |
@@ -54,11 +57,15 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 **Đã xong:** giai đoạn 1 đến 4. Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất. Giai đoạn 4: Lịch Luyện, kẻ thù cũ, pháp bảo, phù lục, Kho Đồ, rơi đồ; Phường Thị và Kho Đồ chia tab. Người dùng đã áp lên máy mình.
 
-**Chưa xác nhận:** chạy `pytest` sau giai đoạn 4; nghe âm thanh; cân bằng số liệu sau khi dùng thật.
+**Đã xác nhận (người dùng):** `pytest` sau giai đoạn 4.
+
+**Chưa xác nhận:** gọi Gemini thật bằng key của người dùng (test chỉ dùng mock); nghe âm thanh; cân bằng số liệu sau khi dùng thật.
 
 **Đang chờ:** không có. Nội dung sự kiện đã đủ (10, 8, 6, 5, 4, 8). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21. Pháp bảo 44, phù 56.
 
-**Chưa làm:** gọi API viết lời kể, lịch sử sự kiện, phù tăng tỉ lệ đột phá, trận pháp, đan dược, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
+**Đã làm thêm (sau giai đoạn 4):** gọi API viết lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (cách B). Chưa đổi database, không lưu lời kể.
+
+**Chưa làm:** lịch sử sự kiện, phù tăng tỉ lệ đột phá, trận pháp, đan dược, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
 
 ## Quyết định đã chốt (đừng hỏi lại)
 
@@ -76,6 +83,8 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 - Cơ duyên 4 cấp (tỉ lệ rơi / lấy được): Tiểu 60/85, Trung 27/70, Đại 10/45, Thiên 3/25. Đại và Thiên lấy được thì biến mất (trượt vẫn gặp lại), Tiểu và Trung lặp lại bằng biến thể. Hết Đại hoặc Thiên thì rơi xuống cấp dưới. Lựa chọn: Xông vào / Cẩn thận (dễ hơn 15%, nửa thưởng) / Rời đi.
 - Đột phá đại cảnh giới có thể trượt: tỉ lệ 90, 82, 74, 66, 58, 50, 42, 35% (lên Trúc Cơ đến Độ Kiếp). Trượt mất 30% tu vi cần của tầng 9, mỗi lần trượt lần sau cộng 5% (cộng dồn, thành công thì về 0). Đột phá là sự kiện, không có sự kiện riêng sau đó.
 - Việc đã xong vẫn xóa được. Việc đã xong không sửa được.
+- API (Gemini `gemini-3.5-flash-lite`, hạn mức 15 RPM / 250K TPM / 500 RPD): chỉ viết lời kể **sau khi code đã tính xong kết quả**; dùng cho đột phá đại cảnh giới và cơ duyên Đại, Thiên; không dùng cho sự kiện thường, Tiểu, Trung, rời đi, Lịch Luyện. Gọi một lần, không thử lại; lỗi, quá giờ, bị cắt, có chữ số hay ký hiệu thì dùng lời viết sẵn. Không gửi tên việc. Key chỉ ở `.env`.
+- Phần 2 (thế giới mở): API chỉ cho nhân vật cốt lõi (từ 10 người), mỗi người có thẻ nhân vật và lời thoại dự phòng viết sẵn, chọn bằng nút chứ không gõ tự do; NPC thường không dùng API. Chưa làm.
 
 ## Quy ước khi sửa code
 
@@ -89,7 +98,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 ## Việc kế tiếp
 
 1. Dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/` (xem README ở đó), chạy `python kiem_tra_chi_so.py`.
-2. Chưa chốt: phù Né, Tỉ lệ chí mạng, Sát thương chí mạng đang nhân vào chỉ số gốc nhỏ nên rất yếu; đề xuất đổi sang cộng thẳng.
-3. `data/noi_dung/chien_dau/dich.json` có hai hệ lạ ("Độc", "Âm"), người dùng tự sửa.
+2. Đã chốt: phù Né, Tỉ lệ chí mạng, Sát thương chí mạng đổi sang **cộng thẳng** (hiện còn nhân vào chỉ số gốc nhỏ nên rất yếu). **Chưa code.**
+3. Chạy thử Gemini thật: điền `GEMINI_API_KEY`, đột phá hoặc gặp cơ duyên Đại/Thiên, xem log có cảnh báo `loi_ke_api` không (nếu 400 vì `muc_suy_nghi` thì để `""`).
 
 Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).

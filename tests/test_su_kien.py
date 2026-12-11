@@ -4,7 +4,8 @@ import random
 import pytest
 
 from app import create_app
-from game import cultivation as cv, su_kien as sk
+import config
+from game import cultivation as cv, loi_ke_api as lka, su_kien as sk
 from models import Character, HoSo, TienTrinhSuKien, db
 
 REALMS = cv.load_realms()
@@ -274,3 +275,90 @@ def test_dot_pha_that_bai_khi_it_tu_vi_khong_am(client):
     client.app.rng.random = lambda: 0.99
     client.post("/tu-tien/dot-pha")
     assert lay(client, Character, "tu_vi") >= 0
+
+
+# ---------- Lời kể do API viết ----------
+
+@pytest.fixture
+def api(monkeypatch):
+    """Bật key giả; trả về danh sách các lần gọi. Đặt api.chu để đổi lời API trả về, None = lỗi."""
+    class Api(list):
+        chu = "LỜI KỂ TỪ API"
+    ghi = Api()
+    monkeypatch.setattr(config, "gemini_api_key", lambda: "khoa")
+    monkeypatch.setattr(lka, "viet", lambda khoa, **nc: (ghi.append(nc), ghi.chu)[1])
+    return ghi
+
+
+def test_co_duyen_dai_dung_loi_ke_api_va_giu_nguyen_ket_qua(client, api):
+    dat(client, tien_cho={"loai": "co_duyen", "cap": "dai", "ma": "dai_a", "bv": 0})
+    client.app.rng.random = lambda: 0.0  # lấy được
+    html = client.post("/tu-tien/su-kien/chon", data={"chon": "xong"}).get_data(as_text=True)
+    assert "LỜI KỂ TỪ API" in html and "OK" not in html  # lời viết sẵn bị thay, không hiện song song
+    assert len(api) == 1 and "thành công" not in api[0]["ket_qua"] and "lấy được" in api[0]["ket_qua"]
+    assert lay(client, Character, "tu_vi") > 0 and lay(client, TienTrinhSuKien, "da_lay") == ["dai_a"]
+
+
+def test_co_duyen_that_bai_bao_ket_qua_that_bai_cho_api(client, api):
+    dat(client, char_tu_vi=100, tien_cho={"loai": "co_duyen", "cap": "thien", "ma": "thien_a", "bv": 0})
+    client.app.rng.random = lambda: 0.99  # trượt
+    client.post("/tu-tien/su-kien/chon", data={"chon": "xong"})
+    assert "thất bại" in api[0]["ket_qua"] and api[0]["lua_chon"] == "xông thẳng vào"
+
+
+def test_co_duyen_api_loi_thi_dung_loi_ke_viet_san(client, api):
+    api.chu = None
+    dat(client, tien_cho={"loai": "co_duyen", "cap": "dai", "ma": "dai_a", "bv": 0})
+    client.app.rng.random = lambda: 0.0
+    html = client.post("/tu-tien/su-kien/chon", data={"chon": "xong"}).get_data(as_text=True)
+    assert "OK" in html and lay(client, Character, "tu_vi") > 0
+
+
+@pytest.mark.parametrize("cap, ma", [("tieu", "tieu_a"), ("trung", "trung_a")])
+def test_co_duyen_nho_khong_goi_api(client, api, cap, ma):
+    dat(client, tien_cho={"loai": "co_duyen", "cap": cap, "ma": ma, "bv": 0})
+    client.post("/tu-tien/su-kien/chon", data={"chon": "xong"})
+    assert api == []
+
+
+def test_su_kien_thuong_va_roi_di_khong_goi_api(client, api):
+    dat(client, tien_cho={"loai": "thuong", "ma": "t1"})
+    client.post("/tu-tien/su-kien/chon", data={"chon": "0"})
+    dat(client, tien_cho={"loai": "co_duyen", "cap": "dai", "ma": "dai_a", "bv": 0})
+    client.post("/tu-tien/su-kien/chon", data={"chon": "roi_di"})
+    assert api == []
+
+
+def test_khong_co_key_thi_khong_goi_api(client, monkeypatch):
+    goi = []
+    monkeypatch.setattr(lka, "viet", lambda khoa, **nc: goi.append(nc))
+    dat(client, tien_cho={"loai": "co_duyen", "cap": "dai", "ma": "dai_a", "bv": 0})
+    client.app.rng.random = lambda: 0.0
+    assert "OK" in client.post("/tu-tien/su-kien/chon", data={"chon": "xong"}).get_data(as_text=True)
+    assert goi == []
+
+
+def test_dot_pha_thanh_cong_dung_loi_ke_api(client, api):
+    can_dot_pha(client)
+    client.app.rng.random = lambda: 0.0
+    html = client.post("/tu-tien/dot-pha").get_data(as_text=True)
+    assert "LỜI KỂ TỪ API" in html and "Trúc Cơ" in api[0]["su_kien"] and "thành công" in api[0]["ket_qua"]
+    assert lay(client, Character, "level") == 10
+
+
+def test_dot_pha_that_bai_van_tru_tu_vi_va_cong_bao_hiem_khi_dung_api(client, api):
+    can_dot_pha(client)
+    client.app.rng.random = lambda: 0.99
+    html = client.post("/tu-tien/dot-pha").get_data(as_text=True)
+    can = cv.tu_vi_can(9, REALMS)
+    assert "LỜI KỂ TỪ API" in html and "thất bại" in api[0]["ket_qua"]
+    assert lay(client, Character, "tu_vi") == can - round(0.3 * can)
+    assert lay(client, TienTrinhSuKien, "bao_hiem") == 5
+
+
+def test_dot_pha_api_loi_thi_van_ke_bang_cau_mac_dinh(client, api):
+    api.chu = None
+    can_dot_pha(client)
+    client.app.rng.random = lambda: 0.0
+    assert "Trúc Cơ" in client.post("/tu-tien/dot-pha").get_data(as_text=True)
+    assert lay(client, Character, "level") == 10

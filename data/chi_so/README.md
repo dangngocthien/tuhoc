@@ -48,6 +48,14 @@ Sau khi đổi, chạy thêm `python kiem_tra_cong_phap.py` để thấy công p
 - `bao_hiem_phan_tram`: mỗi lần trượt, các lần sau cộng thêm ngần này %, đột phá được thì về 0.
 - `mat_khi_truot_phan_tram`: trượt thì mất ngần này % tu vi cần của tầng 9.
 
+## loi_ke_api.json
+Nhờ Gemini viết lại lời kể **kết quả** (code đã tính xong thành công/thất bại, thưởng/phạt; API chỉ diễn đạt). Cần `GEMINI_API_KEY` trong `.env`; không có key hoặc API lỗi thì dùng lời kể viết sẵn.
+- `bat`: tắt/bật toàn bộ. `model`: tên model. `thoi_gian_cho_giay`: chờ tối đa, quá thì dùng lời viết sẵn.
+- `so_tu_toi_da`: lời kể dài hơn thì bỏ. `token_toi_da`: giới hạn đầu ra (chừa dư vì token "suy nghĩ" có thể tính chung).
+- `muc_suy_nghi`: `minimal` cho nhanh và rẻ; nếu model báo lỗi 400 vì không nhận thì để `""`.
+- `dot_pha`: dùng cho đột phá đại cảnh giới. `co_duyen`: các cấp cơ duyên dùng API (`tieu`, `trung`, `dai`, `thien`; để `[]` là không cấp nào).
+- Lời kể có chữ số hoặc ký hiệu định dạng sẽ bị bỏ (tránh con số lệch kết quả thật).
+
 ## chien_dau.json
 Lượt đánh, dưỡng thương, sát thương, dao động từng trận (`phong_do_phan_tram`), khắc hệ. Sức địch = gốc theo tu vi × `linh_can_dich.he_so` × `phong_do_dich` (× át chủ bài), không quá `suc_manh_toi_da`. Kẻ thù cũ lên 1 tầng mỗi `thang_moi_tang_ke_thu` tháng, tối đa `tang_toi_da`. Thưởng = (2 + `linh_thach_moi_tang` × tầng) × bậc cảnh giới × hệ số linh căn.
 

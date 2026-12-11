@@ -18,3 +18,8 @@ def database_uri():
         query={"charset": "utf8mb4"},
     )
     return url.render_as_string(hide_password=False)
+
+
+def gemini_api_key():
+    """Key Gemini để viết lời kể; rỗng thì game dùng lời kể viết sẵn."""
+    return os.getenv("GEMINI_API_KEY", "").strip()

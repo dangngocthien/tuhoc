@@ -10,7 +10,7 @@ from flask import Flask, abort, render_template, request
 
 import config
 from game import chi_so, cultivation as cv, linh_can as lc
-from game import combat, cong_phap as cph, su_kien as sk, vat_pham as vp
+from game import combat, cong_phap as cph, loi_ke_api, su_kien as sk, vat_pham as vp
 from models import ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, VatPhamSoHuu, db
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
@@ -170,6 +170,18 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
     def ten_tu_vi(level):
         ten, tang = cv.ten_canh_gioi(level, realms)
         return f"{ten} tầng {tang}"
+
+    def viet_loi_ke(loai, mau, cap=None, **ket_qua):
+        """Lời kể do API viết lại từ kết quả đã tính; tắt, lỗi hay không hợp lệ thì trả lại bản viết sẵn `mau`."""
+        if not (loi_ke_api.dung_cho(loai, cap) and config.gemini_api_key()):
+            return mau
+        char, ho_so = db.session.get(Character, 1), db.session.get(HoSo, 1)
+        can = ho_so.linh_can
+        cp = cong_phap_hieu_luc(char, ho_so, cph.load_cong_phap(thu_muc_cong_phap)[0])
+        return loi_ke_api.viet(
+            config.gemini_api_key(), mau=mau, canh_gioi=ten_tu_vi(char.level),
+            linh_can=f"{can['ten']} ({', '.join(can['he'])})" if can else "chưa có",
+            cong_phap=cp["ten"] if cp else "chưa tu công pháp nào", **ket_qua) or mau
 
     def dich_khu(cr, ky):
         """4 địch của một khu, giữ nguyên cho tới khi đánh một trận."""
@@ -347,19 +359,23 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         tien = db.session.get(TienTrinhSuKien, 1)
         data = sk.load_su_kien(thu_muc_su_kien)[0]
         dich = realms[cv.vi_tri(char.level, realms)[0] + 1]["name"]
-        if sk.thu_dot_pha(char.level, realms, tien.bao_hiem, rng):
+        thanh_cong = sk.thu_dot_pha(char.level, realms, tien.bao_hiem, rng)
+        text = viet_loi_ke("dot_pha", sk.loi_ke_dot_pha(data, dich, thanh_cong), su_kien=f"Đột phá lên {dich}",
+                          lua_chon="Bắt đầu đột phá", ket_qua="đột phá thành công, bước vào cảnh giới mới" if thanh_cong
+                          else "đột phá thất bại, bị phản phệ, chưa thể bước vào cảnh giới mới nhưng có thể thử lại")
+        if thanh_cong:
             char.level, char.tu_vi = cv.dot_pha(char.level, char.tu_vi, realms)
             tien.bao_hiem = 0
             db.session.commit()
             ten, _ = cv.ten_canh_gioi(char.level, realms)
-            kq = {"tieu_de": f"Đột phá {dich} thành công", "text": sk.loi_ke_dot_pha(data, dich, True), "thay_doi": []}
+            kq = {"tieu_de": f"Đột phá {dich} thành công", "text": text, "thay_doi": []}
             return render_tu_tien("dong_phu", flash=[("up", f"Đột phá thành công! Bạn bước vào {ten}.")],
                                   animar=True, hieu_ung="dot_pha", ket_qua=kq)
         mat = min(char.tu_vi, sk.tu_vi_mat_khi_truot(char.level, realms))
         char.tu_vi -= mat
         tien.bao_hiem += sk.BAO_HIEM
         db.session.commit()
-        kq = {"tieu_de": f"Đột phá {dich} thất bại", "text": sk.loi_ke_dot_pha(data, dich, False),
+        kq = {"tieu_de": f"Đột phá {dich} thất bại", "text": text,
               "thay_doi": [f"-{mat} tu vi", f"lần sau +{tien.bao_hiem}% tỉ lệ"]}
         return render_tu_tien("dong_phu", animar=True, ket_qua=kq)
 
@@ -379,6 +395,12 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
                            ho_so.linh_thach, realms, rng)
         if kq is None:
             return bao("dong_phu", "Lựa chọn không hợp lệ.")
+        if tien.cho["loai"] == "co_duyen" and kq["thanh_cong"] is not None:  # rời đi thì không có gì để kể thêm
+            mo = sk.mo_ta(data, tien.cho)
+            kq["text"] = viet_loi_ke(
+                "co_duyen", kq["text"], cap=tien.cho["cap"], su_kien=f"{mo['ten']}. {mo['noi_dung']}",
+                lua_chon="xông thẳng vào" if request.form.get("chon") == "xong" else "cẩn thận dò đường",
+                ket_qua="lấy được cơ duyên, được thưởng" if kq["thanh_cong"] else "thất bại, chịu tổn thất")
         len_tang = 0
         if kq["d_tu_vi"] > 0:
             char.level, char.tu_vi, len_tang = cv.cong_tu_vi(char.level, char.tu_vi, kq["d_tu_vi"], realms)
