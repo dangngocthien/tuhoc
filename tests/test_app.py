@@ -147,3 +147,12 @@ def test_phai_bam_dot_pha_de_qua_canh_gioi(client):
     assert lay_char(client)[0] == 9
     assert "bước vào Trúc Cơ" in client.post("/tu-tien/dot-pha").get_data(as_text=True)
     assert lay_char(client)[0] == 10
+
+
+# ---------- Chuyển cảnh bằng lá ----------
+
+def test_hai_nut_chuyen_trang_co_hieu_ung_la(client):
+    hoc = client.get("/").get_data(as_text=True)
+    tu_tien = client.get("/tu-tien").get_data(as_text=True)
+    assert 'data-chuyen-canh="vao"' in hoc and "chuyen_canh.js" in hoc
+    assert 'data-chuyen-canh="ve"' in tu_tien and "chuyen_canh.js" in tu_tien

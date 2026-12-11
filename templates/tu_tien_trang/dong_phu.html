@@ -1,16 +1,6 @@
 <section class="cave">
   <div class="figure{% if ho_so.linh_can %} sao{{ ho_so.linh_can.sao }}{% endif %}" aria-hidden="true">
-    <svg viewBox="0 0 220 200">
-      <circle class="aura a1" cx="110" cy="100" r="92"/>
-      <circle class="aura a2" cx="110" cy="100" r="70"/>
-      <ellipse cx="110" cy="172" rx="78" ry="12" fill="#b98b2e" opacity=".35"/>
-      <g fill="#1f5c4e">
-        <circle cx="110" cy="66" r="20"/>
-        <circle cx="110" cy="42" r="8"/>
-        <path d="M110 86c-22 0-34 16-38 40l-6 24c14 6 30 8 44 8s30-2 44-8l-6-24c-4-24-16-40-38-40Z"/>
-        <path d="M46 166c10-20 38-24 64-12 26-12 54-8 64 12-18 12-110 12-128 0Z"/>
-      </g>
-    </svg>
+    <img src="{{ url_for('static', filename='hinh/dong_phu.png') }}" alt="">
   </div>
   <p class="status">{% if ho_so.linh_can %}Linh căn {{ ho_so.linh_can.he | join(", ") }}{% else %}Linh căn chưa thức tỉnh{% endif %}
     · {% if dang_tu %}{{ dang_tu.ten }}{% if not dang_hieu_luc %} (tạm ngưng){% endif %}{% else %}Chưa tu công pháp{% endif %}</p>

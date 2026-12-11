@@ -9,6 +9,7 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='tu_tien.css') }}"
     />
+    <script src="{{ url_for('static', filename='chuyen_canh.js') }}"></script>
     <script src="{{ url_for('static', filename='htmx.min.js') }}" defer></script>
     <script src="{{ url_for('static', filename='vendor/gsap.min.js') }}" defer></script>
     <script src="{{ url_for('static', filename='vendor/confetti.browser.js') }}" defer></script>
@@ -23,7 +24,7 @@
         </div>
         <div class="top-nut">
         <button type="button" id="tat-tieng" class="back" aria-pressed="false">Âm thanh: bật</button>
-        <a class="back" href="{{ url_for('hoc') }}">Về trang học</a>
+        <a class="back" data-chuyen-canh="ve" href="{{ url_for('hoc') }}">Về trang học</a>
         </div>
       </div>
       <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">

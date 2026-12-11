@@ -76,10 +76,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 /* Động Phủ */
 .cave { display: flex; flex-direction: column; align-items: center; }
 .figure { --mau: #7fa89a; width: min(15rem, 70vw); }
-.figure svg { display: block; width: 100%; }
-.aura { fill: var(--mau); opacity: 0.16; transform-origin: 110px 100px; animation: tho 4s ease-in-out infinite alternate; }
-.aura.a2 { animation-delay: 1.3s; }
-@keyframes tho { to { transform: scale(1.08); opacity: 0.3; } }
+.figure img { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 14px var(--mau); animation: tho 4s ease-in-out infinite alternate; }
+@keyframes tho { to { transform: scale(1.04); box-shadow: 0 0 34px var(--mau); } }
 .status { margin: 0.4rem 0 1rem; text-align: center; color: var(--muc-nhat); }
 .cave .panel { width: min(100%, 28rem); }
 .amount { margin: 0; font-size: 3.4rem; line-height: 1.1; font-weight: 700; color: var(--kim-dam); }
