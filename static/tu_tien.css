@@ -202,3 +202,12 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .khu.dang { color: #fff; background: var(--ngoc-dam); border-color: var(--kim); }
 .hop-nen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1rem; background: rgba(24, 40, 43, 0.55); }
 .hop { width: min(100%, 28rem); max-height: 90vh; overflow-y: auto; padding: 1.4rem; text-align: center; background: var(--giay); border: 1px solid var(--kim); border-radius: 14px; }
+/* Hoạt ảnh chém kiếm khi có kết quả trận: 6 khung, chạy một lần rồi dừng ở khung cuối; lời kể hiện sau khi chém xong. */
+.chien-truong { width: 200px; height: 143px; margin: 0 auto 0.4rem; background: url("hinh/chem_kiem.png") 0 0 / 1200px 143px no-repeat; animation: chem 0.9s steps(6, jump-none) forwards; }
+@keyframes chem { to { background-position: -1000px 0; } }
+.hien-sau { animation: hien-sau 0.35s ease-out 0.9s both; }
+@keyframes hien-sau { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .chien-truong { animation: none; background-position: -1000px 0; }
+  .hien-sau { animation: none; }
+}

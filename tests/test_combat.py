@@ -36,5 +36,6 @@ def test_thua_thi_ket_thu_va_hien_hop_ok(client, monkeypatch):  # noqa: F811
         db.session.commit()
     html = client.post("/tu-tien/lich-luyen/danh/0/0/yeu").get_data(as_text=True)
     assert "hop-nen" in html and "Kẻ thù cũ" in html
+    assert "chien-truong" in html  # hoạt ảnh chém có mặt trong hộp kết quả
     with client.app.app_context():
         assert KeThu.query.count() == 1

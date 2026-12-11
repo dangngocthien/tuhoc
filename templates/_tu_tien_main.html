@@ -33,9 +33,12 @@
 {% if ket_tran %}
 <div class="hop-nen">
   <div class="hop" role="dialog" aria-modal="true" aria-label="Kết quả trận đấu">
-    <h2>{{ ket_tran.tieu_de }}</h2>
-    <p>{{ ket_tran.text }}</p>
-    {% for d in ket_tran.dong %}<p class="hint">{{ d }}</p>{% endfor %}
+    <div class="chien-truong" aria-hidden="true"></div>
+    <div class="hien-sau">
+      <h2>{{ ket_tran.tieu_de }}</h2>
+      <p>{{ ket_tran.text }}</p>
+      {% for d in ket_tran.dong %}<p class="hint">{{ d }}</p>{% endfor %}
+    </div>
     <button type="button" class="primary" autofocus onclick="this.closest('.hop-nen').remove()">OK</button>
   </div>
 </div>
