@@ -213,7 +213,43 @@ def _loi_chien_dau(d):
     return loi
 
 
-KIEM = {"chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+def _loi_vat_pham(d):
+    loi = []
+    khoa = ("gia", "pham_khong_ban", "so_o", "ti_le_roi_phan_tram", "roi_ra_phap_bao_phan_tram",
+            "khac_he_con", "phu_phan_tram")
+    if not _dt(loi, "vat_pham", d, khoa):
+        return loi
+
+    def bon_so(ten, ds, duoi, tren=None):
+        if not isinstance(ds, list) or len(ds) != 4:
+            loi.append(f"{ten}: phải có đúng 4 số (Phàm, Hoàng, Huyền, Địa)")
+            return
+        for i, x in enumerate(ds, 1):
+            _so(loi, f"{ten}[{i}]", x, duoi, tren)
+
+    if _dt(loi, "gia", d["gia"], ("phap_bao", "phu")):
+        for k in ("phap_bao", "phu"):
+            bon_so(f"gia.{k}", d["gia"][k], 1)
+    if _dt(loi, "so_o", d["so_o"], ("phap_bao", "phu")):
+        _so(loi, "so_o.phap_bao", d["so_o"]["phap_bao"], 1, nguyen=True)
+        _so(loi, "so_o.phu", d["so_o"]["phu"], 1, 1, nguyen=True)  # chiến đấu chỉ dùng được 1 phù
+    hang = ("yeu", "ngang", "manh", "thu_linh")
+    if _dt(loi, "ti_le_roi_phan_tram", d["ti_le_roi_phan_tram"], hang):
+        for k in hang:
+            _so(loi, f"ti_le_roi_phan_tram.{k}", d["ti_le_roi_phan_tram"][k], 0, 100)
+    _so(loi, "roi_ra_phap_bao_phan_tram", d["roi_ra_phap_bao_phan_tram"], 0, 100)
+    _so(loi, "khac_he_con", d["khac_he_con"], 0, 1)
+    if d["pham_khong_ban"] not in ("Phàm", "Hoàng", "Huyền", "Địa"):
+        loi.append("pham_khong_ban: phải là Phàm, Hoàng, Huyền hoặc Địa")
+    loai = ("tang", "loi_kich", "ho_thuan", "hoi_xuan", "phan_chan", "pha_khac", "don_than", "tu_bao")
+    if _dt(loi, "phu_phan_tram", d["phu_phan_tram"], loai):
+        for k in loai:
+            tren = 100 if k in ("pha_khac", "don_than") else None
+            bon_so(f"phu_phan_tram.{k}", d["phu_phan_tram"][k], 0, tren)
+    return loi
+
+
+KIEM = {"vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
         "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha}
 

@@ -562,7 +562,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             cung = [so[k["ma"]] for k in dang_deo(ds, so, m["kieu"])]
             if len(cung) >= vp.SO_O[m["kieu"]]:
                 if m["kieu"] == "phap_bao":
-                    return bao(trang, "Đã đeo đủ 2 pháp bảo, hãy tháo bớt.")
+                    return bao(trang, f"Đã đeo đủ {vp.SO_O['phap_bao']} pháp bảo, hãy tháo bớt.")
                 cung[0].deo = False  # chỉ một ô phù nên đổi luôn
         x.deo = viec == "deo"
         db.session.commit()

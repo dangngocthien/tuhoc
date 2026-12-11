@@ -1,0 +1,13 @@
+{
+ "gia": {"phap_bao": [40, 200, 700, 2000], "phu": [8, 30, 100, 300]},
+ "pham_khong_ban": "Địa",
+ "so_o": {"phap_bao": 2, "phu": 1},
+ "ti_le_roi_phan_tram": {"yeu": 10, "ngang": 20, "manh": 35, "thu_linh": 60},
+ "roi_ra_phap_bao_phan_tram": 30,
+ "khac_he_con": 0.5,
+ "phu_phan_tram": {
+  "tang": [10, 18, 28, 40], "loi_kich": [8, 12, 18, 25], "ho_thuan": [10, 18, 28, 40],
+  "hoi_xuan": [15, 22, 30, 40], "phan_chan": [8, 12, 18, 25], "pha_khac": [30, 50, 70, 100],
+  "don_than": [40, 60, 80, 100], "tu_bao": [25, 50, 75, 100]
+ }
+}

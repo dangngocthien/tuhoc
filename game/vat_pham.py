@@ -1,4 +1,4 @@
-"""Pháp bảo và phù lục. Chữ ở data/noi_dung/vat_pham/, số chỉnh ở đầu file này."""
+"""Pháp bảo và phù lục. Chữ ở data/noi_dung/vat_pham/, số ở data/chi_so/vat_pham.json."""
 import json
 
 from game import cau_hinh
@@ -7,18 +7,11 @@ from game.cong_phap import CHI_SO, PHAM, VO_HE
 THU_MUC = cau_hinh.THU_MUC_NOI_DUNG / "vat_pham"
 BAC = list(PHAM)  # Phàm, Hoàng, Huyền, Địa
 
-# ----- Số liệu (các danh sách 4 số xếp theo phẩm) -----
-GIA = {"phap_bao": [40, 200, 700, 2000], "phu": [8, 30, 100, 300]}
-KHONG_BAN = "Địa"
-SO_O = {"phap_bao": 2, "phu": 1}
-TI_LE_ROI = {"yeu": 10, "ngang": 20, "manh": 35, "thu_linh": 60}  # % theo hạng địch
-ROI_PHAP_BAO = 30  # % món rơi ra là pháp bảo, còn lại là phù
-KHAC_HE_CON = 0.5  # pháp bảo khác hệ linh căn còn một nửa chỉ số
-PHAN_TRAM = {
-    "tang": [10, 18, 28, 40], "loi_kich": [8, 12, 18, 25], "ho_thuan": [10, 18, 28, 40],
-    "hoi_xuan": [15, 22, 30, 40], "phan_chan": [8, 12, 18, 25], "pha_khac": [30, 50, 70, 100],
-    "don_than": [40, 60, 80, 100], "tu_bao": [25, 50, 75, 100],
-}
+# Số liệu: data/chi_so/vat_pham.json
+VP = cau_hinh.doc("vat_pham")
+GIA, KHONG_BAN, SO_O = VP["gia"], VP["pham_khong_ban"], VP["so_o"]
+TI_LE_ROI, ROI_PHAP_BAO = VP["ti_le_roi_phan_tram"], VP["roi_ra_phap_bao_phan_tram"]
+KHAC_HE_CON, PHAN_TRAM = VP["khac_he_con"], VP["phu_phan_tram"]
 TANG = {"tang_cong": "cong", "tang_thu": "thu", "tang_khi_huyet": "khi_huyet", "tang_toc": "toc_danh",
         "tang_ne": "ne", "tang_chi_mang": "ti_le_chi_mang", "tang_st_chi_mang": "st_chi_mang"}
 

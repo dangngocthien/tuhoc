@@ -50,3 +50,10 @@ Sau khi đổi, chạy thêm `python kiem_tra_cong_phap.py` để thấy công p
 
 ## chien_dau.json
 Lượt đánh, dưỡng thương, sát thương, dao động từng trận (`phong_do_phan_tram`), khắc hệ. Sức địch = gốc theo tu vi × `linh_can_dich.he_so` × `phong_do_dich` (× át chủ bài), không quá `suc_manh_toi_da`. Kẻ thù cũ lên 1 tầng mỗi `thang_moi_tang_ke_thu` tháng, tối đa `tang_toi_da`. Thưởng = (2 + `linh_thach_moi_tang` × tầng) × bậc cảnh giới × hệ số linh căn.
+
+## vat_pham.json
+
+Pháp bảo và phù lục. Danh sách 4 số xếp theo phẩm Phàm, Hoàng, Huyền, Địa.
+`gia` giá mua; `pham_khong_ban` phẩm chỉ rơi từ trận; `so_o` số ô trang bị (phù chỉ được 1);
+`ti_le_roi_phan_tram` tỉ lệ rơi đồ theo hạng địch; `roi_ra_phap_bao_phan_tram` phần là pháp bảo (còn lại là phù);
+`khac_he_con` phần chỉ số còn lại của pháp bảo khác hệ linh căn; `phu_phan_tram` sức của từng loại phù (`tang` dùng cho mọi phù tăng chỉ số).
