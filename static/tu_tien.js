@@ -31,18 +31,23 @@
     if (!itDong && window.confetti) confetti({ particleCount: soHat, spread: 100, origin: { y: 0.55 }, colors: mau, zIndex: 20 });
   };
 
-  document.body.addEventListener("htmx:afterSwap", () => {
+  document.body.addEventListener("htmx:afterSwap", (e) => {
+    // Chuyển tab: trang mới trượt nhẹ vào và về đầu trang.
+    if (e.detail.requestConfig?.elt?.closest(".tabs")) {
+      scrollTo(0, 0);
+      if (window.gsap && !itDong) gsap.from(".screen", { x: 24, opacity: 0, duration: 0.3, ease: "power2.out" });
+    }
     const hu = document.querySelector("[data-hieu-ung]")?.dataset.hieuUng;
     if (!hu) return;
     const dong = window.gsap && !itDong;
     if (hu === "hap_thu" || hu === "len_tang") {
       phat("hap_thu");
-      if (dong) gsap.from(".realm, .tang", { scale: 1.2, duration: 0.6, ease: "back.out(2)" });
+      if (dong) gsap.from(".hud-realm", { scale: 1.2, duration: 0.6, ease: "back.out(2)" });
       if (hu === "len_tang") no(60, ["#d4a94d", "#2c7a68", "#f1e3b8"]);
     } else if (hu === "dot_pha") {
       phat("dot_pha");
       no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
-      if (dong) gsap.from(".scroll", { scale: 0.7, rotation: -4, duration: 1.1, ease: "elastic.out(1, 0.4)" });
+      if (dong) gsap.from(".figure", { scale: 0.5, duration: 1.1, ease: "elastic.out(1, 0.4)" });
     } else if (hu === "mua") {
       phat("mua");
     } else if (hu.startsWith("ra")) {

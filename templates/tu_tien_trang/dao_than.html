@@ -1,0 +1,13 @@
+<section class="panel">
+  <h2>Đạo Thân</h2>
+  <table class="stats">
+    <thead><tr><th scope="col">Chỉ số</th><th scope="col">Giá trị</th><th scope="col">Linh căn</th><th scope="col">Công pháp</th></tr></thead>
+    {% for c in chi_so %}
+    <tr><th scope="row">{{ c.ten }}</th>
+      <td class="val">{{ "{:,.0f}".format(c.gia_tri) if c.gia_tri >= 1000 else "%g" % c.gia_tri }}{{ c.don_vi }}</td>
+      <td class="plus">{% if c.tu_linh_can %}+{{ "%g" % c.tu_linh_can }}%{% else %}–{% endif %}</td>
+      <td class="plus">{% if c.tu_cong_phap %}+{{ "%g" % c.tu_cong_phap }}%{% else %}–{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="hint">Chỉ số gốc tăng theo tầng và cảnh giới. Chiến đấu sẽ mở ở giai đoạn sau.</p>
+</section>

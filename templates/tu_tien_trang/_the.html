@@ -1,0 +1,4 @@
+<h3>{{ m.ten }}</h3>
+<p class="meta"><span class="badge">{{ m.pham }}</span><span class="badge">{{ m.he }}</span><span class="badge">{{ ten_phai[m.phai] }}</span><strong>×{{ m.he_so }}</strong></p>
+<p class="desc">{{ m.mo_ta }}</p>
+<p class="buff">{% for ma, v in m.buff.items() %}{{ ten_chi_so[ma] }} +{{ v }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>

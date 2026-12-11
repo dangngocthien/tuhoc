@@ -1,1 +1,321 @@
-[]
+[
+  {
+    "ma": "kim_hoang_tu",
+    "ten": "Huyền Kim Quy Nguyên Công",
+    "he": "Kim",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 6,
+      "thu": 6
+    },
+    "mo_ta": "Dẫn tinh kim chi khí vào đan điền, luyện hóa thành kim nguyên tinh thuần. Linh lực ngưng thực như kim thiết, căn cơ vững chắc, khó bị ngoại lực lay chuyển."
+  },
+  {
+    "ma": "kim_hoang_chien",
+    "ten": "Thiên Cương Kim Nhận Quyết",
+    "he": "Kim",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "ti_le_chi_mang": 6
+    },
+    "mo_ta": "Ngưng kim nguyên thành vô số lưỡi nhận sắc bén, có thể xuyên phá hộ thể linh quang. Mỗi lần xuất thủ đều mang theo kim khí lạnh lẽo, sát phạt quyết đoán."
+  },
+  {
+    "ma": "moc_hoang_tu",
+    "ten": "Vạn Diệp Quy Xuân Kinh",
+    "he": "Mộc",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "khi_huyet": 6,
+      "thu": 6
+    },
+    "mo_ta": "Lấy vạn vật sinh cơ làm nguồn, dẫn mộc nguyên tuần hoàn khắp kỳ kinh bát mạch. Người tu luyện có thể không ngừng bồi dưỡng khí huyết, khiến căn cơ ngày càng thâm hậu."
+  },
+  {
+    "ma": "moc_hoang_chien",
+    "ten": "Thanh Long Đằng Thiên Trảo",
+    "he": "Mộc",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "khi_huyet": 6
+    },
+    "mo_ta": "Hóa mộc linh lực thành long đằng cuồn cuộn, mỗi trảo đều mang sức mạnh xé núi xuyên đá. Sinh cơ cuồng bạo theo thế công không ngừng lan rộng."
+  },
+  {
+    "ma": "thuy_hoang_tu",
+    "ten": "Thiên Hà Dẫn Nguyệt Công",
+    "he": "Thủy",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "ne": 6,
+      "toc_danh": 6
+    },
+    "mo_ta": "Mượn nguyệt hoa dung nhập thủy nguyên, khiến linh lực vận chuyển mềm mại mà liên miên bất tuyệt. Tâm pháp giúp thân pháp linh động, tựa nước chảy quanh đá."
+  },
+  {
+    "ma": "thuy_hoang_chien",
+    "ten": "Cửu Trọng Hải Triều Chưởng",
+    "he": "Thủy",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "toc_danh": 6,
+      "thu": 6
+    },
+    "mo_ta": "Chưởng lực hóa thành chín tầng hải triều chồng chất, tầng sau mạnh hơn tầng trước. Sóng dữ cuốn tràn, đủ sức nghiền nát phòng tuyến của đối thủ."
+  },
+  {
+    "ma": "hoa_hoang_tu",
+    "ten": "Thái Dương Chân Hỏa Kinh",
+    "he": "Hỏa",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 6,
+      "khi_huyet": 6
+    },
+    "mo_ta": "Thu thái dương chân khí, luyện thành hỏa nguyên rực rỡ trong đan điền. Hỏa lực ngày đêm tôi luyện thân thể, khiến khí huyết mạnh mẽ và linh lực bùng cháy."
+  },
+  {
+    "ma": "hoa_hoang_chien",
+    "ten": "Xích Viêm Phần Hải Đao",
+    "he": "Hỏa",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "st_chi_mang": 6,
+      "toc_danh": 6
+    },
+    "mo_ta": "Đao khí cuốn theo chân hỏa, mỗi lần vung đao đều tạo thành biển lửa đỏ thẫm. Hỏa thế dữ dội, càng chiến càng thịnh, có thể thiêu rụi linh lực hộ thân."
+  },
+  {
+    "ma": "tho_hoang_tu",
+    "ten": "Đại Địa Huyền Nguyên Điển",
+    "he": "Thổ",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "thu": 6,
+      "khi_huyet": 6
+    },
+    "mo_ta": "Hấp thu tinh hoa đại địa, ngưng luyện thành huyền nguyên trầm hậu. Tu sĩ tu thành có thể khiến thân thể tựa núi đá, khí huyết bền bỉ, linh lực khó tiêu tán."
+  },
+  {
+    "ma": "tho_hoang_chien",
+    "ten": "Trấn Nhạc Băng Sơn Quyền",
+    "he": "Thổ",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "thu": 6,
+      "khi_huyet": 6
+    },
+    "mo_ta": "Quyền thế hội tụ địa mạch chi lực, đánh ra tựa núi lớn giáng xuống. Một quyền trấn áp, kình lực xuyên thấu mặt đất, khiến đối thủ khó lòng chống đỡ."
+  },
+  {
+    "ma": "loi_hoang_tu",
+    "ten": "Cửu Tiêu Lôi Nguyên Quyết",
+    "he": "Lôi",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "toc_danh": 6,
+      "cong": 6
+    },
+    "mo_ta": "Dẫn lôi đình chi khí từ cửu tiêu nhập thể, ngưng thành lôi nguyên trong khí hải. Linh lực mang theo uy thế cuồng bạo, vận chuyển nhanh như điện quang."
+  },
+  {
+    "ma": "loi_hoang_chien",
+    "ten": "Tử Tiêu Diệt Ma Lôi Ấn",
+    "he": "Lôi",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "st_chi_mang": 6
+    },
+    "mo_ta": "Ngưng lôi nguyên thành cổ ấn tím sẫm, khi đánh ra sẽ dẫn động lôi quang bạo liệt. Lôi đình giáng xuống như thiên phạt, uy lực đủ phá tan phòng ngự."
+  },
+  {
+    "ma": "bang_hoang_tu",
+    "ten": "Vạn Niên Hàn Ngọc Tâm Kinh",
+    "he": "Băng",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "thu": 6,
+      "ne": 6
+    },
+    "mo_ta": "Lấy hàn ngọc chi tinh làm dẫn, ngưng tụ băng nguyên sâu trong đan điền. Tâm cảnh càng tĩnh lặng, hàn lực càng tinh thuần, phòng hộ tựa băng sơn bất hoại."
+  },
+  {
+    "ma": "bang_hoang_chien",
+    "ten": "Băng Phách Tuyệt Mạch Kiếm",
+    "he": "Băng",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "ne": 6
+    },
+    "mo_ta": "Kiếm khí ngưng thành băng phách, mỗi đường kiếm đều mang hàn ý thấu xương. Địch nhân trúng chiêu sẽ bị hàn lực xâm nhập, thân pháp và linh lực đều trở nên trì trệ."
+  },
+  {
+    "ma": "phong_hoang_tu",
+    "ten": "Cửu Thiên Ngự Phong Thiên",
+    "he": "Phong",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "toc_danh": 6,
+      "ne": 6
+    },
+    "mo_ta": "Luyện phong nguyên thành từng vòng khí lưu quanh thân, giúp thân thể nhẹ tựa lông hồng. Người tu thành có thể thuận gió mà đi, linh lực lưu chuyển không chút trở ngại."
+  },
+  {
+    "ma": "phong_hoang_chien",
+    "ten": "Thiên Phong Vạn Nhận Trảm",
+    "he": "Phong",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "toc_danh": 12,
+      "cong": 6,
+      "ti_le_chi_mang": 6
+    },
+    "mo_ta": "Ngưng phong nguyên thành vạn đạo phong nhận vô hình, chém xuống tựa thiên la địa võng. Đao phong sắc bén, tốc độ cực nhanh, khiến địch nhân khó tránh né."
+  },
+  {
+    "ma": "quang_hoang_tu",
+    "ten": "Thánh Nhật Minh Tâm Kinh",
+    "he": "Quang",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "khi_huyet": 6,
+      "ne": 6
+    },
+    "mo_ta": "Dẫn thánh nhật quang hoa vào thức hải, tẩy luyện tâm thần và thanh lọc linh lực. Minh quang hộ thể giúp tu sĩ giữ vững bản tâm trước tà khí xâm nhiễm."
+  },
+  {
+    "ma": "quang_hoang_chien",
+    "ten": "Diệu Dương Thiên Quang Kiếm",
+    "he": "Quang",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "cong": 12,
+      "st_chi_mang": 6,
+      "toc_danh": 6
+    },
+    "mo_ta": "Kiếm mang hóa thành một vệt thiên quang chói lọi, xuyên thẳng qua tầng tầng phòng ngự. Ánh sáng bùng nổ tại điểm trúng đích, tạo ra sát thương cực kỳ mãnh liệt."
+  },
+  {
+    "ma": "am_hoang_tu",
+    "ten": "U Ảnh Tàng Nguyên Đại Pháp",
+    "he": "Ám",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 5,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "ne": 6,
+      "ti_le_chi_mang": 6
+    },
+    "mo_ta": "Ẩn giấu ám nguyên sâu trong khí hải, khiến khí tức hòa vào bóng đêm. Tâm pháp chú trọng che giấu bản thân, đồng thời gia tăng khả năng ứng biến trước hiểm cảnh."
+  },
+  {
+    "ma": "am_hoang_chien",
+    "ten": "Vô Ảnh Đoạt Hồn Thứ",
+    "he": "Ám",
+    "pham": "Hoàng",
+    "phai": "chien_dau",
+    "he_so": 4,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "ti_le_chi_mang": 12,
+      "toc_danh": 6
+    },
+    "mo_ta": "Hóa ám nguyên thành những mũi sát ảnh vô thanh, chuyên công kích nơi sơ hở của địch nhân. Một khi trúng đích, sát lực âm hiểm sẽ bộc phát dữ dội."
+  },
+  {
+    "ma": "vo_hoang_tu",
+    "ten": "Thái Hư Quy Nhất Chân Kinh",
+    "he": "Vô",
+    "pham": "Hoàng",
+    "phai": "tu_luyen",
+    "he_so": 3,
+    "gia": 150,
+    "yeu_cau_canh_gioi": "Trúc Cơ",
+    "buff": {
+      "khi_huyet": 6
+    },
+    "mo_ta": "Không câu nệ linh căn, dung nạp vạn loại linh khí rồi quy về bản nguyên. Người tu luyện lấy hư hóa thực, lấy một sinh vạn, từng bước mở rộng khí hải."
+  }
+]

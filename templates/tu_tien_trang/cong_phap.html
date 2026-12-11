@@ -1,0 +1,18 @@
+<section class="panel">
+  <h2>Công pháp đã lĩnh ngộ</h2>
+  {% if not da_co %}
+  <p class="hint">Chưa có công pháp nào.</p>
+  <button class="primary" hx-get="/tu-tien/phuong-thi" hx-target="#main" hx-push-url="true">Đến Phường Thị</button>
+  {% else %}
+  <div class="grid">
+    {% for m in da_co %}
+    <article class="card pham-{{ ma_pham[m.pham] }}{% if m.ma == ho_so.cong_phap_dang_tu %} on{% endif %}">
+      {% include "tu_tien_trang/_the.html" %}
+      {% if m.ma not in hop_he %}<span class="tag muted">Khác hệ linh căn{% if m.ma == ho_so.cong_phap_dang_tu %}, tạm ngưng{% endif %}</span>
+      {% elif m.ma == ho_so.cong_phap_dang_tu %}<span class="tag">Đang tu</span>
+      {% else %}<button class="ghost" hx-post="/tu-tien/cong-phap/{{ m.ma }}/tu" hx-target="#main" {% if not du[m.pham] %}disabled{% endif %}>Tu luyện</button>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

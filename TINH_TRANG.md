@@ -41,17 +41,18 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 | `data/cong_phap/*.json` | Nội dung công pháp, mỗi phẩm một tệp (người dùng dán vào, do AI khác viết) |
 | `kiem_tra_cong_phap.py` | Báo mục thiếu, sai, trùng trong nội dung công pháp |
 | `templates/`, `static/tu_tien.js`, `static/*.css` | Giao diện; hiệu ứng và âm thanh chỉ ở trang tu tiên |
+| `templates/_tu_tien_main.html`, `templates/tu_tien_trang/` | Khung chung (thanh trạng thái, thanh tab) và 5 trang: Động Phủ, Đạo Thân, Linh Căn, Công Pháp, Phường Thị |
 | `static/vendor/`, `static/htmx.min.js` | Thư viện (GSAP, canvas-confetti, Howler, HTMX), **bỏ qua khi đọc** |
 | `static/am_thanh/` | Âm thanh tự tổng hợp |
 | `tests/` | Công thức, route, giai đoạn 2 |
 
 ## Trạng thái
 
-**Đã xong (36 test qua):** Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
+**Đã xong (38 test qua):** Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
 
 **Chưa xác nhận:** chạy trên máy người dùng; nghe âm thanh; cân bằng số liệu sau khi dùng thật.
 
-**Đang chờ:** nội dung công pháp (4 tệp trong `data/cong_phap/` đang để `[]`).
+**Đang chờ:** nội dung công pháp (Phàm đã đủ 21; Hoàng, Huyền, Địa còn trống).
 
 **Chưa làm:** sự kiện, chiến đấu, trang bị, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
 

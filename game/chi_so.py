@@ -23,8 +23,11 @@ def bang_chi_so(stats, level, chi_so_canh_gioi, linh_can=None, cong_phap=None):
     for cs in stats["chi_so"]:
         gia_tri = cs["goc"] * cs.get("nhan_moi_tang", 1) ** (level - 1)
         gia_tri += cs.get("cong_moi_canh_gioi", 0) * chi_so_canh_gioi
-        tang_them = thien_ve.get(cs["ma"], 0) + buff.get(cs["ma"], 0)
+        tu_linh_can = thien_ve.get(cs["ma"], 0)
+        tu_cong_phap = buff.get(cs["ma"], 0)
+        tang_them = tu_linh_can + tu_cong_phap
         gia_tri *= 1 + tang_them / 100
         bang.append({"ma": cs["ma"], "ten": cs["ten"], "gia_tri": round(gia_tri, 1),
-                     "don_vi": cs.get("don_vi", ""), "tang_them": round(tang_them, 1)})
+                     "don_vi": cs.get("don_vi", ""), "tang_them": round(tang_them, 1),
+                     "tu_linh_can": round(tu_linh_can, 1), "tu_cong_phap": round(tu_cong_phap, 1)})
     return bang

@@ -122,7 +122,15 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         can = ho_so.linh_can
         return (can["he_so"] if can else 1.0), (cp["he_so"] if cp else 1.0)
 
-    def tu_tien_context(flash=None, animar=False, hieu_ung=""):
+    TRANG = {  # mã trang -> (tên tab, đường dẫn)
+        "dong_phu": ("Động Phủ", "/tu-tien"),
+        "dao_than": ("Đạo Thân", "/tu-tien/dao-than"),
+        "linh_can": ("Linh Căn", "/tu-tien/linh-can"),
+        "cong_phap": ("Công Pháp", "/tu-tien/cong-phap"),
+        "phuong_thi": ("Phường Thị", "/tu-tien/phuong-thi"),
+    }
+
+    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung=""):
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         ds, loi = cph.load_cong_phap(thu_muc_cong_phap)
@@ -131,25 +139,28 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         goc = viec_cho_hap_thu()[1]
         hs_can, hs_cp = he_so(char, ho_so, ds)
         so_huu = {x.ma for x in CongPhapSoHuu.query.all()}
-        nhom = []
-        for thu_tu, pham in enumerate(cph.PHAM):
-            tat_ca = [m for m in ds.values() if m["pham"] == pham]
-            hop = [m for m in tat_ca if cph.hop_he(m, ho_so.linh_can)]
-            nhom.append({
-                "pham": pham,
-                "canh_gioi": cph.PHAM[pham]["canh_gioi"],
-                "du": i >= [r["name"] for r in realms].index(cph.PHAM[pham]["canh_gioi"]),
-                "muc": hop,
-                "khac_he": len(tat_ca) - len(hop),
-                "mo": thu_tu == min(i, len(cph.PHAM) - 1),
-            })
+        ten_realm = [r["name"] for r in realms]
+
+        # Bộ lọc của Phường Thị: phẩm và hệ ("hop" = hợp linh căn, "tat_ca", hoặc tên hệ).
+        cac_pham = list(cph.PHAM)
+        pham = request.args.get("pham")
+        if pham not in cac_pham:
+            pham = cac_pham[min(i, len(cac_pham) - 1)]
+        loc = request.args.get("he")
+        if loc not in cph.HE and loc != "tat_ca":
+            loc = "hop"
+        hang = [m for m in ds.values() if m["pham"] == pham and (
+            loc == "tat_ca" or m["he"] == loc or (loc == "hop" and cph.hop_he(m, ho_so.linh_can)))]
+
         return {
-            "canh_gioi": realms[i]["name"],
+            "trang": trang,
+            "cac_trang": TRANG,
+            "canh_gioi": ten_realm[i],
             "tang": tang,
             "tu_vi": char.tu_vi,
             "tu_vi_can": can,
             "phan_tram": min(100, round(char.tu_vi * 100 / can)),
-            "dot_pha": realms[i + 1]["name"] if cv.cho_dot_pha(char.level, char.tu_vi, realms) else None,
+            "dot_pha": ten_realm[i + 1] if cv.cho_dot_pha(char.level, char.tu_vi, realms) else None,
             "cho_hap_thu": cv.linh_luc_nhan(goc, hs_can, hs_cp),
             "he_so_linh_can": hs_can,
             "he_so_cong_phap": hs_cp,
@@ -163,7 +174,15 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
             "dang_tu": ds.get(ho_so.cong_phap_dang_tu),
             "dang_hieu_luc": cong_phap_hieu_luc(char, ho_so, ds) is not None,
             "so_huu": so_huu,
-            "nhom": nhom,
+            "da_co": [m for m in ds.values() if m["ma"] in so_huu],
+            "hop_he": {m["ma"] for m in ds.values() if cph.hop_he(m, ho_so.linh_can)},
+            "du": {p: i >= ten_realm.index(v["canh_gioi"]) for p, v in cph.PHAM.items()},
+            "cac_pham": cac_pham,
+            "pham_loc": pham,
+            "he_loc": loc,
+            "cac_he": cph.HE,
+            "hang": hang,
+            "ma_pham": {"Phàm": "pham", "Hoàng": "hoang", "Huyền": "huyen", "Địa": "dia"},
             "co_cong_phap": bool(ds),
             "so_loi": len(loi),
             "ten_chi_so": {c["ma"]: c["ten"] for c in stats["chi_so"]},
@@ -173,21 +192,27 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
             "hieu_ung": hieu_ung,
         }
 
-    def render_tu_tien(**kwargs):
-        return render_template("_tu_tien_main.html", **tu_tien_context(**kwargs))
+    def render_tu_tien(trang="dong_phu", **kwargs):
+        return render_template("_tu_tien_main.html", **tu_tien_context(trang, **kwargs))
 
-    def bao(text, **kwargs):
-        return render_tu_tien(flash=[("note", text)], **kwargs)
+    def bao(trang, text, **kwargs):
+        return render_tu_tien(trang, flash=[("note", text)], **kwargs)
 
-    @app.get("/tu-tien")
-    def tu_tien():
-        return render_template("tu_tien.html", **tu_tien_context())
+    def mo_trang(trang):
+        # Bấm tab (HTMX) thì chỉ trả phần ruột, mở thẳng đường dẫn thì trả cả trang.
+        if request.headers.get("HX-Request") and not request.headers.get("HX-History-Restore-Request"):
+            return render_tu_tien(trang)
+        return render_template("tu_tien.html", **tu_tien_context(trang))
+
+    for ma_trang, (_, duong_dan) in TRANG.items():
+        app.add_url_rule(duong_dan, f"trang_{ma_trang}" if ma_trang != "dong_phu" else "tu_tien",
+                         lambda t=ma_trang: mo_trang(t))
 
     @app.post("/tu-tien/hap-thu")
     def hap_thu():
         viec, goc = viec_cho_hap_thu()
         if not goc:
-            return bao("Chưa có linh lực mới để hấp thụ.")
+            return bao("dong_phu", "Chưa có linh lực mới để hấp thụ.")
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         nhan = cv.linh_luc_nhan(goc, *he_so(char, ho_so, cph.load_cong_phap(thu_muc_cong_phap)[0]))
@@ -203,28 +228,28 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         if len_tang:
             ten, tang = cv.ten_canh_gioi(char.level, realms)
             flash.append(("up", f"Tiến cảnh! Bạn đạt {ten} tầng {tang}."))
-        return render_tu_tien(flash=flash, animar=True, hieu_ung="len_tang" if len_tang else "hap_thu")
+        return render_tu_tien("dong_phu", flash=flash, animar=True, hieu_ung="len_tang" if len_tang else "hap_thu")
 
     @app.post("/tu-tien/dot-pha")
     def dot_pha():
         char = db.session.get(Character, 1)
         if not cv.cho_dot_pha(char.level, char.tu_vi, realms):
-            return bao("Chưa đủ tu vi để đột phá.")
+            return bao("dong_phu", "Chưa đủ tu vi để đột phá.")
         char.level, char.tu_vi = cv.dot_pha(char.level, char.tu_vi, realms)
         db.session.commit()
         ten, _ = cv.ten_canh_gioi(char.level, realms)
-        return render_tu_tien(flash=[("up", f"Đột phá thành công! Bạn bước vào {ten}.")],
+        return render_tu_tien("dong_phu", flash=[("up", f"Đột phá thành công! Bạn bước vào {ten}.")],
                               animar=True, hieu_ung="dot_pha")
 
     @app.post("/tu-tien/linh-can/quay")
     def quay_linh_can():
         ho_so = db.session.get(HoSo, 1)
         if ho_so.linh_can_cho:
-            return bao("Hãy chọn nhận hoặc bỏ linh căn vừa quay trước.")
+            return bao("linh_can", "Hãy chọn nhận hoặc bỏ linh căn vừa quay trước.")
         lan_dau = ho_so.so_lan_quay == 0
         if not lan_dau:
             if ho_so.linh_thach < roots["gia_quay"]:
-                return bao("Không đủ linh thạch để quay.")
+                return bao("linh_can", "Không đủ linh thạch để quay.")
             ho_so.linh_thach -= roots["gia_quay"]
         ket_qua = lc.quay(roots)
         ho_so.so_lan_quay += 1
@@ -235,21 +260,21 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
             ho_so.linh_can_cho = ket_qua
         db.session.commit()
         flash = [("gain", f"Thức tỉnh {ket_qua['ten']}: {', '.join(ket_qua['he'])}")] if lan_dau else []
-        return render_tu_tien(flash=flash, hieu_ung=f"ra{ket_qua['sao']}")
+        return render_tu_tien("linh_can", flash=flash, hieu_ung=f"ra{ket_qua['sao']}")
 
     @app.post("/tu-tien/linh-can/chon")
     def chon_linh_can():
         ho_so = db.session.get(HoSo, 1)
         if not ho_so.linh_can_cho:
-            return bao("Không có linh căn nào đang chờ.")
+            return bao("linh_can", "Không có linh căn nào đang chờ.")
         nhan = request.form.get("nhan")
         if nhan not in ("0", "1"):
-            return bao("Lựa chọn không hợp lệ.")
+            return bao("linh_can", "Lựa chọn không hợp lệ.")
         if nhan == "1":
             ho_so.linh_can = ho_so.linh_can_cho
         ho_so.linh_can_cho = None
         db.session.commit()
-        return bao("Đã đổi linh căn." if nhan == "1" else "Đã giữ linh căn cũ.")
+        return bao("linh_can", "Đã đổi linh căn." if nhan == "1" else "Đã giữ linh căn cũ.")
 
     @app.post("/tu-tien/cong-phap/<ma>/<viec>")
     def cong_phap(ma, viec):
@@ -258,27 +283,28 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         cp = cph.load_cong_phap(thu_muc_cong_phap)[0].get(ma)
         if cp is None:
             abort(404)
+        trang = "phuong_thi" if viec == "mua" else "cong_phap"
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         if not cph.hop_he(cp, ho_so.linh_can):
-            return bao("Khác hệ linh căn nên không tu được.")
+            return bao(trang, "Khác hệ linh căn nên không tu được.")
         if not cph.du_canh_gioi(cp, cv.vi_tri(char.level, realms)[0], realms):
-            return bao(f"Cần đạt {cp['yeu_cau_canh_gioi']} mới tu được.")
+            return bao(trang, f"Cần đạt {cp['yeu_cau_canh_gioi']} mới tu được.")
         da_co = db.session.get(CongPhapSoHuu, ma) is not None
         if viec == "mua":
             if da_co:
-                return bao("Bạn đã có công pháp này.")
+                return bao(trang, "Bạn đã có công pháp này.")
             if ho_so.linh_thach < cp["gia"]:
-                return bao("Không đủ linh thạch.")
+                return bao(trang, "Không đủ linh thạch.")
             ho_so.linh_thach -= int(cp["gia"])
             db.session.add(CongPhapSoHuu(ma=ma))
             db.session.commit()
-            return bao(f"Đã lĩnh ngộ {cp['ten']}.", hieu_ung="mua")
+            return bao(trang, f"Đã lĩnh ngộ {cp['ten']}.", hieu_ung="mua")
         if not da_co:
-            return bao("Bạn chưa có công pháp này.")
+            return bao(trang, "Bạn chưa có công pháp này.")
         ho_so.cong_phap_dang_tu = ma
         db.session.commit()
-        return bao(f"Bắt đầu tu luyện {cp['ten']}.", hieu_ung="mua")
+        return bao(trang, f"Bắt đầu tu luyện {cp['ten']}.", hieu_ung="mua")
 
     return app
 
