@@ -6,7 +6,7 @@ from models import Character, HoSo, Task, db
 
 @pytest.fixture
 def client(tmp_path):
-    app = create_app(f"sqlite:///{tmp_path / 'test.db'}", thu_muc_cong_phap=tmp_path)
+    app = create_app(f"sqlite:///{tmp_path / 'test.db'}", thu_muc_cong_phap=tmp_path, thu_muc_su_kien=tmp_path)
     with app.test_client() as c:
         c.app = app
         yield c
@@ -140,6 +140,7 @@ def test_linh_thach_va_thang_tu_luyen_theo_diem(client):
 
 
 def test_phai_bam_dot_pha_de_qua_canh_gioi(client):
+    client.app.rng.random = lambda: 0.0  # đột phá chắc chắn thành công
     lam_viec(client, 62)  # 3100 linh lực, đủ cả Luyện Khí (3000)
     html = client.post("/tu-tien/hap-thu").get_data(as_text=True)
     assert "Đột phá lên Trúc Cơ" in html

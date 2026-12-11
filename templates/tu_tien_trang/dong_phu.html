@@ -15,6 +15,23 @@
   <p class="status">{% if ho_so.linh_can %}Linh căn {{ ho_so.linh_can.he | join(", ") }}{% else %}Linh căn chưa thức tỉnh{% endif %}
     · {% if dang_tu %}{{ dang_tu.ten }}{% if not dang_hieu_luc %} (tạm ngưng){% endif %}{% else %}Chưa tu công pháp{% endif %}</p>
 
+  {% if ket_qua %}
+  <div class="panel center">
+    <h2>{{ ket_qua.tieu_de }}</h2>
+    <p>{{ ket_qua.text }}</p>
+    {% if ket_qua.thay_doi %}<p class="hint">{{ ket_qua.thay_doi | join(" · ") }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% if su_kien_hien %}
+  <div class="panel su-kien">
+    <h2>{{ su_kien_hien.ten }}{% if su_kien_hien.cap %} <span class="chip">{{ su_kien_hien.cap }}</span>{% endif %}</h2>
+    <p>{{ su_kien_hien.noi_dung }}</p>
+    {% for c in su_kien_hien.lua_chon %}
+    <button hx-post="/tu-tien/su-kien/chon" hx-vals='{"chon": "{{ c.gia_tri }}"}' hx-target="#main">{{ c.nhan }}{% if c.ghi_chu %} <small>({{ c.ghi_chu }})</small>{% endif %}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
   <div class="panel center">
     <h2>Linh lực chờ hấp thụ</h2>
     <p class="amount">{{ cho_hap_thu }}</p>
@@ -25,7 +42,7 @@
     <p class="hint">Hoàn thành việc ở trang học, linh lực sẽ tụ về đây.</p>
     {% endif %}
     {% if dot_pha %}
-    <button class="primary break" hx-post="/tu-tien/dot-pha" hx-target="#main">Đột phá lên {{ dot_pha }}</button>
+    <button class="primary break" hx-post="/tu-tien/dot-pha" hx-target="#main">Đột phá lên {{ dot_pha }} ({{ ti_le_dot_pha }}%)</button>
     {% endif %}
   </div>
 </section>

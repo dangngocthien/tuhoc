@@ -19,7 +19,7 @@ def client(tmp_path):
         [muc("kim_a"), muc("hoa_a", he="Hỏa"), muc("vo_a", he="Vô", he_so=1.2)]), encoding="utf-8")
     (tmp_path / "hoang.json").write_text(json.dumps(
         [muc("kim_b", pham="Hoàng", he_so=5, gia=150)]), encoding="utf-8")
-    app = create_app(f"sqlite:///{tmp_path / 'test.db'}", thu_muc_cong_phap=tmp_path)
+    app = create_app(f"sqlite:///{tmp_path / 'test.db'}", thu_muc_cong_phap=tmp_path, thu_muc_su_kien=tmp_path)
     with app.test_client() as c:
         c.app = app
         yield c

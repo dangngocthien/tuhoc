@@ -2,7 +2,7 @@
 
 > **Đọc file này trước.** Nó ngắn và luôn phản ánh trạng thái thật của code.
 > `KE_HOACH.md` là lộ trình dài (nhiều giai đoạn chưa làm), chỉ đọc khi cần biết kế hoạch tương lai.
-> Cập nhật lần cuối: 2026-12-10
+> Cập nhật lần cuối: 2026-12-11
 
 ## Dự án là gì
 
@@ -34,11 +34,13 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 | Đường dẫn | Vai trò |
 |---|---|
 | `app.py` | Toàn bộ route, hàm `create_app()` |
-| `models.py` | `Task`, `Character`, `HoSo` (linh thạch, linh căn, tháng tu luyện), `CongPhapSoHuu` |
-| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py` |
+| `models.py` | `Task`, `Character`, `HoSo` (linh thạch, linh căn, tháng tu luyện), `CongPhapSoHuu`, `TienTrinhSuKien` (tháng chờ sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá) |
+| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py`, `su_kien.py` (sự kiện, cơ duyên, tỉ lệ đột phá; mọi con số nằm ở đây) |
 | `data/realms.json` | 9 cảnh giới, điểm độ khó và hệ số chuẩn mỗi cảnh giới (chỉnh tốc độ ở đây) |
 | `data/roots.json`, `data/stats.json` | Tỉ lệ quay linh căn, giá quay; bảng chỉ số |
 | `data/cong_phap/*.json` | Nội dung công pháp, mỗi phẩm một tệp (người dùng dán vào, do AI khác viết) |
+| `data/su_kien/*.json` | Lời kể sự kiện: `thuong`, `tieu`, `trung`, `dai`, `thien`, `dot_pha` (không có con số). Thiếu tệp hay mục lỗi thì bỏ qua, game vẫn chạy |
+| `kiem_tra_su_kien.py` | Đếm số mục và báo lỗi, trùng mã, thiếu biến thể trong `data/su_kien/` |
 | `kiem_tra_cong_phap.py` | Báo mục thiếu, sai, trùng trong nội dung công pháp |
 | `templates/`, `static/tu_tien.js`, `static/*.css` | Giao diện; hiệu ứng và âm thanh chỉ ở trang tu tiên |
 | `templates/_tu_tien_main.html`, `templates/tu_tien_trang/` | Khung chung (thanh trạng thái, thanh tab) và 5 trang: Động Phủ, Đạo Thân, Linh Căn, Công Pháp, Phường Thị |
@@ -48,13 +50,13 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Trạng thái
 
-**Đã xong (38 test qua):** Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
+**Đã xong (65 test qua):** Giai đoạn 1, 2 và 3 (sự kiện, cơ duyên, đột phá có xác suất). Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
 
 **Chưa xác nhận:** chạy trên máy người dùng; nghe âm thanh; cân bằng số liệu sau khi dùng thật.
 
-**Đang chờ:** nội dung công pháp (Phàm đã đủ 21; Hoàng, Huyền, Địa còn trống).
+**Đang chờ:** nội dung sự kiện do ChatGPT viết (hiện chỉ có vài mục mẫu; cần 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21.
 
-**Chưa làm:** sự kiện, chiến đấu, trang bị, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
+**Chưa làm:** gọi API viết lời kể, lịch sử sự kiện, chiến đấu, trang bị, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
 
 ## Quyết định đã chốt (đừng hỏi lại)
 
@@ -66,6 +68,9 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 - Sự kiện: bắt đầu bằng dữ liệu viết sẵn; nếu dùng API thì chỉ để viết lời kể, code vẫn quyết định kết quả số liệu.
 - Không phụ thuộc API (Gemini): hết token hoặc lỗi gọi thì vẫn dùng bình thường bằng dữ liệu viết sẵn; không gọi API cho việc vô bổ.
 - Bỏ đạo lữ.
+- Sự kiện: cứ 10 tháng tu luyện (tính khi hấp thụ) có một sự kiện, chỉ một sự kiện chờ cùng lúc, chưa chọn thì vẫn nằm đó. 70% thường, 30% cơ duyên. Thưởng và phạt chỉ là tu vi và linh thạch, phạt không xuống dưới 0, không tụt tầng.
+- Cơ duyên 4 cấp (tỉ lệ rơi / lấy được): Tiểu 60/85, Trung 27/70, Đại 10/45, Thiên 3/25. Đại và Thiên lấy được thì biến mất (trượt vẫn gặp lại), Tiểu và Trung lặp lại bằng biến thể. Hết Đại hoặc Thiên thì rơi xuống cấp dưới. Lựa chọn: Xông vào / Cẩn thận (dễ hơn 15%, nửa thưởng) / Rời đi.
+- Đột phá đại cảnh giới có thể trượt: tỉ lệ 90, 82, 74, 66, 58, 50, 42, 35% (lên Trúc Cơ đến Độ Kiếp). Trượt mất 30% tu vi cần của tầng 9, mỗi lần trượt lần sau cộng 5% (cộng dồn, thành công thì về 0). Đột phá là sự kiện, không có sự kiện riêng sau đó.
 - Việc đã xong vẫn xóa được. Việc đã xong không sửa được.
 
 ## Quy ước khi sửa code
@@ -79,6 +84,6 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Việc kế tiếp
 
-1. Người dùng dán nội dung công pháp, chạy `python kiem_tra_cong_phap.py`.
-2. Dùng thật khoảng một tuần rồi chỉnh tốc độ trong `data/realms.json`.
-3. Giai đoạn 3: sự kiện.
+1. Người dùng cho ChatGPT viết nội dung sự kiện vào `data/su_kien/`, chạy `python kiem_tra_su_kien.py`.
+2. Dùng thật khoảng một tuần rồi chỉnh tốc độ trong `data/realms.json` và các hằng số trong `game/su_kien.py`.
+3. Giai đoạn 4: chiến đấu (đánh theo lượt, mô phỏng nhiều trận để báo tỉ lệ thắng).

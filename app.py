@@ -3,21 +3,23 @@
 Trang học ("/") chỉ quản lý việc cần làm, không biết gì về trò chơi.
 Trang tu tiên ("/tu-tien") đọc các việc đã xong và đổi chúng thành linh lực.
 """
+import random
 from datetime import datetime
 
 from flask import Flask, abort, render_template, request
 
 import config
 from game import chi_so, cultivation as cv, linh_can as lc
-from game import cong_phap as cph
-from models import Character, CongPhapSoHuu, HoSo, Task, db
+from game import cong_phap as cph, su_kien as sk
+from models import Character, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, db
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
 LOI_FORM = "Hãy nhập tên việc và chọn độ khó."
 
 
-def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
+def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien=sk.THU_MUC, rng=None):
     app = Flask(__name__)
+    app.rng = rng = rng or random.Random()
     app.config["SQLALCHEMY_DATABASE_URI"] = database_uri or config.database_uri()
     db.init_app(app)
     realms = cv.load_realms()
@@ -30,6 +32,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
             db.session.add(Character(id=1))
         if db.session.get(HoSo, 1) is None:
             db.session.add(HoSo(id=1))
+        if db.session.get(TienTrinhSuKien, 1) is None:
+            db.session.add(TienTrinhSuKien(id=1))
         db.session.commit()
 
     # ---------- Trang học ----------
@@ -130,7 +134,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         "phuong_thi": ("Phường Thị", "/tu-tien/phuong-thi"),
     }
 
-    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung=""):
+    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung="", ket_qua=None):
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         ds, loi = cph.load_cong_phap(thu_muc_cong_phap)
@@ -139,6 +143,9 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         goc = viec_cho_hap_thu()[1]
         hs_can, hs_cp = he_so(char, ho_so, ds)
         so_huu = {x.ma for x in CongPhapSoHuu.query.all()}
+        tien = db.session.get(TienTrinhSuKien, 1)
+        cho_dot_pha = cv.cho_dot_pha(char.level, char.tu_vi, realms)
+        su_kien_hien = sk.mo_ta(sk.load_su_kien(thu_muc_su_kien)[0], tien.cho) if tien.cho else None
         ten_realm = [r["name"] for r in realms]
 
         # Bộ lọc của Phường Thị: phẩm và hệ ("hop" = hợp linh căn, "tat_ca", hoặc tên hệ).
@@ -160,7 +167,10 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
             "tu_vi": char.tu_vi,
             "tu_vi_can": can,
             "phan_tram": min(100, round(char.tu_vi * 100 / can)),
-            "dot_pha": ten_realm[i + 1] if cv.cho_dot_pha(char.level, char.tu_vi, realms) else None,
+            "dot_pha": ten_realm[i + 1] if cho_dot_pha else None,
+            "ti_le_dot_pha": sk.ti_le_dot_pha(char.level, realms, tien.bao_hiem) if cho_dot_pha else None,
+            "su_kien_hien": su_kien_hien,
+            "ket_qua": ket_qua,
             "cho_hap_thu": cv.linh_luc_nhan(goc, hs_can, hs_cp),
             "he_so_linh_can": hs_can,
             "he_so_cong_phap": hs_cp,
@@ -208,6 +218,12 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         app.add_url_rule(duong_dan, f"trang_{ma_trang}" if ma_trang != "dong_phu" else "tu_tien",
                          lambda t=ma_trang: mo_trang(t))
 
+    def phat_sinh(tien):
+        """Đủ tháng và chưa có sự kiện nào đang chờ thì sinh sự kiện mới."""
+        if tien.cho is None and tien.thang_du >= sk.THANG_MOI_SU_KIEN:
+            tien.thang_du -= sk.THANG_MOI_SU_KIEN
+            tien.cho = sk.chon_su_kien(sk.load_su_kien(thu_muc_su_kien)[0], tien.da_lay or [], rng)
+
     @app.post("/tu-tien/hap-thu")
     def hap_thu():
         viec, goc = viec_cho_hap_thu()
@@ -222,6 +238,9 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         ho_so.thang_tu_luyen += diem
         for t in viec:
             t.absorbed = True
+        tien = db.session.get(TienTrinhSuKien, 1)
+        tien.thang_du += diem
+        phat_sinh(tien)
         db.session.commit()
 
         flash = [("gain", f"Bế quan {diem} tháng: +{nhan} linh lực, +{diem} linh thạch")]
@@ -235,11 +254,60 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC):
         char = db.session.get(Character, 1)
         if not cv.cho_dot_pha(char.level, char.tu_vi, realms):
             return bao("dong_phu", "Chưa đủ tu vi để đột phá.")
-        char.level, char.tu_vi = cv.dot_pha(char.level, char.tu_vi, realms)
+        tien = db.session.get(TienTrinhSuKien, 1)
+        data = sk.load_su_kien(thu_muc_su_kien)[0]
+        dich = realms[cv.vi_tri(char.level, realms)[0] + 1]["name"]
+        if sk.thu_dot_pha(char.level, realms, tien.bao_hiem, rng):
+            char.level, char.tu_vi = cv.dot_pha(char.level, char.tu_vi, realms)
+            tien.bao_hiem = 0
+            db.session.commit()
+            ten, _ = cv.ten_canh_gioi(char.level, realms)
+            kq = {"tieu_de": f"Đột phá {dich} thành công", "text": sk.loi_ke_dot_pha(data, dich, True), "thay_doi": []}
+            return render_tu_tien("dong_phu", flash=[("up", f"Đột phá thành công! Bạn bước vào {ten}.")],
+                                  animar=True, hieu_ung="dot_pha", ket_qua=kq)
+        mat = min(char.tu_vi, sk.tu_vi_mat_khi_truot(char.level, realms))
+        char.tu_vi -= mat
+        tien.bao_hiem += sk.BAO_HIEM
         db.session.commit()
-        ten, _ = cv.ten_canh_gioi(char.level, realms)
-        return render_tu_tien("dong_phu", flash=[("up", f"Đột phá thành công! Bạn bước vào {ten}.")],
-                              animar=True, hieu_ung="dot_pha")
+        kq = {"tieu_de": f"Đột phá {dich} thất bại", "text": sk.loi_ke_dot_pha(data, dich, False),
+              "thay_doi": [f"-{mat} tu vi", f"lần sau +{tien.bao_hiem}% tỉ lệ"]}
+        return render_tu_tien("dong_phu", animar=True, ket_qua=kq)
+
+    @app.post("/tu-tien/su-kien/chon")
+    def chon_su_kien():
+        tien = db.session.get(TienTrinhSuKien, 1)
+        if not tien.cho:
+            return bao("dong_phu", "Không có sự kiện nào đang chờ.")
+        data = sk.load_su_kien(thu_muc_su_kien)[0]
+        if sk.tim(data, tien.cho) is None:  # nội dung đã bị xóa hay đổi mã
+            tien.cho = None
+            db.session.commit()
+            return bao("dong_phu", "Sự kiện này không còn nữa.")
+        char = db.session.get(Character, 1)
+        ho_so = db.session.get(HoSo, 1)
+        kq = sk.giai_quyet(data, tien.cho, request.form.get("chon", ""), char.level, char.tu_vi,
+                           ho_so.linh_thach, realms, rng)
+        if kq is None:
+            return bao("dong_phu", "Lựa chọn không hợp lệ.")
+        len_tang = 0
+        if kq["d_tu_vi"] > 0:
+            char.level, char.tu_vi, len_tang = cv.cong_tu_vi(char.level, char.tu_vi, kq["d_tu_vi"], realms)
+        else:
+            char.tu_vi = max(0, char.tu_vi + kq["d_tu_vi"])
+        ho_so.linh_thach = max(0, ho_so.linh_thach + kq["d_linh_thach"])
+        if kq["bien_mat"]:
+            tien.da_lay = (tien.da_lay or []) + [tien.cho["ma"]]
+        tien.cho = None
+        phat_sinh(tien)
+        db.session.commit()
+        thay_doi = [f"{kq[k]:+d} {ten}" for k, ten in (("d_tu_vi", "tu vi"), ("d_linh_thach", "linh thạch")) if kq[k]]
+        flash = []
+        if len_tang:
+            ten, tang = cv.ten_canh_gioi(char.level, realms)
+            flash.append(("up", f"Tiến cảnh! Bạn đạt {ten} tầng {tang}."))
+        hieu_ung = "len_tang" if len_tang else ("co_duyen" if kq["thanh_cong"] else "")
+        return render_tu_tien("dong_phu", flash=flash, animar=bool(kq["d_tu_vi"]), hieu_ung=hieu_ung,
+                              ket_qua={"tieu_de": "Kết quả", "text": kq["text"], "thay_doi": thay_doi})
 
     @app.post("/tu-tien/linh-can/quay")
     def quay_linh_can():

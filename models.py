@@ -36,3 +36,12 @@ class HoSo(db.Model):
 
 class CongPhapSoHuu(db.Model):
     ma = db.Column(db.String(60), primary_key=True)
+
+
+class TienTrinhSuKien(db.Model):
+    """Một dòng duy nhất (id=1): đếm tháng tới sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá."""
+    id = db.Column(db.Integer, primary_key=True)
+    thang_du = db.Column(db.Integer, nullable=False, default=0)  # tháng tu luyện chưa đổi thành sự kiện
+    cho = db.Column(db.JSON(none_as_null=True))                  # sự kiện đang chờ chọn
+    da_lay = db.Column(db.JSON, default=list)                    # mã Đại/Thiên cơ duyên đã lấy (không gặp lại)
+    bao_hiem = db.Column(db.Integer, nullable=False, default=0)  # % cộng thêm cho lần đột phá sau

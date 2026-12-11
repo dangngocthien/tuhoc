@@ -121,17 +121,17 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 ### Giai đoạn 2: Linh căn, công pháp, cửa hàng
 - [x] Chọn / ngẫu nhiên linh căn khi tạo nhân vật
 - [x] File `roots.json`
-- [ ] Nội dung công pháp trong `data/cong_phap/` (đang chờ)
+- [x] Nội dung công pháp trong `data/cong_phap/` (đủ 4 phẩm, 21 mỗi phẩm)
 - [x] Cửa hàng mua công pháp (trừ linh thạch hoặc linh lực)
 - [x] Công pháp đang tu luyện ảnh hưởng hệ số linh lực
 - [x] Hợp / không hợp linh căn ảnh hưởng đúng như thiết kế
 - **Kiểm tra:** mua công pháp hợp hệ → linh lực task sau tăng; công pháp không hợp → bị chặn hoặc giảm
 
 ### Giai đoạn 3: Sự kiện
-- [ ] Định dạng một sự kiện trong `events.json` (điều kiện, nội dung, lựa chọn, kết quả)
-- [ ] Sự kiện khi đột phá
-- [ ] Sự kiện nhiệm vụ hằng ngày
-- [ ] Viết tối thiểu 30 sự kiện đầu tiên
+- [x] Định dạng sự kiện trong `data/su_kien/*.json` (chỉ lời kể; tỉ lệ và thưởng do `game/su_kien.py` quyết định, bỏ điều kiện cảnh giới/linh căn cho đơn giản)
+- [x] Đột phá đại cảnh giới có thể thất bại, có bảo hiểm
+- [x] Sự kiện định kỳ: cứ 10 tháng tu luyện một sự kiện (thường hoặc cơ duyên 4 cấp)
+- [ ] Viết đủ nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá (đang có vài mục mẫu)
 - [ ] (Tùy chọn) Thêm API sinh lời kể; code vẫn quyết định kết quả số liệu
 - **Kiểm tra:** mỗi lần đột phá hoặc xong nhiệm vụ ngày xuất hiện một sự kiện phù hợp
 
@@ -147,7 +147,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - [ ] Tông môn của nhân vật (chức vị, nhiệm vụ tông môn)
 - [ ] Các tông môn khác
 - [ ] NPC, kẻ thù có tên
-- [ ] Cơ duyên (khám phá ngẫu nhiên)
+- [x] Cơ duyên (làm sớm ở giai đoạn 3)
 - [ ] Trận pháp, phù lục hoạt động đầy đủ
 - **Kiểm tra:** gặp lại cùng một NPC qua nhiều sự kiện, quan hệ được ghi nhớ
 
@@ -163,12 +163,12 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 
 | Ngày | Đã làm | Bước kế tiếp |
 |---|---|---|
-| (điền) | | |
+| 2026-12-11 | Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất (65 test qua) | Viết nội dung sự kiện, chạy `kiem_tra_su_kien.py`, dùng thử rồi chỉnh số liệu |
 
 ## 7. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 2. Code đã xong, 36 test qua.
-- **Việc kế tiếp:** dán nội dung công pháp, chạy thử trên máy, chỉnh số liệu. Công thức và cảnh giới hiện tại xem `TINH_TRANG.md` (mục 4.5 phía trên là bản cũ).
+- **Đang ở:** Giai đoạn 3. Code đã xong, 65 test qua.
+- **Việc kế tiếp:** viết đủ nội dung sự kiện (ChatGPT), chạy thử trên máy, chỉnh số liệu, rồi sang giai đoạn 4 (chiến đấu).
 
 ---
 

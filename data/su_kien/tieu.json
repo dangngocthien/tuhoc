@@ -1,0 +1,202 @@
+[
+  {
+    "ma": "tieu_01",
+    "ten": "Linh Tuyền Trong Rừng",
+    "mo_ta": "Giữa khu rừng cổ thụ, ngươi phát hiện một dòng linh tuyền ẩn dưới rễ cây già. Nước suối trong vắt, linh khí nhàn nhạt tỏa ra, dường như đã tồn tại từ rất lâu.",
+    "bien_the": [
+      {
+        "loai": "quai",
+        "chuong_ngai": "Một con linh thỏ biến dị đang chiếm giữ bờ suối, liên tục phóng ra những luồng khí yếu ớt để xua đuổi kẻ xâm nhập.",
+        "thanh_cong": "Ngươi khéo léo tránh né những đòn tấn công của linh thỏ rồi đuổi nó vào rừng sâu. Sau đó, ngươi thu thập được nước linh tuyền tinh khiết, có thể dùng để hỗ trợ tu luyện.",
+        "that_bai": "Ngươi sơ suất bị linh thỏ húc ngã xuống dòng suối. Khi đứng dậy, linh thỏ đã biến mất, nước suối cũng bị bùn đất khuấy đục."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Dưới lớp đá quanh linh tuyền có một trận văn cũ, nếu tùy tiện bước vào sẽ kích hoạt những luồng linh lực hỗn loạn.",
+        "thanh_cong": "Ngươi cẩn thận quan sát trận văn, tìm được mắt trận rồi phá giải. Linh tuyền hiện ra nguyên vẹn, ngươi thuận lợi thu lấy một ít nước suối.",
+        "that_bai": "Trận văn đột nhiên phát sáng, linh lực hỗn loạn đánh bật ngươi ra ngoài. Ngươi chỉ đành rời khỏi nơi này với chút xây xát."
+      },
+      {
+        "loai": "ke_thu",
+        "chuong_ngai": "Một tán tu lạ mặt cũng phát hiện linh tuyền, hắn đứng chắn trước cửa suối và nhất quyết không muốn chia sẻ.",
+        "thanh_cong": "Ngươi bình tĩnh thương lượng, đưa ra một phương án phân chia hợp lý. Đối phương cuối cùng cũng nhường đường, mỗi bên đều có được chút thu hoạch.",
+        "that_bai": "Đối phương không chịu nhượng bộ, lời qua tiếng lại nhanh chóng biến thành xung đột. Ngươi nhận thấy tình hình bất lợi nên chủ động rút lui."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_02",
+    "ten": "Hốc Đá Giấu Bảo",
+    "mo_ta": "Trên vách núi cheo leo, ngươi tình cờ nhìn thấy một hốc đá bị dây leo phủ kín. Bên trong dường như có ánh sáng nhàn nhạt phản chiếu, có thể là di vật của người từng ghé qua.",
+    "bien_the": [
+      {
+        "loai": "quai",
+        "chuong_ngai": "Một con thạch chuột nhỏ đang làm tổ trong hốc đá, lớp da cứng như đá khiến những đòn đánh thông thường khó gây tổn thương.",
+        "thanh_cong": "Ngươi dùng kế dụ thạch chuột rời khỏi tổ rồi nhanh chóng kiểm tra hốc đá. Bên trong có một chiếc túi cũ chứa vài viên linh thạch còn nguyên vẹn.",
+        "that_bai": "Thạch chuột phát hiện ý đồ của ngươi, lập tức lao tới cắn xé. Ngươi buộc phải rời khỏi vách núi để tránh bị thương."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Lối vào hốc đá được che giấu bằng một cơ quan đơn giản. Chạm nhầm vào những viên đá nhô ra sẽ khiến đá vụn từ trên cao rơi xuống.",
+        "thanh_cong": "Ngươi kiên nhẫn dò xét từng vị trí, tìm ra cơ quan mở cửa an toàn. Trong hốc đá có một quyển tàn thư ghi chép kinh nghiệm tu luyện của người xưa.",
+        "that_bai": "Ngươi vô tình chạm phải cơ quan, đá vụn lập tức đổ xuống. Ngươi kịp thời né tránh nhưng không thể tiếp tục tìm kiếm."
+      },
+      {
+        "loai": "ke_thu",
+        "chuong_ngai": "Một kẻ hành khất tu hành đã phát hiện hốc đá trước ngươi. Hắn tuy không mạnh nhưng lại rất cố chấp, nhất quyết cho rằng nơi này thuộc về mình.",
+        "thanh_cong": "Ngươi đề nghị cùng kiểm tra hốc đá rồi chia sẻ những gì tìm được. Sau một hồi cân nhắc, đối phương đồng ý và ngươi có được một món di vật hữu dụng.",
+        "that_bai": "Kẻ hành khất bất ngờ ném đá gây nhiễu rồi bỏ chạy vào rừng. Khi ngươi ổn định lại tình hình, hốc đá đã bị hắn lấy mất những thứ có giá trị."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_03",
+    "ten": "Miếu Cổ Bên Đường",
+    "mo_ta": "Bên con đường núi hoang vắng, ngươi bắt gặp một ngôi miếu cổ đã đổ nát. Tượng đá bên trong phủ đầy rêu xanh, trước bệ thờ còn lưu lại vài nét phù văn mờ nhạt.",
+    "bien_the": [
+      {
+        "loai": "boss",
+        "chuong_ngai": "Một pho tượng đá canh miếu bất ngờ chuyển động, tuy hành động chậm chạp nhưng sức mạnh lại không thể xem thường.",
+        "thanh_cong": "Ngươi quan sát quy luật di chuyển của tượng đá rồi khéo léo đánh vào điểm nối đã nứt. Pho tượng ngừng hoạt động, để lộ một chiếc hộp chứa đan dược cũ.",
+        "that_bai": "Pho tượng đá vung tay quét ngang, khiến ngươi phải lùi khỏi miếu. Ngươi không bị thương nặng nhưng cũng chẳng thể lấy được vật phẩm bên trong."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Nền miếu được bố trí một trận pháp dẫn khí đã hư hỏng. Nếu bước sai vị trí, linh lực tích tụ lâu ngày sẽ bất ngờ bùng phát.",
+        "thanh_cong": "Ngươi lần theo những đường vân trên nền đá, tìm được lối đi an toàn. Phía sau bệ thờ có một mảnh ngọc giản ghi lại một đoạn khẩu quyết cổ.",
+        "that_bai": "Ngươi kích hoạt trận pháp, một luồng khí nóng bất ngờ phả ra khiến ngươi choáng váng. Ngươi đành rời khỏi miếu để tránh nguy hiểm."
+      },
+      {
+        "loai": "ke_thu",
+        "chuong_ngai": "Một tên trộm vặt đang lục lọi bên trong miếu. Hắn phát hiện ngươi liền giấu món đồ vừa tìm được rồi tìm cách bỏ trốn.",
+        "thanh_cong": "Ngươi nhanh chóng chặn đường, buộc tên trộm trả lại vật phẩm. Sau khi kiểm tra, ngươi phát hiện đó là một chiếc nhẫn chứa đựng chút linh khí còn sót lại.",
+        "that_bai": "Tên trộm ném ra một nắm tro bụi rồi biến mất qua cửa sau. Ngươi tìm kiếm một hồi nhưng không thể xác định hắn đã đi đâu."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_04",
+    "ten": "Vườn Thuốc Bỏ Hoang",
+    "mo_ta": "Trong một thung lũng nhỏ, ngươi phát hiện một khu vườn thuốc đã lâu không có người chăm sóc. Cỏ dại mọc um tùm, nhưng giữa những bụi cây vẫn còn vài gốc linh thảo tỏa ra hương thơm nhàn nhạt.",
+    "bien_the": [
+      {
+        "loai": "quai",
+        "chuong_ngai": "Một con độc xà nhỏ cuộn mình bên gốc linh thảo. Nó không chủ động tấn công nhưng sẽ lập tức phản kích nếu có kẻ đến gần.",
+        "thanh_cong": "Ngươi dùng cành cây dẫn dụ độc xà rời khỏi bụi thuốc rồi cẩn thận hái linh thảo. Những gốc thuốc còn nguyên vẹn đủ để ngươi sử dụng trong quá trình tu luyện.",
+        "that_bai": "Độc xà bất ngờ lao tới, khiến ngươi phải vội vàng tránh né. Một vài gốc linh thảo bị giẫm nát trong lúc hỗn loạn."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Trong vườn thuốc có nhiều loại phấn hoa gây mê, chỉ cần hít phải quá nhiều sẽ khiến thần trí trở nên mơ hồ.",
+        "thanh_cong": "Ngươi dùng linh lực bao phủ cơ thể, cẩn thận thu hái những gốc linh thảo quý. Ngoài dược liệu, ngươi còn tìm thấy một cuốn sổ ghi chép phương pháp trồng thuốc.",
+        "that_bai": "Phấn hoa bất ngờ phát tán dày đặc, khiến ngươi đầu óc choáng váng. Ngươi phải lập tức rời khỏi thung lũng để tránh trúng độc."
+      },
+      {
+        "loai": "ke_thu",
+        "chuong_ngai": "Một dược đồng lang thang đang thu hái linh thảo trong vườn. Hắn hiểu biết về dược tính nhưng không muốn người khác lấy đi những cây thuốc mình đã phát hiện.",
+        "thanh_cong": "Ngươi chủ động trao đổi kiến thức về dược liệu với dược đồng. Sau một hồi trò chuyện, hắn chỉ cho ngươi một bụi linh thảo còn sót lại ở góc vườn.",
+        "that_bai": "Dược đồng hiểu lầm rằng ngươi muốn cướp dược liệu, lập tức thu dọn đồ đạc bỏ đi. Ngươi không muốn gây thêm phiền phức nên đành rời khỏi vườn."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_05",
+    "ten": "Thác Nước Ẩn Động",
+    "mo_ta": "Khi đi ngang một dòng thác giữa núi rừng, ngươi nhận thấy phía sau màn nước dường như có một khoảng trống kỳ lạ. Ánh sáng phản chiếu từ bên trong khiến ngươi nghi ngờ nơi đó có một hang động bí mật.",
+    "bien_the": [
+      {
+        "loai": "boss",
+        "chuong_ngai": "Một con thủy viên nhỏ đang nghỉ ngơi trong hang động. Nó bảo vệ lãnh địa rất quyết liệt nhưng chưa có ý định rời khỏi nơi này.",
+        "thanh_cong": "Ngươi dùng thân pháp linh hoạt né tránh những cú đấm của thủy viên rồi dẫn dụ nó ra ngoài hang. Trong động có một viên linh châu hấp thu thủy khí qua nhiều năm.",
+        "that_bai": "Thủy viên tức giận đập mạnh xuống mặt đất, khiến đá vụn rơi lả tả. Ngươi nhanh chóng thoát ra ngoài trước khi hang động sụp đổ."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Bên trong hang động có những phiến đá trơn trượt cùng một khe nứt chứa dòng nước ngầm chảy xiết. Chỉ cần sơ suất, ngươi có thể bị cuốn vào sâu bên trong.",
+        "thanh_cong": "Ngươi quan sát dòng chảy, lựa chọn những điểm đặt chân vững chắc để vượt qua. Cuối hang có một chiếc hộp đá chứa vài viên linh thạch được cất giữ cẩn thận.",
+        "that_bai": "Một phiến đá bất ngờ vỡ vụn dưới chân, khiến ngươi trượt xuống dòng nước ngầm. Ngươi may mắn thoát ra nhưng không thể tiếp tục thám hiểm."
+      },
+      {
+        "loai": "quai",
+        "chuong_ngai": "Một đàn thủy trùng nhỏ bám trên vách hang, liên tục phun ra chất nhầy khiến mặt đá trở nên trơn trượt.",
+        "thanh_cong": "Ngươi dùng linh lực xua tan đám thủy trùng rồi tiến sâu vào hang. Trong một khe đá, ngươi tìm thấy mảnh ngọc bội chứa đựng linh khí yếu ớt.",
+        "that_bai": "Thủy trùng đồng loạt phun chất nhầy, khiến ngươi mất thăng bằng. Ngươi đành rút lui trước khi bị vây kín."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_06",
+    "ten": "Bia Đá Ven Sông",
+    "mo_ta": "Bên bờ một con sông rộng, ngươi nhìn thấy tấm bia đá nghiêng ngả giữa đám cỏ lau. Trên mặt bia có những ký tự cổ, dường như ghi lại dấu vết của một vị tu sĩ từng đi qua nơi này.",
+    "bien_the": [
+      {
+        "loai": "boss",
+        "chuong_ngai": "Một linh thể yếu ớt được phong ấn trong bia đá bất ngờ xuất hiện. Nó không có thân thể thực sự nhưng có thể phóng ra những luồng khí lạnh để ngăn cản ngươi.",
+        "thanh_cong": "Ngươi dùng linh lực ổn định luồng khí hỗn loạn, khiến linh thể dần bình tĩnh rồi tự tan biến. Trước khi biến mất, nó để lại một mảnh ngọc giản chứa chút cảm ngộ tu luyện.",
+        "that_bai": "Linh thể đột nhiên phát ra tiếng rít chói tai, khiến thần thức ngươi đau nhức. Ngươi buộc phải rời khỏi bờ sông để tránh bị ảnh hưởng."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Bia đá được đặt trên một nền trận văn cổ, những ký tự trên mặt bia thực chất là một phần của cơ quan phong ấn.",
+        "thanh_cong": "Ngươi kiên nhẫn đối chiếu các ký tự, tìm được cách vô hiệu hóa trận văn. Một ngăn bí mật dưới chân bia mở ra, bên trong có một cuốn cổ thư đã cũ.",
+        "that_bai": "Ngươi giải sai một nét phù văn, khiến trận pháp phát ra chấn động. Bia đá rung chuyển dữ dội, buộc ngươi phải nhanh chóng tránh xa."
+      },
+      {
+        "loai": "ke_thu",
+        "chuong_ngai": "Một tu sĩ lang thang đang sao chép ký tự trên bia đá. Hắn nghi ngờ ngươi đến tranh đoạt manh mối nên cố tình che khuất những dòng chữ quan trọng.",
+        "thanh_cong": "Ngươi chỉ ra những điểm sai lệch trong bản sao của đối phương. Sau khi xác nhận ngươi không có ý tranh đoạt, hắn đồng ý chia sẻ manh mối, giúp ngươi lĩnh hội được một đoạn tâm pháp.",
+        "that_bai": "Đối phương không chịu hợp tác, hai bên tranh luận mãi không có kết quả. Ngươi đành bỏ qua bia đá và tiếp tục hành trình."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_07",
+    "ten": "Rừng Trúc Nghe Gió",
+    "mo_ta": "Một rừng trúc xanh ngắt trải dài dưới chân núi, gió thổi qua tạo nên âm thanh tựa tiếng sáo. Giữa những thân trúc, ngươi phát hiện một con đường nhỏ dẫn đến khu đất trống có linh khí hội tụ.",
+    "bien_the": [
+      {
+        "loai": "quai",
+        "chuong_ngai": "Một con trúc thử nhỏ sống trong bụi trúc bất ngờ xuất hiện, dùng những cành cây cứng rắn quất về phía ngươi để bảo vệ lãnh địa.",
+        "thanh_cong": "Ngươi khéo léo tránh né những cành trúc rồi dùng linh lực tạo ra tiếng động dẫn dụ trúc thử rời đi. Tại khu đất trống, ngươi tìm thấy một gốc linh mộc non có thể dùng làm vật liệu tu luyện.",
+        "that_bai": "Trúc thử liên tục quấy nhiễu khiến ngươi không thể tiếp cận khu đất trống. Sau một hồi né tránh, ngươi quyết định rời khỏi rừng trúc."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Trong rừng trúc có một mê trận tự nhiên hình thành từ những thân trúc mọc đan xen. Người bước vào rất dễ mất phương hướng và quay lại điểm xuất phát.",
+        "thanh_cong": "Ngươi quan sát hướng gió và tiếng lá trúc va chạm, cuối cùng tìm được quy luật của mê trận. Ở trung tâm rừng trúc có một phiến ngọc thạch lưu giữ linh khí tinh khiết.",
+        "that_bai": "Ngươi đi vòng quanh rừng trúc nhiều lần nhưng vẫn không tìm được lối ra. Cuối cùng, ngươi đành vận công phá một lối nhỏ để thoát khỏi mê trận."
+      },
+      {
+        "loai": "ke_thu",
+        "chuong_ngai": "Một nhóm hái củi đã chiếm khu đất trống để dựng lều nghỉ chân. Khi nhìn thấy ngươi, họ tỏ ra cảnh giác vì lo ngươi đến phá hoại nơi sinh sống.",
+        "thanh_cong": "Ngươi giải thích rõ mục đích của mình và giúp nhóm hái củi sửa lại chiếc lều bị hỏng. Đổi lại, họ chỉ cho ngươi một gốc linh trúc lâu năm nằm sâu trong rừng.",
+        "that_bai": "Nhóm hái củi không tin lời giải thích của ngươi, lập tức thu dọn đồ đạc rời khỏi khu đất. Ngươi cũng không muốn gây xung đột nên bỏ qua cơ duyên này."
+      }
+    ]
+  },
+  {
+    "ma": "tieu_08",
+    "ten": "Giếng Cổ Trong Thôn Hoang",
+    "mo_ta": "Giữa một thôn làng bỏ hoang, ngươi phát hiện chiếc giếng cổ phủ đầy dây leo. Từ đáy giếng thỉnh thoảng vọng lên tiếng nước nhỏ giọt, xen lẫn một luồng linh khí yếu ớt.",
+    "bien_the": [
+      {
+        "loai": "boss",
+        "chuong_ngai": "Một thủy linh nhỏ cư ngụ dưới đáy giếng bị kinh động, liên tục tạo ra những đợt sóng nước đánh vào thành giếng.",
+        "thanh_cong": "Ngươi dùng linh lực trấn an thủy linh, sau đó nhẹ nhàng tiếp cận đáy giếng. Dưới lớp bùn có một viên thủy linh thạch vẫn còn lưu giữ linh khí.",
+        "that_bai": "Thủy linh nổi giận, khiến nước giếng dâng lên bất thường. Ngươi nhanh chóng trèo lên khỏi miệng giếng, tránh được nguy hiểm nhưng không thu hoạch được gì."
+      },
+      {
+        "loai": "bay",
+        "chuong_ngai": "Thành giếng được khắc những phù văn cổ, bên dưới có một cơ quan dẫn nước đã mục nát. Nếu di chuyển thiếu cẩn thận, ngươi có thể bị mắc kẹt trong lòng giếng.",
+        "thanh_cong": "Ngươi kiểm tra từng viên gạch đá, phát hiện cơ quan điều khiển nằm ngay dưới miệng giếng. Sau khi vô hiệu hóa nó, ngươi tìm được một túi vải cũ chứa vài món vật liệu luyện khí.",
+        "that_bai": "Cơ quan bất ngờ chuyển động, một tảng đá lớn rơi xuống chắn ngang lối đi. Ngươi phải tốn công phá vỡ một đoạn thành giếng mới có thể thoát ra."
+      },
+      {
+        "loai": "quai",
+        "chuong_ngai": "Một đàn thủy thiềm sống dưới đáy giếng liên tục nhảy lên mặt nước. Chúng có độc tính yếu nhưng số lượng đông, khiến việc xuống giếng trở nên khó khăn.",
+        "thanh_cong": "Ngươi dùng một nhánh linh mộc khuấy động mặt nước, dụ thủy thiềm tập trung về một phía. Nhân lúc đó, ngươi lấy được một chiếc bình cổ nằm dưới đáy giếng.",
+        "that_bai": "Đàn thủy thiềm đồng loạt phóng ra chất độc, khiến ngươi phải lùi lại. Ngươi rửa sạch vết độc bên ngoài giếng rồi quyết định không tiếp tục mạo hiểm."
+      }
+    ]
+  }
+]

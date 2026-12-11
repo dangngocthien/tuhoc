@@ -1,0 +1,172 @@
+[
+  {
+    "ma": "thuong_01",
+    "ten": "Tĩnh Tâm Bên Suối",
+    "noi_dung": "Ngươi tìm được một dòng suối trong vắt giữa rừng sâu. Tiếng nước chảy róc rách hòa cùng tiếng chim muông, khiến lòng ngươi dần lắng xuống, rất thích hợp để tĩnh tâm tu luyện.",
+    "lua_chon": [
+      {
+        "nhan": "Ngồi thiền bên suối",
+        "ket_qua": "Ngươi nhắm mắt vận chuyển công pháp, hấp thu linh khí thiên địa. Tâm thần dần thanh minh, tu vi có chút tiến triển.",
+        "loai": "tu_vi"
+      },
+      {
+        "nhan": "Rửa mặt, nghỉ ngơi",
+        "ket_qua": "Dòng nước mát lạnh xua tan mệt mỏi. Ngươi cảm thấy tinh thần sảng khoái, tiếp tục lên đường.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_02",
+    "ten": "Gốc Cây Linh Mộc",
+    "noi_dung": "Trên đường băng qua một khu rừng cổ, ngươi phát hiện một gốc linh mộc đã khô héo. Dưới tán cây có vài nhánh củi khô cùng một ít linh thạch bị rêu phong che phủ.",
+    "lua_chon": [
+      {
+        "nhan": "Tìm kiếm dưới gốc cây",
+        "ket_qua": "Ngươi cẩn thận gạt lớp rêu phong, phát hiện một túi linh thạch cũ còn sót lại. Chuyến đi này xem như có chút thu hoạch.",
+        "loai": "linh_thach"
+      },
+      {
+        "nhan": "Dùng linh lực kiểm tra",
+        "ket_qua": "Ngươi vận chuyển linh lực dò xét thân cây, nhưng linh mộc đã mất hết sinh cơ. Không có gì đáng để lưu tâm.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_03",
+    "ten": "Sương Sớm Trên Đỉnh Núi",
+    "noi_dung": "Khi bình minh vừa ló dạng, ngươi đặt chân lên một đỉnh núi phủ đầy sương trắng. Linh khí nơi đây tinh khiết, từng làn sương mỏng tựa hồ ẩn chứa huyền cơ của thiên địa.",
+    "lua_chon": [
+      {
+        "nhan": "Đón sương luyện khí",
+        "ket_qua": "Ngươi ngồi xếp bằng trên tảng đá, dẫn linh khí theo kinh mạch vận hành. Qua một hồi lĩnh ngộ, tu vi có thêm tiến cảnh.",
+        "loai": "tu_vi"
+      },
+      {
+        "nhan": "Ngắm cảnh bình minh",
+        "ket_qua": "Ngươi đứng trên đỉnh núi ngắm nhìn biển mây cuồn cuộn. Cảnh sắc hùng vĩ khiến tâm cảnh trở nên thư thái.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_04",
+    "ten": "Quán Trọ Hoang Vắng",
+    "noi_dung": "Ngươi đi ngang một trấn nhỏ, ghé vào quán trọ cũ để nghỉ chân. Chủ quán vừa lau bàn vừa kể rằng gần đây có nhiều kẻ lạ mặt lui tới, khiến việc làm ăn trở nên ảm đạm.",
+    "lua_chon": [
+      {
+        "nhan": "Thuê phòng nghỉ ngơi",
+        "ket_qua": "Ngươi trả linh thạch để thuê một gian phòng sạch sẽ. Sau một đêm nghỉ ngơi, tinh thần đã khôi phục.",
+        "loai": "mat_linh_thach"
+      },
+      {
+        "nhan": "Ngồi nghỉ ngoài hiên",
+        "ket_qua": "Ngươi gọi một ấm trà nóng rồi ngồi nghe chuyện giang hồ. Không tốn thêm linh thạch, lại biết được không ít tin tức thú vị.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_05",
+    "ten": "Phiến Đá Khắc Chữ",
+    "noi_dung": "Bên cạnh một con đường núi, ngươi phát hiện phiến đá phủ đầy bụi đất, trên mặt khắc những dòng chữ cổ khó hiểu. Nét chữ tuy đã phai mờ nhưng vẫn phảng phất đạo vận.",
+    "lua_chon": [
+      {
+        "nhan": "Tĩnh tâm tham ngộ",
+        "ket_qua": "Ngươi chăm chú quan sát từng nét khắc, dần nhận ra huyền diệu ẩn trong đó. Một tia cảm ngộ chợt lóe lên, giúp tu vi tiến thêm.",
+        "loai": "tu_vi"
+      },
+      {
+        "nhan": "Ghi nhớ văn tự",
+        "ket_qua": "Ngươi cẩn thận ghi lại những dòng chữ cổ vào ngọc giản. Dù chưa hiểu được ý nghĩa, đây vẫn là tư liệu đáng để nghiên cứu.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_06",
+    "ten": "Cầu Gỗ Mục Nát",
+    "noi_dung": "Một cây cầu gỗ cũ bắc ngang vực sâu xuất hiện trước mắt ngươi. Khi bước qua, một tấm ván bất ngờ gãy rời, khiến túi linh thạch bên hông rơi xuống khe núi.",
+    "lua_chon": [
+      {
+        "nhan": "Vội vàng cứu lấy túi đồ",
+        "ket_qua": "Ngươi thi triển thân pháp đuổi theo nhưng chỉ kịp nhìn túi linh thạch biến mất giữa màn sương sâu thẳm. Một phen sơ suất khiến ngươi tổn thất không nhỏ.",
+        "loai": "mat_linh_thach"
+      },
+      {
+        "nhan": "Bình tĩnh rời khỏi cầu",
+        "ket_qua": "Ngươi lập tức vận chuyển thân pháp, an toàn đáp xuống bờ bên kia. Tuy mất đi một túi đồ, ngươi vẫn giữ được bình tĩnh và không gặp thêm phiền phức.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_07",
+    "ten": "Tiếng Chuông Trong Cổ Tự",
+    "noi_dung": "Ngươi tình cờ đi ngang một ngôi cổ tự nằm sâu trong núi. Tiếng chuông ngân vang giữa màn đêm tĩnh mịch, khiến những tạp niệm trong lòng dường như cũng tan biến.",
+    "lua_chon": [
+      {
+        "nhan": "Ngồi nghe chuông thiền",
+        "ket_qua": "Ngươi ngồi dưới mái hiên, lắng nghe từng hồi chuông ngân. Tâm cảnh dần trở nên thông suốt, tu vi cũng nhờ đó mà có chút tăng trưởng.",
+        "loai": "tu_vi"
+      },
+      {
+        "nhan": "Thắp hương cầu bình an",
+        "ket_qua": "Ngươi thắp một nén hương trước tượng cổ, sau đó lặng lẽ rời đi. Chuyến viếng thăm giúp lòng người thêm an định.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_08",
+    "ten": "Gánh Hàng Ven Đường",
+    "noi_dung": "Ven con đường dẫn đến phường thị, một lão nhân đang bày bán những món đồ cũ kỹ. Trong đống hàng hóa lộn xộn, ngươi nhìn thấy vài viên linh thạch được đặt trong chiếc hộp gỗ.",
+    "lua_chon": [
+      {
+        "nhan": "Mua một món đồ cũ",
+        "ket_qua": "Ngươi chọn một món đồ trang trí không rõ lai lịch, sau đó thanh toán bằng linh thạch. Dù chưa biết công dụng, món đồ này trông cũng khá tinh xảo.",
+        "loai": "mat_linh_thach"
+      },
+      {
+        "nhan": "Hỏi thăm lai lịch hàng hóa",
+        "ket_qua": "Ngươi trò chuyện cùng lão nhân, nghe được vài câu chuyện về phường thị và những con đường buôn bán xa xôi. Sau đó, ngươi tiếp tục hành trình mà không mua gì.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_09",
+    "ten": "Động Phủ Thanh Tịnh",
+    "noi_dung": "Sau một hồi tìm kiếm, ngươi phát hiện một hang động nhỏ nằm khuất sau thác nước. Bên trong khô ráo, không có dấu vết yêu thú, chỉ có một tảng đá bằng phẳng thích hợp làm nơi tu luyện.",
+    "lua_chon": [
+      {
+        "nhan": "Bế quan vận công",
+        "ket_qua": "Ngươi ngồi xuống tảng đá, tập trung vận chuyển công pháp. Linh khí trong động phủ dần hội tụ, giúp tu vi có thêm tiến triển.",
+        "loai": "tu_vi"
+      },
+      {
+        "nhan": "Dọn dẹp hang động",
+        "ket_qua": "Ngươi thu dọn bụi bặm và những cành cây khô trong động. Không gian trở nên sạch sẽ, thích hợp để nghỉ chân lâu dài.",
+        "loai": "khong"
+      }
+    ]
+  },
+  {
+    "ma": "thuong_10",
+    "ten": "Cơn Mưa Bất Chợt",
+    "noi_dung": "Khi ngươi đang băng qua một vùng hoang nguyên, mây đen bất ngờ kéo đến, cuồng phong nổi lên rồi mưa lớn trút xuống. Đường đất nhanh chóng biến thành bùn lầy, khiến hành trình trở nên khó khăn.",
+    "lua_chon": [
+      {
+        "nhan": "Tìm nơi trú mưa",
+        "ket_qua": "Ngươi vội tìm một mái đá để tránh mưa, nhưng trong lúc di chuyển đã làm rơi một túi linh thạch xuống bùn sâu. Khi phát hiện thì túi đồ đã không còn tung tích.",
+        "loai": "mat_linh_thach"
+      },
+      {
+        "nhan": "Vận công chống lạnh",
+        "ket_qua": "Ngươi vận chuyển linh lực bao phủ toàn thân, mặc cho mưa gió quất tới. Đợi mưa ngớt, ngươi phủi sạch bùn đất rồi tiếp tục lên đường.",
+        "loai": "khong"
+      }
+    ]
+  }
+]

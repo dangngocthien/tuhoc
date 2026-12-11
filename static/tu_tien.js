@@ -48,6 +48,9 @@
       phat("dot_pha");
       no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
       if (dong) gsap.from(".figure", { scale: 0.5, duration: 1.1, ease: "elastic.out(1, 0.4)" });
+    } else if (hu === "co_duyen") {
+      phat("ra_hiem");
+      no(100, ["#f0c04a", "#fff3c4", "#2c7a68"]);
     } else if (hu === "mua") {
       phat("mua");
     } else if (hu.startsWith("ra")) {

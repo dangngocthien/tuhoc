@@ -188,3 +188,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .break { box-shadow: 0 0 14px var(--kim); }
 }
+
+.su-kien button { display: block; width: 100%; margin-top: .5rem; }
