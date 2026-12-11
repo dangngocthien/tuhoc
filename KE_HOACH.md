@@ -28,10 +28,9 @@ Một web **chạy local, dùng một mình**, vừa là danh sách việc cần
 
 ```
 app.py, config.py, models.py
-game/           cultivation, linh_can, cong_phap, chi_so, su_kien, cau_hinh  (logic thuần Python)
-                combat.py sẽ thêm ở giai đoạn 4
+game/           cultivation, linh_can, cong_phap, chi_so, su_kien, combat, vat_pham, cau_hinh  (logic thuần Python)
+data/noi_dung/  cong_phap, su_kien, chien_dau, vat_pham (*.json)
 data/chi_so/    mọi con số chỉnh được (+ README.md giải thích từng số)
-data/noi_dung/  cong_phap/*.json, su_kien/*.json (chỉ là chữ)
 templates/, static/, tests/
 kiem_tra_chi_so.py, kiem_tra_cong_phap.py, kiem_tra_su_kien.py
 ```
@@ -121,10 +120,11 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - **Kiểm tra:** mỗi lần đột phá đại cảnh giới có lời kể; cứ 10 tháng tu luyện có một sự kiện chờ chọn
 
 ### Giai đoạn 4: Chiến đấu và trang bị
-- [ ] 4a: lượt khiêu chiến, kẻ thù, đánh theo lượt, khắc hệ
-- [ ] 4a: mô phỏng nhiều trận để báo tỉ lệ thắng; thưởng sau trận
-- [ ] 4a: unit test cho `combat.py`
-- [ ] 4b: pháp bảo (bảng sở hữu, mua, trang bị)
+- [x] 4a: lượt khiêu chiến, kẻ thù, đánh theo lượt, khắc hệ
+- [x] 4a: thưởng sau trận (đã chốt không hiện tỉ lệ thắng)
+- [x] 4a: unit test cho `combat.py`
+- [x] 4b: pháp bảo và phù lục (mua, trang bị), Kho Đồ, rơi đồ
+- [ ] Để sau: phù tăng tỉ lệ đột phá, trận pháp, đan dược
 - **Kiểm tra:** mạnh hơn hẳn thì gần như chắc thắng; chênh nhỏ thì kết quả ngẫu nhiên theo xác suất
 
 ### Giai đoạn 6: Hoàn thiện
@@ -142,11 +142,12 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 | 2026-12-11 | Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất (65 test qua) | Viết nội dung sự kiện, chạy `kiem_tra_su_kien.py`, dùng thử rồi chỉnh số liệu |
 | 2026-12-11 | Gom mọi con số vào `data/chi_so/`, chữ vào `data/noi_dung/`, thêm `cau_hinh.py` kiểm tra (71 test qua) | Dùng thử, chỉnh số liệu, rồi giai đoạn 4 |
 | 2026-12-11 | Thiết kế giai đoạn 4, sửa các chỗ lệch trong tài liệu | Duyệt thiết kế rồi mới viết code |
+| 2026-12-11 | Giai đoạn 4: Lịch Luyện, pháp bảo, phù lục, Kho Đồ, rơi đồ; chia tab Phường Thị và Kho Đồ | Dùng thử, chạy `pytest`, chỉnh số liệu |
 
 ## 7. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 4. Lịch Luyện đã xong.
-- **Việc kế tiếp:** pháp bảo, phù lục, kho đồ, rơi đồ.
+- **Đang ở:** Giai đoạn 4 đã xong phần chính.
+- **Việc kế tiếp:** dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/`.
 
 ---
 
