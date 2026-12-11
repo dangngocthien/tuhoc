@@ -55,16 +55,35 @@ def doc_noi_dung(ten):
     return [x for x in d if isinstance(x, dict)] if isinstance(d, list) else []
 
 
-def tao_dich(stats, realms, cr, ky, hang, hat_giong):
-    level = sum(r["tang"] for r in realms[:cr]) + CD["tang_moc"][ky]
+def chon_ten(realms, cr, hang, rng, tranh=()):
+    ds = [x for x in doc_noi_dung("dich") if x.get("canh_gioi") == realms[cr]["name"]
+          and x.get("hang") == hang and x.get("ten") and x["ten"] not in tranh]
+    x = rng.choice(ds) if ds else {}
+    return {"ten": x.get("ten", "Yêu thú"), "he": x.get("he", "Vô"), "mo_ta": x.get("mo_ta", "")}
+
+
+def quay_linh_can(ti_le, rng):
+    """Vị trí bậc linh căn (0 = tam ... 3 = biến dị), cùng tỉ lệ như của người chơi."""
+    return rng.choices(range(len(ti_le)), weights=ti_le)[0]
+
+
+def tao_dich(stats, level, cr, bac, goc, rng):
+    """Chỉ số = gốc theo tu vi × linh căn × phong độ (× át chủ bài), không quá mức trần."""
+    can = CD["linh_can_dich"][bac]["he_so"]
+    phong_do = rng.uniform(*CD["phong_do_dich"])
+    at = rng.random() * 100 < CD["at_chu_bai_phan_tram"]
+    manh = min(CD["suc_manh_toi_da"], can * phong_do * (CD["at_chu_bai_he_so"] if at else 1))
     d = {c["ma"]: c["gia_tri"] for c in chi_so.bang_chi_so(stats, level, cr)}
     for k in ("khi_huyet", "cong", "thu"):
-        d[k] *= hang["he_so"]
-    ds = [x for x in doc_noi_dung("dich")
-          if x.get("canh_gioi") == realms[cr]["name"] and x.get("hang") == hang["ma"] and x.get("ten")]
-    chon = random.Random(hat_giong).choice(ds) if ds else {}
-    d.update(ten=chon.get("ten", f"Yêu thú ({hang['ten']})"), he=chon.get("he", "Vô"), mo_ta=chon.get("mo_ta", ""))
+        d[k] *= manh
+    d.update(goc, level=level, bac=bac, phong_do=phong_do, at_chu_bai=at)
     return d
+
+
+def level_ke_thu(level, bac, so_thang, toi_da):
+    """Kẻ thù cũ lên tầng theo tháng tu luyện, trần do linh căn."""
+    them = min(CD["linh_can_dich"][bac]["tang_toi_da"], so_thang // CD["thang_moi_tang_ke_thu"])
+    return min(toi_da, level + them)
 
 
 def loi_ke(thang, rng):

@@ -20,3 +20,21 @@ def test_khac_he():
 
 def test_het_luot_thi_khong_danh_duoc(client):  # noqa: F811
     assert "Chưa có lượt" in client.post("/tu-tien/lich-luyen/danh/0/0/yeu").get_data(as_text=True)
+
+
+def test_ke_thu_bi_tran_boi_linh_can():
+    assert combat.level_ke_thu(3, 0, 0, 81) == 3
+    assert combat.level_ke_thu(3, 0, 10000, 81) == 5
+    assert combat.level_ke_thu(3, 3, 10000, 81) == 21
+
+
+def test_thua_thi_ket_thu_va_hien_hop_ok(client, monkeypatch):  # noqa: F811
+    from models import ChienDau, KeThu, db
+    monkeypatch.setattr(combat, "danh", lambda *a: False)
+    with client.app.app_context():
+        db.session.get(ChienDau, 1).luot = 1
+        db.session.commit()
+    html = client.post("/tu-tien/lich-luyen/danh/0/0/yeu").get_data(as_text=True)
+    assert "hop-nen" in html and "Kẻ thù cũ" in html
+    with client.app.app_context():
+        assert KeThu.query.count() == 1

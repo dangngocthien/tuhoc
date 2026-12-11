@@ -86,3 +86,5 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 1. Dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/` (xem README ở đó), chạy `python kiem_tra_chi_so.py`.
 2. Giai đoạn 4 còn lại: pháp bảo, phù lục, kho đồ, rơi đồ (Lịch Luyện và `game/combat.py` đã xong). Nội dung chữ ở `data/noi_dung/chien_dau/` và `vat_pham/`.
+
+Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).

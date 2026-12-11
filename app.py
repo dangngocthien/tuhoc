@@ -11,7 +11,7 @@ from flask import Flask, abort, render_template, request
 import config
 from game import chi_so, cultivation as cv, linh_can as lc
 from game import combat, cong_phap as cph, su_kien as sk
-from models import ChienDau, Character, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, db
+from models import ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, db
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
 LOI_FORM = "Hãy nhập tên việc và chọn độ khó."
@@ -146,25 +146,42 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         ta["he"] = cp["he"] if cp else "Vô"
         return ta, i
 
-    def dich_cua(cr, ky, hang):
-        so_tran = db.session.get(ChienDau, 1).so_tran
-        return combat.tao_dich(stats, realms, cr, ky, hang, f"{cr}-{ky}-{hang['ma']}-{so_tran}")
+    def ten_tu_vi(level):
+        ten, tang = cv.ten_canh_gioi(level, realms)
+        return f"{ten} tầng {tang}"
+
+    def dich_khu(cr, ky):
+        """4 địch của một khu, giữ nguyên cho tới khi đánh một trận."""
+        r = random.Random(f"{cr}-{ky}-{db.session.get(ChienDau, 1).so_tran}")
+        dau = sum(x["tang"] for x in realms[:cr]) + ky * 3
+        tranh = {k.ten for k in KeThu.query.all()}
+        ds = {}
+        for hang, level in zip(combat.CD["hang"], sorted(dau + r.randint(1, 3) for _ in range(4))):
+            goc = combat.chon_ten(realms, cr, hang, r, tranh)
+            bac = combat.quay_linh_can([b["ti_le"] for b in roots["bac"]], r)
+            ds[hang] = combat.tao_dich(stats, level, cr, bac, goc, r)
+        return ds
+
+    def dich_cu(k):
+        level = combat.level_ke_thu(k.level, k.bac, db.session.get(HoSo, 1).thang_tu_luyen - k.thang,
+                                    sum(r["tang"] for r in realms))
+        r = random.Random(f"{k.id}-{db.session.get(ChienDau, 1).so_tran}")
+        return combat.tao_dich(stats, level, cv.vi_tri(level, realms)[0], k.bac,
+                               {"ten": k.ten, "he": k.he}, r)
 
     def lich_luyen_context():
-        ta, i = nhan_vat()
-        khu = {f"{c}-{k}": f"{realms[c]['name']} {KY[k]}" for c in range(i + 1) for k in range(3)}
-        chon = request.args.get("khu")
-        if chon not in khu:
+        i = nhan_vat()[1]
+        chon = request.args.get("khu", "")
+        if chon not in {f"{c}-{k}" for c in range(i + 1) for k in range(3)}:
             chon = f"{i}-0"
         cr, ky = map(int, chon.split("-"))
-        dich = []
-        for h in combat.CD["hang"]:
-            d = dich_cua(cr, ky, h)
-            dich.append({**d, "ma": h["ma"], "hang": h["ten"], "ti_le": combat.ti_le_thang(ta, d)})
-        return {"khu": [{"ma": m, "ten": t} for m, t in khu.items()], "chon": chon, "cr": cr, "ky": ky,
-                "dich": dich, "toi_da": combat.CD["luot_toi_da"], "thang_moi_luot": combat.CD["thang_moi_luot"]}
+        return {"cr": cr, "ky": ky, "canh_gioi": [r["name"] for r in realms[:i + 1]], "ky_ten": KY,
+                "dich": [{**d, "ma": m, "tu_vi": ten_tu_vi(d["level"])} for m, d in dich_khu(cr, ky).items()],
+                "ke_thu": [{"id": k.id, "ten": k.ten, "he": k.he, "tu_vi": ten_tu_vi(dich_cu(k)["level"])}
+                           for k in KeThu.query.all()],
+                "toi_da": combat.CD["luot_toi_da"], "thang_moi_luot": combat.CD["thang_moi_luot"]}
 
-    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung="", ket_qua=None):
+    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung="", ket_qua=None, ket_tran=None):
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         ds, loi = cph.load_cong_phap(thu_muc_cong_phap)
@@ -191,6 +208,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
         return {
             "trang": trang,
+            "ket_tran": ket_tran,
             "cd": db.session.get(ChienDau, 1),
             "ll": lich_luyen_context() if trang == "lich_luyen" else None,
             "cac_trang": TRANG,
@@ -345,30 +363,53 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         return render_tu_tien("dong_phu", flash=flash, animar=bool(kq["d_tu_vi"]), hieu_ung=hieu_ung,
                               ket_qua={"tieu_de": "Kết quả", "text": kq["text"], "thay_doi": thay_doi})
 
-    @app.post("/tu-tien/lich-luyen/danh/<int:cr>/<int:ky>/<ma>")
-    def danh(cr, ky, ma):
-        ta, i = nhan_vat()
-        hang = next((h for h in combat.CD["hang"] if h["ma"] == ma), None)
-        if hang is None or cr > i or ky > 2:
-            abort(404)
+    def vao_tran(d, ke_thu=None):
+        ta = nhan_vat()[0]
         cd = db.session.get(ChienDau, 1)
         if cd.duong_thuong:
             return bao("lich_luyen", "Đang dưỡng thương.")
         if not cd.luot:
             return bao("lich_luyen", "Chưa có lượt, hãy tu luyện thêm.")
-        d = dich_cua(cr, ky, hang)
         thang = combat.danh(ta, d, rng)
         cd.luot -= 1
         cd.so_tran += 1
+        ho_so = db.session.get(HoSo, 1)
+        phong_do = "sung mãn" if d["phong_do"] > 1.1 else "sa sút" if d["phong_do"] < 0.95 else "bình thường"
+        dong = [f"{d['ten']} · {ten_tu_vi(d['level'])}",
+                f"{roots['bac'][d['bac']]['ten']} · phong độ {phong_do}"]
+        if d["at_chu_bai"]:
+            dong.append("Đối thủ đã tung át chủ bài!")
         if thang:
-            thuong = rng.randint(*hang["linh_thach"]) * (cr + 1)
-            db.session.get(HoSo, 1).linh_thach += thuong
-            text = f"Thắng {d['ten']}: +{thuong} linh thạch. "
+            tang = cv.vi_tri(d["level"], realms)
+            thuong = round((2 + rng.randint(*combat.CD["linh_thach_moi_tang"]) * tang[1])
+                           * (tang[0] + 1) * combat.CD["linh_can_dich"][d["bac"]]["he_so"])
+            ho_so.linh_thach += thuong
+            dong.append(f"+{thuong} linh thạch")
+            if ke_thu:
+                db.session.delete(ke_thu)
+                dong.append("Ân oán đã dứt.")
         else:
             cd.duong_thuong = combat.CD["thang_duong_thuong"]
-            text = f"Thua {d['ten']}. "
+            dong.append(f"Dưỡng thương: cần tu luyện thêm {cd.duong_thuong} tháng.")
+            if (not ke_thu and KeThu.query.count() < combat.CD["ke_thu_toi_da"]
+                    and not KeThu.query.filter_by(ten=d["ten"]).first()):
+                db.session.add(KeThu(ten=d["ten"], he=d["he"], level=d["level"], bac=d["bac"],
+                                     thang=ho_so.thang_tu_luyen))
+                dong.append(f"{d['ten']} đã trở thành kẻ thù cũ của ngươi.")
         db.session.commit()
-        return bao("lich_luyen", text + combat.loi_ke(thang, rng))
+        kt = {"tieu_de": "Chiến thắng" if thang else "Bại trận", "text": combat.loi_ke(thang, rng), "dong": dong}
+        return render_tu_tien("lich_luyen", ket_tran=kt, hieu_ung="co_duyen" if thang else "")
+
+    @app.post("/tu-tien/lich-luyen/danh/<int:cr>/<int:ky>/<ma>")
+    def danh(cr, ky, ma):
+        if ma not in combat.CD["hang"] or cr > nhan_vat()[1] or ky > 2:
+            abort(404)
+        return vao_tran(dich_khu(cr, ky)[ma])
+
+    @app.post("/tu-tien/lich-luyen/bao-thu/<int:ma>")
+    def bao_thu(ma):
+        k = db.get_or_404(KeThu, ma)
+        return vao_tran(dich_cu(k), k)
 
     @app.post("/tu-tien/linh-can/quay")
     def quay_linh_can():

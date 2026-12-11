@@ -1,9 +1,11 @@
 {"thang_moi_luot": 5, "luot_toi_da": 6, "thang_duong_thuong": 5,
  "he_so_sat_thuong": 2, "phong_do_phan_tram": 35, "don_toi_da": 200, "so_tran_mo_phong": 500,
- "khac": 1.2, "bi_khac": 0.8, "bien_di": 1.1, "tang_moc": [2, 5, 8],
- "hang": [
-  {"ma": "yeu", "ten": "Yếu", "he_so": 0.8, "linh_thach": [3, 5]},
-  {"ma": "ngang", "ten": "Ngang", "he_so": 0.95, "linh_thach": [6, 10]},
-  {"ma": "manh", "ten": "Mạnh", "he_so": 1.1, "linh_thach": [12, 18]},
-  {"ma": "thu_linh", "ten": "Thủ lĩnh", "he_so": 1.25, "linh_thach": [25, 40]}
- ]}
+ "khac": 1.2, "bi_khac": 0.8, "bien_di": 1.1,
+ "hang": ["yeu", "ngang", "manh", "thu_linh"],
+ "phong_do_dich": [0.8, 1.25], "suc_manh_toi_da": 1.3,
+ "at_chu_bai_phan_tram": 15, "at_chu_bai_he_so": 1.15,
+ "linh_can_dich": [
+  {"he_so": 0.9, "tang_toi_da": 2}, {"he_so": 1.0, "tang_toi_da": 5},
+  {"he_so": 1.1, "tang_toi_da": 9}, {"he_so": 1.25, "tang_toi_da": 18}
+ ],
+ "thang_moi_tang_ke_thu": 20, "ke_thu_toi_da": 3, "linh_thach_moi_tang": [1, 2]}

@@ -49,4 +49,4 @@ Sau khi đổi, chạy thêm `python kiem_tra_cong_phap.py` để thấy công p
 - `mat_khi_truot_phan_tram`: trượt thì mất ngần này % tu vi cần của tầng 9.
 
 ## chien_dau.json
-Lượt đánh, dưỡng thương, sát thương, phong độ (±%), hệ số khắc, tầng mốc 3 khu, 4 hạng địch (`he_so` sức mạnh, `linh_thach` thưởng nhân theo bậc cảnh giới).
+Lượt đánh, dưỡng thương, sát thương, dao động từng trận (`phong_do_phan_tram`), khắc hệ. Sức địch = gốc theo tu vi × `linh_can_dich.he_so` × `phong_do_dich` (× át chủ bài), không quá `suc_manh_toi_da`. Kẻ thù cũ lên 1 tầng mỗi `thang_moi_tang_ke_thu` tháng, tối đa `tang_toi_da`. Thưởng = (2 + `linh_thach_moi_tang` × tầng) × bậc cảnh giới × hệ số linh căn.

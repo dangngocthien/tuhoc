@@ -193,19 +193,23 @@ def _loi_chien_dau(d):
     loi = []
     so = ("thang_moi_luot", "luot_toi_da", "thang_duong_thuong", "don_toi_da", "so_tran_mo_phong")
     he = ("he_so_sat_thuong", "khac", "bi_khac", "bien_di")
-    if _dt(loi, "chien_dau", d, so + he + ("phong_do_phan_tram", "tang_moc", "hang")):
-        for k in so:
+    if _dt(loi, "chien_dau", d, so + he + ("phong_do_phan_tram", "hang", "phong_do_dich", "suc_manh_toi_da",
+                                           "at_chu_bai_phan_tram", "at_chu_bai_he_so", "linh_can_dich",
+                                           "thang_moi_tang_ke_thu", "ke_thu_toi_da", "linh_thach_moi_tang")):
+        for k in so + ("thang_moi_tang_ke_thu", "ke_thu_toi_da"):
             _so(loi, k, d[k], 1, nguyen=True)
-        for k in he:
+        for k in he + ("suc_manh_toi_da", "at_chu_bai_he_so"):
             _so(loi, k, d[k], 0.01)
         _so(loi, "phong_do_phan_tram", d["phong_do_phan_tram"], 0, 99)
-        if not (isinstance(d["tang_moc"], list) and len(d["tang_moc"]) == 3):
-            loi.append("tang_moc: cần đúng 3 số")
-        if _ds(loi, "hang", d["hang"]):
-            for h in d["hang"]:
-                if _dt(loi, "hang", h, ("ma", "ten", "he_so", "linh_thach")):
-                    _so(loi, "hang.he_so", h["he_so"], 0.01)
-                    _doan(loi, "hang.linh_thach", h["linh_thach"], True)
+        _so(loi, "at_chu_bai_phan_tram", d["at_chu_bai_phan_tram"], 0, 100)
+        _doan(loi, "phong_do_dich", d["phong_do_dich"])
+        _doan(loi, "linh_thach_moi_tang", d["linh_thach_moi_tang"], True)
+        _ds(loi, "hang", d["hang"])
+        if _ds(loi, "linh_can_dich", d["linh_can_dich"]):
+            for c in d["linh_can_dich"]:
+                if _dt(loi, "linh_can_dich", c, ("he_so", "tang_toi_da")):
+                    _so(loi, "linh_can_dich.he_so", c["he_so"], 0.01)
+                    _so(loi, "linh_can_dich.tang_toi_da", c["tang_toi_da"], 0, nguyen=True)
     return loi
 
 

@@ -47,6 +47,16 @@ class ChienDau(db.Model):
     so_tran = db.Column(db.Integer, nullable=False, default=0)
 
 
+class KeThu(db.Model):
+    """Địch từng đánh bại người chơi. Linh căn (bac) cố định, không quay lại."""
+    id = db.Column(db.Integer, primary_key=True)
+    ten = db.Column(db.String(100), nullable=False)
+    he = db.Column(db.String(10), nullable=False)
+    level = db.Column(db.Integer, nullable=False)
+    bac = db.Column(db.Integer, nullable=False)
+    thang = db.Column(db.Integer, nullable=False)  # tháng tu luyện lúc kết thù
+
+
 class TienTrinhSuKien(db.Model):
     """Một dòng duy nhất (id=1): đếm tháng tới sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá."""
     id = db.Column(db.Integer, primary_key=True)
