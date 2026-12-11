@@ -189,7 +189,27 @@ def _loi_dot_pha(d):
     return loi
 
 
-KIEM = {"tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+def _loi_chien_dau(d):
+    loi = []
+    so = ("thang_moi_luot", "luot_toi_da", "thang_duong_thuong", "don_toi_da", "so_tran_mo_phong")
+    he = ("he_so_sat_thuong", "khac", "bi_khac", "bien_di")
+    if _dt(loi, "chien_dau", d, so + he + ("phong_do_phan_tram", "tang_moc", "hang")):
+        for k in so:
+            _so(loi, k, d[k], 1, nguyen=True)
+        for k in he:
+            _so(loi, k, d[k], 0.01)
+        _so(loi, "phong_do_phan_tram", d["phong_do_phan_tram"], 0, 99)
+        if not (isinstance(d["tang_moc"], list) and len(d["tang_moc"]) == 3):
+            loi.append("tang_moc: cần đúng 3 số")
+        if _ds(loi, "hang", d["hang"]):
+            for h in d["hang"]:
+                if _dt(loi, "hang", h, ("ma", "ten", "he_so", "linh_thach")):
+                    _so(loi, "hang.he_so", h["he_so"], 0.01)
+                    _doan(loi, "hang.linh_thach", h["linh_thach"], True)
+    return loi
+
+
+KIEM = {"chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
         "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha}
 

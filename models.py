@@ -38,6 +38,15 @@ class CongPhapSoHuu(db.Model):
     ma = db.Column(db.String(60), primary_key=True)
 
 
+class ChienDau(db.Model):
+    """Một dòng duy nhất (id=1): lượt lịch luyện và dưỡng thương."""
+    id = db.Column(db.Integer, primary_key=True)
+    luot = db.Column(db.Integer, nullable=False, default=0)
+    thang_du = db.Column(db.Integer, nullable=False, default=0)
+    duong_thuong = db.Column(db.Integer, nullable=False, default=0)  # số tháng còn phải tu luyện
+    so_tran = db.Column(db.Integer, nullable=False, default=0)
+
+
 class TienTrinhSuKien(db.Model):
     """Một dòng duy nhất (id=1): đếm tháng tới sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá."""
     id = db.Column(db.Integer, primary_key=True)

@@ -1,0 +1,72 @@
+"""Chiến đấu theo lượt. Thuần Python, số liệu ở data/chi_so/chien_dau.json."""
+import json
+import random
+
+from game import cau_hinh, chi_so
+
+CD = cau_hinh.doc("chien_dau")
+KHAC = {"Kim": "Mộc", "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim"}
+BIEN_DI = {"Lôi", "Băng", "Phong", "Quang", "Ám"}
+
+
+def he_so_he(cong, thu):
+    if KHAC.get(cong) == thu:
+        return CD["khac"]
+    if KHAC.get(thu) == cong:
+        return CD["bi_khac"]
+    return CD["bien_di"] if cong in BIEN_DI else 1.0
+
+
+def danh(ta, dich, rng):
+    """ta, dich: dict chỉ số kèm 'he'. Trả về True nếu ta thắng."""
+    p = CD["phong_do_phan_tram"] / 100
+    ben = (ta, dich)
+    mau = [ta["khi_huyet"], dich["khi_huyet"]]
+    nhan = [he_so_he(ta["he"], dich["he"]), he_so_he(dich["he"], ta["he"])]
+    nhan = [n * rng.uniform(1 - p, 1 + p) for n in nhan]  # phong độ của trận
+    cho = [100 / ta["toc_danh"], 100 / dich["toc_danh"]]
+    for _ in range(CD["don_toi_da"]):
+        i = 0 if cho[0] < cho[1] or (cho[0] == cho[1] and rng.random() < 0.5) else 1
+        x, y = ben[i], ben[1 - i]
+        cho[i] += 100 / x["toc_danh"]
+        if rng.random() * 100 < y["ne"]:
+            continue
+        st = CD["he_so_sat_thuong"] * x["cong"] ** 2 / (x["cong"] + y["thu"]) * nhan[i]
+        if rng.random() * 100 < x["ti_le_chi_mang"]:
+            st *= x["st_chi_mang"] / 100
+        mau[1 - i] -= st
+        if mau[1 - i] <= 0:
+            return i == 0
+    return mau[0] / ta["khi_huyet"] > mau[1] / dich["khi_huyet"]
+
+
+def ti_le_thang(ta, dich):
+    rng = random.Random(0)
+    n = CD["so_tran_mo_phong"]
+    return round(100 * sum(danh(ta, dich, rng) for _ in range(n)) / n)
+
+
+def doc_noi_dung(ten):
+    """Tệp trống hoặc hỏng thì trả về [] để game vẫn chạy."""
+    try:
+        d = json.loads((cau_hinh.THU_MUC_NOI_DUNG / "chien_dau" / f"{ten}.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return []
+    return [x for x in d if isinstance(x, dict)] if isinstance(d, list) else []
+
+
+def tao_dich(stats, realms, cr, ky, hang, hat_giong):
+    level = sum(r["tang"] for r in realms[:cr]) + CD["tang_moc"][ky]
+    d = {c["ma"]: c["gia_tri"] for c in chi_so.bang_chi_so(stats, level, cr)}
+    for k in ("khi_huyet", "cong", "thu"):
+        d[k] *= hang["he_so"]
+    ds = [x for x in doc_noi_dung("dich")
+          if x.get("canh_gioi") == realms[cr]["name"] and x.get("hang") == hang["ma"] and x.get("ten")]
+    chon = random.Random(hat_giong).choice(ds) if ds else {}
+    d.update(ten=chon.get("ten", f"Yêu thú ({hang['ten']})"), he=chon.get("he", "Vô"), mo_ta=chon.get("mo_ta", ""))
+    return d
+
+
+def loi_ke(thang, rng):
+    ds = [x["text"] for x in doc_noi_dung("loi_ke") if x.get("thang") is thang and x.get("text")]
+    return rng.choice(ds) if ds else ("Ngươi giành phần thắng." if thang else "Ngươi bại trận, phải lui về dưỡng thương.")

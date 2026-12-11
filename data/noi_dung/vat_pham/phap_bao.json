@@ -1,0 +1,357 @@
+[
+  {
+    "ma": "pb_kim_pham",
+    "ten": "Thiết Tinh Kiếm",
+    "he": "Kim",
+    "pham": "Phàm",
+    "buff": { "cong": 8 },
+    "mo_ta": "Thanh kiếm được rèn từ thiết tinh thông thường, lưỡi kiếm sắc bén và dễ điều khiển, thích hợp cho đệ tử mới nhập môn."
+  },
+  {
+    "ma": "pb_moc_pham",
+    "ten": "Thanh Đằng Trượng",
+    "he": "Mộc",
+    "pham": "Phàm",
+    "buff": { "khi_huyet": 8 },
+    "mo_ta": "Cây trượng chế tác từ linh đằng già, bên trong ẩn chứa sinh cơ yếu ớt giúp người sử dụng tăng cường khí huyết."
+  },
+  {
+    "ma": "pb_thuy_pham",
+    "ten": "Bích Thủy Châu",
+    "he": "Thủy",
+    "pham": "Phàm",
+    "buff": { "thu": 8 },
+    "mo_ta": "Viên ngọc xanh hấp thu linh khí dòng nước, tỏa ra thủy quang bảo vệ chủ nhân trước những đòn công kích thông thường."
+  },
+  {
+    "ma": "pb_hoa_pham",
+    "ten": "Xích Viêm Đao",
+    "he": "Hỏa",
+    "pham": "Phàm",
+    "buff": { "cong": 5, "ti_le_chi_mang": 3 },
+    "mo_ta": "Đoản đao phủ một lớp hỏa văn đỏ thẫm, khi xuất chiêu có thể tạo ra nhiệt lượng tăng cường sức sát thương."
+  },
+  {
+    "ma": "pb_tho_pham",
+    "ten": "Hoàng Thạch Thuẫn",
+    "he": "Thổ",
+    "pham": "Phàm",
+    "buff": { "thu": 5, "khi_huyet": 3 },
+    "mo_ta": "Tấm khiên đá được luyện từ hoàng thạch cứng chắc, có khả năng giảm bớt lực va chạm khi giao chiến."
+  },
+  {
+    "ma": "pb_loi_pham",
+    "ten": "Tử Điện Châm",
+    "he": "Lôi",
+    "pham": "Phàm",
+    "buff": { "toc_danh": 8 },
+    "mo_ta": "Phi châm nhỏ chứa tia điện yếu, khi phóng ra có tốc độ cực nhanh khiến đối thủ khó lòng đề phòng."
+  },
+  {
+    "ma": "pb_bang_pham",
+    "ten": "Hàn Ngọc Trâm",
+    "he": "Băng",
+    "pham": "Phàm",
+    "buff": { "ne": 8 },
+    "mo_ta": "Trâm ngọc lạnh buốt được luyện từ hàn ngọc phổ thông, giúp thân pháp người sử dụng trở nên linh hoạt hơn."
+  },
+  {
+    "ma": "pb_phong_pham",
+    "ten": "Thanh Phong Ngoa",
+    "he": "Phong",
+    "pham": "Phàm",
+    "buff": { "toc_danh": 5, "ne": 3 },
+    "mo_ta": "Đôi giày nhẹ khắc phong văn đơn giản, giúp người mang di chuyển nhanh nhẹn và dễ dàng né tránh công kích."
+  },
+  {
+    "ma": "pb_quang_pham",
+    "ten": "Bạch Quang Đăng",
+    "he": "Quang",
+    "pham": "Phàm",
+    "buff": { "thu": 8 },
+    "mo_ta": "Ngọn đèn nhỏ chứa ánh sáng linh lực thuần khiết, tạo thành một lớp quang màng mỏng bảo vệ người sử dụng."
+  },
+  {
+    "ma": "pb_am_pham",
+    "ten": "U Minh Linh Châu",
+    "he": "Ám",
+    "pham": "Phàm",
+    "buff": { "ti_le_chi_mang": 8 },
+    "mo_ta": "Hắc châu hấp thu âm khí nơi nghĩa địa, giúp những đòn đánh bất ngờ trở nên nguy hiểm hơn."
+  },
+  {
+    "ma": "pb_vo_pham",
+    "ten": "Vô Văn Thiết Hoàn",
+    "he": "Vô",
+    "pham": "Phàm",
+    "buff": { "cong": 4, "thu": 4 },
+    "mo_ta": "Vòng sắt không có hoa văn đặc biệt, tuy nhiên chất liệu bền chắc giúp tăng cường cả công kích lẫn phòng ngự."
+  },
+
+  {
+    "ma": "pb_kim_hoang",
+    "ten": "Kim Lân Kiếm",
+    "he": "Kim",
+    "pham": "Hoàng",
+    "buff": { "cong": 14 },
+    "mo_ta": "Trường kiếm rèn từ kim lân thiết, lưỡi kiếm ánh vàng có thể dễ dàng xuyên thủng giáp da yêu thú."
+  },
+  {
+    "ma": "pb_moc_hoang",
+    "ten": "Sinh Mộc Linh Trượng",
+    "he": "Mộc",
+    "pham": "Hoàng",
+    "buff": { "khi_huyet": 14 },
+    "mo_ta": "Linh trượng được nuôi dưỡng trong linh tuyền nhiều năm, liên tục tỏa ra sinh khí giúp chủ nhân tăng cường khí huyết."
+  },
+  {
+    "ma": "pb_thuy_hoang",
+    "ten": "Huyền Thủy Bảo Kính",
+    "he": "Thủy",
+    "pham": "Hoàng",
+    "buff": { "thu": 14 },
+    "mo_ta": "Bảo kính luyện từ huyền thủy tinh, mặt kính có thể ngưng tụ thủy thuẫn chống lại pháp thuật công kích."
+  },
+  {
+    "ma": "pb_hoa_hoang",
+    "ten": "Liệt Diễm Huyết Đao",
+    "he": "Hỏa",
+    "pham": "Hoàng",
+    "buff": { "cong": 9, "st_chi_mang": 5 },
+    "mo_ta": "Huyết đao được tôi luyện trong địa hỏa, mỗi lần vung đao đều kéo theo hỏa diễm đỏ rực."
+  },
+  {
+    "ma": "pb_tho_hoang",
+    "ten": "Địa Nguyên Giáp",
+    "he": "Thổ",
+    "pham": "Hoàng",
+    "buff": { "thu": 9, "khi_huyet": 5 },
+    "mo_ta": "Áo giáp dệt từ địa nguyên sa, có khả năng hấp thu chấn động và bảo vệ kinh mạch người mặc."
+  },
+  {
+    "ma": "pb_loi_hoang",
+    "ten": "Lôi Minh Song Chùy",
+    "he": "Lôi",
+    "pham": "Hoàng",
+    "buff": { "toc_danh": 14 },
+    "mo_ta": "Song chùy khắc lôi văn, khi va chạm phát ra tiếng sấm khiến đòn đánh trở nên nhanh và dồn dập."
+  },
+  {
+    "ma": "pb_bang_hoang",
+    "ten": "Hàn Sương Kiếm",
+    "he": "Băng",
+    "pham": "Hoàng",
+    "buff": { "ne": 14 },
+    "mo_ta": "Kiếm được rèn trong hàn đàm, thân kiếm tỏa ra sương lạnh giúp chủ nhân di chuyển nhẹ nhàng và linh hoạt."
+  },
+  {
+    "ma": "pb_phong_hoang",
+    "ten": "Ngự Phong Phiến",
+    "he": "Phong",
+    "pham": "Hoàng",
+    "buff": { "toc_danh": 9, "ne": 5 },
+    "mo_ta": "Quạt sắt luyện từ phong linh mộc, mỗi lần mở quạt đều tạo ra luồng gió nâng đỡ thân pháp và tốc độ xuất chiêu."
+  },
+  {
+    "ma": "pb_quang_hoang",
+    "ten": "Kim Dương Bảo Châu",
+    "he": "Quang",
+    "pham": "Hoàng",
+    "buff": { "thu": 14 },
+    "mo_ta": "Bảo châu hấp thu dương quang quanh năm, có thể phóng thích quang mang ngưng tụ thành hộ thuẫn."
+  },
+  {
+    "ma": "pb_am_hoang",
+    "ten": "Nhiếp Hồn Phiên",
+    "he": "Ám",
+    "pham": "Hoàng",
+    "buff": { "ti_le_chi_mang": 9, "st_chi_mang": 5 },
+    "mo_ta": "Hắc phiên luyện từ âm mộc, khi vung lên có thể phóng ra hắc vụ che khuất tầm nhìn và tăng uy lực đòn đánh hiểm."
+  },
+  {
+    "ma": "pb_vo_hoang",
+    "ten": "Hỗn Nguyên Ngọc Bội",
+    "he": "Vô",
+    "pham": "Hoàng",
+    "buff": { "cong": 7, "thu": 7 },
+    "mo_ta": "Ngọc bội không chứa thuộc tính cố định, có thể điều hòa linh lực trong cơ thể và tăng cường công thủ đồng đều."
+  },
+
+  {
+    "ma": "pb_kim_huyen",
+    "ten": "Thiên Cương Phá Quân Kiếm",
+    "he": "Kim",
+    "pham": "Huyền",
+    "buff": { "cong": 22 },
+    "mo_ta": "Danh kiếm được luyện từ thiên cương tinh kim, kiếm khí sắc bén có thể xuyên phá pháp bảo phòng ngự cùng cấp."
+  },
+  {
+    "ma": "pb_moc_huyen",
+    "ten": "Vạn Niên Thanh Mộc Đỉnh",
+    "he": "Mộc",
+    "pham": "Huyền",
+    "buff": { "khi_huyet": 22 },
+    "mo_ta": "Cổ đỉnh hấp thu linh khí vạn năm, sinh cơ bên trong cuồn cuộn không dứt giúp chủ nhân duy trì khí huyết mạnh mẽ."
+  },
+  {
+    "ma": "pb_thuy_huyen",
+    "ten": "Cửu U Huyền Thủy Kính",
+    "he": "Thủy",
+    "pham": "Huyền",
+    "buff": { "thu": 22 },
+    "mo_ta": "Bảo kính ngưng tụ huyền thủy từ vực sâu, có thể hóa thành màn nước nhiều tầng ngăn cản công kích cường đại."
+  },
+  {
+    "ma": "pb_hoa_huyen",
+    "ten": "Phần Thiên Hỏa Luân",
+    "he": "Hỏa",
+    "pham": "Huyền",
+    "buff": { "cong": 14, "st_chi_mang": 8 },
+    "mo_ta": "Hỏa luân luyện từ tinh hỏa địa tâm, khi xoay chuyển có thể phóng thích hỏa diễm thiêu đốt mọi vật cản."
+  },
+  {
+    "ma": "pb_tho_huyen",
+    "ten": "Bất Động Sơn Hà Ấn",
+    "he": "Thổ",
+    "pham": "Huyền",
+    "buff": { "thu": 14, "khi_huyet": 8 },
+    "mo_ta": "Đại ấn hấp thu địa mạch chi khí, khi kích hoạt tạo ra sơn ảnh trấn áp và bảo vệ thân thể chủ nhân."
+  },
+  {
+    "ma": "pb_loi_huyen",
+    "ten": "Tử Tiêu Lôi Kiếm",
+    "he": "Lôi",
+    "pham": "Huyền",
+    "buff": { "toc_danh": 14, "cong": 8 },
+    "mo_ta": "Lôi kiếm chứa đựng tử tiêu thần lôi, mỗi lần xuất kiếm đều kéo theo điện quang khiến tốc độ công kích tăng mạnh."
+  },
+  {
+    "ma": "pb_bang_huyen",
+    "ten": "Vạn Niên Hàn Phách Châu",
+    "he": "Băng",
+    "pham": "Huyền",
+    "buff": { "ne": 14, "thu": 8 },
+    "mo_ta": "Hàn phách châu ngưng tụ tinh hoa băng nguyên, hàn khí quanh thân giúp người sử dụng linh hoạt né tránh và tăng khả năng phòng ngự."
+  },
+  {
+    "ma": "pb_phong_huyen",
+    "ten": "Cửu Tiêu Truy Phong Ngoa",
+    "he": "Phong",
+    "pham": "Huyền",
+    "buff": { "toc_danh": 14, "ne": 8 },
+    "mo_ta": "Đôi giày luyện từ phong tinh và yêu vũ, có thể dẫn động cuồng phong giúp thân pháp nhanh đến mức lưu lại tàn ảnh."
+  },
+  {
+    "ma": "pb_quang_huyen",
+    "ten": "Thái Dương Thánh Luân",
+    "he": "Quang",
+    "pham": "Huyền",
+    "buff": { "thu": 14, "khi_huyet": 8 },
+    "mo_ta": "Thánh luân hấp thu tinh hoa mặt trời, ánh sáng bao phủ thân thể giúp thanh lọc âm khí và tăng cường sức sống."
+  },
+  {
+    "ma": "pb_am_huyen",
+    "ten": "Vạn Quỷ Phệ Hồn Phiên",
+    "he": "Ám",
+    "pham": "Huyền",
+    "buff": { "ti_le_chi_mang": 14, "st_chi_mang": 8 },
+    "mo_ta": "Ma phiên được luyện từ âm hồn cổ chiến trường, hắc khí bên trong có thể gia tăng uy lực của những đòn đánh chí mạng."
+  },
+  {
+    "ma": "pb_vo_huyen",
+    "ten": "Thái Hư Vô Cực Châu",
+    "he": "Vô",
+    "pham": "Huyền",
+    "buff": { "cong": 11, "thu": 11 },
+    "mo_ta": "Linh châu chứa một tia thái hư bản nguyên, có khả năng cân bằng linh lực và tăng cường cả sức công kích lẫn phòng ngự."
+  },
+
+  {
+    "ma": "pb_kim_dia",
+    "ten": "Trảm Tiên Canh Kim Kiếm",
+    "he": "Kim",
+    "pham": "Địa",
+    "buff": { "cong": 32 },
+    "mo_ta": "Thần kiếm đúc từ tiên thiên canh kim, kiếm phong mang theo sát khí sắc bén có thể chém đứt pháp bảo và linh khí hộ thể."
+  },
+  {
+    "ma": "pb_moc_dia",
+    "ten": "Bất Tử Thần Mộc Tâm",
+    "he": "Mộc",
+    "pham": "Địa",
+    "buff": { "khi_huyet": 32 },
+    "mo_ta": "Tâm mộc sinh ra từ thần thụ bất tử, ẩn chứa sinh mệnh bản nguyên giúp khí huyết chủ nhân trở nên hùng hậu."
+  },
+  {
+    "ma": "pb_thuy_dia",
+    "ten": "Thương Hải Vạn Trọng Châu",
+    "he": "Thủy",
+    "pham": "Địa",
+    "buff": { "thu": 32 },
+    "mo_ta": "Thần châu ngưng tụ từ bản nguyên thương hải, thủy lực cuồn cuộn hóa thành vạn tầng hộ thuẫn kiên cố."
+  },
+  {
+    "ma": "pb_hoa_dia",
+    "ten": "Cửu Nhật Phần Thiên Kích",
+    "he": "Hỏa",
+    "pham": "Địa",
+    "buff": { "cong": 20, "st_chi_mang": 12 },
+    "mo_ta": "Chiến kích hấp thu chân hỏa từ chín tầng thiên vực, mỗi lần xuất kích đều bùng nổ hỏa diễm mang sức mạnh hủy diệt."
+  },
+  {
+    "ma": "pb_tho_dia",
+    "ten": "Trấn Ngục Huyền Hoàng Đỉnh",
+    "he": "Thổ",
+    "pham": "Địa",
+    "buff": { "thu": 20, "khi_huyet": 12 },
+    "mo_ta": "Cổ đỉnh luyện từ huyền hoàng mẫu khí, uy áp nặng tựa núi cao có thể bảo vệ chủ nhân trước những đòn công kích kinh thiên."
+  },
+  {
+    "ma": "pb_loi_dia",
+    "ten": "Diệt Thế Tử Tiêu Thần Chùy",
+    "he": "Lôi",
+    "pham": "Địa",
+    "buff": { "toc_danh": 20, "cong": 12 },
+    "mo_ta": "Thần chùy phong ấn thiên lôi bản nguyên, mỗi lần vung lên đều khiến lôi đình hội tụ và tăng cường uy lực công kích."
+  },
+  {
+    "ma": "pb_bang_dia",
+    "ten": "Vĩnh Hằng Cực Hàn Thần Giáp",
+    "he": "Băng",
+    "pham": "Địa",
+    "buff": { "ne": 20, "thu": 12 },
+    "mo_ta": "Thần giáp chế tác từ vĩnh hằng băng tinh, hàn quang bao phủ thân thể giúp chủ nhân né tránh linh hoạt và chống đỡ công kích."
+  },
+  {
+    "ma": "pb_phong_dia",
+    "ten": "Vô Ảnh Thiên Phong Thần Ngoa",
+    "he": "Phong",
+    "pham": "Địa",
+    "buff": { "toc_danh": 20, "ne": 12 },
+    "mo_ta": "Thần ngoạ luyện từ phong nguyên bản thủy, thân ảnh người mang hóa thành luồng gió vô ảnh khiến tốc độ và khả năng né tránh tăng mạnh."
+  },
+  {
+    "ma": "pb_quang_dia",
+    "ten": "Đại Nhật Vạn Quang Thần Kính",
+    "he": "Quang",
+    "pham": "Địa",
+    "buff": { "thu": 20, "khi_huyet": 12 },
+    "mo_ta": "Thần kính hấp thu đại nhật bản nguyên, quang huy bao phủ vạn vật và tạo thành thần quang hộ thể bảo vệ chủ nhân."
+  },
+  {
+    "ma": "pb_am_dia",
+    "ten": "Cửu U Diệt Hồn Ma Liêm",
+    "he": "Ám",
+    "pham": "Địa",
+    "buff": { "ti_le_chi_mang": 20, "st_chi_mang": 12 },
+    "mo_ta": "Ma liêm rèn từ cửu u âm thiết, lưỡi liêm ẩn chứa diệt hồn chi lực khiến mỗi đòn chí mạng đều mang theo sát khí đáng sợ."
+  },
+  {
+    "ma": "pb_vo_dia",
+    "ten": "Hỗn Độn Khai Thiên Thần Ấn",
+    "he": "Vô",
+    "pham": "Địa",
+    "buff": { "cong": 16, "thu": 16 },
+    "mo_ta": "Thần ấn ngưng tụ từ hỗn độn bản nguyên thuở khai thiên, ẩn chứa sức mạnh cân bằng vạn pháp và có thể gia trì cả công kích lẫn phòng ngự."
+  }
+]

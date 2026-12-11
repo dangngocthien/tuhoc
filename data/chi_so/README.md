@@ -48,4 +48,5 @@ Sau khi đổi, chạy thêm `python kiem_tra_cong_phap.py` để thấy công p
 - `bao_hiem_phan_tram`: mỗi lần trượt, các lần sau cộng thêm ngần này %, đột phá được thì về 0.
 - `mat_khi_truot_phan_tram`: trượt thì mất ngần này % tu vi cần của tầng 9.
 
-(Giai đoạn 4 sẽ thêm `chien_dau.json` vào đây.)
+## chien_dau.json
+Lượt đánh, dưỡng thương, sát thương, phong độ (±%), hệ số khắc, tầng mốc 3 khu, 4 hạng địch (`he_so` sức mạnh, `linh_thach` thưởng nhân theo bậc cảnh giới).

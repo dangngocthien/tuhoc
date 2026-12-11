@@ -1,0 +1,13 @@
+<section class="panel">
+  <h2>Lịch Luyện</h2>
+  <p>Lượt: <strong>{{ cd.luot }}/{{ ll.toi_da }}</strong>{% if cd.duong_thuong %} · Đang dưỡng thương, cần tu luyện thêm {{ cd.duong_thuong }} tháng{% endif %}</p>
+  <p>{% for k in ll.khu %}<a class="chip" href="/tu-tien/lich-luyen?khu={{ k.ma }}" hx-get="/tu-tien/lich-luyen?khu={{ k.ma }}" hx-target="#main">{% if k.ma == ll.chon %}▶ {% endif %}{{ k.ten }}</a> {% endfor %}</p>
+  <table class="stats">
+    {% for d in ll.dich %}
+    <tr><th scope="row">{{ d.ten }}<br><small>{{ d.hang }} · hệ {{ d.he }}</small></th>
+      <td class="val">{{ d.ti_le }}%</td>
+      <td><button hx-post="/tu-tien/lich-luyen/danh/{{ ll.cr }}/{{ ll.ky }}/{{ d.ma }}" hx-target="#main" {% if not cd.luot or cd.duong_thuong %}disabled{% endif %}>Đánh</button></td></tr>
+    {% endfor %}
+  </table>
+  <p class="hint">Mỗi {{ ll.thang_moi_luot }} tháng tu luyện được một lượt.</p>
+</section>

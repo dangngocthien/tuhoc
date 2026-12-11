@@ -69,3 +69,19 @@
     }
   });
 })();
+
+// Ẩn / hiện thanh menu bên trái, nhớ lựa chọn cho lần sau.
+(() => {
+  const nut = document.getElementById("an-menu");
+  const dat = (an) => {
+    document.body.classList.toggle("an-menu", an);
+    nut.textContent = an ? "☰ Hiện menu" : "☰ Ẩn menu";
+    nut.setAttribute("aria-expanded", String(!an));
+  };
+  try { dat(localStorage.getItem("anMenu") === "1"); } catch (e) {}
+  nut.addEventListener("click", () => {
+    const an = !document.body.classList.contains("an-menu");
+    dat(an);
+    try { localStorage.setItem("anMenu", an ? "1" : "0"); } catch (e) {}
+  });
+})();

@@ -1,0 +1,514 @@
+[
+  {
+    "ten": "Hôi Lang",
+    "canh_gioi": "Luyện Khí",
+    "hang": "yeu",
+    "he": "Phong",
+    "mo_ta": "Một con sói xám nhiễm linh khí, thường rình rập những đệ tử đi lẻ trong rừng ngoài tông môn."
+  },
+  {
+    "ten": "Xích Vĩ Xà",
+    "canh_gioi": "Luyện Khí",
+    "hang": "yeu",
+    "he": "Hỏa",
+    "mo_ta": "Rắn nhỏ có đuôi đỏ rực, ẩn mình dưới bụi cỏ và phun ra độc hỏa khi bị đe dọa."
+  },
+  {
+    "ten": "Sơn Miêu Yêu",
+    "canh_gioi": "Luyện Khí",
+    "hang": "ngang",
+    "he": "Mộc",
+    "mo_ta": "Linh miêu sống lâu năm trong rừng trúc, thân pháp nhanh nhẹn và giỏi đánh lén."
+  },
+  {
+    "ten": "Thủy Đàm Ngạc",
+    "canh_gioi": "Luyện Khí",
+    "hang": "ngang",
+    "he": "Thủy",
+    "mo_ta": "Cá sấu yêu thú ẩn dưới đầm nước, sở hữu lớp vảy cứng và cú đớp đầy uy lực."
+  },
+  {
+    "ten": "Độc Giác Hắc Ngưu",
+    "canh_gioi": "Luyện Khí",
+    "hang": "manh",
+    "he": "Thổ",
+    "mo_ta": "Hắc ngưu có một chiếc sừng đá, tính tình hung bạo và thường húc đổ mọi vật cản trên đường."
+  },
+  {
+    "ten": "Lôi Văn Điêu",
+    "canh_gioi": "Luyện Khí",
+    "hang": "manh",
+    "he": "Lôi",
+    "mo_ta": "Hung điêu mang hoa văn sấm sét trên cánh, có thể phóng ra những tia điện làm tê liệt đối thủ."
+  },
+  {
+    "ten": "Độc Nhãn Thạch Viên",
+    "canh_gioi": "Luyện Khí",
+    "hang": "thu_linh",
+    "he": "Thổ",
+    "mo_ta": "Thủ lĩnh đàn yêu viên sống trong khe núi, thân thể cứng như đá và sức mạnh vượt xa đồng loại."
+  },
+  {
+    "ten": "Hỏa Nha Vương",
+    "canh_gioi": "Luyện Khí",
+    "hang": "thu_linh",
+    "he": "Hỏa",
+    "mo_ta": "Đầu lĩnh đàn quạ lửa quanh núi sau tông môn, có thể điều khiển bầy đàn bao vây kẻ xâm nhập."
+  },
+
+  {
+    "ten": "Huyết Nha Lang",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "yeu",
+    "he": "Ám",
+    "mo_ta": "Yêu lang hấp thu huyết khí từ xác thú, đôi mắt đỏ sẫm có thể nhìn xuyên màn đêm."
+  },
+  {
+    "ten": "Băng Giáp Thằn Lằn",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "yeu",
+    "he": "Băng",
+    "mo_ta": "Thằn lằn sống trong hang lạnh, lớp giáp băng trên lưng có thể chống đỡ pháp thuật thông thường."
+  },
+  {
+    "ten": "Hắc Phong Đạo Tặc",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "ngang",
+    "he": "Phong",
+    "mo_ta": "Tán tu sa ngã chuyên mai phục đệ tử ngoại môn để cướp linh thạch và tài nguyên tu luyện."
+  },
+  {
+    "ten": "Oán Hồn Sơn Lâm",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Linh hồn người chết oan quanh khu rừng hoang, thường dùng âm khí xâm nhập thần thức của người sống."
+  },
+  {
+    "ten": "Thiết Bối Địa Hùng",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "manh",
+    "he": "Kim",
+    "mo_ta": "Gấu yêu có sống lưng phủ giáp kim loại, mỗi cú vung chưởng đều mang sức mạnh nghiền nát đá núi."
+  },
+  {
+    "ten": "Thanh Mộc Đằng Yêu",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "manh",
+    "he": "Mộc",
+    "mo_ta": "Cổ đằng hấp thu linh khí trong rừng, có thể phân nhánh trói chặt con mồi từ nhiều hướng."
+  },
+  {
+    "ten": "Huyết Đao Tán Tu",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "thu_linh",
+    "he": "Hỏa",
+    "mo_ta": "Tên tà tu khét tiếng quanh vùng, dùng huyết khí nuôi dưỡng đao pháp và chuyên săn giết tu sĩ cấp thấp."
+  },
+  {
+    "ten": "Bạch Cốt Lang Vương",
+    "canh_gioi": "Trúc Cơ",
+    "hang": "thu_linh",
+    "he": "Ám",
+    "mo_ta": "Lang vương khoác lớp giáp xương trắng, có thể triệu tập bầy sói âm ảnh từ những hang động lân cận."
+  },
+
+  {
+    "ten": "Kim Châm Độc Phong",
+    "canh_gioi": "Kim Đan",
+    "hang": "yeu",
+    "he": "Kim",
+    "mo_ta": "Độc phong biến dị có kim châm sắc bén như pháp khí, nọc độc khiến linh lực vận chuyển trì trệ."
+  },
+  {
+    "ten": "Hàn Đàm Thủy Giao",
+    "canh_gioi": "Kim Đan",
+    "hang": "yeu",
+    "he": "Thủy",
+    "mo_ta": "Giao thú non cư ngụ dưới vực sâu, có thể khuấy động dòng nước tạo thành những lưỡi đao xoáy."
+  },
+  {
+    "ten": "Hắc Bào Tà Tu",
+    "canh_gioi": "Kim Đan",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Tà tu ẩn cư trong phế tích, am hiểu thuật hấp thu sinh khí và sử dụng bùa chú nguyền rủa."
+  },
+  {
+    "ten": "Hỏa Vân Báo",
+    "canh_gioi": "Kim Đan",
+    "hang": "ngang",
+    "he": "Hỏa",
+    "mo_ta": "Yêu báo sinh ra trong vùng núi lửa, tốc độ cực nhanh và móng vuốt mang theo hỏa độc."
+  },
+  {
+    "ten": "Địa Long Thạch Giáp",
+    "canh_gioi": "Kim Đan",
+    "hang": "manh",
+    "he": "Thổ",
+    "mo_ta": "Địa long khổng lồ có giáp đá bao phủ toàn thân, mỗi lần đào đất đều khiến mặt đất rung chuyển."
+  },
+  {
+    "ten": "Tử Điện Lôi Ưng",
+    "canh_gioi": "Kim Đan",
+    "hang": "manh",
+    "he": "Lôi",
+    "mo_ta": "Lôi ưng sinh sống trên đỉnh vách núi, có thể dẫn sấm sét đánh xuống con mồi từ trên cao."
+  },
+  {
+    "ten": "Huyết Sát Đường Chủ",
+    "canh_gioi": "Kim Đan",
+    "hang": "thu_linh",
+    "he": "Hỏa",
+    "mo_ta": "Đường chủ phân đà tà đạo chuyên thu thập tinh huyết yêu thú để luyện chế huyết đan tà dị."
+  },
+  {
+    "ten": "Ngàn Năm Thụ Linh",
+    "canh_gioi": "Kim Đan",
+    "hang": "thu_linh",
+    "he": "Mộc",
+    "mo_ta": "Cổ thụ thành tinh sau ngàn năm hấp thu linh khí, có thể điều khiển cả khu rừng tấn công kẻ xâm nhập."
+  },
+
+  {
+    "ten": "Hắc Giáp Độc Tích",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "yeu",
+    "he": "Độc",
+    "mo_ta": "Yêu tích cổ sinh sống trong khe núi độc chướng, lớp giáp đen có thể phản chấn pháp khí cấp thấp."
+  },
+  {
+    "ten": "Nguyệt Ảnh Hồ",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "yeu",
+    "he": "Quang",
+    "mo_ta": "Hồ yêu hấp thu nguyệt hoa tu luyện, có thể tạo ra ảo ảnh mê hoặc tâm trí người đối diện."
+  },
+  {
+    "ten": "Bạch Cốt Pháp Sư",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Tà tu chuyên luyện thi khôi trong nghĩa địa cổ, có thể điều khiển nhiều bộ xương cùng lúc."
+  },
+  {
+    "ten": "Phong Nhận Ma Hổ",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "ngang",
+    "he": "Phong",
+    "mo_ta": "Ma hổ mang huyết mạch dị chủng, mỗi lần gầm rú đều phóng ra phong nhận sắc bén."
+  },
+  {
+    "ten": "Huyền Băng Tuyết Viên",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "manh",
+    "he": "Băng",
+    "mo_ta": "Cự viên trú trong băng cốc, có thể đóng băng linh lực xung quanh và tạo thành tường băng phòng ngự."
+  },
+  {
+    "ten": "Kim Sí Độc Điêu",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "manh",
+    "he": "Kim",
+    "mo_ta": "Hung điêu có đôi cánh ánh vàng, lông vũ cứng như phi kiếm và khả năng xé rách hộ thể linh quang."
+  },
+  {
+    "ten": "U Minh Quỷ Tướng",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "thu_linh",
+    "he": "Ám",
+    "mo_ta": "Quỷ tướng thống lĩnh âm binh trong cổ chiến trường, có thể triệu hồi âm hồn tạo thành quỷ trận."
+  },
+  {
+    "ten": "Xích Viêm Giao Vương",
+    "canh_gioi": "Nguyên Anh",
+    "hang": "thu_linh",
+    "he": "Hỏa",
+    "mo_ta": "Giao vương chiếm cứ hồ dung nham dưới lòng núi, hơi thở có thể hóa đá thành dung nham nóng chảy."
+  },
+
+  {
+    "ten": "Huyễn Quang Linh Điệp",
+    "canh_gioi": "Hóa Thần",
+    "hang": "yeu",
+    "he": "Quang",
+    "mo_ta": "Linh điệp sinh trưởng trong bí cảnh, đôi cánh phát ra ánh sáng có thể khiến thần thức đối thủ rơi vào huyễn cảnh."
+  },
+  {
+    "ten": "Cửu Đầu Âm Xà",
+    "canh_gioi": "Hóa Thần",
+    "hang": "yeu",
+    "he": "Ám",
+    "mo_ta": "Âm xà dị chủng có chín chiếc đầu, mỗi đầu đều phun ra một loại âm độc khác nhau."
+  },
+  {
+    "ten": "Thiên Cơ Tà Sĩ",
+    "canh_gioi": "Hóa Thần",
+    "hang": "ngang",
+    "he": "Vô",
+    "mo_ta": "Tà tu tinh thông trận pháp và cơ quan, thường dùng con rối linh lực để thăm dò khu vực quanh tông môn."
+  },
+  {
+    "ten": "Thanh Lân Mộc Giao",
+    "canh_gioi": "Hóa Thần",
+    "hang": "ngang",
+    "he": "Mộc",
+    "mo_ta": "Giao thú sống trong linh mạch cổ, có thể khiến cây cối hóa thành dây leo sắc nhọn tấn công kẻ địch."
+  },
+  {
+    "ten": "Cửu U Hàn Phượng",
+    "canh_gioi": "Hóa Thần",
+    "hang": "manh",
+    "he": "Băng",
+    "mo_ta": "Phượng thú dị biến hấp thu hàn khí vạn năm, tiếng hót có thể khiến linh hồn đối thủ đông cứng."
+  },
+  {
+    "ten": "Lôi Giác Kim Tê",
+    "canh_gioi": "Hóa Thần",
+    "hang": "manh",
+    "he": "Lôi",
+    "mo_ta": "Kim tê mang sừng sét trên trán, có thể dẫn động lôi đình và tạo thành lôi vực quanh thân."
+  },
+  {
+    "ten": "Huyết Hà Ma Chủ",
+    "canh_gioi": "Hóa Thần",
+    "hang": "thu_linh",
+    "he": "Ám",
+    "mo_ta": "Ma tu thống lĩnh một nhánh Huyết Hà Tông, tu luyện bí pháp hiến tế và có thể ngưng tụ huyết hà hộ thể."
+  },
+  {
+    "ten": "Ngũ Hành Sơn Quân",
+    "canh_gioi": "Hóa Thần",
+    "hang": "thu_linh",
+    "he": "Thổ",
+    "mo_ta": "Sơn linh cổ xưa hấp thu tinh hoa ngũ hành, có thể điều khiển địa mạch và triệu hồi đá núi trấn áp đối thủ."
+  },
+
+  {
+    "ten": "Hư Không Ảnh Lang",
+    "canh_gioi": "Luyện Hư",
+    "hang": "yeu",
+    "he": "Vô",
+    "mo_ta": "Yêu lang dị chủng có khả năng ẩn thân trong khe nứt không gian, chuyên săn những tu sĩ lạc đường."
+  },
+  {
+    "ten": "Thiên Hỏa Tinh Linh",
+    "canh_gioi": "Luyện Hư",
+    "hang": "yeu",
+    "he": "Hỏa",
+    "mo_ta": "Tinh linh hình thành từ thiên hỏa, thân thể gần như vô hình và có thể thiêu đốt thần thức tiếp xúc."
+  },
+  {
+    "ten": "Vô Diện Hồn Tu",
+    "canh_gioi": "Luyện Hư",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Hồn tu tà đạo đánh mất dung mạo, có thể chiếm đoạt thần thức yếu hơn để tạo ra những phân thân giả."
+  },
+  {
+    "ten": "Cửu U Đằng Ma",
+    "canh_gioi": "Luyện Hư",
+    "hang": "ngang",
+    "he": "Mộc",
+    "mo_ta": "Ma đằng sinh trưởng dưới lòng đất, rễ cây có thể xuyên qua không gian để tập kích mục tiêu từ xa."
+  },
+  {
+    "ten": "Thái Cổ Huyền Quy",
+    "canh_gioi": "Luyện Hư",
+    "hang": "manh",
+    "he": "Thủy",
+    "mo_ta": "Huyền quy cổ đại mang mai rùa khắc đạo văn, có thể triệu hồi sóng lớn và tạo kết giới thủy vực."
+  },
+  {
+    "ten": "Tử Tiêu Thiên Bằng",
+    "canh_gioi": "Luyện Hư",
+    "hang": "manh",
+    "he": "Lôi",
+    "mo_ta": "Thiên bằng mang huyết mạch thượng cổ, đôi cánh cuốn theo lôi quang đủ sức xé toạc tầng mây."
+  },
+  {
+    "ten": "Vạn Hồn Ma Quân",
+    "canh_gioi": "Luyện Hư",
+    "hang": "thu_linh",
+    "he": "Ám",
+    "mo_ta": "Ma quân thu thập vạn hồn trong chiến trường cổ, có thể hợp nhất âm hồn thành quỷ thân bất diệt."
+  },
+  {
+    "ten": "Hỗn Nguyên Thạch Linh",
+    "canh_gioi": "Luyện Hư",
+    "hang": "thu_linh",
+    "he": "Thổ",
+    "mo_ta": "Thạch linh hình thành từ tinh hoa địa mạch, thân thể liên tục tái tạo và có thể thao túng núi non trong phạm vi rộng."
+  },
+
+  {
+    "ten": "Hư Linh Thôn Thiên Thú",
+    "canh_gioi": "Hợp Thể",
+    "hang": "yeu",
+    "he": "Vô",
+    "mo_ta": "Dị thú cổ xưa chuyên nuốt linh khí, có thể tạo ra vùng hư vô khiến pháp thuật của đối thủ tan biến."
+  },
+  {
+    "ten": "Cửu U Băng Phách",
+    "canh_gioi": "Hợp Thể",
+    "hang": "yeu",
+    "he": "Băng",
+    "mo_ta": "Băng linh sinh ra từ hàn nguyên tuyệt địa, sở hữu linh thể bất hoại và có thể đóng băng cả không gian."
+  },
+  {
+    "ten": "Thiên Ngoại Ma Sứ",
+    "canh_gioi": "Hợp Thể",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Ma sứ đến từ vực ngoại, tinh thông ma niệm xâm thực và có thể khiến đối thủ tự hủy đạo tâm."
+  },
+  {
+    "ten": "Ngũ Sắc Linh Giao",
+    "canh_gioi": "Hợp Thể",
+    "hang": "ngang",
+    "he": "Quang",
+    "mo_ta": "Linh giao sở hữu ngũ sắc lân giáp, có thể chuyển hóa linh lực thành những luồng thần quang công kích."
+  },
+  {
+    "ten": "Thái Dương Kim Ô",
+    "canh_gioi": "Hợp Thể",
+    "hang": "manh",
+    "he": "Hỏa",
+    "mo_ta": "Kim ô cổ thú hấp thu thái dương chân hỏa, đôi cánh mở ra có thể biến cả một vùng núi thành biển lửa."
+  },
+  {
+    "ten": "Hư Thiên Lôi Long",
+    "canh_gioi": "Hợp Thể",
+    "hang": "manh",
+    "he": "Lôi",
+    "mo_ta": "Lôi long sinh ra trong hư không lôi vực, mỗi lần vẫy đuôi đều tạo thành thiên lôi hủy diệt."
+  },
+  {
+    "ten": "Vực Ngoại Ma Tôn",
+    "canh_gioi": "Hợp Thể",
+    "hang": "thu_linh",
+    "he": "Ám",
+    "mo_ta": "Ma tôn thống lĩnh ma vực bí mật gần tông môn, có thể mở ra ma giới tạm thời để áp chế toàn bộ đối thủ."
+  },
+  {
+    "ten": "Thập Phương Thánh Linh",
+    "canh_gioi": "Hợp Thể",
+    "hang": "thu_linh",
+    "he": "Vô",
+    "mo_ta": "Thánh linh cổ đại hấp thu tinh hoa thiên địa, có thể vận dụng nhiều loại pháp tắc và trấn áp sinh linh trong phạm vi ngàn dặm."
+  },
+
+  {
+    "ten": "Hỗn Độn Thôn Linh",
+    "canh_gioi": "Đại Thừa",
+    "hang": "yeu",
+    "he": "Vô",
+    "mo_ta": "Hung thú sinh ra từ khe nứt hỗn độn, có thể nuốt chửng linh khí và pháp tắc của mọi sinh linh xung quanh."
+  },
+  {
+    "ten": "Niết Bàn Hỏa Phượng",
+    "canh_gioi": "Đại Thừa",
+    "hang": "yeu",
+    "he": "Hỏa",
+    "mo_ta": "Phượng hoàng niết bàn nhiều lần trong chân hỏa, mỗi lần trọng sinh đều khiến huyết mạch và thần thông mạnh thêm."
+  },
+  {
+    "ten": "Thiên Ma Đạo Tử",
+    "canh_gioi": "Đại Thừa",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Đạo tử ma môn mang thiên phú ma thể, có thể thi triển ma đạo thần thông và phá giải nhiều loại cấm chế."
+  },
+  {
+    "ten": "Thái Hư Kiếm Linh",
+    "canh_gioi": "Đại Thừa",
+    "hang": "ngang",
+    "he": "Kim",
+    "mo_ta": "Kiếm linh sinh ra từ thần kiếm thất lạc, có thể hóa thân thành kiếm quang và thi triển kiếm vực trấn áp đối thủ."
+  },
+  {
+    "ten": "Thanh Long Cổ Chủng",
+    "canh_gioi": "Đại Thừa",
+    "hang": "manh",
+    "he": "Mộc",
+    "mo_ta": "Long thú mang huyết mạch thanh long thuần khiết, có thể điều khiển sinh cơ vạn vật và hồi phục thương thế trong nháy mắt."
+  },
+  {
+    "ten": "Cửu Thiên Huyền Lôi Thú",
+    "canh_gioi": "Đại Thừa",
+    "hang": "manh",
+    "he": "Lôi",
+    "mo_ta": "Lôi thú sinh ra từ thiên kiếp cổ xưa, thân thể ngưng tụ thiên lôi và có thể triệu hồi lôi kiếp trấn sát kẻ địch."
+  },
+  {
+    "ten": "Vạn Cổ Thiên Ma",
+    "canh_gioi": "Đại Thừa",
+    "hang": "thu_linh",
+    "he": "Ám",
+    "mo_ta": "Thiên ma tồn tại từ thời thượng cổ, sở hữu ma niệm bao phủ thiên địa và có thể thao túng tâm thần hàng vạn sinh linh."
+  },
+  {
+    "ten": "Ngũ Hành Đạo Tổ",
+    "canh_gioi": "Đại Thừa",
+    "hang": "thu_linh",
+    "he": "Vô",
+    "mo_ta": "Đạo linh ngưng tụ từ bản nguyên ngũ hành, có thể nghịch chuyển ngũ hành pháp tắc và tạo ra lĩnh vực tuyệt đối."
+  },
+
+  {
+    "ten": "Lôi Kiếp Dị Long",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "yeu",
+    "he": "Lôi",
+    "mo_ta": "Thiên địa dị thú sinh ra trong lôi kiếp, mỗi chiếc vảy đều chứa kiếp lực có thể hủy diệt thân thể và nguyên thần."
+  },
+  {
+    "ten": "Hỗn Độn Cổ Thú",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "yeu",
+    "he": "Vô",
+    "mo_ta": "Cổ thú thức tỉnh từ thời khai thiên, thân thể dung hợp hỗn độn bản nguyên và có thể nuốt chửng cả một vùng thiên địa."
+  },
+  {
+    "ten": "Nghịch Thiên Tà Tiên",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "ngang",
+    "he": "Ám",
+    "mo_ta": "Tà tu nghịch thiên cải mệnh bằng cấm thuật, nguyên thần đã hóa thành ma niệm khó có thể tiêu diệt."
+  },
+  {
+    "ten": "Cửu Chuyển Thiên Thi",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "ngang",
+    "he": "Âm",
+    "mo_ta": "Cổ thi trải qua chín lần lôi kiếp mà không tan biến, thân thể bất hoại và có thể điều khiển tử khí thiên địa."
+  },
+  {
+    "ten": "Thái Sơ Bạch Hổ",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "manh",
+    "he": "Kim",
+    "mo_ta": "Thần thú mang huyết mạch bạch hổ nguyên thủy, sát khí hóa thành kiếm vực và mỗi tiếng gầm đều chấn động hư không."
+  },
+  {
+    "ten": "Vĩnh Dạ Minh Phượng",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "manh",
+    "he": "Ám",
+    "mo_ta": "Minh phượng sinh ra từ bóng tối tận cùng, có thể nuốt ánh sáng và khiến vạn vật chìm vào đêm vĩnh hằng."
+  },
+  {
+    "ten": "Thiên Đạo Hóa Thân",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "thu_linh",
+    "he": "Quang",
+    "mo_ta": "Hóa thân của thiên đạo kiếp ý, có thể điều động thiên địa quy tắc và giáng xuống những đòn công kích vượt ngoài thần thông thông thường."
+  },
+  {
+    "ten": "Hỗn Nguyên Kiếp Chủ",
+    "canh_gioi": "Độ Kiếp",
+    "hang": "thu_linh",
+    "he": "Vô",
+    "mo_ta": "Sinh linh cổ xưa từng vượt qua vô số đại kiếp, nắm giữ hỗn nguyên đạo lực và có thể biến toàn bộ chiến trường thành kiếp vực hủy diệt."
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "ma": "phu_tang_cong_pham",
+    "ten": "Cường Lực Phù",
+    "loai": "tang_cong",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù ngưng tụ linh lực đơn giản, giúp người sử dụng gia tăng sức mạnh công kích trong thời gian ngắn."
+  },
+  {
+    "ma": "phu_tang_cong_hoang",
+    "ten": "Liệt Dương Công Phù",
+    "loai": "tang_cong",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn mang hỏa khí nóng rực, khi kích hoạt truyền sức mạnh mãnh liệt vào linh lực công kích."
+  },
+  {
+    "ma": "phu_tang_cong_huyen",
+    "ten": "Thiên Cương Chiến Phù",
+    "loai": "tang_cong",
+    "pham": "Huyền",
+    "mo_ta": "Phù lục khắc thiên cương chiến văn, có thể đánh thức tiềm năng chiến đấu và khiến công kích trở nên bá đạo."
+  },
+  {
+    "ma": "phu_tang_cong_dia",
+    "ten": "Khai Thiên Thần Lực Phù",
+    "loai": "tang_cong",
+    "pham": "Địa",
+    "mo_ta": "Thần phù ẩn chứa khai thiên chi lực, một khi kích hoạt sẽ khiến sức mạnh công kích bùng nổ như thần linh giáng thế."
+  },
+
+  {
+    "ma": "phu_tang_thu_pham",
+    "ten": "Thiết Bì Phù",
+    "loai": "tang_thu",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù chứa thổ linh lực yếu ớt, giúp da thịt trở nên cứng cáp hơn trước đòn đánh thông thường."
+  },
+  {
+    "ma": "phu_tang_thu_hoang",
+    "ten": "Kim Chung Hộ Thể Phù",
+    "loai": "tang_thu",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn hóa thành kim chung hộ thể, giúp người sử dụng tăng cường khả năng chống đỡ công kích."
+  },
+  {
+    "ma": "phu_tang_thu_huyen",
+    "ten": "Huyền Vũ Bảo Giáp Phù",
+    "loai": "tang_thu",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù khắc huyền vũ chân văn, ngưng tụ giáp khí kiên cố tựa mai thần thú bảo vệ thân thể."
+  },
+  {
+    "ma": "phu_tang_thu_dia",
+    "ten": "Bất Diệt Thánh Khải Phù",
+    "loai": "tang_thu",
+    "pham": "Địa",
+    "mo_ta": "Địa phẩm thần phù triệu hồi thánh khải bất diệt, khiến phòng ngự của người sử dụng vững chắc như thiên địa."
+  },
+
+  {
+    "ma": "phu_tang_khi_huyet_pham",
+    "ten": "Dưỡng Khí Phù",
+    "loai": "tang_khi_huyet",
+    "pham": "Phàm",
+    "mo_ta": "Phù lục chứa sinh khí nhàn nhạt, giúp cơ thể người sử dụng trở nên khỏe mạnh và dẻo dai hơn."
+  },
+  {
+    "ma": "phu_tang_khi_huyet_hoang",
+    "ten": "Huyết Nguyên Phù",
+    "loai": "tang_khi_huyet",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn hấp thu tinh hoa linh dược, giúp khí huyết trong cơ thể cuồn cuộn sinh sôi."
+  },
+  {
+    "ma": "phu_tang_khi_huyet_huyen",
+    "ten": "Thanh Long Sinh Mệnh Phù",
+    "loai": "tang_khi_huyet",
+    "pham": "Huyền",
+    "mo_ta": "Phù lục dung hợp sinh mệnh chân văn của thanh long, mang đến nguồn sinh cơ dồi dào cho thân thể."
+  },
+  {
+    "ma": "phu_tang_khi_huyet_dia",
+    "ten": "Bất Tử Niết Bàn Thần Phù",
+    "loai": "tang_khi_huyet",
+    "pham": "Địa",
+    "mo_ta": "Thần phù chứa niết bàn bản nguyên, khiến khí huyết người sử dụng hùng hậu như sinh linh bất tử."
+  },
+
+  {
+    "ma": "phu_tang_toc_pham",
+    "ten": "Khinh Thân Phù",
+    "loai": "tang_toc",
+    "pham": "Phàm",
+    "mo_ta": "Phù văn phong hệ đơn giản giúp linh lực lưu chuyển nhanh hơn, tăng tốc độ xuất chiêu trong chiến đấu."
+  },
+  {
+    "ma": "phu_tang_toc_hoang",
+    "ten": "Truy Phong Linh Phù",
+    "loai": "tang_toc",
+    "pham": "Hoàng",
+    "mo_ta": "Lá phù ngưng tụ phong linh lực, giúp thân pháp và tốc độ thi triển chiêu thức trở nên nhanh nhẹn."
+  },
+  {
+    "ma": "phu_tang_toc_huyen",
+    "ten": "Lôi Động Cửu Thiên Phù",
+    "loai": "tang_toc",
+    "pham": "Huyền",
+    "mo_ta": "Phù văn khắc lôi đình đạo ý, khiến linh lực vận chuyển như điện quang và công kích liên tiếp không ngừng."
+  },
+  {
+    "ma": "phu_tang_toc_dia",
+    "ten": "Thời Không Thần Hành Phù",
+    "loai": "tang_toc",
+    "pham": "Địa",
+    "mo_ta": "Thần phù dung hợp thời không pháp tắc, khiến thân pháp và tốc độ xuất thủ đạt đến cảnh giới khó lòng tưởng tượng."
+  },
+
+  {
+    "ma": "phu_tang_ne_pham",
+    "ten": "Linh Xà Né Ảnh Phù",
+    "loai": "tang_ne",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù mang linh tính của linh xà, giúp người sử dụng phản ứng nhanh nhạy trước công kích bất ngờ."
+  },
+  {
+    "ma": "phu_tang_ne_hoang",
+    "ten": "Phi Yến Linh Bộ Phù",
+    "loai": "tang_ne",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn hóa thành phi yến hư ảnh dưới chân, giúp thân thể nhẹ nhàng và dễ dàng tránh né đòn đánh."
+  },
+  {
+    "ma": "phu_tang_ne_huyen",
+    "ten": "Huyễn Ảnh Vô Tung Phù",
+    "loai": "tang_ne",
+    "pham": "Huyền",
+    "mo_ta": "Phù lục khắc huyễn ảnh chân văn, khiến thân ảnh người sử dụng trở nên hư thực khó phân và khó bị đánh trúng."
+  },
+  {
+    "ma": "phu_tang_ne_dia",
+    "ten": "Hư Không Đạp Nguyệt Thần Phù",
+    "loai": "tang_ne",
+    "pham": "Địa",
+    "mo_ta": "Thần phù ẩn chứa hư không đạo vận, giúp người sử dụng lướt qua khe hở không gian và né tránh những đòn công kích chí mạng."
+  },
+
+  {
+    "ma": "phu_tang_chi_mang_pham",
+    "ten": "Sắc Nhãn Phù",
+    "loai": "tang_chi_mang",
+    "pham": "Phàm",
+    "mo_ta": "Phù lục khai mở nhãn lực tạm thời, giúp người sử dụng dễ dàng nhận ra sơ hở của đối thủ."
+  },
+  {
+    "ma": "phu_tang_chi_mang_hoang",
+    "ten": "Phá Hư Đồng Phù",
+    "loai": "tang_chi_mang",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn ngưng tụ linh quang nơi đôi mắt, giúp nhìn thấu điểm yếu và gia tăng cơ hội đánh trúng yếu huyệt."
+  },
+  {
+    "ma": "phu_tang_chi_mang_huyen",
+    "ten": "Thiên Nhãn Sát Cơ Phù",
+    "loai": "tang_chi_mang",
+    "pham": "Huyền",
+    "mo_ta": "Phù lục khắc thiên nhãn đạo văn, có thể nhìn thấu sơ hở trong vận chuyển linh lực của đối thủ."
+  },
+  {
+    "ma": "phu_tang_chi_mang_dia",
+    "ten": "Nhân Quả Định Mệnh Thần Phù",
+    "loai": "tang_chi_mang",
+    "pham": "Địa",
+    "mo_ta": "Thần phù chứa nhân quả chân ý, có thể chỉ dẫn đòn đánh tìm đến tử huyệt của đối thủ với độ chính xác kinh người."
+  },
+
+  {
+    "ma": "phu_tang_st_chi_mang_pham",
+    "ten": "Bạo Kích Phù",
+    "loai": "tang_st_chi_mang",
+    "pham": "Phàm",
+    "mo_ta": "Phù văn chứa một luồng bạo phát linh lực, giúp những đòn đánh chí mạng trở nên mạnh mẽ hơn."
+  },
+  {
+    "ma": "phu_tang_st_chi_mang_hoang",
+    "ten": "Liệt Hồn Phá Giáp Phù",
+    "loai": "tang_st_chi_mang",
+    "pham": "Hoàng",
+    "mo_ta": "Lá phù mang sát khí sắc bén, giúp đòn đánh chí mạng xuyên phá phòng ngự và gây tổn thương sâu hơn."
+  },
+  {
+    "ma": "phu_tang_st_chi_mang_huyen",
+    "ten": "Tu La Diệt Thế Phù",
+    "loai": "tang_st_chi_mang",
+    "pham": "Huyền",
+    "mo_ta": "Phù lục hấp thu sát khí chiến trường, biến mỗi đòn chí mạng thành một kích mang uy lực hủy diệt."
+  },
+  {
+    "ma": "phu_tang_st_chi_mang_dia",
+    "ten": "Tru Tiên Tuyệt Sát Thần Phù",
+    "loai": "tang_st_chi_mang",
+    "pham": "Địa",
+    "mo_ta": "Thần phù khắc sát phạt tiên văn, khiến đòn đánh chí mạng bộc phát uy lực kinh thiên đủ sức lay động thần hồn."
+  },
+
+  {
+    "ma": "phu_loi_kich_pham",
+    "ten": "Hỏa Đạn Phù",
+    "loai": "loi_kich",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù chứa hỏa cầu nhỏ, tự động phát nổ khi trận chiến bắt đầu và gây sát thương lên đối thủ."
+  },
+  {
+    "ma": "phu_loi_kich_hoang",
+    "ten": "Lôi Hỏa Bạo Liệt Phù",
+    "loai": "loi_kich",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn dung hợp lôi hỏa chi lực, vừa khai chiến liền phóng ra luồng năng lượng bạo liệt tấn công địch thủ."
+  },
+  {
+    "ma": "phu_loi_kich_huyen",
+    "ten": "Thiên Lôi Tru Ma Phù",
+    "loai": "loi_kich",
+    "pham": "Huyền",
+    "mo_ta": "Phù lục dẫn động thiên lôi chính khí, ngay khi giao chiến lập tức giáng xuống lôi đình trấn áp đối thủ."
+  },
+  {
+    "ma": "phu_loi_kich_dia",
+    "ten": "Cửu Tiêu Diệt Thế Thần Phù",
+    "loai": "loi_kich",
+    "pham": "Địa",
+    "mo_ta": "Thần phù triệu hoán thiên phạt từ cửu tiêu, mở màn trận chiến bằng một đòn thần lôi mang sức mạnh hủy thiên diệt địa."
+  },
+
+  {
+    "ma": "phu_ho_thuan_pham",
+    "ten": "Linh Quang Hộ Thân Phù",
+    "loai": "ho_thuan",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù phát ra linh quang mỏng bao phủ thân thể, tạo thành một tầng khiên hấp thu sát thương."
+  },
+  {
+    "ma": "phu_ho_thuan_hoang",
+    "ten": "Kim Cương Hộ Thể Phù",
+    "loai": "ho_thuan",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn ngưng tụ kim cương chi khí, tạo thành hộ thuẫn cứng chắc giúp người sử dụng chống đỡ công kích."
+  },
+  {
+    "ma": "phu_ho_thuan_huyen",
+    "ten": "Huyền Vũ Thiên Thuẫn Phù",
+    "loai": "ho_thuan",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù khắc thần thú huyền vũ chân văn, triệu hồi mai rùa hư ảnh tạo thành tầng phòng ngự dày đặc."
+  },
+  {
+    "ma": "phu_ho_thuan_dia",
+    "ten": "Vạn Cổ Bất Phá Thần Phù",
+    "loai": "ho_thuan",
+    "pham": "Địa",
+    "mo_ta": "Thần phù ẩn chứa bất diệt đạo vận, dựng nên thần thuẫn bao phủ toàn thân có thể chống đỡ những đòn đánh hủy diệt."
+  },
+
+  {
+    "ma": "phu_hoi_xuan_pham",
+    "ten": "Hồi Khí Phù",
+    "loai": "hoi_xuan",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù chứa sinh khí dịu nhẹ, tự động kích hoạt khi khí huyết nguy cấp để hồi phục một phần thương thế."
+  },
+  {
+    "ma": "phu_hoi_xuan_hoang",
+    "ten": "Cam Lộ Hồi Sinh Phù",
+    "loai": "hoi_xuan",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn ngưng tụ linh dịch cam lộ, tự động kích hoạt khi chủ nhân trọng thương để khôi phục khí huyết."
+  },
+  {
+    "ma": "phu_hoi_xuan_huyen",
+    "ten": "Thanh Liên Niết Bàn Phù",
+    "loai": "hoi_xuan",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù chứa thanh liên sinh mệnh chi lực, khi chủ nhân lâm vào nguy cảnh sẽ hóa thành linh quang chữa lành thân thể."
+  },
+  {
+    "ma": "phu_hoi_xuan_dia",
+    "ten": "Cửu Chuyển Bất Tử Thần Phù",
+    "loai": "hoi_xuan",
+    "pham": "Địa",
+    "mo_ta": "Thần phù ẩn chứa bất tử chân nguyên, tự động nghịch chuyển sinh cơ khi chủ nhân nguy cấp và khôi phục lượng lớn khí huyết."
+  },
+
+  {
+    "ma": "phu_phan_chan_pham",
+    "ten": "Phản Lực Phù",
+    "loai": "phan_chan",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù tạo thành một lớp linh lực đàn hồi, có thể phản lại một phần sức mạnh từ đòn đánh của đối thủ."
+  },
+  {
+    "ma": "phu_phan_chan_hoang",
+    "ten": "Chấn Sơn Phản Kích Phù",
+    "loai": "phan_chan",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn mang thổ linh lực mạnh mẽ, khi chịu công kích sẽ chấn động ngược lại khiến đối thủ bị phản chấn."
+  },
+  {
+    "ma": "phu_phan_chan_huyen",
+    "ten": "Thiên Cương Nghịch Chuyển Phù",
+    "loai": "phan_chan",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù khắc nghịch chuyển trận văn, có thể chuyển hóa một phần sát thương nhận vào thành sức mạnh phản kích."
+  },
+  {
+    "ma": "phu_phan_chan_dia",
+    "ten": "Vạn Pháp Quy Nguyên Thần Phù",
+    "loai": "phan_chan",
+    "pham": "Địa",
+    "mo_ta": "Thần phù nắm giữ nghịch chuyển pháp tắc, phản hồi một phần uy lực công kích về phía kẻ ra tay bằng sức mạnh tương xứng."
+  },
+
+  {
+    "ma": "phu_pha_khac_pham",
+    "ten": "Ngũ Hành Điều Khí Phù",
+    "loai": "pha_khac",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù điều hòa ngũ hành linh khí trong cơ thể, giảm bớt ảnh hưởng bất lợi khi gặp thuộc tính tương khắc."
+  },
+  {
+    "ma": "phu_pha_khac_hoang",
+    "ten": "Ngũ Linh Hóa Giải Phù",
+    "loai": "pha_khac",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn kết hợp ngũ linh chi khí, giúp linh lực chống chịu tốt hơn trước những công kích khắc chế thuộc tính."
+  },
+  {
+    "ma": "phu_pha_khac_huyen",
+    "ten": "Thái Cực Chuyển Hóa Phù",
+    "loai": "pha_khac",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù khắc thái cực đạo văn, chuyển hóa linh lực xung khắc thành dòng khí cân bằng để giảm thiểu bất lợi trong giao chiến."
+  },
+  {
+    "ma": "phu_pha_khac_dia",
+    "ten": "Hỗn Độn Vạn Tượng Thần Phù",
+    "loai": "pha_khac",
+    "pham": "Địa",
+    "mo_ta": "Thần phù dung hợp hỗn độn bản nguyên, có thể dung hòa vạn pháp và áp chế mạnh mẽ ảnh hưởng từ thuộc tính khắc chế."
+  },
+
+  {
+    "ma": "phu_don_than_pham",
+    "ten": "Ẩn Thân Độn Phù",
+    "loai": "don_than",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù chứa độn thuật sơ cấp, tự động đưa người sử dụng rời khỏi chiến trường khi thất bại để tránh thương tích."
+  },
+  {
+    "ma": "phu_don_than_hoang",
+    "ten": "Thổ Độn Thiên Lý Phù",
+    "loai": "don_than",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn liên kết với địa mạch, khi chiến bại sẽ lập tức đưa chủ nhân độn vào lòng đất và thoát khỏi nguy hiểm nguyên vẹn."
+  },
+  {
+    "ma": "phu_don_than_huyen",
+    "ten": "Hư Không Na Di Phù",
+    "loai": "don_than",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù khắc không gian đạo văn, khi chủ nhân thất bại sẽ xé mở hư không đưa thân thể đến nơi an toàn mà không chịu thương tích."
+  },
+  {
+    "ma": "phu_don_than_dia",
+    "ten": "Đại Na Di Bất Diệt Thần Phù",
+    "loai": "don_than",
+    "pham": "Địa",
+    "mo_ta": "Thần phù ẩn chứa đại na di thần thông, nghịch chuyển càn khôn đưa chủ nhân thoát khỏi chiến trường trong trạng thái nguyên vẹn dù thất bại."
+  },
+
+  {
+    "ma": "phu_tu_bao_pham",
+    "ten": "Tụ Tài Tiểu Phù",
+    "loai": "tu_bao",
+    "pham": "Phàm",
+    "mo_ta": "Lá phù mang tài khí nhàn nhạt, giúp người sử dụng thu hút thêm một ít linh thạch sau khi giành chiến thắng."
+  },
+  {
+    "ma": "phu_tu_bao_hoang",
+    "ten": "Kim Nguyên Chiêu Tài Phù",
+    "loai": "tu_bao",
+    "pham": "Hoàng",
+    "mo_ta": "Phù văn khắc chiêu tài linh trận, hội tụ tài khí quanh chiến trường và giúp chủ nhân nhận thêm linh thạch khi chiến thắng."
+  },
+  {
+    "ma": "phu_tu_bao_huyen",
+    "ten": "Thiên Cơ Tụ Bảo Phù",
+    "loai": "tu_bao",
+    "pham": "Huyền",
+    "mo_ta": "Lá phù dung hợp thiên cơ bảo văn, có thể cảm ứng tài nguyên ẩn giấu và gia tăng chiến lợi phẩm linh thạch sau trận thắng."
+  },
+  {
+    "ma": "phu_tu_bao_dia",
+    "ten": "Thần Tài Khai Thiên Phù",
+    "loai": "tu_bao",
+    "pham": "Địa",
+    "mo_ta": "Địa phẩm thần phù ngưng tụ tài vận thiên địa, giúp chủ nhân đoạt lấy lượng lớn linh thạch từ chiến thắng và hội tụ phúc duyên tài bảo."
+  }
+]

@@ -33,7 +33,7 @@ body {
 .back { padding: 0.4rem 0.9rem; font: inherit; color: var(--ngoc-dam); text-decoration: none; background: rgba(245, 247, 242, 0.7); border: 1px solid rgba(44, 122, 104, 0.45); border-radius: 999px; cursor: pointer; }
 .back:hover { background: var(--giay); }
 
-main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 7rem; }
+main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 2rem; }
 h2 { margin: 0 0 0.7rem; font-size: 1.35rem; }
 .hint { color: var(--muc-nhat); font-size: 0.92rem; }
 .warn { color: #8a3b1c; }
@@ -54,12 +54,17 @@ h2 { margin: 0 0 0.7rem; font-size: 1.35rem; }
 .chip { padding: 0.2rem 0.7rem; font-size: 0.9rem; background: rgba(44, 122, 104, 0.1); border-radius: 999px; white-space: nowrap; }
 
 /* Thanh tab */
-.tabs { position: fixed; left: 50%; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 40rem); transform: translateX(-50%); background: var(--giay); border: 1px solid rgba(185, 139, 46, 0.6); border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px -18px rgba(24, 40, 43, 0.5); }
-.tabs a { position: relative; white-space: nowrap; display: flex; flex-direction: column; align-items: center; padding: 0.45rem 0.2rem 0.55rem; font-size: 0.85rem; color: var(--muc-nhat); text-decoration: none; }
+.tabs { position: fixed; left: 0; top: 50%; z-index: 5; display: flex; flex-direction: column; width: 6rem; max-height: calc(100vh - 8rem); overflow-y: auto; transform: translateY(-50%); background: var(--giay); border: 1px solid rgba(185, 139, 46, 0.6); border-left: 0; border-radius: 0 16px 16px 0; box-shadow: 10px 0 30px -18px rgba(24, 40, 43, 0.5); }
+.tabs a { flex-shrink: 0; position: relative; white-space: nowrap; display: flex; flex-direction: column; align-items: center; padding: 0.45rem 0.2rem 0.55rem; font-size: 0.85rem; color: var(--muc-nhat); text-decoration: none; }
 .tab-icon { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 1.15rem; border-radius: 50%; border: 1px solid rgba(44, 122, 104, 0.35); }
 .tabs a[aria-current] { color: var(--ngoc-dam); font-weight: 700; }
 .tabs a[aria-current] .tab-icon { color: #fff; background: var(--ngoc-dam); border-color: var(--kim); box-shadow: 0 0 12px rgba(185, 139, 46, 0.7); }
 .dot { position: absolute; top: 0.4rem; right: calc(50% - 1.3rem); width: 9px; height: 9px; background: #c0502e; border-radius: 50%; }
+
+body { padding-left: 6rem; }
+.nut-menu { position: fixed; left: 0.5rem; bottom: 0.5rem; z-index: 6; padding: 0.4rem 0.7rem; font: inherit; font-size: 0.85rem; color: var(--ngoc-dam); background: var(--giay); border: 1px solid var(--kim); border-radius: 8px; cursor: pointer; }
+body.an-menu { padding-left: 0; }
+body.an-menu .tabs { display: none; }
 
 /* Nút */
 .primary { padding: 0.7rem 1.4rem; font: inherit; font-size: 1.05rem; color: #fff; background: var(--ngoc-dam); border: 0; border-radius: 6px; cursor: pointer; }
@@ -181,7 +186,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hud { grid-template-columns: 1fr; gap: 0.5rem; }
   .hud-so { justify-content: flex-start; }
   main { padding-left: 0.8rem; padding-right: 0.8rem; }
-  .tabs { font-size: 0.8rem; }
+  body { padding-left: 5rem; }
+  .tabs { width: 5rem; }
+  .tabs a { font-size: 0.72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
