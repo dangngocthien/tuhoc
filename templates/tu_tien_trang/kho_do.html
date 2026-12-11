@@ -1,22 +1,37 @@
+{% set loai = request.args.get("loai") if request.args.get("loai") in ("phap_bao", "phu") else "phap_bao" %}
+{% set pham = request.args.get("pham") if request.args.get("pham") in cac_pham else "tat_ca" %}
 <section class="panel">
   <h2>Kho Đồ</h2>
   {% if loi_vat_pham %}<p class="warn">Có {{ loi_vat_pham }} mục lỗi trong nội dung vật phẩm.</p>{% endif %}
-  {% if not kho_do %}<p class="hint">Chưa có vật phẩm nào. Mua ở Phường Thị hoặc đánh thắng trong Lịch Luyện.</p>{% endif %}
-  {% for kieu, nhan in [("phap_bao", "Pháp bảo"), ("phu", "Phù lục")] %}
-  <h3>{{ nhan }} <small>(trang bị tối đa {{ so_o[kieu] }})</small></h3>
+  <div class="filters" role="group" aria-label="Loại vật phẩm">
+    {% for ma, ten in [("phap_bao", "Pháp Bảo"), ("phu", "Phù Lục")] %}
+    <button hx-get="{{ url_for('trang_kho_do', loai=ma, pham=pham) }}" hx-target="#main" aria-pressed="{{ 'true' if ma == loai else 'false' }}">{{ ten }}</button>
+    {% endfor %}
+  </div>
+  <div class="filters small" role="group" aria-label="Lọc theo phẩm">
+    <button hx-get="{{ url_for('trang_kho_do', loai=loai, pham='tat_ca') }}" hx-target="#main" aria-pressed="{{ 'true' if pham == 'tat_ca' else 'false' }}">Tất cả</button>
+    {% for p in cac_pham %}
+    <button class="pham-{{ ma_pham[p] }}" hx-get="{{ url_for('trang_kho_do', loai=loai, pham=p) }}" hx-target="#main" aria-pressed="{{ 'true' if p == pham else 'false' }}">{{ p }} phẩm</button>
+    {% endfor %}
+  </div>
+  {# Món đang trang bị luôn hiện ở đây để biết ô nào đã đầy, dù đang lọc phẩm nào. #}
+  {% set dang_dung = [] %}
+  {% for ma, x in kho_do.items() if x.deo and vat_pham[ma].kieu == loai %}{% set _ = dang_dung.append(vat_pham[ma].ten) %}{% endfor %}
+  <p class="hint">Đang trang bị {{ dang_dung | length }}/{{ so_o[loai] }}{% if dang_dung %}: {{ dang_dung | join(", ") }}{% endif %}</p>
   <div class="grid">
-    {% for ma, x in kho_do.items() if vat_pham[ma].kieu == kieu %}
+    {% for ma, x in kho_do.items() if vat_pham[ma].kieu == loai and (pham == "tat_ca" or vat_pham[ma].pham == pham) %}
     {% set m = vat_pham[ma] %}
     <article class="card pham-{{ ma_pham[m.pham] }}">
-      <h3>{{ m.ten }}{% if kieu == "phu" %} ×{{ x.so_luong }}{% endif %}</h3>
+      <h3>{{ m.ten }}{% if loai == "phu" %} ×{{ x.so_luong }}{% endif %}</h3>
       <p><small>{{ m.pham }} phẩm{% if m.he %} · hệ {{ m.he }}{% endif %}</small></p>
       {% if m.buff %}<p><small>{% for k, v in m.buff.items() %}{{ ten_chi_so[k] }} +{{ v }}% {% endfor %}</small></p>{% endif %}
       <p>{{ m.mo_ta }}</p>
       {% set viec = "thao" if x.deo else "deo" %}
-      <button class="ghost" hx-post="{{ url_for('vat_pham', ma=ma, viec=viec) }}" hx-target="#main">{{ "Tháo" if x.deo else "Trang bị" }}</button>
+      <button class="ghost" hx-post="{{ url_for('vat_pham', ma=ma, viec=viec, loai=loai, pham=pham) }}" hx-target="#main">{{ "Tháo" if x.deo else "Trang bị" }}</button>
       {% if x.deo %}<span class="tag">Đang dùng</span>{% endif %}
     </article>
+    {% else %}
+    <p class="hint">Không có vật phẩm nào ở mục này. Mua ở Phường Thị hoặc đánh thắng trong Lịch Luyện.</p>
     {% endfor %}
   </div>
-  {% endfor %}
 </section>
