@@ -1,27 +1,112 @@
+<div data-hieu-ung="{{ hieu_ung }}"></div>
 {% if flash %}
 <div class="toasts" role="status">
   {% for kind, text in flash %}<p class="toast {{ kind }}">{{ text }}</p>{% endfor %}
 </div>
 {% endif %}
+
+{% set cho = ho_so.linh_can_cho %}
+{% if cho %}
+<div class="gacha" role="dialog" aria-modal="true" aria-labelledby="gacha-ten">
+  <div class="gacha-card sao{{ cho.sao }}">
+    <p class="stars">{{ "★" * cho.sao }}</p>
+    <h2 id="gacha-ten">{{ cho.ten }}</h2>
+    <p class="he">{{ cho.he | join(" · ") }}</p>
+    <p>Hệ số linh lực ×{{ cho.he_so }}</p>
+    {% if ho_so.linh_can %}<p class="hint">Đang có: {{ ho_so.linh_can.ten }} ({{ ho_so.linh_can.he | join(", ") }}) ×{{ ho_so.linh_can.he_so }}</p>{% endif %}
+    <div class="row">
+      <button class="primary" hx-post="/tu-tien/linh-can/chon" hx-vals='{"nhan": "1"}' hx-target="#main">Nhận</button>
+      <button class="ghost" hx-post="/tu-tien/linh-can/chon" hx-vals='{"nhan": "0"}' hx-target="#main">Bỏ</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
 <div class="layout">
   <aside class="scroll" aria-label="Đạo thân">
     <p class="realm">{{ canh_gioi }}</p>
     <p class="tang">Tầng {{ tang }}</p>
     <div class="meter">
       <div class="meter-head"><span>Tu vi</span><span>{{ tu_vi }} / {{ tu_vi_can }}</span></div>
-      <div class="bar" role="progressbar" aria-label="Tu vi" aria-valuemin="0" aria-valuemax="{{ tu_vi_can }}" aria-valuenow="{{ tu_vi }}">
+      <div class="bar" role="progressbar" aria-label="Tu vi" aria-valuemin="0" aria-valuemax="{{ tu_vi_can }}" aria-valuenow="{{ [tu_vi, tu_vi_can] | min }}">
         <div class="fill{% if animar %} grow{% endif %}" style="width: {{ phan_tram }}%"></div>
       </div>
     </div>
+    {% if dot_pha %}
+    <button class="primary break" hx-post="/tu-tien/dot-pha" hx-target="#main">Đột phá lên {{ dot_pha }}</button>
+    {% endif %}
+    <dl class="facts">
+      <dt>Linh căn</dt><dd>{% if ho_so.linh_can %}{{ ho_so.linh_can.he | join(", ") }}{% else %}Chưa thức tỉnh{% endif %}</dd>
+      <dt>Công pháp</dt><dd>{% if dang_tu %}{{ dang_tu.ten }}{% if not dang_hieu_luc %} (tạm ngưng){% endif %}{% else %}Chưa tu{% endif %}</dd>
+      <dt>Linh thạch</dt><dd>{{ ho_so.linh_thach }}</dd>
+      <dt>Đã tu luyện</dt><dd>{{ nam }} năm {{ thang }} tháng</dd>
+    </dl>
   </aside>
 
-  <section class="absorb">
-    <h2>Linh lực chờ hấp thụ</h2>
-    <p class="amount">{{ cho_hap_thu }}</p>
-    {% if cho_hap_thu %}
-    <button class="primary" hx-post="/tu-tien/hap-thu" hx-target="#main" hx-swap="innerHTML">Hấp thụ linh lực</button>
-    {% else %}
-    <p class="hint">Hoàn thành việc ở trang học, linh lực sẽ tụ về đây.</p>
-    {% endif %}
-  </section>
+  <div class="main-col">
+    <section class="absorb">
+      <h2>Linh lực chờ hấp thụ</h2>
+      <p class="amount">{{ cho_hap_thu }}</p>
+      {% if cho_hap_thu %}
+      <p class="hint">Đã tính linh căn ×{{ he_so_linh_can }} và công pháp ×{{ he_so_cong_phap }}.</p>
+      <button class="primary" hx-post="/tu-tien/hap-thu" hx-target="#main">Hấp thụ linh lực</button>
+      {% else %}
+      <p class="hint">Hoàn thành việc ở trang học, linh lực sẽ tụ về đây.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Linh căn</h2>
+      {% if ho_so.linh_can %}
+      <p class="owned sao{{ ho_so.linh_can.sao }}"><span class="stars">{{ "★" * ho_so.linh_can.sao }}</span>
+        {{ ho_so.linh_can.ten }}: {{ ho_so.linh_can.he | join(", ") }} (×{{ ho_so.linh_can.he_so }})</p>
+      {% endif %}
+      <button class="primary" hx-post="/tu-tien/linh-can/quay" hx-target="#main"
+        {% if cho or (ho_so.so_lan_quay and ho_so.linh_thach < gia_quay) %}disabled{% endif %}>
+        {% if ho_so.so_lan_quay %}Quay lại ({{ gia_quay }} linh thạch){% else %}Thức tỉnh linh căn (miễn phí){% endif %}
+      </button>
+      <p class="hint">Tỉ lệ: {% for b in bac %}{{ b.sao }}★ {{ b.ti_le }}%{% if not loop.last %} · {% endif %}{% endfor %}. Không bảo hiểm.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Chỉ số</h2>
+      <table class="stats">
+        {% for c in chi_so %}
+        <tr><th scope="row">{{ c.ten }}</th>
+          <td>{{ "{:,.0f}".format(c.gia_tri) if c.gia_tri >= 1000 else "%g" % c.gia_tri }}{{ c.don_vi }}</td>
+          <td class="plus">{% if c.tang_them %}+{{ "%g" % c.tang_them }}%{% endif %}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Công pháp</h2>
+      {% if so_loi %}<p class="warn">Có {{ so_loi }} lỗi trong nội dung công pháp. Chạy <code>python kiem_tra_cong_phap.py</code> để xem.</p>{% endif %}
+      {% if not co_cong_phap %}
+      <p class="hint">Chưa có công pháp. Dán JSON vào thư mục <code>data/cong_phap/</code> rồi tải lại trang.</p>
+      {% else %}
+      {% for n in nhom %}
+      <details {% if n.mo %}open{% endif %}>
+        <summary>{{ n.pham }} phẩm <small>{% if n.du %}đã mở{% else %}cần {{ n.canh_gioi }}{% endif %}</small></summary>
+        <ul class="shop">
+          {% for m in n.muc %}
+          <li>
+            <div>
+              <strong>{{ m.ten }}</strong> <small>{{ m.he }} · {{ ten_phai[m.phai] }} · ×{{ m.he_so }}</small>
+              <p>{{ m.mo_ta }}</p>
+              <p class="buff">{% for ma, v in m.buff.items() %}{{ ten_chi_so[ma] }} +{{ v }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>
+            </div>
+            {% if m.ma == ho_so.cong_phap_dang_tu %}<span class="tag">Đang tu</span>
+            {% elif m.ma in so_huu %}<button class="ghost" hx-post="/tu-tien/cong-phap/{{ m.ma }}/tu" hx-target="#main" {% if not n.du %}disabled{% endif %}>Tu luyện</button>
+            {% else %}<button class="ghost" hx-post="/tu-tien/cong-phap/{{ m.ma }}/mua" hx-target="#main" {% if not n.du or ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · {{ m.gia }}</button>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% if n.khac_he %}<p class="hint">Ẩn {{ n.khac_he }} công pháp khác hệ.</p>{% endif %}
+      </details>
+      {% endfor %}
+      {% endif %}
+    </section>
+  </div>
 </div>

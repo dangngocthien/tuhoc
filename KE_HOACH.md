@@ -9,7 +9,7 @@
 
 Một web **chạy local, dùng một mình**, vừa là danh sách việc cần làm (kiểu Google Tasks), vừa là game tu tiên dạng chữ. Làm việc học thật → nhận linh lực → tăng tu vi → mạnh lên trong thế giới tu tiên.
 
-**Nguyên tắc:** nhẹ, dễ mở rộng, làm cốt lõi trước, ảnh để sau cùng.
+**Nguyên tắc:** nhẹ, dễ mở rộng, làm cốt lõi trước, ảnh để sau cùng. Game không phụ thuộc API (Gemini): hết token hoặc không gọi được thì mọi chức năng vẫn dùng bình thường; tránh gọi API cho việc không cần thiết.
 
 ## 2. Công nghệ
 
@@ -119,11 +119,12 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - **Kiểm tra:** hoàn thành việc ở trang học, sang trang tu tiên hấp thụ thì tu vi tăng đúng công thức; đủ tu vi thì lên tầng
 
 ### Giai đoạn 2: Linh căn, công pháp, cửa hàng
-- [ ] Chọn / ngẫu nhiên linh căn khi tạo nhân vật
-- [ ] File `roots.json`, `techniques.json`
-- [ ] Cửa hàng mua công pháp (trừ linh thạch hoặc linh lực)
-- [ ] Công pháp đang tu luyện ảnh hưởng hệ số linh lực
-- [ ] Hợp / không hợp linh căn ảnh hưởng đúng như thiết kế
+- [x] Chọn / ngẫu nhiên linh căn khi tạo nhân vật
+- [x] File `roots.json`
+- [ ] Nội dung công pháp trong `data/cong_phap/` (đang chờ)
+- [x] Cửa hàng mua công pháp (trừ linh thạch hoặc linh lực)
+- [x] Công pháp đang tu luyện ảnh hưởng hệ số linh lực
+- [x] Hợp / không hợp linh căn ảnh hưởng đúng như thiết kế
 - **Kiểm tra:** mua công pháp hợp hệ → linh lực task sau tăng; công pháp không hợp → bị chặn hoặc giảm
 
 ### Giai đoạn 3: Sự kiện
@@ -145,7 +146,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 ### Giai đoạn 5: Thế giới
 - [ ] Tông môn của nhân vật (chức vị, nhiệm vụ tông môn)
 - [ ] Các tông môn khác
-- [ ] NPC, kẻ thù có tên, đạo lữ
+- [ ] NPC, kẻ thù có tên
 - [ ] Cơ duyên (khám phá ngẫu nhiên)
 - [ ] Trận pháp, phù lục hoạt động đầy đủ
 - **Kiểm tra:** gặp lại cùng một NPC qua nhiều sự kiện, quan hệ được ghi nhớ
@@ -166,8 +167,10 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 
 ## 7. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 0 và 1. Code đã viết xong và 23 test (SQLite) đều qua. Đã tách trang học / trang tu tiên.
-- **Việc kế tiếp:** chạy thử trên MariaDB thật (Giai đoạn 0), xem giao diện rồi chỉnh. Khi các mục "Kiểm tra" của giai đoạn 1 đúng, chuyển sang giai đoạn 2.
+- **Đang ở:** Giai đoạn 2. Code đã xong, 36 test qua.
+- **Việc kế tiếp:** dán nội dung công pháp, chạy thử trên máy, chỉnh số liệu. Công thức và cảnh giới hiện tại xem `TINH_TRANG.md` (mục 4.5 phía trên là bản cũ).
+
+---
 
 ## 8. Ý tưởng để dành (chưa làm)
 

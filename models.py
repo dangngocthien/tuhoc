@@ -19,3 +19,20 @@ class Character(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     level = db.Column(db.Integer, nullable=False, default=1)  # tầng tính từ 1, xuyên suốt các cảnh giới
     tu_vi = db.Column(db.Integer, nullable=False, default=0)  # tu vi đã tích lũy trong tầng hiện tại
+
+
+# Giai đoạn 2 để dữ liệu mới ở bảng riêng, nên không phải DROP bảng cũ.
+
+class HoSo(db.Model):
+    """Một dòng duy nhất (id=1), đi kèm Character."""
+    id = db.Column(db.Integer, primary_key=True)
+    linh_thach = db.Column(db.Integer, nullable=False, default=0)
+    thang_tu_luyen = db.Column(db.Integer, nullable=False, default=0)  # 1 điểm độ khó = 1 tháng
+    linh_can = db.Column(db.JSON(none_as_null=True))      # linh căn đang dùng
+    linh_can_cho = db.Column(db.JSON(none_as_null=True))  # vừa quay, chờ nhận / bỏ
+    so_lan_quay = db.Column(db.Integer, nullable=False, default=0)
+    cong_phap_dang_tu = db.Column(db.String(60))
+
+
+class CongPhapSoHuu(db.Model):
+    ma = db.Column(db.String(60), primary_key=True)

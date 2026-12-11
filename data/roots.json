@@ -1,0 +1,11 @@
+{
+  "gia_quay": 10,
+  "ngu_hanh": ["Kim", "Mộc", "Thủy", "Hỏa", "Thổ"],
+  "bien_di": ["Lôi", "Băng", "Phong", "Quang", "Ám"],
+  "bac": [
+    {"sao": 2, "ten": "Tam linh căn", "ti_le": 60,  "he_so": 0.9, "nhom": "ngu_hanh", "so_he": 3},
+    {"sao": 3, "ten": "Song linh căn", "ti_le": 30,  "he_so": 1.0, "nhom": "ngu_hanh", "so_he": 2},
+    {"sao": 4, "ten": "Đơn linh căn", "ti_le": 8.5, "he_so": 1.2, "nhom": "ngu_hanh", "so_he": 1},
+    {"sao": 5, "ten": "Biến dị linh căn", "ti_le": 1.5, "he_so": 1.5, "nhom": "bien_di", "so_he": 1}
+  ]
+}

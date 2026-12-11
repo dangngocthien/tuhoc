@@ -1,0 +1,24 @@
+{
+  "chi_so": [
+    {"ma": "khi_huyet",     "ten": "Khí huyết",          "goc": 100, "nhan_moi_tang": 1.15},
+    {"ma": "cong",          "ten": "Công",               "goc": 10,  "nhan_moi_tang": 1.15},
+    {"ma": "thu",           "ten": "Thủ",                "goc": 5,   "nhan_moi_tang": 1.15},
+    {"ma": "toc_danh",      "ten": "Tốc đánh",           "goc": 100, "cong_moi_canh_gioi": 5},
+    {"ma": "ti_le_chi_mang","ten": "Tỉ lệ chí mạng",     "goc": 5,   "cong_moi_canh_gioi": 1,   "don_vi": "%"},
+    {"ma": "st_chi_mang",   "ten": "Sát thương chí mạng","goc": 150, "cong_moi_canh_gioi": 5,   "don_vi": "%"},
+    {"ma": "ne",            "ten": "Né",                 "goc": 3,   "cong_moi_canh_gioi": 0.5, "don_vi": "%"}
+  ],
+  "thien_ve_he": {
+    "Kim":   ["cong", "ti_le_chi_mang"],
+    "Mộc":   ["khi_huyet", "thu"],
+    "Thủy":  ["ne", "khi_huyet"],
+    "Hỏa":   ["cong", "st_chi_mang"],
+    "Thổ":   ["thu", "khi_huyet"],
+    "Lôi":   ["toc_danh", "ti_le_chi_mang"],
+    "Băng":  ["thu", "ne"],
+    "Phong": ["toc_danh", "ne"],
+    "Quang": ["khi_huyet", "cong"],
+    "Ám":    ["st_chi_mang", "ne"]
+  },
+  "phan_tram_thien_ve": 20
+}

@@ -1,12 +1,12 @@
 import pytest
 
 from app import create_app
-from models import Character, Task, db
+from models import Character, HoSo, Task, db
 
 
 @pytest.fixture
 def client(tmp_path):
-    app = create_app(f"sqlite:///{tmp_path / 'test.db'}")
+    app = create_app(f"sqlite:///{tmp_path / 'test.db'}", thu_muc_cong_phap=tmp_path)
     with app.test_client() as c:
         c.app = app
         yield c
@@ -118,21 +118,31 @@ def test_xoa_viec_sau_khi_hap_thu_khong_mat_tu_vi(client):
     assert lay_char(client) == (1, 30)
 
 
-def test_dot_pha_khi_du_tu_vi(client):
-    them(client, difficulty=5)
-    them(client, difficulty=5)
-    client.post("/tasks/1/done")
-    client.post("/tasks/2/done")
+def lam_viec(client, so_viec, difficulty=5):
+    for i in range(so_viec):
+        them(client, difficulty=difficulty)
+        client.post(f"/tasks/{i + 1}/done")
+
+
+def test_len_tang_khi_du_tu_vi(client):
+    lam_viec(client, 5)  # 250 linh lực, tầng 1 cần 203
     html = client.post("/tu-tien/hap-thu").get_data(as_text=True)
-    assert "Đột phá" in html
-    assert lay_char(client) == (2, 0)
+    assert "Tiến cảnh" in html
+    assert lay_char(client) == (2, 47)
 
 
-def test_khong_co_tran_linh_luc(client):
-    for _ in range(7):
-        them(client, difficulty=5)
-    for i in range(1, 8):
-        client.post(f"/tasks/{i}/done")
+def test_linh_thach_va_thang_tu_luyen_theo_diem(client):
+    lam_viec(client, 2, difficulty=4)
     client.post("/tu-tien/hap-thu")
-    # 350 linh lực: 100 lên tầng 2, 130 lên tầng 3, còn dư 120
-    assert lay_char(client) == (3, 120)
+    with client.app.app_context():
+        h = db.session.get(HoSo, 1)
+        assert (h.linh_thach, h.thang_tu_luyen) == (8, 8)
+
+
+def test_phai_bam_dot_pha_de_qua_canh_gioi(client):
+    lam_viec(client, 62)  # 3100 linh lực, đủ cả Luyện Khí (3000)
+    html = client.post("/tu-tien/hap-thu").get_data(as_text=True)
+    assert "Đột phá lên Trúc Cơ" in html
+    assert lay_char(client)[0] == 9
+    assert "bước vào Trúc Cơ" in client.post("/tu-tien/dot-pha").get_data(as_text=True)
+    assert lay_char(client)[0] == 10

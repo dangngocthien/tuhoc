@@ -1,0 +1,30 @@
+"""Bảng chỉ số nhân vật: gốc theo cảnh giới, thiên về theo hệ, cộng buff công pháp."""
+import json
+from pathlib import Path
+
+STATS_FILE = Path(__file__).resolve().parent.parent / "data" / "stats.json"
+
+
+def load_stats(path=STATS_FILE):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def bang_chi_so(stats, level, chi_so_canh_gioi, linh_can=None, cong_phap=None):
+    """Trả về danh sách {"ma", "ten", "gia_tri", "don_vi", "tang_them"} (tang_them là % buff)."""
+    thien_ve = {}
+    if linh_can:
+        for he in linh_can["he"]:
+            for ma in stats["thien_ve_he"][he]:
+                thien_ve[ma] = thien_ve.get(ma, 0) + stats["phan_tram_thien_ve"] / len(linh_can["he"])
+    buff = cong_phap["buff"] if cong_phap else {}
+
+    bang = []
+    for cs in stats["chi_so"]:
+        gia_tri = cs["goc"] * cs.get("nhan_moi_tang", 1) ** (level - 1)
+        gia_tri += cs.get("cong_moi_canh_gioi", 0) * chi_so_canh_gioi
+        tang_them = thien_ve.get(cs["ma"], 0) + buff.get(cs["ma"], 0)
+        gia_tri *= 1 + tang_them / 100
+        bang.append({"ma": cs["ma"], "ten": cs["ten"], "gia_tri": round(gia_tri, 1),
+                     "don_vi": cs.get("don_vi", ""), "tang_them": round(tang_them, 1)})
+    return bang

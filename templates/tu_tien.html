@@ -8,18 +8,22 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='tu_tien.css') }}"
     />
-    <script
-      src="{{ url_for('static', filename='htmx.min.js') }}"
-      defer
-    ></script>
+    <script src="{{ url_for('static', filename='htmx.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='vendor/gsap.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='vendor/confetti.browser.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='vendor/howler.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='tu_tien.js') }}" defer></script>
   </head>
-  <body>
+  <body data-am-thanh="{{ url_for('static', filename='am_thanh/') }}">
     <header class="top">
       <div class="wrap">
         <div>
           <h1>Học Đạo</h1>
         </div>
+        <div class="top-nut">
+        <button type="button" id="tat-tieng" class="back" aria-pressed="false">Âm thanh: bật</button>
         <a class="back" href="{{ url_for('hoc') }}">Về trang học</a>
+        </div>
       </div>
       <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path

@@ -160,3 +160,50 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Giai đoạn 2 */
+.main-col { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
+.panel { padding: 1.2rem 1.3rem; background: rgba(245, 247, 242, 0.75); border: 1px solid rgba(44, 122, 104, 0.25); border-radius: 10px; }
+.panel h2 { margin: 0 0 0.7rem; font-size: 1.35rem; }
+.panel .hint { margin-top: 0.6rem; font-size: 0.9rem; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.8rem; margin: 1.4rem 0 0; font-size: 0.95rem; }
+.facts dt { color: var(--muc-nhat); }
+.facts dd { margin: 0; text-align: right; }
+.break { width: 100%; margin-top: 1rem; background: var(--kim-dam); animation: glow 1.6s ease-in-out infinite alternate; }
+.break:hover { background: var(--kim); }
+@keyframes glow { from { box-shadow: 0 0 4px var(--kim); } to { box-shadow: 0 0 22px var(--kim); } }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.ghost { flex: none; padding: 0.45rem 0.9rem; font: inherit; color: var(--ngoc-dam); background: var(--giay); border: 1px solid var(--ngoc); border-radius: 6px; cursor: pointer; }
+.row { display: flex; gap: 0.8rem; justify-content: center; margin-top: 1rem; }
+.stats { width: 100%; border-collapse: collapse; }
+.stats th { font-weight: 400; text-align: left; color: var(--muc-nhat); }
+.stats th, .stats td { padding: 0.3rem 0; border-bottom: 1px solid rgba(24, 40, 43, 0.1); }
+.stats td { text-align: right; }
+.stats .plus { width: 5rem; color: var(--ngoc); font-size: 0.9rem; }
+details { border-top: 1px solid rgba(24, 40, 43, 0.12); padding: 0.6rem 0; }
+summary { cursor: pointer; font-weight: 700; }
+summary small { font-weight: 400; color: var(--muc-nhat); }
+.shop { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.shop li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dashed rgba(24, 40, 43, 0.15); }
+.shop li > div { min-width: 0; }
+.shop p { margin: 0.15rem 0 0; font-size: 0.9rem; color: var(--muc-nhat); }
+.shop p.buff { color: var(--ngoc-dam); }
+.shop small { color: var(--muc-nhat); }
+.tag { flex: none; color: var(--kim-dam); font-weight: 700; }
+.warn { color: #8a3b1c; }
+
+/* Quay linh căn */
+.stars { color: var(--kim); letter-spacing: 0.1em; }
+.gacha { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: 1rem; background: rgba(10, 20, 22, 0.78); }
+.gacha-card { --mau: #7fa89a; width: min(100%, 24rem); padding: 1.8rem 1.4rem; text-align: center; color: #f5f7f2; background: #18282b; border: 3px solid var(--mau); border-radius: 14px; box-shadow: 0 0 40px var(--mau); }
+.gacha-card h2 { margin: 0.3rem 0; }
+.gacha-card .he { font-size: 2rem; font-weight: 700; color: var(--mau); margin: 0.4rem 0; }
+.gacha-card .stars { font-size: 1.8rem; margin: 0; color: var(--mau); }
+.gacha-card .hint { color: #b9ccc4; }
+.sao3 { --mau: #5aa8e6; }
+.sao4 { --mau: #b887f0; }
+.sao5 { --mau: #f0c04a; }
+.owned .stars { color: var(--kim-dam); }
+@media (prefers-reduced-motion: reduce) { .break { box-shadow: 0 0 14px var(--kim); } }
+.top-nut { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; }
+button.back { font: inherit; cursor: pointer; }

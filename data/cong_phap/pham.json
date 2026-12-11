@@ -1,0 +1,316 @@
+[
+  {
+    "ma": "kim_pham_tu",
+    "ten": "Kim Nguyên Dưỡng Khí Quyết",
+    "he": "Kim",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 2.5,
+      "thu": 2.5
+    },
+    "mo_ta": "Hấp thu kim khí trong thiên địa, tôi luyện linh lực trở nên tinh thuần và sắc bén. Tu luyện lâu dài giúp căn cơ vững chắc như kim thạch."
+  },
+  {
+    "ma": "kim_pham_chien",
+    "ten": "Canh Kim Liệt Thạch Kiếm Pháp",
+    "he": "Kim",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "ti_le_chi_mang": 2.5
+    },
+    "mo_ta": "Ngưng tụ kim linh lực thành kiếm khí sắc bén, chuyên phá hộ thể chân khí của địch nhân. Kiếm xuất như lưỡi thép xé gió, uy lực cương mãnh."
+  },
+  {
+    "ma": "moc_pham_tu",
+    "ten": "Thanh Mộc Trường Sinh Quyết",
+    "he": "Mộc",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "khi_huyet": 2.5,
+      "thu": 2.5
+    },
+    "mo_ta": "Dẫn sinh cơ của cỏ cây vào kinh mạch, nuôi dưỡng khí huyết và bồi đắp căn nguyên. Công pháp ôn hòa, thích hợp cho tu sĩ muốn xây dựng nền móng lâu dài."
+  },
+  {
+    "ma": "moc_pham_chien",
+    "ten": "Bích Đằng Phược Linh Thuật",
+    "he": "Mộc",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "thu": 5,
+      "khi_huyet": 2.5
+    },
+    "mo_ta": "Hóa mộc linh lực thành dây leo sắc bén, vừa trói buộc đối thủ vừa hút lấy sinh cơ. Đằng ảnh trùng điệp, khiến địch nhân khó lòng thoát thân."
+  },
+  {
+    "ma": "thuy_pham_tu",
+    "ten": "Hàn Tuyền Tụ Linh Công",
+    "he": "Thủy",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "ne": 2.5,
+      "toc_danh": 2.5
+    },
+    "mo_ta": "Vận chuyển thủy linh khí theo dòng suối, giúp kinh mạch lưu chuyển linh lực trơn tru. Tâm pháp nhu hòa, lấy tĩnh chế động, tích lũy tu vi từng bước."
+  },
+  {
+    "ma": "thuy_pham_chien",
+    "ten": "Thương Hải Cuồng Lãng Chưởng",
+    "he": "Thủy",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "toc_danh": 2.5
+    },
+    "mo_ta": "Dồn thủy linh lực vào song chưởng, đánh ra từng tầng sóng dữ liên miên. Chưởng lực nối tiếp không dứt, khiến đối thủ khó chống đỡ."
+  },
+  {
+    "ma": "hoa_pham_tu",
+    "ten": "Xích Dương Luyện Khí Thiên",
+    "he": "Hỏa",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 2.5,
+      "khi_huyet": 2.5
+    },
+    "mo_ta": "Mượn hỏa khí của mặt trời để rèn luyện đan điền, khiến linh lực ngày càng nóng bỏng và dồi dào. Người tu luyện cần giữ tâm thần ổn định để tránh hỏa khí phản phệ."
+  },
+  {
+    "ma": "hoa_pham_chien",
+    "ten": "Phần Thiên Hỏa Vũ Quyết",
+    "he": "Hỏa",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "st_chi_mang": 2.5
+    },
+    "mo_ta": "Ngưng hỏa linh lực thành những luồng hỏa diễm liên tiếp, thiêu đốt mọi vật cản trước mặt. Hỏa thế hung mãnh, thích hợp áp chế đối thủ bằng sức công phá."
+  },
+  {
+    "ma": "tho_pham_tu",
+    "ten": "Hậu Thổ Trầm Sơn Công",
+    "he": "Thổ",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "thu": 2.5,
+      "khi_huyet": 2.5
+    },
+    "mo_ta": "Hấp thu địa mạch chi khí, khiến thân thể và linh lực ngày càng ổn định. Công pháp chú trọng sự bền bỉ, lấy căn cơ vững chắc làm nền tảng đột phá."
+  },
+  {
+    "ma": "tho_pham_chien",
+    "ten": "Địa Nham Phá Sơn Quyền",
+    "he": "Thổ",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "thu": 2.5
+    },
+    "mo_ta": "Tụ thổ linh lực vào nắm đấm, tạo ra sức nặng tựa núi đổ. Mỗi quyền đánh xuống đều mang theo kình lực trầm ổn, có thể phá vỡ phòng ngự của địch nhân."
+  },
+  {
+    "ma": "loi_pham_tu",
+    "ten": "Tử Điện Dẫn Nguyên Quyết",
+    "he": "Lôi",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "toc_danh": 2.5,
+      "cong": 2.5
+    },
+    "mo_ta": "Dẫn lôi khí vào linh đài, tôi luyện kinh mạch bằng những tia điện nhỏ. Linh lực sau khi vận chuyển trở nên nhanh nhẹn, mang theo khí tức lôi đình."
+  },
+  {
+    "ma": "loi_pham_chien",
+    "ten": "Cuồng Lôi Chấn Thiên Kích",
+    "he": "Lôi",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "toc_danh": 2.5
+    },
+    "mo_ta": "Kích phát lôi linh lực trong cơ thể, hóa thành những đòn đánh nhanh như điện xẹt. Lôi kình bộc phát dữ dội, khiến đối thủ khó kịp phản ứng."
+  },
+  {
+    "ma": "bang_pham_tu",
+    "ten": "Băng Tâm Ngưng Ngọc Quyết",
+    "he": "Băng",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "thu": 2.5,
+      "ne": 2.5
+    },
+    "mo_ta": "Lấy hàn khí ngưng tụ tâm thần, khiến linh lực trở nên tinh khiết và ổn định. Người tu luyện cần giữ tâm cảnh thanh minh, không để hàn ý xâm thực thần trí."
+  },
+  {
+    "ma": "bang_pham_chien",
+    "ten": "Huyền Sương Phong Mạch Chỉ",
+    "he": "Băng",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "ne": 2.5
+    },
+    "mo_ta": "Ngưng tụ băng linh lực nơi đầu ngón tay, đánh ra hàn kình xuyên thấu kinh mạch. Hàn khí lan rộng, làm chậm vận chuyển linh lực của đối thủ."
+  },
+  {
+    "ma": "phong_pham_tu",
+    "ten": "Thanh Phong Ngự Khí Pháp",
+    "he": "Phong",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "toc_danh": 2.5,
+      "ne": 2.5
+    },
+    "mo_ta": "Thu nạp phong linh khí vào đan điền, giúp thân pháp nhẹ nhàng và linh lực vận chuyển linh hoạt. Công pháp thích hợp cho những tu sĩ coi trọng sự tự do và tốc độ."
+  },
+  {
+    "ma": "phong_pham_chien",
+    "ten": "Liệt Phong Toái Ảnh Trảm",
+    "he": "Phong",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "toc_danh": 5,
+      "cong": 2.5
+    },
+    "mo_ta": "Mượn sức gió gia trì đòn đánh, tạo thành những đường trảm kích liên hoàn. Thân ảnh thoắt ẩn thoắt hiện, khiến đối thủ khó nắm bắt phương hướng."
+  },
+  {
+    "ma": "quang_pham_tu",
+    "ten": "Minh Quang Tẩy Tủy Kinh",
+    "he": "Quang",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "khi_huyet": 2.5,
+      "ne": 2.5
+    },
+    "mo_ta": "Hấp thu quang linh khí thanh khiết, gột rửa tạp chất trong kinh mạch và nuôi dưỡng sinh cơ. Tâm pháp giúp người tu luyện duy trì trạng thái ổn định."
+  },
+  {
+    "ma": "quang_pham_chien",
+    "ten": "Kim Diệu Phá Tà Kiếm",
+    "he": "Quang",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "cong": 5,
+      "st_chi_mang": 2.5
+    },
+    "mo_ta": "Dẫn quang linh lực vào thân kiếm, tạo ra kiếm mang rực sáng có khả năng xuyên phá hắc ám. Kiếm thế chính đại, cương trực và mạnh mẽ."
+  },
+  {
+    "ma": "am_pham_tu",
+    "ten": "U Minh Tàng Tức Quyết",
+    "he": "Ám",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.5,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "ne": 2.5,
+      "ti_le_chi_mang": 2.5
+    },
+    "mo_ta": "Thu nạp ám linh khí trong bóng tối, ẩn giấu khí tức và điều hòa linh lực bên trong cơ thể. Công pháp huyền bí, thích hợp cho những tu sĩ hành sự kín đáo."
+  },
+  {
+    "ma": "am_pham_chien",
+    "ten": "Ảnh Sát Vô Thanh Thức",
+    "he": "Ám",
+    "pham": "Phàm",
+    "phai": "chien_dau",
+    "he_so": 1.3,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "ti_le_chi_mang": 5,
+      "toc_danh": 2.5
+    },
+    "mo_ta": "Ẩn mình trong ám ảnh, tập trung linh lực vào đòn đánh bất ngờ và hiểm hóc. Chiêu thức lấy tốc độ cùng khả năng kết liễu làm trọng."
+  },
+  {
+    "ma": "vo_pham_tu",
+    "ten": "Vô Cực Dưỡng Nguyên Công",
+    "he": "Vô",
+    "pham": "Phàm",
+    "phai": "tu_luyen",
+    "he_so": 1.2,
+    "gia": 30,
+    "yeu_cau_canh_gioi": "Luyện Khí",
+    "buff": {
+      "khi_huyet": 2.5
+    },
+    "mo_ta": "Không phân biệt ngũ hành, lấy thiên địa linh khí làm nguồn tu luyện căn bản. Công pháp bình hòa, dễ lĩnh ngộ, thích hợp với người chưa xác định linh căn."
+  }
+]

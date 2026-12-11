@@ -27,36 +27,44 @@ python app.py        # mở http://127.0.0.1:5000
 pytest               # test dùng SQLite, không cần MariaDB
 ```
 
-Bảng tự tạo bằng `db.create_all()`. **Chưa có migration**: nếu đổi cột trong `models.py`, phải `DROP TABLE` bảng cũ rồi chạy lại.
+Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng mới, không cần xóa bảng cũ). **Chưa có migration**: nếu đổi cột trong `models.py`, phải `DROP TABLE` bảng cũ rồi chạy lại.
 
 ## Cấu trúc
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `app.py` | Toàn bộ route (trang học + trang tu tiên), hàm `create_app()` |
-| `models.py` | `Task` (việc), `Character` (một dòng duy nhất, id=1) |
-| `game/cultivation.py` | Logic game thuần Python, không phụ thuộc Flask: công thức tu vi, linh lực, lên tầng |
-| `data/realms.json` | Danh sách cảnh giới và số tầng. Thêm cảnh giới chỉ cần sửa file này |
-| `templates/hoc*.html`, `_hoc_*.html` | Trang học (`_hoc_main.html` là phần HTMX đổi từng mảng) |
-| `templates/tu_tien.html`, `_tu_tien_main.html` | Trang tu tiên |
-| `static/hoc.css`, `static/tu_tien.css` | CSS riêng của mỗi trang |
-| `static/htmx.min.js` | Thư viện, **bỏ qua khi đọc** |
-| `tests/` | `test_cultivation.py` (công thức), `test_app.py` (route, 2 trang) |
+| `app.py` | Toàn bộ route, hàm `create_app()` |
+| `models.py` | `Task`, `Character`, `HoSo` (linh thạch, linh căn, tháng tu luyện), `CongPhapSoHuu` |
+| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py` |
+| `data/realms.json` | 9 cảnh giới, điểm độ khó và hệ số chuẩn mỗi cảnh giới (chỉnh tốc độ ở đây) |
+| `data/roots.json`, `data/stats.json` | Tỉ lệ quay linh căn, giá quay; bảng chỉ số |
+| `data/cong_phap/*.json` | Nội dung công pháp, mỗi phẩm một tệp (người dùng dán vào, do AI khác viết) |
+| `kiem_tra_cong_phap.py` | Báo mục thiếu, sai, trùng trong nội dung công pháp |
+| `templates/`, `static/tu_tien.js`, `static/*.css` | Giao diện; hiệu ứng và âm thanh chỉ ở trang tu tiên |
+| `static/vendor/`, `static/htmx.min.js` | Thư viện (GSAP, canvas-confetti, Howler, HTMX), **bỏ qua khi đọc** |
+| `static/am_thanh/` | Âm thanh tự tổng hợp |
+| `tests/` | Công thức, route, giai đoạn 2 |
 
 ## Trạng thái
 
-**Đã xong (code + 23 test qua):** Giai đoạn 1 gồm thêm/sửa/xóa/hoàn thành việc, hấp thụ linh lực, tu vi, lên tầng tự động qua 4 cảnh giới (mỗi cảnh giới 9 tầng), giao diện 2 trang.
+**Đã xong (36 test qua):** Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Đã chạy thử trên MariaDB trong môi trường của Claude, kể cả nâng cấp từ bảng cũ.
 
-**Chưa xác nhận:** chạy thật trên MariaDB của người dùng và xem giao diện trên trình duyệt (người viết code chưa có trình duyệt để chụp thử). Chưa có phản hồi về giao diện.
+**Chưa xác nhận:** chạy trên máy người dùng; nghe âm thanh; cân bằng số liệu sau khi dùng thật.
 
-**Chưa làm:** linh căn, công pháp, cửa hàng, sự kiện, chiến đấu, trang bị, tông môn, NPC, ảnh nhân vật. Xem `KE_HOACH.md`.
+**Đang chờ:** nội dung công pháp (4 tệp trong `data/cong_phap/` đang để `[]`).
+
+**Chưa làm:** sự kiện, chiến đấu, trang bị, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
 
 ## Quyết định đã chốt (đừng hỏi lại)
 
 - Không có trần linh lực mỗi ngày; người dùng tự giới hạn bản thân.
-- Công thức: linh lực = độ khó (1-5) × 10; tu vi cần lên tầng kế = `100 × 1.3^(level-1)`. `level` đếm từ 1, xuyên suốt các cảnh giới.
+- Linh lực = độ khó × 10 × hệ số linh căn × hệ số công pháp. Tu vi cần mỗi cảnh giới = điểm × 10 × hệ số chuẩn, chia 9 tầng (tầng sau gấp 1.12). `level` đếm từ 1 đến 81.
+- Thời gian tu luyện không theo đồng hồ thật: 1 điểm độ khó = 1 tháng. Linh thạch = tổng điểm độ khó.
+- Qua cảnh giới mới phải bấm Đột phá; phần tu vi dư được giữ.
 - Hệ biến dị (Lôi, Băng...) sẽ tăng linh lực nhận được và sát thương. Khắc chế ngũ hành: khắc ×1.2, bị khắc ×0.8.
 - Sự kiện: bắt đầu bằng dữ liệu viết sẵn; nếu dùng API thì chỉ để viết lời kể, code vẫn quyết định kết quả số liệu.
+- Không phụ thuộc API (Gemini): hết token hoặc lỗi gọi thì vẫn dùng bình thường bằng dữ liệu viết sẵn; không gọi API cho việc vô bổ.
+- Bỏ đạo lữ.
 - Việc đã xong vẫn xóa được. Việc đã xong không sửa được.
 
 ## Quy ước khi sửa code
@@ -70,5 +78,6 @@ Bảng tự tạo bằng `db.create_all()`. **Chưa có migration**: nếu đổ
 
 ## Việc kế tiếp
 
-1. Người dùng chạy thử trên MariaDB, xem giao diện, báo lỗi hoặc chỉnh.
-2. Giai đoạn 2: linh căn, công pháp (hợp hệ thì tăng linh lực), cửa hàng.
+1. Người dùng dán nội dung công pháp, chạy `python kiem_tra_cong_phap.py`.
+2. Dùng thật khoảng một tuần rồi chỉnh tốc độ trong `data/realms.json`.
+3. Giai đoạn 3: sự kiện.
