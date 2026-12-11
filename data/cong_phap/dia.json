@@ -1,1 +1,325 @@
-[]
+[
+  {
+    "ma": "kim_dia_tu",
+    "ten": "Bất Diệt Thần Kim Đại Đạo Kinh",
+    "he": "Kim",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 25,
+      "thu": 25
+    },
+    "mo_ta": "Hấp thu tinh hoa thần kim từ sâu trong địa mạch, ngưng luyện thành bất diệt kim nguyên. Nguyên Anh được kim khí bao phủ, thân thể và linh lực đều đạt đến cảnh giới kiên cố khó phá."
+  },
+  {
+    "ma": "kim_dia_chien",
+    "ten": "Vạn Cổ Thiên Tru Thần Kim Kiếm Điển",
+    "he": "Kim",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "ti_le_chi_mang": 25,
+      "st_chi_mang": 25
+    },
+    "mo_ta": "Ngưng tụ thiên địa kim đạo thành thần kiếm hư ảnh, một kiếm chém xuống đủ phân cắt sơn hà. Kiếm ý sắc bén tuyệt luân, chuyên phá vạn pháp hộ thể."
+  },
+  {
+    "ma": "moc_dia_tu",
+    "ten": "Thanh Đế Vạn Cổ Bất Tử Trường Sinh Điển",
+    "he": "Mộc",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "khi_huyet": 25,
+      "thu": 25
+    },
+    "mo_ta": "Cảm ngộ đại đạo sinh cơ, dung hợp vạn mộc tinh hoa thành trường sinh đạo nguyên. Sinh lực cuồn cuộn như thiên địa cổ thụ, khiến căn cơ và khí huyết đạt đến cảnh giới kinh người."
+  },
+  {
+    "ma": "moc_dia_chien",
+    "ten": "Hỗn Độn Tổ Long Phược Thiên Thần Thuật",
+    "he": "Mộc",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "khi_huyet": 25,
+      "thu": 25
+    },
+    "mo_ta": "Triệu hồi cổ mộc hóa thành tổ long che phủ thiên khung, long trảo có thể phong tỏa cả một phương không gian. Sinh cơ và sát lực hòa làm một, trấn áp mọi kẻ dám cản đường."
+  },
+  {
+    "ma": "thuy_dia_tu",
+    "ten": "Thái Cổ Thiên Hà Vô Tận Đạo Kinh",
+    "he": "Thủy",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "ne": 25,
+      "toc_danh": 25
+    },
+    "mo_ta": "Dung hợp thiên hà thủy nguyên, khiến chân nguyên vận chuyển như biển lớn không bờ. Thân pháp tùy tâm biến hóa, tiến thoái vô định, khó có ngoại lực nào trói buộc."
+  },
+  {
+    "ma": "thuy_dia_chien",
+    "ten": "Cửu U Diệt Thế Thương Hải Thần Chưởng",
+    "he": "Thủy",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "toc_danh": 25,
+      "st_chi_mang": 25
+    },
+    "mo_ta": "Ngưng tụ thương hải chi lực thành diệt thế chưởng ấn, mỗi lần xuất thủ đều cuốn theo sóng thần vô biên. Chưởng kình trùng điệp, đủ sức nghiền nát núi sông và pháp bảo."
+  },
+  {
+    "ma": "hoa_dia_tu",
+    "ten": "Thái Sơ Hồng Liên Bất Diệt Hỏa Điển",
+    "he": "Hỏa",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 25,
+      "khi_huyet": 25
+    },
+    "mo_ta": "Lấy hồng liên chân hỏa làm căn nguyên, luyện hóa thiên địa hỏa tinh để ngưng tụ bất diệt đạo nguyên. Hỏa tức tuần hoàn trong Nguyên Anh, thiêu luyện thân thể và tăng cường sinh cơ."
+  },
+  {
+    "ma": "hoa_dia_chien",
+    "ten": "Thập Nhật Diệt Thế Chu Tước Thần Hoàng Quyết",
+    "he": "Hỏa",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "st_chi_mang": 25,
+      "toc_danh": 25
+    },
+    "mo_ta": "Hóa thân thành thần hoàng hỏa ảnh, dẫn động mười vầng liệt nhật thiêu đốt thương khung. Một khi thần hỏa bùng nổ, vạn vật trong phạm vi đều khó tránh khỏi kiếp nạn."
+  },
+  {
+    "ma": "tho_dia_tu",
+    "ten": "Vạn Cổ Côn Luân Bất Động Địa Tạng Kinh",
+    "he": "Thổ",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "thu": 25,
+      "khi_huyet": 25
+    },
+    "mo_ta": "Dung hợp địa tâm bản nguyên cùng tinh túy núi sông, luyện thành bất động đạo thể. Nguyên Anh tựa cổ nhạc trấn giữ đan điền, khí huyết hùng hậu, phòng ngự kiên cố."
+  },
+  {
+    "ma": "tho_dia_chien",
+    "ten": "Thái Cổ Thần Sơn Trấn Áp Cửu U Quyền",
+    "he": "Thổ",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "thu": 25,
+      "khi_huyet": 25
+    },
+    "mo_ta": "Ngưng tụ pháp tướng thần sơn cao vạn trượng, quyền xuất tựa trời nghiêng đất lở. Địa đạo chân ý trấn áp tứ phương, khiến đối thủ khó lòng chống đỡ."
+  },
+  {
+    "ma": "loi_dia_tu",
+    "ten": "Vô Thượng Tử Tiêu Thần Lôi Đại Điển",
+    "he": "Lôi",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "toc_danh": 25,
+      "cong": 25
+    },
+    "mo_ta": "Dẫn thần lôi từ cửu thiên dung nhập Nguyên Anh, luyện thành tử tiêu lôi nguyên bất diệt. Mỗi lần vận chuyển chân nguyên đều phát ra lôi minh, tốc độ và uy thế đều vượt xa phàm tục."
+  },
+  {
+    "ma": "loi_dia_chien",
+    "ten": "Cửu Thiên Vạn Kiếp Tru Tiên Thần Lôi",
+    "he": "Lôi",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "st_chi_mang": 25
+    },
+    "mo_ta": "Ngưng tụ vạn kiếp lôi đình thành thần phạt chi kiếm, mỗi lần giáng xuống đều mang uy áp thiên kiếp. Lôi quang hủy diệt xuyên thấu pháp trận, phá tan chân nguyên hộ thể."
+  },
+  {
+    "ma": "bang_dia_tu",
+    "ten": "Thái Âm Vĩnh Hằng Huyền Băng Đạo Tạng",
+    "he": "Băng",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "thu": 25,
+      "ne": 25
+    },
+    "mo_ta": "Lấy thái âm bản nguyên ngưng tụ vĩnh hằng băng phách, dung nhập vào Nguyên Anh. Hàn lực không ngừng tuần hoàn, khiến thân thể và tâm thần vững như băng vực bất diệt."
+  },
+  {
+    "ma": "bang_dia_chien",
+    "ten": "Vạn Cổ Băng Phong Thiên Địa Thần Kiếm",
+    "he": "Băng",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "ne": 25,
+      "toc_danh": 25
+    },
+    "mo_ta": "Kiếm ý hóa thành băng vực vĩnh hằng, đóng băng linh lực và không gian trong phạm vi rộng lớn. Một kiếm chém ra, sương lạnh che phủ thiên địa, vạn vật đều hóa thành băng tượng."
+  },
+  {
+    "ma": "phong_dia_tu",
+    "ten": "Thái Hư Vô Lượng Cửu Thiên Phong Đạo Kinh",
+    "he": "Phong",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "toc_danh": 25,
+      "ne": 25
+    },
+    "mo_ta": "Cảm ngộ vô lượng phong đạo, dung thân vào thiên địa cương phong. Thân pháp không còn bị giới hạn bởi khoảng cách thông thường, tiến thoái tựa ý niệm, tung hoành bát hoang."
+  },
+  {
+    "ma": "phong_dia_chien",
+    "ten": "Bát Hoang Vô Cực Phong Thần Tuyệt Sát Trảm",
+    "he": "Phong",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "toc_danh": 50,
+      "cong": 25,
+      "ti_le_chi_mang": 25
+    },
+    "mo_ta": "Lấy phong đạo làm lưỡi, lấy hư không làm vỏ, ngưng tụ tuyệt sát thần trảm. Đao quang vượt ngàn dặm trong chớp mắt, nhanh đến mức chỉ còn lại tàn ảnh."
+  },
+  {
+    "ma": "quang_dia_tu",
+    "ten": "Vô Thượng Đại Nhật Quang Minh Thánh Điển",
+    "he": "Quang",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "khi_huyet": 25,
+      "ne": 25
+    },
+    "mo_ta": "Hấp thu đại nhật bản nguyên, luyện thành quang minh đạo thể bất nhiễm trần cấu. Minh quang bao phủ Nguyên Anh, nuôi dưỡng sinh cơ và giúp tu sĩ đứng vững trước mọi tà niệm."
+  },
+  {
+    "ma": "quang_dia_chien",
+    "ten": "Thập Nhị Thánh Nhật Diệt Ma Thần Ấn",
+    "he": "Quang",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "cong": 50,
+      "st_chi_mang": 25,
+      "thu": 25
+    },
+    "mo_ta": "Ngưng tụ mười hai đạo thánh nhật thần ấn, hợp thành quang minh đại trận trấn áp vạn tà. Thần ấn giáng xuống tựa thiên uy, vừa phá diệt đối thủ vừa bảo vệ chủ nhân."
+  },
+  {
+    "ma": "am_dia_tu",
+    "ten": "Vĩnh Dạ Hỗn Nguyên Tịch Diệt Ma Kinh",
+    "he": "Ám",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 60,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "ne": 25,
+      "ti_le_chi_mang": 25
+    },
+    "mo_ta": "Dung hợp vĩnh dạ bản nguyên, hóa Nguyên Anh thành hư ảnh khó dò giữa bóng tối. Ám nguyên thâm sâu giúp che giấu khí tức, đồng thời khiến thân pháp và sát niệm đạt đến cảnh giới vô thanh."
+  },
+  {
+    "ma": "am_dia_chien",
+    "ten": "Cửu U Vĩnh Dạ Đoạt Thiên Ma Thần Trảm",
+    "he": "Ám",
+    "pham": "Địa",
+    "phai": "chien_dau",
+    "he_so": 45,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "ti_le_chi_mang": 50,
+      "cong": 25,
+      "toc_danh": 25
+    },
+    "mo_ta": "Triệu hồi ma ảnh từ vực sâu vĩnh dạ, ngưng tụ thành một đạo ma trảm đoạt thiên. Sát ý xuyên qua thần thức, đòn đánh âm hiểm và chuẩn xác, có thể kết liễu cường địch trong khoảnh khắc."
+  },
+  {
+    "ma": "vo_dia_tu",
+    "ten": "Hỗn Độn Vô Thượng Khai Thiên Đạo Điển",
+    "he": "Vô",
+    "pham": "Địa",
+    "phai": "tu_luyen",
+    "he_so": 30,
+    "gia": 1500,
+    "yeu_cau_canh_gioi": "Nguyên Anh",
+    "buff": {
+      "khi_huyet": 25
+    },
+    "mo_ta": "Truy tìm đạo nguyên trước cả khi trời đất khai mở, dung nạp vạn pháp mà không chịu ràng buộc bởi bất kỳ thuộc tính nào. Người tu thành có thể lấy hỗn độn làm căn, lấy bản ngã làm đạo, mở ra con đường trường sinh riêng biệt."
+  }
+]

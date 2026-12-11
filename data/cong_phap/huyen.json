@@ -1,1 +1,324 @@
-[]
+[
+  {
+    "ma": "kim_huyen_tu",
+    "ten": "Thái Bạch Kim Đan Chân Kinh",
+    "he": "Kim",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 12.5,
+      "thu": 12.5
+    },
+    "mo_ta": "Dẫn thái bạch tinh khí luyện thành kim nguyên bất diệt, dung nhập vào Kim Đan. Linh lực tinh thuần như thần thiết, mỗi lần vận công đều vang lên tiếng kim minh."
+  },
+  {
+    "ma": "kim_huyen_chien",
+    "ten": "Vạn Kiếm Quy Tông Kim Hoàng Trảm",
+    "he": "Kim",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "ti_le_chi_mang": 12.5,
+      "st_chi_mang": 12.5
+    },
+    "mo_ta": "Lấy kim nguyên ngưng tụ vạn đạo kiếm ảnh, hợp nhất thành một trảm kinh thiên. Kiếm khí sắc bén đến cực điểm, đủ sức xé rách pháp khí hộ thân."
+  },
+  {
+    "ma": "moc_huyen_tu",
+    "ten": "Thanh Đế Trường Sinh Bảo Điển",
+    "he": "Mộc",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "khi_huyet": 12.5,
+      "thu": 12.5
+    },
+    "mo_ta": "Cảm ngộ sinh diệt luân hồi của vạn mộc, hóa sinh cơ thành trường sinh chân nguyên. Kim Đan được mộc khí ôn dưỡng, khí huyết cuồn cuộn như đại thụ ngàn năm."
+  },
+  {
+    "ma": "moc_huyen_chien",
+    "ten": "Vạn Cổ Thanh Long Phược Thiên Thủ",
+    "he": "Mộc",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "thu": 12.5
+    },
+    "mo_ta": "Mộc nguyên hóa thành thanh long cổ đằng, vươn móng vuốt phong tỏa thiên địa. Long đằng vừa trấn áp vừa nghiền ép, khiến đối thủ khó lòng vận chuyển linh lực."
+  },
+  {
+    "ma": "thuy_huyen_tu",
+    "ten": "Thương Hải Hóa Long Huyền Công",
+    "he": "Thủy",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "ne": 12.5,
+      "toc_danh": 12.5
+    },
+    "mo_ta": "Lấy thủy nguyên dung hợp long tức nơi biển sâu, khiến linh lực tuần hoàn không dứt. Tu sĩ tu thành thân pháp như nước hóa rồng, mềm mại mà khó lường."
+  },
+  {
+    "ma": "thuy_huyen_chien",
+    "ten": "Cửu U Minh Hải Diệt Thần Chưởng",
+    "he": "Thủy",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "toc_danh": 12.5,
+      "st_chi_mang": 12.5
+    },
+    "mo_ta": "Ngưng tụ minh thủy thành chưởng ấn đen thẫm, mang theo sức nặng của biển sâu. Chưởng lực bùng nổ thành sóng ngầm, có thể đánh tan hộ thể chân nguyên."
+  },
+  {
+    "ma": "hoa_huyen_tu",
+    "ten": "Cửu Nhật Phần Thiên Chân Kinh",
+    "he": "Hỏa",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 12.5,
+      "khi_huyet": 12.5
+    },
+    "mo_ta": "Quán tưởng chín vầng mặt trời, hấp thu chân hỏa tinh hoa để rèn luyện Kim Đan. Hỏa nguyên cuồn cuộn, thiêu đốt tạp chất trong linh lực và khiến khí huyết tràn đầy."
+  },
+  {
+    "ma": "hoa_huyen_chien",
+    "ten": "Thái Cổ Chu Tước Phần Thiên Thuật",
+    "he": "Hỏa",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "st_chi_mang": 12.5,
+      "toc_danh": 12.5
+    },
+    "mo_ta": "Hóa chân hỏa thành hư ảnh Chu Tước, giương cánh phun ra biển lửa ngập trời. Hỏa diễm mang theo uy áp thần thú, thiêu rụi mọi vật cản trên đường tiến công."
+  },
+  {
+    "ma": "tho_huyen_tu",
+    "ten": "Côn Luân Hậu Thổ Vạn Tượng Kinh",
+    "he": "Thổ",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "thu": 12.5,
+      "khi_huyet": 12.5
+    },
+    "mo_ta": "Lấy địa tâm tinh túy ngưng luyện thành hậu thổ chân nguyên, khiến Kim Đan nặng tựa núi cao. Căn cơ thâm hậu, thân thể vững vàng trước phong ba thiên địa."
+  },
+  {
+    "ma": "tho_huyen_chien",
+    "ten": "Bất Động Minh Vương Trấn Ngục Quyền",
+    "he": "Thổ",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "thu": 12.5,
+      "khi_huyet": 12.5
+    },
+    "mo_ta": "Ngưng thổ nguyên thành pháp tướng Minh Vương, mỗi quyền giáng xuống đều mang uy thế trấn áp địa ngục. Quyền kình trầm hùng, vừa phá địch vừa giữ vững chiến thể."
+  },
+  {
+    "ma": "loi_huyen_tu",
+    "ten": "Tử Cực Thiên Lôi Ngưng Đan Lục",
+    "he": "Lôi",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "toc_danh": 12.5,
+      "cong": 12.5
+    },
+    "mo_ta": "Dẫn tử cực lôi quang rèn luyện Kim Đan, khiến từng tia linh lực đều mang theo lôi uy. Công pháp vận chuyển nhanh như thiên lôi, bộc phát mạnh mẽ và dứt khoát."
+  },
+  {
+    "ma": "loi_huyen_chien",
+    "ten": "Cửu Thiên Thần Phạt Lôi Kiếp",
+    "he": "Lôi",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "st_chi_mang": 12.5
+    },
+    "mo_ta": "Dẫn động lôi nguyên hội tụ thành thần phạt chi kích, giáng xuống tựa thiên kiếp. Lôi quang bạo liệt, chuyên phá hộ thể chân nguyên và đánh tan pháp thuật đối phương."
+  },
+  {
+    "ma": "bang_huyen_tu",
+    "ten": "Thái Âm Huyền Băng Ngọc Tủy Kinh",
+    "he": "Băng",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "thu": 12.5,
+      "ne": 12.5
+    },
+    "mo_ta": "Hấp thu thái âm hàn hoa, ngưng tụ băng tủy vào Kim Đan. Hàn nguyên tinh khiết giúp tâm thần bất động, hộ thể chân khí kiên cố như vạn niên huyền băng."
+  },
+  {
+    "ma": "bang_huyen_chien",
+    "ten": "Băng Hà Phong Thiên Tuyệt Kiếm",
+    "he": "Băng",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "ne": 12.5,
+      "toc_danh": 12.5
+    },
+    "mo_ta": "Kiếm ý hóa thành băng hà vạn dặm, hàn khí phong tỏa cả một phương thiên địa. Một kiếm xuất ra, sương tuyết cuồn cuộn, đóng băng đường lui của địch nhân."
+  },
+  {
+    "ma": "phong_huyen_tu",
+    "ten": "Thái Hư Vạn Lý Ngự Phong Kinh",
+    "he": "Phong",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "toc_danh": 12.5,
+      "ne": 12.5
+    },
+    "mo_ta": "Cảm ngộ thiên địa phong đạo, hóa chân nguyên thành cương phong hộ thể. Người tu luyện thân như hư ảnh, đi lại giữa trời đất tựa gió thoảng không dấu vết."
+  },
+  {
+    "ma": "phong_huyen_chien",
+    "ten": "Bát Hoang Phong Thần Liệt Trảm",
+    "he": "Phong",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "toc_danh": 25,
+      "cong": 12.5,
+      "ti_le_chi_mang": 12.5
+    },
+    "mo_ta": "Ngưng tụ phong đạo chân ý thành tám phương phong thần trảm, tốc độ vượt khỏi mắt thường. Đao khí xé rách hư không, liên tiếp đánh vào tử huyệt của đối thủ."
+  },
+  {
+    "ma": "quang_huyen_tu",
+    "ten": "Đại Nhật Như Lai Minh Quang Kinh",
+    "he": "Quang",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "khi_huyet": 12.5,
+      "ne": 12.5
+    },
+    "mo_ta": "Quán tưởng đại nhật chân quang, lấy minh lực tẩy luyện thần hồn và thân thể. Quang nguyên tuần hoàn không ngừng, giúp tu sĩ giữ vững đạo tâm trước vạn tà."
+  },
+  {
+    "ma": "quang_huyen_chien",
+    "ten": "Thập Phương Diệu Nhật Tru Tà Ấn",
+    "he": "Quang",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "cong": 25,
+      "st_chi_mang": 12.5,
+      "thu": 12.5
+    },
+    "mo_ta": "Ngưng tụ quang nguyên thành thập phương thần ấn, mỗi ấn đều tựa mặt trời giáng thế. Minh quang bộc phát, vừa trấn áp tà khí vừa nghiền nát đối thủ."
+  },
+  {
+    "ma": "am_huyen_tu",
+    "ten": "Cửu U Tịch Diệt Tàng Hồn Kinh",
+    "he": "Ám",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 18,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "ne": 12.5,
+      "ti_le_chi_mang": 12.5
+    },
+    "mo_ta": "Thu nạp u minh nguyên khí, dung nhập vào thần hồn và Kim Đan. Khí tức dần trở nên hư vô khó dò, hành tung như bóng tối không thể nắm bắt."
+  },
+  {
+    "ma": "am_huyen_chien",
+    "ten": "Vạn Quỷ Dạ Hành Đoạt Mệnh Đao",
+    "he": "Ám",
+    "pham": "Huyền",
+    "phai": "chien_dau",
+    "he_so": 14,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "ti_le_chi_mang": 25,
+      "cong": 12.5,
+      "toc_danh": 12.5
+    },
+    "mo_ta": "Dùng ám nguyên ngưng tụ vạn đạo quỷ ảnh, hợp thành một đao đoạt mệnh. Đao thế vô thanh vô tức, sát ý ẩn sâu, chuyên tìm sơ hở để kết liễu đối thủ."
+  },
+  {
+    "ma": "vo_huyen_tu",
+    "ten": "Hỗn Nguyên Thái Sơ Vô Cực Điển",
+    "he": "Vô",
+    "pham": "Huyền",
+    "phai": "tu_luyen",
+    "he_so": 10,
+    "gia": 500,
+    "yeu_cau_canh_gioi": "Kim Đan",
+    "buff": {
+      "khi_huyet": 12.5
+    },
+    "mo_ta": "Truy tìm bản nguyên trước khi thiên địa phân chia, dung hợp vạn đạo linh khí thành hỗn nguyên chân lực. Kim Đan không mang thuộc tính, có thể dung nạp nhiều loại linh lực khác nhau."
+  }
+]
