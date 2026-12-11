@@ -38,6 +38,13 @@ class CongPhapSoHuu(db.Model):
     ma = db.Column(db.String(60), primary_key=True)
 
 
+class VatPhamSoHuu(db.Model):
+    """Pháp bảo và phù đang có. deo = đang đeo / mang theo."""
+    ma = db.Column(db.String(60), primary_key=True)
+    so_luong = db.Column(db.Integer, nullable=False, default=1)
+    deo = db.Column(db.Boolean, nullable=False, default=False)
+
+
 class ChienDau(db.Model):
     """Một dòng duy nhất (id=1): lượt lịch luyện và dưỡng thương."""
     id = db.Column(db.Integer, primary_key=True)

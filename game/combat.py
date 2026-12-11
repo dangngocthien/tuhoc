@@ -23,7 +23,13 @@ def danh(ta, dich, rng):
     ben = (ta, dich)
     mau = [ta["khi_huyet"], dich["khi_huyet"]]
     nhan = [he_so_he(ta["he"], dich["he"]), he_so_he(dich["he"], ta["he"])]
+    # Các khóa phù (pha_khac, loi_kich...) do vat_pham.ap_phu thêm vào ta.
+    if ta.get("pha_khac") and KHAC.get(dich["he"]) == ta["he"]:
+        nhan = [n + (1 - n) * ta["pha_khac"] / 100 for n in nhan]
     nhan = [n * rng.uniform(1 - p, 1 + p) for n in nhan]  # phong độ của trận
+    mau[1] -= dich["khi_huyet"] * ta.get("loi_kich", 0) / 100
+    khien = ta["khi_huyet"] * ta.get("ho_thuan", 0) / 100
+    hoi = ta.get("hoi_xuan", 0)
     cho = [100 / ta["toc_danh"], 100 / dich["toc_danh"]]
     for _ in range(CD["don_toi_da"]):
         i = 0 if cho[0] < cho[1] or (cho[0] == cho[1] and rng.random() < 0.5) else 1
@@ -34,9 +40,20 @@ def danh(ta, dich, rng):
         st = CD["he_so_sat_thuong"] * x["cong"] ** 2 / (x["cong"] + y["thu"]) * nhan[i]
         if rng.random() * 100 < x["ti_le_chi_mang"]:
             st *= x["st_chi_mang"] / 100
-        mau[1 - i] -= st
-        if mau[1 - i] <= 0:
-            return i == 0
+        if i == 0:
+            mau[1] -= st
+        else:
+            mau[1] -= st * ta.get("phan_chan", 0) / 100
+            do = min(khien, st)
+            khien -= do
+            mau[0] -= st - do
+            if mau[0] <= 0:
+                return False
+            if hoi and mau[0] < 0.3 * ta["khi_huyet"]:
+                mau[0] += ta["khi_huyet"] * hoi / 100
+                hoi = 0
+        if mau[1] <= 0:
+            return True
     return mau[0] / ta["khi_huyet"] > mau[1] / dich["khi_huyet"]
 
 

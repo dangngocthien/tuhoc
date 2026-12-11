@@ -1,0 +1,22 @@
+<section class="panel">
+  <h2>Kho Đồ</h2>
+  {% if loi_vat_pham %}<p class="warn">Có {{ loi_vat_pham }} mục lỗi trong nội dung vật phẩm.</p>{% endif %}
+  {% if not kho_do %}<p class="hint">Chưa có vật phẩm nào. Mua ở Phường Thị hoặc đánh thắng trong Lịch Luyện.</p>{% endif %}
+  {% for kieu, nhan in [("phap_bao", "Pháp bảo"), ("phu", "Phù lục")] %}
+  <h3>{{ nhan }} <small>(trang bị tối đa {{ so_o[kieu] }})</small></h3>
+  <div class="grid">
+    {% for ma, x in kho_do.items() if vat_pham[ma].kieu == kieu %}
+    {% set m = vat_pham[ma] %}
+    <article class="card pham-{{ ma_pham[m.pham] }}">
+      <h3>{{ m.ten }}{% if kieu == "phu" %} ×{{ x.so_luong }}{% endif %}</h3>
+      <p><small>{{ m.pham }} phẩm{% if m.he %} · hệ {{ m.he }}{% endif %}</small></p>
+      {% if m.buff %}<p><small>{% for k, v in m.buff.items() %}{{ ten_chi_so[k] }} +{{ v }}% {% endfor %}</small></p>{% endif %}
+      <p>{{ m.mo_ta }}</p>
+      {% set viec = "thao" if x.deo else "deo" %}
+      <button class="ghost" hx-post="{{ url_for('vat_pham', ma=ma, viec=viec) }}" hx-target="#main">{{ "Tháo" if x.deo else "Trang bị" }}</button>
+      {% if x.deo %}<span class="tag">Đang dùng</span>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>

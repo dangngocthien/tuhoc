@@ -1,20 +1,28 @@
 <section class="panel">
   <h2>Phường Thị</h2>
   {% if so_loi %}<p class="warn">Có {{ so_loi }} lỗi trong nội dung công pháp. Chạy <code>python kiem_tra_cong_phap.py</code> để xem.</p>{% endif %}
+  <div class="filters" role="group" aria-label="Loại hàng">
+    {% for ma, ten in [("cong_phap", "Công Pháp"), ("phap_bao", "Pháp Bảo"), ("phu", "Phù Lục")] %}
+    <button hx-get="{{ url_for('trang_phuong_thi', loai=ma, pham=pham_loc, he=he_loc) }}" hx-target="#main" aria-pressed="{{ 'true' if ma == loai_loc else 'false' }}">{{ ten }}</button>
+    {% endfor %}
+  </div>
   <div class="filters" role="group" aria-label="Lọc theo phẩm">
     {% for p in cac_pham %}
-    <button class="pham-{{ ma_pham[p] }}" hx-get="{{ url_for('trang_phuong_thi', pham=p, he=he_loc) }}" hx-target="#main" aria-pressed="{{ 'true' if p == pham_loc else 'false' }}">{{ p }} phẩm</button>
+    <button class="pham-{{ ma_pham[p] }}" hx-get="{{ url_for('trang_phuong_thi', loai=loai_loc, pham=p, he=he_loc) }}" hx-target="#main" aria-pressed="{{ 'true' if p == pham_loc else 'false' }}">{{ p }} phẩm</button>
     {% endfor %}
   </div>
+  {% if loai_loc != "phu" %}
   <div class="filters small" role="group" aria-label="Lọc theo hệ">
     {% for ma, ten in [("hop", "Hợp linh căn"), ("tat_ca", "Tất cả")] %}
-    <button hx-get="{{ url_for('trang_phuong_thi', pham=pham_loc, he=ma) }}" hx-target="#main" aria-pressed="{{ 'true' if ma == he_loc else 'false' }}">{{ ten }}</button>
+    <button hx-get="{{ url_for('trang_phuong_thi', loai=loai_loc, pham=pham_loc, he=ma) }}" hx-target="#main" aria-pressed="{{ 'true' if ma == he_loc else 'false' }}">{{ ten }}</button>
     {% endfor %}
     {% for h in cac_he %}
-    <button hx-get="{{ url_for('trang_phuong_thi', pham=pham_loc, he=h) }}" hx-target="#main" aria-pressed="{{ 'true' if h == he_loc else 'false' }}">{{ h }}</button>
+    <button hx-get="{{ url_for('trang_phuong_thi', loai=loai_loc, pham=pham_loc, he=h) }}" hx-target="#main" aria-pressed="{{ 'true' if h == he_loc else 'false' }}">{{ h }}</button>
     {% endfor %}
   </div>
+  {% endif %}
   {% if not du[pham_loc] %}<p class="hint">Phẩm này chưa mở, cần đạt cảnh giới cao hơn.</p>{% endif %}
+  {% if loai_loc == "cong_phap" %}
   {% if not hang %}
   <p class="hint">{% if co_cong_phap %}Không có công pháp nào khớp bộ lọc.{% else %}Chưa có công pháp. Dán JSON vào thư mục <code>data/cong_phap/</code>.{% endif %}</p>
   {% endif %}
@@ -29,4 +37,21 @@
     </article>
     {% endfor %}
   </div>
+  {% elif pham_loc == khong_ban %}<p class="hint">{{ khong_ban }} phẩm không bán, chỉ rơi khi Lịch Luyện.</p>
+  {% else %}
+  {% if not hang_vp %}<p class="hint">Không có món nào khớp bộ lọc.</p>{% endif %}
+  <div class="grid">
+    {% for m in hang_vp %}
+    <article class="card pham-{{ ma_pham[m.pham] }}{% if not du[m.pham] %} locked{% endif %}">
+      <h3>{{ m.ten }}</h3>
+      <p><small>{{ "Pháp bảo · hệ " ~ m.he if m.kieu == "phap_bao" else "Phù lục" }}</small></p>
+      {% if m.buff %}<p><small>{% for k, v in m.buff.items() %}{{ ten_chi_so[k] }} +{{ v }}% {% endfor %}</small></p>{% endif %}
+      <p>{{ m.mo_ta }}</p>
+      {% if m.kieu == "phap_bao" and m.ma in kho_do %}<span class="tag">Đã có</span>
+      {% elif not du[m.pham] %}<span class="tag muted">Chưa đủ cảnh giới</span>
+      {% else %}<button class="ghost" hx-post="{{ url_for('vat_pham', ma=m.ma, viec='mua', loai=loai_loc, pham=pham_loc, he=he_loc) }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
 </section>
