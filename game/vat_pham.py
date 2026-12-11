@@ -14,6 +14,18 @@ TI_LE_ROI, ROI_PHAP_BAO = VP["ti_le_roi_phan_tram"], VP["roi_ra_phap_bao_phan_tr
 KHAC_HE_CON, PHAN_TRAM = VP["khac_he_con"], VP["phu_phan_tram"]
 TANG = {"tang_cong": "cong", "tang_thu": "thu", "tang_khi_huyet": "khi_huyet", "tang_toc": "toc_danh",
         "tang_ne": "ne", "tang_chi_mang": "ti_le_chi_mang", "tang_st_chi_mang": "st_chi_mang"}
+TEN_CHI_SO = {c["ma"]: c["ten"] for c in cau_hinh.doc("chi_so_nhan_vat")["chi_so"]}
+# Phù không tăng chỉ số mà có tác dụng riêng: câu mô tả, {} là sức của phù (số trong vat_pham.json).
+MO_TA_HIEU_UNG = {
+    "loi_kich": "Đầu trận gây sát thương bằng {}% khí huyết đối thủ",
+    "ho_thuan": "Khiên hấp thu sát thương bằng {}% khí huyết",
+    "hoi_xuan": "Khi khí huyết nguy cấp, hồi {}% khí huyết (một lần)",
+    "phan_chan": "Phản lại {}% sát thương nhận vào",
+    "pha_khac": "Giảm {}% bất lợi khi bị đối thủ khắc hệ",
+    "don_than": "Thua trận thì giảm {}% thời gian dưỡng thương",
+    "tu_bao": "Thắng trận thì thêm {}% linh thạch",
+}
+CONG_THANG = {"tang_ne", "tang_chi_mang", "tang_st_chi_mang"}  # cộng thẳng điểm %, không nhân (chỉ số gốc nhỏ nên nhân gần như vô nghĩa)
 
 
 def _hop_le(m, kieu):
@@ -39,6 +51,8 @@ def load(thu_muc=THU_MUC):
         for m in muc if isinstance(muc, list) else []:
             if _hop_le(m, kieu) and m["ma"] not in ds:
                 ds[m["ma"]] = {**m, "kieu": kieu, "gia": GIA[kieu][BAC.index(m["pham"])]}
+                if kieu == "phu":
+                    ds[m["ma"]]["hieu_ung"] = hieu_ung(m)
             else:
                 loi += 1
     return ds, loi
@@ -59,11 +73,21 @@ def phan_tram(phu):
     return PHAN_TRAM[loai][BAC.index(phu["pham"])]
 
 
+def hieu_ung(phu):
+    """Dòng chữ nói phù làm gì, cùng kiểu với dòng chỉ số cộng thêm của công pháp: 'Né +40%'."""
+    so = phan_tram(phu)
+    if phu["loai"] in TANG:
+        return f"{TEN_CHI_SO[TANG[phu['loai']]]} +{so}%"
+    return MO_TA_HIEU_UNG.get(phu["loai"], "").format(so)
+
+
 def ap_phu(ta, phu):
     """Bản sao chỉ số của ta sau khi dùng phù."""
     ta = dict(ta)
     if phu:
-        if phu["loai"] in TANG:
+        if phu["loai"] in CONG_THANG:
+            ta[TANG[phu["loai"]]] += phan_tram(phu)
+        elif phu["loai"] in TANG:
             ta[TANG[phu["loai"]]] *= 1 + phan_tram(phu) / 100
         else:
             ta[phu["loai"]] = phan_tram(phu)

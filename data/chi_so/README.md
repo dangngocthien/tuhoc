@@ -64,4 +64,4 @@ Lượt đánh, dưỡng thương, sát thương, dao động từng trận (`ph
 Pháp bảo và phù lục. Danh sách 4 số xếp theo phẩm Phàm, Hoàng, Huyền, Địa.
 `gia` giá mua; `pham_khong_ban` phẩm chỉ rơi từ trận; `so_o` số ô trang bị (phù chỉ được 1);
 `ti_le_roi_phan_tram` tỉ lệ rơi đồ theo hạng địch; `roi_ra_phap_bao_phan_tram` phần là pháp bảo (còn lại là phù);
-`khac_he_con` phần chỉ số còn lại của pháp bảo khác hệ linh căn; `phu_phan_tram` sức của từng loại phù (`tang` dùng cho mọi phù tăng chỉ số).
+`khac_he_con` phần chỉ số còn lại của pháp bảo khác hệ linh căn; `phu_phan_tram` sức của từng loại phù (`tang` dùng cho mọi phù tăng chỉ số: phù Công, Thủ, Khí huyết, Tốc đánh **nhân** thêm ngần này %; phù Né, Tỉ lệ chí mạng, Sát thương chí mạng **cộng thẳng** ngần này điểm %, ví dụ Né 3% + phù Địa 40 = 43%).

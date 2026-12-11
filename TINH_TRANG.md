@@ -98,7 +98,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 ## Việc kế tiếp
 
 1. Dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/` (xem README ở đó), chạy `python kiem_tra_chi_so.py`.
-2. Đã chốt: phù Né, Tỉ lệ chí mạng, Sát thương chí mạng đổi sang **cộng thẳng** (hiện còn nhân vào chỉ số gốc nhỏ nên rất yếu). **Chưa code.**
+2. Phù Né, Tỉ lệ chí mạng, Sát thương chí mạng đã đổi sang **cộng thẳng** (`CONG_THANG` trong `game/vat_pham.py`), dùng chung số `tang` trong `vat_pham.json`. Lưu ý: phù Sát thương chí mạng yếu đi chút (Địa: 210% thành 190%) vì chỉ số gốc 150 vốn đã lớn; cần thì bỏ nó khỏi `CONG_THANG` hoặc chỉnh số.
 3. Chạy thử Gemini thật: điền `GEMINI_API_KEY`, đột phá hoặc gặp cơ duyên Đại/Thiên, xem log có cảnh báo `loi_ke_api` không (nếu 400 vì `muc_suy_nghi` thì để `""`).
 
 Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).

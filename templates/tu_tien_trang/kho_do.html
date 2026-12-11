@@ -24,8 +24,9 @@
     <article class="card pham-{{ ma_pham[m.pham] }}">
       <h3>{{ m.ten }}{% if loai == "phu" %} ×{{ x.so_luong }}{% endif %}</h3>
       <p><small>{{ m.pham }} phẩm{% if m.he %} · hệ {{ m.he }}{% endif %}</small></p>
-      {% if m.buff %}<p><small>{% for k, v in m.buff.items() %}{{ ten_chi_so[k] }} +{{ v }}% {% endfor %}</small></p>{% endif %}
       <p>{{ m.mo_ta }}</p>
+      {% if m.buff %}<p class="buff">{% for k, v in m.buff.items() %}{{ ten_chi_so[k] }} +{{ v }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if m.hieu_ung %}<p class="buff">{{ m.hieu_ung }}</p>{% endif %}
       {% set viec = "thao" if x.deo else "deo" %}
       <button class="ghost" hx-post="{{ url_for('vat_pham', ma=ma, viec=viec, loai=loai, pham=pham) }}" hx-target="#main">{{ "Tháo" if x.deo else "Trang bị" }}</button>
       {% if x.deo %}<span class="tag">Đang dùng</span>{% endif %}
