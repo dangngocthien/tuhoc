@@ -1,4 +1,4 @@
-{"thang_moi_luot": 5, "luot_toi_da": 6, "thang_duong_thuong": 5,
+{"thang_moi_luot": 5, "luot_toi_da": 6, "duong_thuong": {"co_ban": 5, "moi_tang_manh_hon": 1, "moi_tang_yeu_hon": 0.5, "toi_thieu": 1, "toi_da": 24},
  "he_so_sat_thuong": 2, "phong_do_phan_tram": 35, "don_toi_da": 200, "so_tran_mo_phong": 500,
  "khac": 1.2, "bi_khac": 0.8, "bien_di": 1.1,
  "hang": ["yeu", "ngang", "manh", "thu_linh"],

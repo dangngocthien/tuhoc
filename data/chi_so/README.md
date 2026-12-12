@@ -57,11 +57,15 @@ Nhờ Gemini viết lại lời kể **kết quả** (code đã tính xong thàn
 - Lời kể có chữ số hoặc ký hiệu định dạng sẽ bị bỏ (tránh con số lệch kết quả thật).
 
 ## chien_dau.json
-Lượt đánh, dưỡng thương, sát thương, dao động từng trận (`phong_do_phan_tram`), khắc hệ. Sức địch = gốc theo tu vi × `linh_can_dich.he_so` × `phong_do_dich` (× át chủ bài), không quá `suc_manh_toi_da`. Kẻ thù cũ lên 1 tầng mỗi `thang_moi_tang_ke_thu` tháng, tối đa `tang_toi_da`. Thưởng = (2 + `linh_thach_moi_tang` × tầng) × bậc cảnh giới × hệ số linh căn.
+Lượt đánh, dưỡng thương (`duong_thuong`: thua thì `co_ban` tháng, mỗi tầng địch hơn ta cộng `moi_tang_manh_hon` tháng, mỗi tầng địch yếu hơn trừ `moi_tang_yeu_hon` tháng, kẹp trong `toi_thieu` đến `toi_da`), sát thương, dao động từng trận (`phong_do_phan_tram`), khắc hệ. Sức địch = gốc theo tu vi × `linh_can_dich.he_so` × `phong_do_dich` (× át chủ bài), không quá `suc_manh_toi_da`. Kẻ thù cũ lên 1 tầng mỗi `thang_moi_tang_ke_thu` tháng, tối đa `tang_toi_da`. Thưởng = (2 + `linh_thach_moi_tang` × tầng) × bậc cảnh giới × hệ số linh căn.
 
 ## vat_pham.json
 
-Pháp bảo và phù lục. Danh sách 4 số xếp theo phẩm Phàm, Hoàng, Huyền, Địa.
+Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp theo phẩm Phàm, Hoàng, Huyền, Địa.
 `gia` giá mua; `pham_khong_ban` phẩm chỉ rơi từ trận; `so_o` số ô trang bị (phù chỉ được 1);
-`ti_le_roi_phan_tram` tỉ lệ rơi đồ theo hạng địch; `roi_ra_phap_bao_phan_tram` phần là pháp bảo (còn lại là phù);
+`ti_le_roi_phan_tram` tỉ lệ rơi đồ theo hạng địch; `roi_ra_phap_bao_phan_tram`, `roi_ra_dan_phan_tram`, `roi_ra_tran_phap_phan_tram` phần rơi ra là pháp bảo, đan dược, trận pháp (còn lại là phù, tổng không quá 100);
 `khac_he_con` phần chỉ số còn lại của pháp bảo khác hệ linh căn; `phu_phan_tram` sức của từng loại phù (`tang` dùng cho mọi phù tăng chỉ số: phù Công, Thủ, Khí huyết, Tốc đánh **nhân** thêm ngần này %; phù Né, Tỉ lệ chí mạng, Sát thương chí mạng **cộng thẳng** ngần này điểm %, ví dụ Né 3% + phù Địa 40 = 43%).
+
+**Trận pháp** (đặt ở Động Phủ, mỗi lần một trận, hết hạn thì mất): `tran_phap.thang` số tháng tu luyện trận có hiệu lực; `tran_phap.phan_tram` linh lực hấp thụ được cộng thêm (khác hệ linh căn còn một nửa, theo `khac_he_con`); `tran_phap.vo_he_so` trận Vô hệ chỉ được ngần này phần sức. Hạn tính theo tháng tu luyện (1 điểm độ khó = 1 tháng), chỉ phần tháng còn trong hạn mới được cộng.
+
+**Đan dược** (chữa thương, dùng một lần): `dan_giam_thang` số tháng dưỡng thương được giảm. Số cuối (Địa) phải ≥ `duong_thuong.toi_da` trong `chien_dau.json` để chữa khỏi hoàn toàn; `kiem_tra_chi_so.py` sẽ báo nếu không.

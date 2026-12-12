@@ -1,0 +1,170 @@
+[
+  {
+    "ma": "tran_kim_pham",
+    "ten": "Canh Kim Tụ Linh Trận",
+    "he": "Kim",
+    "pham": "Phàm",
+    "mo_ta": "Trận nhỏ khắc trên vài khối đá, hút kim khí sắc lạnh quanh động phủ về tụ lại, giúp việc tu luyện nhanh hơn đôi chút."
+  },
+  {
+    "ma": "tran_kim_hoang",
+    "ten": "Canh Kim Ngưng Linh Trận",
+    "he": "Kim",
+    "pham": "Hoàng",
+    "mo_ta": "Trận pháp bài bố theo thế bát phương, ngưng tụ kim khí sắc lạnh thành dòng ổn định chảy vào đan điền người tu luyện."
+  },
+  {
+    "ma": "tran_kim_huyen",
+    "ten": "Canh Kim Hội Linh Đại Trận",
+    "he": "Kim",
+    "pham": "Huyền",
+    "mo_ta": "Đại trận nối với mạch linh khí dưới động phủ, gom kim khí sắc lạnh từ khắp nơi, khiến mỗi lần bế quan đều thu hoạch rõ rệt."
+  },
+  {
+    "ma": "tran_kim_dia",
+    "ten": "Canh Kim Nguyên Linh Thần Trận",
+    "he": "Kim",
+    "pham": "Địa",
+    "mo_ta": "Thần trận tương truyền do cao nhân bố xuống địa mạch, dẫn kim khí sắc lạnh trào dâng như thủy triều, tu luyện trong đó như cá gặp nước."
+  },
+  {
+    "ma": "tran_moc_pham",
+    "ten": "Thanh Mộc Tụ Linh Trận",
+    "he": "Mộc",
+    "pham": "Phàm",
+    "mo_ta": "Trận nhỏ khắc trên vài khối đá, hút sinh khí cây cỏ quanh động phủ về tụ lại, giúp việc tu luyện nhanh hơn đôi chút."
+  },
+  {
+    "ma": "tran_moc_hoang",
+    "ten": "Thanh Mộc Ngưng Linh Trận",
+    "he": "Mộc",
+    "pham": "Hoàng",
+    "mo_ta": "Trận pháp bài bố theo thế bát phương, ngưng tụ sinh khí cây cỏ thành dòng ổn định chảy vào đan điền người tu luyện."
+  },
+  {
+    "ma": "tran_moc_huyen",
+    "ten": "Thanh Mộc Hội Linh Đại Trận",
+    "he": "Mộc",
+    "pham": "Huyền",
+    "mo_ta": "Đại trận nối với mạch linh khí dưới động phủ, gom sinh khí cây cỏ từ khắp nơi, khiến mỗi lần bế quan đều thu hoạch rõ rệt."
+  },
+  {
+    "ma": "tran_moc_dia",
+    "ten": "Thanh Mộc Nguyên Linh Thần Trận",
+    "he": "Mộc",
+    "pham": "Địa",
+    "mo_ta": "Thần trận tương truyền do cao nhân bố xuống địa mạch, dẫn sinh khí cây cỏ trào dâng như thủy triều, tu luyện trong đó như cá gặp nước."
+  },
+  {
+    "ma": "tran_thuy_pham",
+    "ten": "Quý Thủy Tụ Linh Trận",
+    "he": "Thủy",
+    "pham": "Phàm",
+    "mo_ta": "Trận nhỏ khắc trên vài khối đá, hút thủy khí mát lành quanh động phủ về tụ lại, giúp việc tu luyện nhanh hơn đôi chút."
+  },
+  {
+    "ma": "tran_thuy_hoang",
+    "ten": "Quý Thủy Ngưng Linh Trận",
+    "he": "Thủy",
+    "pham": "Hoàng",
+    "mo_ta": "Trận pháp bài bố theo thế bát phương, ngưng tụ thủy khí mát lành thành dòng ổn định chảy vào đan điền người tu luyện."
+  },
+  {
+    "ma": "tran_thuy_huyen",
+    "ten": "Quý Thủy Hội Linh Đại Trận",
+    "he": "Thủy",
+    "pham": "Huyền",
+    "mo_ta": "Đại trận nối với mạch linh khí dưới động phủ, gom thủy khí mát lành từ khắp nơi, khiến mỗi lần bế quan đều thu hoạch rõ rệt."
+  },
+  {
+    "ma": "tran_thuy_dia",
+    "ten": "Quý Thủy Nguyên Linh Thần Trận",
+    "he": "Thủy",
+    "pham": "Địa",
+    "mo_ta": "Thần trận tương truyền do cao nhân bố xuống địa mạch, dẫn thủy khí mát lành trào dâng như thủy triều, tu luyện trong đó như cá gặp nước."
+  },
+  {
+    "ma": "tran_hoa_pham",
+    "ten": "Ly Hỏa Tụ Linh Trận",
+    "he": "Hỏa",
+    "pham": "Phàm",
+    "mo_ta": "Trận nhỏ khắc trên vài khối đá, hút hỏa khí ấm nóng quanh động phủ về tụ lại, giúp việc tu luyện nhanh hơn đôi chút."
+  },
+  {
+    "ma": "tran_hoa_hoang",
+    "ten": "Ly Hỏa Ngưng Linh Trận",
+    "he": "Hỏa",
+    "pham": "Hoàng",
+    "mo_ta": "Trận pháp bài bố theo thế bát phương, ngưng tụ hỏa khí ấm nóng thành dòng ổn định chảy vào đan điền người tu luyện."
+  },
+  {
+    "ma": "tran_hoa_huyen",
+    "ten": "Ly Hỏa Hội Linh Đại Trận",
+    "he": "Hỏa",
+    "pham": "Huyền",
+    "mo_ta": "Đại trận nối với mạch linh khí dưới động phủ, gom hỏa khí ấm nóng từ khắp nơi, khiến mỗi lần bế quan đều thu hoạch rõ rệt."
+  },
+  {
+    "ma": "tran_hoa_dia",
+    "ten": "Ly Hỏa Nguyên Linh Thần Trận",
+    "he": "Hỏa",
+    "pham": "Địa",
+    "mo_ta": "Thần trận tương truyền do cao nhân bố xuống địa mạch, dẫn hỏa khí ấm nóng trào dâng như thủy triều, tu luyện trong đó như cá gặp nước."
+  },
+  {
+    "ma": "tran_tho_pham",
+    "ten": "Mậu Thổ Tụ Linh Trận",
+    "he": "Thổ",
+    "pham": "Phàm",
+    "mo_ta": "Trận nhỏ khắc trên vài khối đá, hút thổ khí dày nặng quanh động phủ về tụ lại, giúp việc tu luyện nhanh hơn đôi chút."
+  },
+  {
+    "ma": "tran_tho_hoang",
+    "ten": "Mậu Thổ Ngưng Linh Trận",
+    "he": "Thổ",
+    "pham": "Hoàng",
+    "mo_ta": "Trận pháp bài bố theo thế bát phương, ngưng tụ thổ khí dày nặng thành dòng ổn định chảy vào đan điền người tu luyện."
+  },
+  {
+    "ma": "tran_tho_huyen",
+    "ten": "Mậu Thổ Hội Linh Đại Trận",
+    "he": "Thổ",
+    "pham": "Huyền",
+    "mo_ta": "Đại trận nối với mạch linh khí dưới động phủ, gom thổ khí dày nặng từ khắp nơi, khiến mỗi lần bế quan đều thu hoạch rõ rệt."
+  },
+  {
+    "ma": "tran_tho_dia",
+    "ten": "Mậu Thổ Nguyên Linh Thần Trận",
+    "he": "Thổ",
+    "pham": "Địa",
+    "mo_ta": "Thần trận tương truyền do cao nhân bố xuống địa mạch, dẫn thổ khí dày nặng trào dâng như thủy triều, tu luyện trong đó như cá gặp nước."
+  },
+  {
+    "ma": "tran_vo_pham",
+    "ten": "Vô Cực Tụ Linh Trận",
+    "he": "Vô",
+    "pham": "Phàm",
+    "mo_ta": "Trận nhỏ khắc trên vài khối đá, hút linh khí thuần túy quanh động phủ về tụ lại, giúp việc tu luyện nhanh hơn đôi chút."
+  },
+  {
+    "ma": "tran_vo_hoang",
+    "ten": "Vô Cực Ngưng Linh Trận",
+    "he": "Vô",
+    "pham": "Hoàng",
+    "mo_ta": "Trận pháp bài bố theo thế bát phương, ngưng tụ linh khí thuần túy thành dòng ổn định chảy vào đan điền người tu luyện."
+  },
+  {
+    "ma": "tran_vo_huyen",
+    "ten": "Vô Cực Hội Linh Đại Trận",
+    "he": "Vô",
+    "pham": "Huyền",
+    "mo_ta": "Đại trận nối với mạch linh khí dưới động phủ, gom linh khí thuần túy từ khắp nơi, khiến mỗi lần bế quan đều thu hoạch rõ rệt."
+  },
+  {
+    "ma": "tran_vo_dia",
+    "ten": "Vô Cực Nguyên Linh Thần Trận",
+    "he": "Vô",
+    "pham": "Địa",
+    "mo_ta": "Thần trận tương truyền do cao nhân bố xuống địa mạch, dẫn linh khí thuần túy trào dâng như thủy triều, tu luyện trong đó như cá gặp nước."
+  }
+]

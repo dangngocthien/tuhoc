@@ -1,5 +1,6 @@
 """Chiến đấu theo lượt. Thuần Python, số liệu ở data/chi_so/chien_dau.json."""
 import json
+import math
 import random
 
 from game import cau_hinh, chi_so
@@ -55,6 +56,13 @@ def danh(ta, dich, rng):
         if mau[1] <= 0:
             return True
     return mau[0] / ta["khi_huyet"] > mau[1] / dich["khi_huyet"]
+
+
+def thang_duong_thuong(chenh_tang):
+    """Số tháng dưỡng thương khi thua. chenh_tang = số tầng địch hơn ta (âm nếu địch yếu hơn)."""
+    d = CD["duong_thuong"]
+    moi = d["moi_tang_manh_hon"] if chenh_tang > 0 else d["moi_tang_yeu_hon"]
+    return math.floor(max(d["toi_thieu"], min(d["toi_da"], d["co_ban"] + chenh_tang * moi)) + 0.5)
 
 
 def ti_le_thang(ta, dich):

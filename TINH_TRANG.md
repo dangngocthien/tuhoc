@@ -2,7 +2,7 @@
 
 > **Đọc file này trước.** Nó ngắn và luôn phản ánh trạng thái thật của code.
 > `KE_HOACH.md` là lộ trình dài (nhiều giai đoạn chưa làm), chỉ đọc khi cần biết kế hoạch tương lai.
-> Cập nhật lần cuối: 2026-12-11
+> Cập nhật lần cuối: 2026-12-12
 
 ## Dự án là gì
 
@@ -36,13 +36,13 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 | Đường dẫn | Vai trò |
 |---|---|
 | `app.py` | Toàn bộ route, hàm `create_app()` |
-| `models.py` | `Task`, `Character`, `HoSo` (linh thạch, linh căn, tháng tu luyện), `CongPhapSoHuu`, `VatPhamSoHuu` (pháp bảo, phù đang có), `ChienDau` (lượt, dưỡng thương), `KeThu`, `TienTrinhSuKien` (tháng chờ sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá) |
-| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py`, `su_kien.py` (sự kiện, cơ duyên, đột phá), `combat.py` (đánh theo lượt, kẻ thù), `vat_pham.py` (pháp bảo, phù, rơi đồ), `cau_hinh.py` (đọc và kiểm tra `data/chi_so/`) |
+| `models.py` | `Task`, `Character`, `HoSo` (linh thạch, linh căn, tháng tu luyện), `CongPhapSoHuu`, `VatPhamSoHuu` (pháp bảo, phù, trận pháp, đan dược đang có), `TranPhap` (trận đang chạy ở Động Phủ, số tháng còn lại), `ChienDau` (lượt, dưỡng thương), `KeThu`, `TienTrinhSuKien` (tháng chờ sự kiện, sự kiện đang chờ, cơ duyên đã lấy, bảo hiểm đột phá) |
+| `game/` | `cultivation.py` (tu vi, đột phá), `linh_can.py` (quay), `cong_phap.py` (đọc, kiểm tra), `chi_so.py`, `su_kien.py` (sự kiện, cơ duyên, đột phá), `combat.py` (đánh theo lượt, kẻ thù), `vat_pham.py` (pháp bảo, phù, trận pháp, đan dược, rơi đồ), `cau_hinh.py` (đọc và kiểm tra `data/chi_so/`) |
 | `data/chi_so/*.json` | **Mọi con số chỉnh được** (tốc độ cảnh giới, linh căn, công pháp theo phẩm, sự kiện, đột phá...). Đọc `data/chi_so/README.md` để biết từng số nghĩa gì. Sai định dạng thì web không khởi động và báo rõ chỗ sai |
 | `data/noi_dung/cong_phap/*.json` | Nội dung công pháp, mỗi phẩm một tệp (người dùng dán vào, do AI khác viết) |
 | `data/noi_dung/su_kien/*.json` | Lời kể sự kiện: `thuong`, `tieu`, `trung`, `dai`, `thien`, `dot_pha` (không có con số). Thiếu tệp hay mục lỗi thì bỏ qua, game vẫn chạy |
 | `data/noi_dung/chien_dau/*.json` | Địch (`dich.json`) và lời kể thắng thua (`loi_ke.json`) |
-| `data/noi_dung/vat_pham/*.json` | Pháp bảo (kèm `buff`) và phù lục |
+| `data/noi_dung/vat_pham/*.json` | Pháp bảo (kèm `buff`), phù lục, trận pháp (`tran_phap.json`), đan dược (`dan_duoc.json`) |
 | `game/loi_ke_api.py` | Nhờ Gemini viết lại lời kể kết quả (đột phá, cơ duyên Đại/Thiên); lỗi thì trả `None` để dùng lời viết sẵn. Chỉ dùng thư viện chuẩn |
 | `kiem_tra_chi_so.py` | Kiểm tra mọi file trong `data/chi_so/` (khóa, khoảng giá trị, tỉ lệ cộng đủ 100, khớp giữa các file) |
 | `kiem_tra_su_kien.py` | Đếm số mục và báo lỗi, trùng mã, thiếu biến thể trong `data/noi_dung/su_kien/` |
@@ -55,17 +55,17 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Trạng thái
 
-**Đã xong:** giai đoạn 1 đến 4. Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất. Giai đoạn 4: Lịch Luyện, kẻ thù cũ, pháp bảo, phù lục, Kho Đồ, rơi đồ; Phường Thị và Kho Đồ chia tab. Người dùng đã áp lên máy mình.
+**Đã xong:** giai đoạn 1 đến 4, và trận pháp, đan dược (ngày 2026-12-12). Giai đoạn 1 và 2: linh căn gacha, công pháp và cửa hàng, linh thạch, bảng chỉ số, 9 cảnh giới × 9 tầng, đột phá bằng nút, thời gian tu luyện, hiệu ứng và âm thanh. Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất. Giai đoạn 4: Lịch Luyện, kẻ thù cũ, pháp bảo, phù lục, Kho Đồ, rơi đồ; Phường Thị và Kho Đồ chia tab. Người dùng đã áp lên máy mình.
 
-**Đã xác nhận (người dùng):** `pytest` sau giai đoạn 4.
+**Đã xác nhận (người dùng):** `pytest` sau giai đoạn 4; gọi Gemini thật bằng key của người dùng; nghe âm thanh; cân bằng số liệu sau khi dùng thật.
 
-**Chưa xác nhận:** gọi Gemini thật bằng key của người dùng (test chỉ dùng mock); nghe âm thanh; cân bằng số liệu sau khi dùng thật.
+**Chưa xác nhận:** trận pháp, đan dược, dưỡng thương theo chênh lệch tầng và xáo thứ tự địch ở Lịch Luyện (làm ngày 2026-12-12, `pytest` 136 test qua trên máy Claude, chưa chạy trên máy người dùng).
 
 **Đang chờ:** không có. Nội dung sự kiện đã đủ (10, 8, 6, 5, 4, 8). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21. Pháp bảo 44, phù 56.
 
 **Đã làm thêm (sau giai đoạn 4):** gọi API viết lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (cách B). Chưa đổi database, không lưu lời kể.
 
-**Chưa làm:** lịch sử sự kiện, phù tăng tỉ lệ đột phá, trận pháp, đan dược, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`.
+**Chưa làm:** lịch sử sự kiện, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`. **Đã bỏ hẳn:** phù tăng tỉ lệ đột phá.
 
 ## Quyết định đã chốt (đừng hỏi lại)
 
@@ -83,6 +83,10 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 - Cơ duyên 4 cấp (tỉ lệ rơi / lấy được): Tiểu 60/85, Trung 27/70, Đại 10/45, Thiên 3/25. Đại và Thiên lấy được thì biến mất (trượt vẫn gặp lại), Tiểu và Trung lặp lại bằng biến thể. Hết Đại hoặc Thiên thì rơi xuống cấp dưới. Lựa chọn: Xông vào / Cẩn thận (dễ hơn 15%, nửa thưởng) / Rời đi.
 - Đột phá đại cảnh giới có thể trượt: tỉ lệ 90, 82, 74, 66, 58, 50, 42, 35% (lên Trúc Cơ đến Độ Kiếp). Trượt mất 30% tu vi cần của tầng 9, mỗi lần trượt lần sau cộng 5% (cộng dồn, thành công thì về 0). Đột phá là sự kiện, không có sự kiện riêng sau đó.
 - Việc đã xong vẫn xóa được. Việc đã xong không sửa được.
+- Dưỡng thương khi thua theo chênh lệch tầng: 5 tháng khi bằng tầng, +1 tháng mỗi tầng địch hơn ta, −0.5 tháng mỗi tầng địch yếu hơn, tối thiểu 1, tối đa 24. Phù `don_than` vẫn giảm theo % sau đó.
+- Thứ tự 4 địch ở Lịch Luyện bị xáo trộn (không còn xếp từ yếu đến mạnh); hạng và tỉ lệ rơi đồ vẫn theo sức thật, thứ tự giữ nguyên cho tới khi đánh một trận.
+- Trận pháp: chỉ loại Tụ Linh (tăng linh lực hấp thụ), đặt ở Động Phủ từ Kho Đồ, mỗi lần một trận, hạn tính theo tháng tu luyện, hết hạn thì mất và phải mua lại. Có hệ như pháp bảo (khác hệ còn một nửa); trận Vô hệ yếu hơn (`vo_he_so`). Địa phẩm không bán, chỉ rơi.
+- Đan dược: chỉ loại hồi phục, chỉ giảm số tháng dưỡng thương (không hồi lượt Lịch Luyện, không cộng tu vi, không hỗ trợ đột phá). Phàm 3, Hoàng 6, Huyền 12 tháng, Địa chữa khỏi hoàn toàn; Địa không bán, chỉ rơi. Giá khoảng 1.5 đến 2 lần số tháng đan tiết kiệm được.
 - API (Gemini `gemini-3.5-flash-lite`, hạn mức 15 RPM / 250K TPM / 500 RPD): chỉ viết lời kể **sau khi code đã tính xong kết quả**; dùng cho đột phá đại cảnh giới và cơ duyên Đại, Thiên; không dùng cho sự kiện thường, Tiểu, Trung, rời đi, Lịch Luyện. Gọi một lần, không thử lại; lỗi, quá giờ, bị cắt, có chữ số hay ký hiệu thì dùng lời viết sẵn. Không gửi tên việc. Key chỉ ở `.env`.
 - Phần 2 (thế giới mở): API chỉ cho nhân vật cốt lõi (từ 10 người), mỗi người có thẻ nhân vật và lời thoại dự phòng viết sẵn, chọn bằng nút chứ không gõ tự do; NPC thường không dùng API. Chưa làm.
 
@@ -97,8 +101,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Việc kế tiếp
 
-1. Dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/` (xem README ở đó), chạy `python kiem_tra_chi_so.py`.
-2. Phù Né, Tỉ lệ chí mạng, Sát thương chí mạng đã đổi sang **cộng thẳng** (`CONG_THANG` trong `game/vat_pham.py`), dùng chung số `tang` trong `vat_pham.json`. Lưu ý: phù Sát thương chí mạng yếu đi chút (Địa: 210% thành 190%) vì chỉ số gốc 150 vốn đã lớn; cần thì bỏ nó khỏi `CONG_THANG` hoặc chỉnh số.
-3. Chạy thử Gemini thật: điền `GEMINI_API_KEY`, đột phá hoặc gặp cơ duyên Đại/Thiên, xem log có cảnh báo `loi_ke_api` không (nếu 400 vì `muc_suy_nghi` thì để `""`).
+1. Dùng thử trận pháp, đan dược và dưỡng thương mới, chỉnh số liệu trong `data/chi_so/` (`vat_pham.json`, `chien_dau.json`, xem README ở đó), chạy `python kiem_tra_chi_so.py`.
+2. Bảng `TranPhap` là bảng mới nên `db.create_all()` tự tạo, không cần xóa bảng cũ.
 
 Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).

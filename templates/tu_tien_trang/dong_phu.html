@@ -3,7 +3,8 @@
     <img src="{{ url_for('static', filename='hinh/dong_phu.png') }}" alt="">
   </div>
   <p class="status">{% if ho_so.linh_can %}Linh căn {{ ho_so.linh_can.he | join(", ") }}{% else %}Linh căn chưa thức tỉnh{% endif %}
-    · {% if dang_tu %}{{ dang_tu.ten }}{% if not dang_hieu_luc %} (tạm ngưng){% endif %}{% else %}Chưa tu công pháp{% endif %}</p>
+    · {% if dang_tu %}{{ dang_tu.ten }}{% if not dang_hieu_luc %} (tạm ngưng){% endif %}{% else %}Chưa tu công pháp{% endif %}{% if tran_dang %}
+    · {{ tran_dang.ten }}, còn {{ tran_thang_con }} tháng{% endif %}</p>
 
   {% if ket_qua %}
   <div class="panel center">
@@ -26,7 +27,7 @@
     <h2>Linh lực chờ hấp thụ</h2>
     <p class="amount">{{ cho_hap_thu }}</p>
     {% if cho_hap_thu %}
-    <p class="hint">Đã tính linh căn ×{{ he_so_linh_can }} và công pháp ×{{ he_so_cong_phap }}.</p>
+    <p class="hint">Đã tính linh căn ×{{ he_so_linh_can }} và công pháp ×{{ he_so_cong_phap }}{% if he_so_tran > 1 %} và trận pháp ×{{ he_so_tran | round(2) }}{% endif %}.</p>
     <button class="primary" hx-post="/tu-tien/hap-thu" hx-target="#main">Hấp thụ linh lực</button>
     {% else %}
     <p class="hint">Hoàn thành việc ở trang học, linh lực sẽ tụ về đây.</p>

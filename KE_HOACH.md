@@ -116,7 +116,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - [x] Đột phá đại cảnh giới có thể thất bại, có bảo hiểm
 - [x] Sự kiện định kỳ: cứ 10 tháng tu luyện một sự kiện (thường hoặc cơ duyên 4 cấp)
 - [x] Viết đủ nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá
-- [x] API sinh lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (`game/loi_ke_api.py`); code quyết định kết quả trước, lỗi thì dùng lời viết sẵn. Chưa thử với key thật
+- [x] API sinh lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (`game/loi_ke_api.py`); code quyết định kết quả trước, lỗi thì dùng lời viết sẵn
 - **Kiểm tra:** mỗi lần đột phá đại cảnh giới có lời kể; cứ 10 tháng tu luyện có một sự kiện chờ chọn
 
 ### Giai đoạn 4: Chiến đấu và trang bị
@@ -124,7 +124,9 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - [x] 4a: thưởng sau trận (đã chốt không hiện tỉ lệ thắng)
 - [x] 4a: unit test cho `combat.py`
 - [x] 4b: pháp bảo và phù lục (mua, trang bị), Kho Đồ, rơi đồ
-- [ ] Để sau: phù tăng tỉ lệ đột phá, trận pháp, đan dược
+- [x] 4c: trận pháp (loại Tụ Linh, đặt ở Động Phủ, hạn theo tháng tu luyện) và đan dược hồi phục (giảm tháng dưỡng thương)
+- [x] 4c: dưỡng thương theo chênh lệch tầng với địch; xáo thứ tự địch ở Lịch Luyện
+- Đã quyết định không làm: phù tăng tỉ lệ đột phá
 - **Kiểm tra:** mạnh hơn hẳn thì gần như chắc thắng; chênh nhỏ thì kết quả ngẫu nhiên theo xác suất
 
 ### Giai đoạn 6: Hoàn thiện
@@ -144,11 +146,12 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 | 2026-12-11 | Thiết kế giai đoạn 4, sửa các chỗ lệch trong tài liệu | Duyệt thiết kế rồi mới viết code |
 | 2026-12-11 | Giai đoạn 4: Lịch Luyện, pháp bảo, phù lục, Kho Đồ, rơi đồ; chia tab Phường Thị và Kho Đồ | Dùng thử, chạy `pytest`, chỉnh số liệu |
 | 2026-12-11 | API Gemini viết lời kể đột phá và cơ duyên Đại/Thiên (113 test qua, mock) | Thử với key thật; đổi phù Né, chí mạng sang cộng thẳng |
+| 2026-12-12 | Trận pháp, đan dược, dưỡng thương theo chênh lệch tầng, xáo thứ tự địch (136 test qua) | Dùng thử, chỉnh số liệu |
 
 ## 7. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 4 đã xong phần chính.
-- **Việc kế tiếp:** dùng thật khoảng một tuần rồi chỉnh số liệu trong `data/chi_so/`.
+- **Đang ở:** Giai đoạn 4 đã xong (kể cả trận pháp và đan dược).
+- **Việc kế tiếp:** dùng thử trận pháp, đan dược rồi chỉnh số liệu trong `data/chi_so/`.
 
 ---
 

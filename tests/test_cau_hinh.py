@@ -60,3 +60,18 @@ def test_linh_can_ti_le_cong_du_100(tmp_path):
     thu_muc = sao_chep(tmp_path)
     sua(thu_muc, "linh_can", lambda d: d["bac"][0].update(ti_le=10))
     assert any("phải bằng 100" in x for x in ch.kiem_tra_tat_ca(thu_muc))
+
+
+def test_duong_thuong_va_ti_le_roi_sai_thi_bao(tmp_path):
+    thu_muc = sao_chep(tmp_path)
+    sua(thu_muc, "chien_dau", lambda d: d["duong_thuong"].update(toi_thieu=9))
+    sua(thu_muc, "vat_pham", lambda d: d.update(roi_ra_dan_phan_tram=60, roi_ra_tran_phap_phan_tram=30))
+    loi = "\n".join(ch.kiem_tra_tat_ca(thu_muc))
+    assert "toi_thieu ≤ co_ban ≤ toi_da" in loi
+    assert "tổng pháp bảo + đan + trận pháp" in loi
+
+
+def test_dan_dia_phai_chua_khoi_hoan_toan(tmp_path):
+    thu_muc = sao_chep(tmp_path)
+    sua(thu_muc, "vat_pham", lambda d: d["dan_giam_thang"].__setitem__(3, 5))
+    assert any("chữa khỏi hoàn toàn" in x for x in ch.kiem_tra_tat_ca(thu_muc))

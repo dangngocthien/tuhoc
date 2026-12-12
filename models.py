@@ -54,6 +54,13 @@ class ChienDau(db.Model):
     so_tran = db.Column(db.Integer, nullable=False, default=0)
 
 
+class TranPhap(db.Model):
+    """Một dòng duy nhất (id=1): trận pháp đang chạy ở Động Phủ. ma rỗng = chưa có trận."""
+    id = db.Column(db.Integer, primary_key=True)
+    ma = db.Column(db.String(60))
+    thang_con = db.Column(db.Integer, nullable=False, default=0)  # số tháng tu luyện còn lại của trận
+
+
 class KeThu(db.Model):
     """Địch từng đánh bại người chơi. Linh căn (bac) cố định, không quay lại."""
     id = db.Column(db.Integer, primary_key=True)

@@ -2,7 +2,7 @@
   <h2>Phường Thị</h2>
   {% if so_loi %}<p class="warn">Có {{ so_loi }} lỗi trong nội dung công pháp. Chạy <code>python kiem_tra_cong_phap.py</code> để xem.</p>{% endif %}
   <div class="filters" role="group" aria-label="Loại hàng">
-    {% for ma, ten in [("cong_phap", "Công Pháp"), ("phap_bao", "Pháp Bảo"), ("phu", "Phù Lục")] %}
+    {% for ma, ten in [("cong_phap", "Công Pháp"), ("phap_bao", "Pháp Bảo"), ("phu", "Phù Lục"), ("tran_phap", "Trận Pháp"), ("dan_duoc", "Đan Dược")] %}
     <button hx-get="{{ url_for('trang_phuong_thi', loai=ma, pham=pham_loc, he=he_loc) }}" hx-target="#main" aria-pressed="{{ 'true' if ma == loai_loc else 'false' }}">{{ ten }}</button>
     {% endfor %}
   </div>
@@ -11,7 +11,7 @@
     <button class="pham-{{ ma_pham[p] }}" hx-get="{{ url_for('trang_phuong_thi', loai=loai_loc, pham=p, he=he_loc) }}" hx-target="#main" aria-pressed="{{ 'true' if p == pham_loc else 'false' }}">{{ p }} phẩm</button>
     {% endfor %}
   </div>
-  {% if loai_loc != "phu" %}
+  {% if loai_loc not in ("phu", "dan_duoc") %}
   <div class="filters small" role="group" aria-label="Lọc theo hệ">
     {% for ma, ten in [("hop", "Hợp linh căn"), ("tat_ca", "Tất cả")] %}
     <button hx-get="{{ url_for('trang_phuong_thi', loai=loai_loc, pham=pham_loc, he=ma) }}" hx-target="#main" aria-pressed="{{ 'true' if ma == he_loc else 'false' }}">{{ ten }}</button>
@@ -44,7 +44,7 @@
     {% for m in hang_vp %}
     <article class="card pham-{{ ma_pham[m.pham] }}{% if not du[m.pham] %} locked{% endif %}">
       <h3>{{ m.ten }}</h3>
-      <p><small>{{ "Pháp bảo · hệ " ~ m.he if m.kieu == "phap_bao" else "Phù lục" }}</small></p>
+      <p><small>{% if m.kieu == "phap_bao" %}Pháp bảo · hệ {{ m.he }}{% elif m.kieu == "tran_phap" %}Trận pháp · hệ {{ m.he }}{% elif m.kieu == "dan_duoc" %}Đan dược{% else %}Phù lục{% endif %}{% if m.kieu in ("phu", "tran_phap", "dan_duoc") and m.ma in kho_do %} · đang có ×{{ kho_do[m.ma].so_luong }}{% endif %}</small></p>
       <p>{{ m.mo_ta }}</p>
       {% if m.buff %}<p class="buff">{% for k, v in m.buff.items() %}{{ ten_chi_so[k] }} +{{ v }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
       {% if m.hieu_ung %}<p class="buff">{{ m.hieu_ung }}</p>{% endif %}

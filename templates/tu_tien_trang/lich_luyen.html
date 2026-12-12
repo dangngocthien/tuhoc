@@ -2,7 +2,7 @@
 {% macro nut(url) %}<button type="button" class="primary" hx-post="{{ url }}" hx-target="#main" {% if not cd.luot or cd.duong_thuong %}disabled{% endif %}>Đánh</button>{% endmacro %}
 <section class="panel">
   <h2>Lịch Luyện</h2>
-  <p>Lượt: <strong>{{ cd.luot }}/{{ ll.toi_da }}</strong>{% if cd.duong_thuong %} · Đang dưỡng thương, cần tu luyện thêm {{ cd.duong_thuong }} tháng{% endif %}</p>
+  <p>Lượt: <strong>{{ cd.luot }}/{{ ll.toi_da }}</strong>{% if cd.duong_thuong %} · Đang dưỡng thương, cần tu luyện thêm {{ cd.duong_thuong }} tháng (dùng đan dược ở Kho Đồ để rút ngắn){% endif %}</p>
   <p class="hint">Phù mang theo: {{ phu_mang.ten if phu_mang else "không có" }}</p>
   <div class="hang-khu">{% for ten in ll.canh_gioi %}{{ khu(loop.index0, ll.ky, ten, loop.index0 == ll.cr) }}{% endfor %}</div>
   <div class="hang-khu">{% for ten in ll.ky_ten %}{{ khu(ll.cr, loop.index0, ten|capitalize, loop.index0 == ll.ky) }}{% endfor %}</div>

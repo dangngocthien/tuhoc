@@ -212,11 +212,11 @@ def _loi_loi_ke_api(d):
 
 def _loi_chien_dau(d):
     loi = []
-    so = ("thang_moi_luot", "luot_toi_da", "thang_duong_thuong", "don_toi_da", "so_tran_mo_phong")
+    so = ("thang_moi_luot", "luot_toi_da", "don_toi_da", "so_tran_mo_phong")
     he = ("he_so_sat_thuong", "khac", "bi_khac", "bien_di")
     if _dt(loi, "chien_dau", d, so + he + ("phong_do_phan_tram", "hang", "phong_do_dich", "suc_manh_toi_da",
                                            "at_chu_bai_phan_tram", "at_chu_bai_he_so", "linh_can_dich",
-                                           "thang_moi_tang_ke_thu", "ke_thu_toi_da", "linh_thach_moi_tang")):
+                                           "thang_moi_tang_ke_thu", "ke_thu_toi_da", "linh_thach_moi_tang", "duong_thuong")):
         for k in so + ("thang_moi_tang_ke_thu", "ke_thu_toi_da"):
             _so(loi, k, d[k], 1, nguyen=True)
         for k in he + ("suc_manh_toi_da", "at_chu_bai_he_so"):
@@ -226,6 +226,15 @@ def _loi_chien_dau(d):
         _doan(loi, "phong_do_dich", d["phong_do_dich"])
         _doan(loi, "linh_thach_moi_tang", d["linh_thach_moi_tang"], True)
         _ds(loi, "hang", d["hang"])
+        dt = d["duong_thuong"]
+        if _dt(loi, "duong_thuong", dt, ("co_ban", "moi_tang_manh_hon", "moi_tang_yeu_hon", "toi_thieu", "toi_da")):
+            for k in ("moi_tang_manh_hon", "moi_tang_yeu_hon"):
+                _so(loi, f"duong_thuong.{k}", dt[k], 0)
+            for k in ("toi_thieu", "co_ban", "toi_da"):
+                _so(loi, f"duong_thuong.{k}", dt[k], 1, nguyen=True)
+            if all(_la_so(dt[k], 1, nguyen=True) for k in ("toi_thieu", "co_ban", "toi_da")) \
+                    and not dt["toi_thieu"] <= dt["co_ban"] <= dt["toi_da"]:
+                loi.append("duong_thuong: cần toi_thieu ≤ co_ban ≤ toi_da")
         if _ds(loi, "linh_can_dich", d["linh_can_dich"]):
             for c in d["linh_can_dich"]:
                 if _dt(loi, "linh_can_dich", c, ("he_so", "tang_toi_da")):
@@ -237,20 +246,26 @@ def _loi_chien_dau(d):
 def _loi_vat_pham(d):
     loi = []
     khoa = ("gia", "pham_khong_ban", "so_o", "ti_le_roi_phan_tram", "roi_ra_phap_bao_phan_tram",
-            "khac_he_con", "phu_phan_tram")
+            "roi_ra_dan_phan_tram", "roi_ra_tran_phap_phan_tram", "khac_he_con", "phu_phan_tram",
+            "tran_phap", "dan_giam_thang")
     if not _dt(loi, "vat_pham", d, khoa):
         return loi
 
-    def bon_so(ten, ds, duoi, tren=None):
+    def bon_so(ten, ds, duoi, tren=None, nguyen=False):
         if not isinstance(ds, list) or len(ds) != 4:
             loi.append(f"{ten}: phải có đúng 4 số (Phàm, Hoàng, Huyền, Địa)")
             return
         for i, x in enumerate(ds, 1):
-            _so(loi, f"{ten}[{i}]", x, duoi, tren)
+            _so(loi, f"{ten}[{i}]", x, duoi, tren, nguyen)
 
-    if _dt(loi, "gia", d["gia"], ("phap_bao", "phu")):
-        for k in ("phap_bao", "phu"):
+    if _dt(loi, "gia", d["gia"], ("phap_bao", "phu", "tran_phap", "dan_duoc")):
+        for k in ("phap_bao", "phu", "tran_phap", "dan_duoc"):
             bon_so(f"gia.{k}", d["gia"][k], 1)
+    if _dt(loi, "tran_phap", d["tran_phap"], ("thang", "phan_tram", "vo_he_so")):
+        bon_so("tran_phap.thang", d["tran_phap"]["thang"], 1, nguyen=True)
+        bon_so("tran_phap.phan_tram", d["tran_phap"]["phan_tram"], 0)
+        _so(loi, "tran_phap.vo_he_so", d["tran_phap"]["vo_he_so"], 0, 1)
+    bon_so("dan_giam_thang", d["dan_giam_thang"], 1, nguyen=True)
     if _dt(loi, "so_o", d["so_o"], ("phap_bao", "phu")):
         _so(loi, "so_o.phap_bao", d["so_o"]["phap_bao"], 1, nguyen=True)
         _so(loi, "so_o.phu", d["so_o"]["phu"], 1, 1, nguyen=True)  # chiến đấu chỉ dùng được 1 phù
@@ -258,7 +273,11 @@ def _loi_vat_pham(d):
     if _dt(loi, "ti_le_roi_phan_tram", d["ti_le_roi_phan_tram"], hang):
         for k in hang:
             _so(loi, f"ti_le_roi_phan_tram.{k}", d["ti_le_roi_phan_tram"][k], 0, 100)
-    _so(loi, "roi_ra_phap_bao_phan_tram", d["roi_ra_phap_bao_phan_tram"], 0, 100)
+    roi = ("roi_ra_phap_bao_phan_tram", "roi_ra_dan_phan_tram", "roi_ra_tran_phap_phan_tram")
+    for k in roi:
+        _so(loi, k, d[k], 0, 100)
+    if all(_la_so(d[k], 0, 100) for k in roi) and sum(d[k] for k in roi) > 100:
+        loi.append("roi_ra_*_phan_tram: tổng pháp bảo + đan + trận pháp không được quá 100 (phần còn lại là phù)")
     _so(loi, "khac_he_con", d["khac_he_con"], 0, 1)
     if d["pham_khong_ban"] not in ("Phàm", "Hoàng", "Huyền", "Địa"):
         loi.append("pham_khong_ban: phải là Phàm, Hoàng, Huyền hoặc Địa")
@@ -312,4 +331,8 @@ def kiem_tra_tat_ca(thu_muc=THU_MUC_CHI_SO):
         can, co = len(du_lieu["canh_gioi"]) - 1, len(du_lieu["dot_pha"]["ti_le_phan_tram"])
         if can != co:
             loi.append(f"dot_pha.json: ti_le_phan_tram có {co} số, nhưng có {can} lần đột phá giữa các cảnh giới")
+    if du_lieu["vat_pham"] and du_lieu["chien_dau"]:
+        if du_lieu["vat_pham"]["dan_giam_thang"][-1] < du_lieu["chien_dau"]["duong_thuong"]["toi_da"]:
+            loi.append("vat_pham.json: đan Địa phẩm (dan_giam_thang[4]) phải ≥ duong_thuong.toi_da trong chien_dau.json "
+                       "để chữa khỏi hoàn toàn")
     return loi

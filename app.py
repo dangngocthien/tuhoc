@@ -11,7 +11,8 @@ from flask import Flask, abort, render_template, request
 import config
 from game import chi_so, cultivation as cv, linh_can as lc
 from game import combat, cong_phap as cph, loi_ke_api, su_kien as sk, vat_pham as vp
-from models import ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, VatPhamSoHuu, db
+from models import (ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TranPhap,
+                    VatPhamSoHuu, db)
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
 LOI_FORM = "Hãy nhập tên việc và chọn độ khó."
@@ -36,6 +37,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             db.session.add(TienTrinhSuKien(id=1))
         if db.session.get(ChienDau, 1) is None:
             db.session.add(ChienDau(id=1))
+        if db.session.get(TranPhap, 1) is None:
+            db.session.add(TranPhap(id=1))
         db.session.commit()
 
     # ---------- Trang học ----------
@@ -154,6 +157,12 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         else:
             db.session.add(VatPhamSoHuu(ma=ma, so_luong=1, deo=False))
 
+    def tran_hieu_luc(ho_so, diem):
+        """(dòng trận pháp, hệ số nhân linh lực hấp thụ `diem` tháng tu luyện)"""
+        tran = db.session.get(TranPhap, 1)
+        mon = kho()[0].get(tran.ma) if tran.ma else None
+        return tran, vp.he_so_tran(mon, ho_so.linh_can, diem, tran.thang_con)
+
     def buff_deo(linh_can):
         ds, so, _ = kho()
         return vp.buff_phap_bao(dang_deo(ds, so, "phap_bao"), linh_can)
@@ -208,8 +217,11 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         if chon not in {f"{c}-{k}" for c in range(i + 1) for k in range(3)}:
             chon = f"{i}-0"
         cr, ky = map(int, chon.split("-"))
+        dich = [{**d, "ma": m, "tu_vi": ten_tu_vi(d["level"])} for m, d in dich_khu(cr, ky).items()]
+        # Xáo thứ tự hiển thị (hạng và phần thưởng vẫn theo sức thật), giữ nguyên cho tới khi đánh một trận.
+        random.Random(f"xep-{cr}-{ky}-{db.session.get(ChienDau, 1).so_tran}").shuffle(dich)
         return {"cr": cr, "ky": ky, "canh_gioi": [r["name"] for r in realms[:i + 1]], "ky_ten": KY,
-                "dich": [{**d, "ma": m, "tu_vi": ten_tu_vi(d["level"])} for m, d in dich_khu(cr, ky).items()],
+                "dich": dich,
                 "ke_thu": [{"id": k.id, "ten": k.ten, "he": k.he, "tu_vi": ten_tu_vi(dich_cu(k)["level"])}
                            for k in KeThu.query.all()],
                 "toi_da": combat.CD["luot_toi_da"], "thang_moi_luot": combat.CD["thang_moi_luot"]}
@@ -222,6 +234,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         can = cv.tu_vi_can(char.level, realms)
         goc = viec_cho_hap_thu()[1]
         hs_can, hs_cp = he_so(char, ho_so, ds)
+        tran, hs_tran = tran_hieu_luc(ho_so, goc // cv.LINH_LUC_MOI_DO_KHO)
         so_huu = {x.ma for x in CongPhapSoHuu.query.all()}
         tien = db.session.get(TienTrinhSuKien, 1)
         cho_dot_pha = cv.cho_dot_pha(char.level, char.tu_vi, realms)
@@ -241,10 +254,10 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
         vat_pham, kho_do, loi_vp = kho()
         loai = request.args.get("loai")
-        if loai not in vp.SO_O:
+        if loai not in vp.LOAI:
             loai = "cong_phap"
         hang_vp = [m for m in vat_pham.values() if m["kieu"] == loai and m["pham"] == pham and (
-            loai == "phu" or loc == "tat_ca" or m["he"] == loc or (loc == "hop" and cph.hop_he(m, ho_so.linh_can)))]
+            loai in ("phu", "dan_duoc") or loc == "tat_ca" or m["he"] == loc or (loc == "hop" and cph.hop_he(m, ho_so.linh_can)))]
 
         return {
             "vat_pham": vat_pham,
@@ -255,6 +268,9 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             "so_o": vp.SO_O,
             "khong_ban": vp.KHONG_BAN,
             "phu_mang": next(iter(dang_deo(vat_pham, kho_do, "phu")), None),
+            "tran_dang": vat_pham.get(tran.ma) if tran.ma else None,
+            "tran_thang_con": tran.thang_con,
+            "he_so_tran": hs_tran,
             "trang": trang,
             "ket_tran": ket_tran,
             "cd": db.session.get(ChienDau, 1),
@@ -269,7 +285,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             "ti_le_dot_pha": sk.ti_le_dot_pha(char.level, realms, tien.bao_hiem) if cho_dot_pha else None,
             "su_kien_hien": su_kien_hien,
             "ket_qua": ket_qua,
-            "cho_hap_thu": cv.linh_luc_nhan(goc, hs_can, hs_cp),
+            "cho_hap_thu": cv.linh_luc_nhan(goc, hs_can, hs_cp * hs_tran),
             "he_so_linh_can": hs_can,
             "he_so_cong_phap": hs_cp,
             "ho_so": ho_so,
@@ -329,9 +345,17 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             return bao("dong_phu", "Chưa có linh lực mới để hấp thụ.")
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
-        nhan = cv.linh_luc_nhan(goc, *he_so(char, ho_so, cph.load_cong_phap(thu_muc_cong_phap)[0]))
-        char.level, char.tu_vi, len_tang = cv.cong_tu_vi(char.level, char.tu_vi, nhan, realms)
         diem = sum(t.difficulty for t in viec)
+        hs_can, hs_cp = he_so(char, ho_so, cph.load_cong_phap(thu_muc_cong_phap)[0])
+        tran, hs_tran = tran_hieu_luc(ho_so, diem)
+        nhan = cv.linh_luc_nhan(goc, hs_can, hs_cp * hs_tran)
+        char.level, char.tu_vi, len_tang = cv.cong_tu_vi(char.level, char.tu_vi, nhan, realms)
+        het_han = False
+        if tran.ma:  # trận pháp tính hạn theo tháng tu luyện
+            tran.thang_con = max(0, tran.thang_con - diem)
+            het_han = not tran.thang_con
+            if het_han:
+                tran.ma = None
         ho_so.linh_thach += diem
         ho_so.thang_tu_luyen += diem
         for t in viec:
@@ -346,6 +370,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         db.session.commit()
 
         flash = [("gain", f"Bế quan {diem} tháng: +{nhan} linh lực, +{diem} linh thạch")]
+        if het_han:
+            flash.append(("note", "Trận pháp đã hết hạn."))
         if len_tang:
             ten, tang = cv.ten_canh_gioi(char.level, realms)
             flash.append(("up", f"Tiến cảnh! Bạn đạt {ten} tầng {tang}."))
@@ -465,7 +491,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
                 db.session.delete(ke_thu)
                 dong.append("Ân oán đã dứt.")
         else:
-            cd.duong_thuong = round(combat.CD["thang_duong_thuong"] * (1 - ta.get("don_than", 0) / 100))
+            chenh = d["level"] - db.session.get(Character, 1).level
+            cd.duong_thuong = round(combat.thang_duong_thuong(chenh) * (1 - ta.get("don_than", 0) / 100))
             dong.append(f"Dưỡng thương: cần tu luyện thêm {cd.duong_thuong} tháng.")
             if (not ke_thu and KeThu.query.count() < combat.CD["ke_thu_toi_da"]
                     and not KeThu.query.filter_by(ten=d["ten"]).first()):
@@ -560,6 +587,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         m = ds.get(ma)
         if m is None:
             abort(404)
+        if viec != "mua" and m["kieu"] in ("tran_phap", "dan_duoc"):
+            abort(404)
         trang = "phuong_thi" if viec == "mua" else "kho_do"
         x = so.get(ma)
         if viec == "mua":
@@ -589,6 +618,35 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         x.deo = viec == "deo"
         db.session.commit()
         return bao(trang, f"Đã {'trang bị' if x.deo else 'tháo'} {m['ten']}.")
+
+    @app.post("/tu-tien/vat-pham/<ma>/dung")
+    def dung_vat_pham(ma):
+        """Đặt trận pháp ở Động Phủ hoặc uống đan dược chữa thương (mỗi lần dùng hết một món)."""
+        ds, so, _ = kho()
+        m = ds.get(ma)
+        if m is None or m["kieu"] not in ("tran_phap", "dan_duoc"):
+            abort(404)
+        x = so.get(ma)
+        if x is None:
+            return bao("kho_do", "Bạn chưa có món này.")
+        if m["kieu"] == "tran_phap":
+            tran = db.session.get(TranPhap, 1)
+            if tran.ma:
+                return bao("kho_do", "Động Phủ đã có trận pháp đang chạy, hãy đợi hết hạn.")
+            tran.ma, tran.thang_con = ma, m["thang"]
+            text = f"Đã bố trí {m['ten']}, có hiệu lực {m['thang']} tháng tu luyện."
+        else:
+            cd = db.session.get(ChienDau, 1)
+            if not cd.duong_thuong:
+                return bao("kho_do", "Không có vết thương nào cần chữa.")
+            cd.duong_thuong = max(0, cd.duong_thuong - m["giam_thang"])
+            text = f"Đã dùng {m['ten']}. " + (f"Còn {cd.duong_thuong} tháng dưỡng thương." if cd.duong_thuong
+                                              else "Vết thương đã lành hẳn.")
+        x.so_luong -= 1
+        if x.so_luong <= 0:
+            db.session.delete(x)
+        db.session.commit()
+        return bao("kho_do", text)
 
     return app
 
