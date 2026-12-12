@@ -261,7 +261,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
         vat_pham, kho_do, loi_vp = kho()
         loai = request.args.get("loai")
-        if loai not in vp.LOAI:
+        if loai not in vp.LOAI or (trang == "phuong_thi" and loai in ("phu", "dan_duoc")):
             loai = "cong_phap"
         hang_vp = [m for m in vat_pham.values() if m["kieu"] == loai and m["pham"] == pham and (
             loai in ("phu", "dan_duoc") or loc == "tat_ca" or m["he"] == loc or (loc == "hop" and cph.hop_he(m, ho_so.linh_can)))]
@@ -341,6 +341,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
     for ma_trang, (_, duong_dan) in TRANG.items():
         app.add_url_rule(duong_dan, f"trang_{ma_trang}" if ma_trang != "dong_phu" else "tu_tien",
                          lambda t=ma_trang: mo_trang(t))
+    # Mỗi địa điểm của bản đồ có đường dẫn riêng (/ban-do/phuong-thi) để nút Back chạy đúng.
+    app.add_url_rule("/ban-do/<slug>", "ban_do_noi", lambda slug: mo_trang("ban_do"))
 
     def phat_sinh(tien):
         """Đủ tháng và chưa có sự kiện nào đang chờ thì sinh sự kiện mới."""

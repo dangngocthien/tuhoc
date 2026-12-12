@@ -77,7 +77,7 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
         cap = tm.BAC.index(t.chuc_vi)
         noi = [{"ma": m, "ten": ten, "x": x, "y": y, "mo": can is None or (bool(cfg) and tm.BAC.index(can) <= cap),
                 "bao": m == "khao_hach_dai" and bool(t.khao_hach)} for m, ten, x, y, can in NOI]
-        chon = request.args.get("noi")
+        chon = (request.view_args or {}).get("slug", "").replace("-", "_") or request.args.get("noi")
         chon = next((n for n in noi if n["ma"] == chon and n["mo"]), None)
         ra = {"cfg": bool(cfg), "noi": noi, "chon": chon, "chuc_vi": tm.TEN_BAC[t.chuc_vi], "tm": t,
               "ket_qua": ket_qua, "npc": [], "mo_ta": ""}
@@ -93,10 +93,17 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
                      for x in ds_npc if isinstance(x, dict) and x.get("ten") and NPC_O.get(x.get("vai")) == ma]
         if cfg and ma == "phuong_thi":
             ds, so, _ = kho()
-            pham = list(cfg_pham(cfg))
-            ra["ban_ra"] = [m for m in ds.values() if m["kieu"] in ("phu", "dan_duoc") and m["pham"] in pham]
-            ra["thu_mua"] = [{**ds[m], "so_luong": x.so_luong, "deo": x.deo,
-                              "gia_thu": ds[m]["gia"] * cfg["thu_mua_phan_tram"] // 100} for m, x in so.items()]
+            cac_pham = list(cfg_pham(cfg))
+            loai = request.args.get("loai")
+            loai = loai if loai in ("dan_duoc", "phu", "thu_mua") else "dan_duoc"
+            pham = request.args.get("pham")
+            pham = pham if pham in cac_pham else "tat_ca"
+            loc = lambda m: pham == "tat_ca" or m["pham"] == pham
+            ra.update(loai=loai, pham_loc=pham, cac_pham=cac_pham,
+                      ban_ra=[m for m in ds.values() if m["kieu"] == loai and m["pham"] in cac_pham and loc(m)],
+                      thu_mua=[{**ds[m], "so_luong": x.so_luong, "deo": x.deo,
+                                "gia_thu": ds[m]["gia"] * cfg["thu_mua_phan_tram"] // 100}
+                               for m, x in so.items() if loc(ds[m])])
         if cfg and ma == "khao_hach_dai":
             ra.update(khao_hach_context(cfg, nd, t, char, ho_so))
         return ra

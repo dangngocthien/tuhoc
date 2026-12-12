@@ -1,12 +1,14 @@
+import copy
 import random
 
 import pytest
 from markupsafe import escape
 
-from game import combat, vat_pham as vp
+from game import combat, tong_mon as tm, vat_pham as vp
 from tests.test_app import client  # noqa: F401
 from models import VatPhamSoHuu, db
 from tests.test_combat import nv
+from tests.test_tong_mon import CFG
 
 
 def test_noi_dung_hop_le():
@@ -72,8 +74,9 @@ def test_moi_phu_that_deu_co_hieu_ung_kem_dung_so():
     assert all("hieu_ung" not in m for m in ds.values() if m["kieu"] == "phap_bao")
 
 
-def test_phuong_thi_va_kho_do_hien_hieu_ung_phu(client):  # noqa: F811
-    html = client.get("/tu-tien/phuong-thi?loai=phu&pham=Phàm").get_data(as_text=True)
+def test_phuong_thi_va_kho_do_hien_hieu_ung_phu(client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(tm, "load", lambda: copy.deepcopy(CFG))  # Phường Thị chỉ mở khi có số liệu tông môn
+    html = client.get("/ban-do/phuong-thi?loai=phu&pham=Phàm").get_data(as_text=True)
     assert "Né +10%" in html and "Đầu trận gây sát thương bằng 8% khí huyết" in html
     with client.app.app_context():
         db.session.add(VatPhamSoHuu(ma="phu_tang_ne_dia", so_luong=1))
@@ -87,11 +90,12 @@ def chi_so_duoi_gioi_thieu(html, m, chu):
     return html.index(escape(m["mo_ta"]), dau) < html.index(chu, dau)
 
 
-def test_chi_so_nam_duoi_loi_gioi_thieu_o_phap_bao_va_phu(client):  # noqa: F811
+def test_chi_so_nam_duoi_loi_gioi_thieu_o_phap_bao_va_phu(client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(tm, "load", lambda: copy.deepcopy(CFG))  # Phường Thị chỉ mở khi có số liệu tông môn
     ds = vp.load()[0]
     phu, phap_bao = ds["phu_tang_ne_pham"], next(m for m in ds.values() if m["kieu"] == "phap_bao" and m["pham"] == "Phàm")
     chu_buff = ", ".join(f"{vp.TEN_CHI_SO[k]} +{v}%" for k, v in phap_bao["buff"].items())
-    html = client.get("/tu-tien/phuong-thi?loai=phu&pham=Phàm").get_data(as_text=True)
+    html = client.get("/ban-do/phuong-thi?loai=phu&pham=Phàm").get_data(as_text=True)
     assert chi_so_duoi_gioi_thieu(html, phu, "Né +10%")
     html = client.get("/tu-tien/phuong-thi?loai=phap_bao&pham=Phàm&he=tat_ca").get_data(as_text=True)
     assert chi_so_duoi_gioi_thieu(html, phap_bao, chu_buff)
@@ -203,10 +207,11 @@ def test_tran_va_dan_khong_trang_bi_duoc(client):  # noqa: F811
     assert client.post("/tu-tien/vat-pham/phu_tang_cong_pham/dung").status_code == 404
 
 
-def test_phuong_thi_va_kho_do_hien_tran_va_dan(client):  # noqa: F811
+def test_phuong_thi_va_kho_do_hien_tran_va_dan(client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(tm, "load", lambda: copy.deepcopy(CFG))  # Phường Thị chỉ mở khi có số liệu tông môn
     html = client.get("/tu-tien/phuong-thi?loai=tran_phap&pham=Phàm&he=tat_ca").get_data(as_text=True)
     assert "Linh lực hấp thụ +10% trong 24 tháng tu luyện" in html and "Trận Pháp" in html
-    html = client.get("/tu-tien/phuong-thi?loai=dan_duoc&pham=Phàm").get_data(as_text=True)
+    html = client.get("/ban-do/phuong-thi?loai=dan_duoc&pham=Phàm").get_data(as_text=True)
     assert "Giảm 3 tháng dưỡng thương" in html
     mua(client, "dan_hoi_xuan_pham")
     assert "Dùng" in client.get("/tu-tien/kho-do?loai=dan_duoc").get_data(as_text=True)

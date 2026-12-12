@@ -1,4 +1,5 @@
 {% set bd = ban_do %}
+{% if not bd.chon %}
 <section class="panel">
   <h2>Bản Đồ {% if bd.cfg %}<span class="chip">{{ bd.chuc_vi }}</span>{% endif %}</h2>
   {% if bd.cfg %}
@@ -15,13 +16,15 @@
     </svg>
     {% for n in bd.noi %}
     {% if n.mo %}
-    <button type="button" class="noi mo{% if bd.chon and bd.chon.ma == n.ma %} dang{% endif %}" style="left: {{ n.x }}%; top: {{ n.y }}%" hx-get="/ban-do?noi={{ n.ma }}" hx-target="#main">{{ n.ten }}{% if n.bao %}<span class="dot" title="Khảo hạch đang mở"></span>{% endif %}</button>
+    {% set url = {"tien_thanh": "/tu-tien/phuong-thi", "son_mach": "/tu-tien/lich-luyen"}.get(n.ma, "/ban-do/" ~ (n.ma | replace("_", "-"))) %}
+    <a class="noi mo" style="left: {{ n.x }}%; top: {{ n.y }}%" href="{{ url }}" hx-get="{{ url }}" hx-target="#main" hx-push-url="true" data-may>{{ n.ten }}{% if n.bao %}<span class="dot" title="Khảo hạch đang mở"></span>{% endif %}</a>
     {% else %}
     <span class="noi suong" style="left: {{ n.x }}%; top: {{ n.y }}%" title="Chưa mở">???</span>
     {% endif %}
     {% endfor %}
   </div>
 </section>
+{% endif %}
 
 {% if bd.ket_qua %}
 <div class="panel center">
@@ -41,30 +44,57 @@
   {% endfor %}
 
   {% if ma == "tien_thanh" %}
-  <button type="button" class="primary" hx-get="/tu-tien/phuong-thi" hx-target="#main" hx-push-url="true">Vào thành mua sắm</button>
+  <button type="button" class="primary" hx-get="/tu-tien/phuong-thi" hx-target="#main" hx-push-url="true" data-may>Vào thành mua sắm</button>
   {% elif ma == "son_mach" %}
-  <button type="button" class="primary" hx-get="/tu-tien/lich-luyen" hx-target="#main" hx-push-url="true">Đi lịch luyện</button>
+  <button type="button" class="primary" hx-get="/tu-tien/lich-luyen" hx-target="#main" hx-push-url="true" data-may>Đi lịch luyện</button>
 
   {% elif ma == "vu_cong_duong" %}
   <p class="hint">Mỗi {{ bd.thang_moi_luot }} tháng tu luyện được một lượt.</p>
   <button type="button" class="primary" hx-post="/ban-do/viec-vat?noi=vu_cong_duong" hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Làm việc vặt (1 lượt)</button>
 
   {% elif ma == "phuong_thi" %}
-  <h3>Cửa tiệm của tông môn</h3>
-  <table class="stats">
-    {% for m in bd.ban_ra %}
-    <tr><th scope="row">{{ m.ten }}<br><small>{{ m.mo_ta }}{% if m.hieu_ung %} {{ m.hieu_ung }}{% endif %}</small></th>
-      <td><button type="button" class="ghost" hx-post="/tu-tien/vat-pham/{{ m.ma }}/mua?tu=ban_do&noi=phuong_thi" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button></td></tr>
+  {% set goc = "/ban-do/phuong-thi" %}
+  <div class="filters" role="group" aria-label="Mục hàng">
+    {% for m, t in [("dan_duoc", "Đan Dược"), ("phu", "Phù Lục"), ("thu_mua", "Thu Mua")] %}
+    <button hx-get="{{ goc }}?loai={{ m }}&pham={{ bd.pham_loc }}" hx-target="#main" aria-pressed="{{ 'true' if m == bd.loai else 'false' }}">{{ t }}</button>
     {% endfor %}
-  </table>
-  <h3>Thu mua</h3>
-  {% if not bd.thu_mua %}<p class="hint">Ngươi chưa có món gì để bán.</p>{% endif %}
-  <table class="stats">
+  </div>
+  <div class="filters small" role="group" aria-label="Lọc theo phẩm">
+    <button hx-get="{{ goc }}?loai={{ bd.loai }}&pham=tat_ca" hx-target="#main" aria-pressed="{{ 'true' if bd.pham_loc == 'tat_ca' else 'false' }}">Tất cả</button>
+    {% for p in bd.cac_pham %}
+    <button class="pham-{{ ma_pham[p] }}" hx-get="{{ goc }}?loai={{ bd.loai }}&pham={{ p }}" hx-target="#main" aria-pressed="{{ 'true' if p == bd.pham_loc else 'false' }}">{{ p }} phẩm</button>
+    {% endfor %}
+  </div>
+  {% set q = "&loai=" ~ bd.loai ~ "&pham=" ~ bd.pham_loc %}
+  {% if bd.loai == "thu_mua" %}
+  <p class="hint">Tông môn thu lại đồ của đệ tử với giá bằng một nửa giá bán. Món đang trang bị phải tháo ở Kho Đồ trước.</p>
+  <div class="grid">
     {% for m in bd.thu_mua %}
-    <tr><th scope="row">{{ m.ten }} <small>×{{ m.so_luong }}{% if m.deo %} · đang trang bị{% endif %}</small></th>
-      <td><button type="button" class="ghost" hx-post="/ban-do/ban/{{ m.ma }}?noi=phuong_thi" hx-target="#main" hx-confirm="Bán {{ m.ten }} lấy {{ m.gia_thu }} linh thạch?" {% if m.deo %}disabled{% endif %}>Bán · 💎 {{ m.gia_thu }}</button></td></tr>
+    <article class="card pham-{{ ma_pham[m.pham] }}">
+      <h3>{{ m.ten }} ×{{ m.so_luong }}</h3>
+      <p><small>{{ m.pham }} phẩm{% if m.deo %} · đang trang bị{% endif %}</small></p>
+      <p>{{ m.mo_ta }}</p>
+      <button type="button" class="ghost" hx-post="/ban-do/ban/{{ m.ma }}?noi=phuong_thi{{ q }}" hx-target="#main" hx-confirm="Bán {{ m.ten }} lấy {{ m.gia_thu }} linh thạch?" {% if m.deo %}disabled{% endif %}>Bán · 💎 {{ m.gia_thu }}</button>
+    </article>
+    {% else %}
+    <p class="hint">Không có món nào để bán ở mục này.</p>
     {% endfor %}
-  </table>
+  </div>
+  {% else %}
+  <div class="grid">
+    {% for m in bd.ban_ra %}
+    <article class="card pham-{{ ma_pham[m.pham] }}">
+      <h3>{{ m.ten }}</h3>
+      <p><small>{{ m.pham }} phẩm{% if m.ma in kho_do %} · đang có ×{{ kho_do[m.ma].so_luong }}{% endif %}</small></p>
+      <p>{{ m.mo_ta }}</p>
+      {% if m.hieu_ung %}<p class="buff">{{ m.hieu_ung }}</p>{% endif %}
+      <button type="button" class="ghost" hx-post="/tu-tien/vat-pham/{{ m.ma }}/mua?tu=ban_do&noi=phuong_thi{{ q }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button>
+    </article>
+    {% else %}
+    <p class="hint">Không có món nào ở mục này. Thăng chức để mở thêm hàng.</p>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   {% elif ma == "khao_hach_dai" %}
   {% if not bd.ky %}<p class="hint">Kỳ khảo hạch tiếp theo sẽ mở ở bản cập nhật sau.</p>

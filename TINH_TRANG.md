@@ -105,7 +105,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Việc kế tiếp
 
-0. Chạy `pytest` trên máy mình sau khi áp 5a; thấy sự kiện hằng ngày ra mỗi 5 tháng và chỉ có Tiểu/Trung. Rồi tới giai đoạn 5b (xem `KE_HOACH.md`), chỉ làm khi người dùng bảo "bắt đầu làm".
+0. 5b đã chạy ổn trên máy người dùng. Vừa xong giao diện thế giới mở: mỗi địa điểm là một trang riêng `/ban-do/<tên>` với hiệu ứng mây (`static/may.js`, GSAP), ẩn thanh tab khi ở ngoài; Phường Thị tông môn (Đan Dược, Phù Lục, Thu Mua, lọc phẩm theo chức vị) và Tiên Thành (Công Pháp, Pháp Bảo, Trận Pháp) bán hàng khác nhau. Việc tiếp: người dùng chạy thử mây (chưa xem trên trình duyệt, có thể cần chỉnh tốc độ/độ dày, tiếng gió chưa làm), rồi bàn tiếp 5c (xem `KE_HOACH.md`), chỉ làm khi người dùng bảo "bắt đầu làm".
 1. Dùng thử trận pháp, đan dược và dưỡng thương mới, chỉnh số liệu trong `data/chi_so/` (`vat_pham.json`, `chien_dau.json`, xem README ở đó), chạy `python kiem_tra_chi_so.py`.
 2. Bảng `TranPhap` là bảng mới nên `db.create_all()` tự tạo, không cần xóa bảng cũ.
 

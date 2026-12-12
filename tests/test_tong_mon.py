@@ -138,7 +138,7 @@ def test_ban_do_mo_theo_chuc_vi_va_thu_mua(client):
     with client.app.app_context():
         db.session.add(VatPhamSoHuu(ma="dan_kim_sang_pham", so_luong=1))
         db.session.commit()
-    assert "Thu mua" in client.get("/ban-do?noi=phuong_thi").get_data(as_text=True)
+    assert "Thu Mua" in client.get("/ban-do/phuong-thi").get_data(as_text=True)
     assert "Đã bán" in client.post("/ban-do/ban/dan_kim_sang_pham?noi=phuong_thi").get_data(as_text=True)
     assert lay(client, HoSo, "linh_thach") == 2
     for noi in ("vu_cong_duong", "khu_tap_dich", "khao_hach_dai", "tien_thanh", "son_mach"):
@@ -154,3 +154,20 @@ def test_tong_mon_chua_mo_game_van_chay(tmp_path):
     assert "Đi lịch luyện" in c.get("/ban-do?noi=son_mach").get_data(as_text=True)
     assert c.post("/ban-do/viec-vat").status_code == 404
     monkey.undo()
+
+
+def test_dia_diem_co_duong_dan_rieng_va_an_tab(client):
+    ban_do = client.get("/ban-do").get_data(as_text=True)
+    assert 'href="/ban-do/vu-cong-duong"' in ban_do and "data-may" in ban_do and 'class="tabs"' in ban_do
+    trang = client.get("/ban-do/vu-cong-duong").get_data(as_text=True)
+    assert "<html" in trang and "Làm việc vặt" in trang and 'class="tabs"' not in trang and "Về bản đồ" not in trang
+    ruot = client.get("/ban-do/khu-tap-dich", headers={"HX-Request": "true"}).get_data(as_text=True)
+    assert "<html" not in ruot and "Khu Tạp Dịch" in ruot and "data-may" in ruot
+    assert client.get("/ban-do/ngoai-mon").status_code == 200  # chưa mở thì chỉ hiện bản đồ
+
+
+def test_hai_shop_ban_hang_khac_nhau(client):
+    tien_thanh = client.get("/tu-tien/phuong-thi").get_data(as_text=True)
+    assert "Công Pháp" in tien_thanh and "Trận Pháp" in tien_thanh and "Đan Dược" not in tien_thanh and "Phù Lục" not in tien_thanh
+    phuong_thi = client.get("/ban-do/phuong-thi").get_data(as_text=True)
+    assert "Đan Dược" in phuong_thi and "Phù Lục" in phuong_thi and "Thu Mua" in phuong_thi and "Trận Pháp" not in phuong_thi

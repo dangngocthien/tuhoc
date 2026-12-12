@@ -21,12 +21,15 @@
   {% include "tu_tien_trang/" ~ trang ~ ".html" %}
 </div>
 
-{% if trang in ("phuong_thi", "lich_luyen") %}
-<a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" aria-current="page">🍃 Bản đồ</a>
+{# Đang ở một địa điểm ngoài thế giới thì ẩn thanh tab và hiện nút về bản đồ. #}
+{% set ngoai = trang in ("phuong_thi", "lich_luyen") or (trang == "ban_do" and ban_do.chon) %}
+{% if ngoai %}
+<a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" data-may aria-current="page">🍃 Bản đồ</a>
 {% elif trang != "ban_do" %}
-<a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true">🍃 Ra ngoài{% if khao_hach_mo %}<span class="dot" title="Khảo hạch đang mở"></span>{% endif %}</a>
+<a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" data-may>🍃 Ra ngoài{% if khao_hach_mo %}<span class="dot" title="Khảo hạch đang mở"></span>{% endif %}</a>
 {% endif %}
 
+{% if not ngoai %}
 <nav class="tabs" aria-label="Các khu vực">
   {% for ma, t in cac_trang.items() if ma not in ("phuong_thi", "lich_luyen", "ban_do") %}
   <a href="{{ t[1] }}" hx-get="{{ t[1] }}" hx-target="#main" hx-push-url="true"{% if ma == trang %} aria-current="page"{% endif %}>
@@ -35,6 +38,7 @@
   </a>
   {% endfor %}
 </nav>
+{% endif %}
 
 {% if ket_tran %}
 <div class="hop-nen">
