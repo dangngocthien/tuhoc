@@ -158,17 +158,17 @@ Năm bậc: **Tạp dịch → Ngoại môn → Nội môn → Chân truyền �
 | Chuyển bậc             | Yêu cầu cảnh giới                                 | Hình thức khảo hạch                                   | Nút thắt kịch tính                           |
 | ---------------------- | ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------- |
 | Tạp dịch → Ngoại môn   | Luyện Khí sơ / trung kỳ                           | Đo tu vi bia đá, đấu lôi đài cơ bản                   | Quản sự chèn ép, nuốt điểm cống hiến         |
-| Ngoại môn → Nội môn    | Luyện Khí đại viên mãn (đỉnh phong cảnh giới đầu) | Thí luyện bí cảnh + lôi đài tranh Top                 | Phe phái ám sát, tranh giành danh ngạch      |
+| Ngoại môn → Nội môn    | Luyện Khí đại viên mãn (đỉnh phong cảnh giới đầu) | Đo bia, lôi đài tranh Top (bí cảnh là sự kiện riêng)  | Phe phái ám sát, tranh giành danh ngạch      |
 | Nội môn → Chân truyền  | Đột phá đại cảnh giới (Trúc Cơ / Kim Đan)         | Vượt tháp Vấn Tâm + trưởng lão nhận đồ đệ             | Trưởng lão phe địch gài bẫy tăng độ khó      |
 | Chân truyền → Thánh tử | Đứng đầu thế hệ trẻ (Kim Đan đỉnh / Nguyên Anh)   | Quyết chiến giữa các Chân truyền + nhận chủ Thánh khí | Nội phản, chính biến ngay trong lễ sắc phong |
 
-**Engine khảo hạch dùng chung** [Đề xuất]: mỗi khảo hạch là một dữ liệu JSON liệt kê **các bước**, mỗi bước thuộc một loại có sẵn. Code viết engine một lần, nội dung do ChatGPT viết.
+**Engine khảo hạch dùng chung**: chương 1 chạy bằng danh sách bước tuyến tính (`game/khao_hach.py`). Từ chương 2 dùng **engine kịch bản** (`game/kich_ban.py`, đồ thị nút rẽ nhánh, xem 5c); bảng dưới là các loại bước ban đầu. Code viết engine một lần, nội dung do ChatGPT viết.
 
 | Loại bước                                     | Dùng ở         | Tái dùng                       |
 | --------------------------------------------- | -------------- | ------------------------------ |
 | Đo bia đá (kiểm tra ngưỡng tu vi)             | Chương 1       | Công thức tu vi                |
 | Lôi đài (một hay nhiều trận)                  | Chương 1, 2, 4 | `combat.py`                    |
-| Thí luyện bí cảnh (chuỗi trận + sự kiện nhỏ)  | Chương 2       | Lịch Luyện, sự kiện            |
+| Bí cảnh (kịch bản nhiều vòng, xem 5c)         | Sự kiện riêng  | Engine kịch bản `kich_ban.py`  |
 | Tháp Vấn Tâm (chuỗi lựa chọn)                 | Chương 3       | Cách làm lựa chọn của cơ duyên |
 | Quyết chiến, nhận chủ Thánh khí, lễ sắc phong | Chương 4       | `combat.py`, bước kể chuyện    |
 
@@ -359,12 +359,32 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ### Giai đoạn 5c: Chương 2 (Ngoại môn → Nội môn)
 
+**Quyết định đã chốt:**
+- **Khảo hạch** (bắt buộc, theo kỳ): đủ điều kiện, tới kỳ thì popup toàn màn hình nổ ra.
+- **Bí cảnh** là sự kiện thế giới mở RIÊNG, không phải một bước của khảo hạch. Giống "gate": ngẫu nhiên, vài tháng mới có, **tồn tại 1 tháng rồi biến mất**, tùy chọn, vào tốn 1 lượt hành động, **vào rồi không rút lui**. Có thể nhiều cổng cùng lúc nhưng hiếm. Có độ hiếm: **thường** (1 đến 2 vòng) và **lớn** (5 đến 6 vòng, icon và hiệu ứng riêng, cốt truyện rõ). Chia theo cảnh giới.
+- **Mọi sự kiện thế giới mở** đều lớn: nhiều vòng, nhiều lựa chọn, nhiều kết quả, có đấu, tài nguyên, có thể thương nặng.
+- **Một engine kịch bản chung** (`game/kich_ban.py`) chạy khảo hạch Nội môn trở đi, bí cảnh và các sự kiện thế giới về sau: kịch bản là đồ thị nút trong JSON, thêm nhánh hay vòng chỉ sửa JSON, không sửa code. Chương 1 giữ engine tuyến tính cũ (`game/khao_hach.py`), chuyển sang engine mới sau nếu cần.
+- **Đi dở thì lưu DB, vào lại tiếp tục đúng chỗ** (tắt máy, đóng trang không mất, không né được bằng cách tải lại).
+- Chia hai lát: **5c-1** (engine + khảo hạch Nội môn + bí cảnh + đấu tập), **5c-2** (phần còn lại).
+
+**5c-1:**
+- [x] **Engine kịch bản** `game/kich_ban.py`: nút `lua_chon` / `dau` (nhiều trận liên tiếp) / `kiem_tra` / `ket_thuc`; `den` là id nút hay xác suất; điều kiện theo cờ, level, linh thạch, thương; hiệu ứng `co`, `thuong`, `linh_thach`, `cong_hien`, `tu_vi`, `vat_pham`; trạng thái JSON lưu được; `kiem_tra()` bắt nút trỏ sai, mồ côi, cụt, vòng lặp tự động (18 test)
+- [ ] Nạp kịch bản từ `data/chi_so/kich_ban/` (cấu trúc) + `data/noi_dung/kich_ban/` (lời kể theo id nút), kiểm tra lúc nạp, nối vào `kiem_tra_chi_so.py`
+- [ ] Bảng lưu tiến trình kịch bản đang chạy (kịch bản nào, nút nào, cờ, thương) + route chạy từng bước, áp hiệu ứng và lưu trong cùng một lần commit
+- [ ] Popup toàn màn hình dùng chung cho khảo hạch và bí cảnh
+- [ ] Khảo hạch Nội môn (Luyện Khí đại viên mãn, đấu lôi đài tranh Top, phe phái ám sát) viết bằng kịch bản mới
+- [ ] Bí cảnh: bảng cổng (kịch bản, độ hiếm, tháng xuất hiện, tháng hết hạn), chu kỳ và tỉ lệ hiếm ở `data/chi_so/`, cổng hiện trên bản đồ kèm đếm ngược, trừ 1 lượt hành động khi vào
+- [ ] Chế độ đấu tập trong `combat.py` (thua không hậu quả, không rơi đồ, không kết thù)
+- [ ] Hệ thống thương tích (thương nhẹ / nặng) nếu code hiện tại chưa có; kiểm tra khi làm
+- [ ] Tạo file rỗng cho nội dung, soạn `PROMPT_5C.md` để AI khác viết kịch bản
+- **Kiểm tra:** khảo hạch Nội môn chạy được; cổng bí cảnh xuất hiện và hết hạn đúng tháng; đóng trang giữa chừng rồi vào lại vẫn ở đúng nút
+
+**5c-2:**
 - [ ] Nhiệm Vụ Đường (nhiệm vụ ghép từ mẫu, lọc theo chức vị), Bảo Khố, Tàng Kinh Các tầng 2 và 3
-- [ ] Loại bước mới: **thí luyện bí cảnh**
-- [ ] Diễn Võ Trường + chế độ đấu tập, đánh nhiều trận liên tiếp trong `combat.py`
+- [ ] Diễn Võ Trường (dùng chế độ đấu tập của 5c-1)
 - [ ] Sự kiện thế giới loại **địa điểm** (Đại): bản đồ hiện địa điểm khi đạt mốc; hiệu ứng riêng
 - [ ] Ghi lại "đã thắng ai"; chuyển `da_lay`
-- **Kiểm tra:** khảo hạch Nội môn chạy được; địa điểm Đại xuất hiện, lấy được thì biến mất, trượt thì còn
+- **Kiểm tra:** địa điểm Đại xuất hiện, lấy được thì biến mất, trượt thì còn
 
 ### Giai đoạn 5d: Chương 3 và 4 (Chân truyền, Thánh tử)
 
@@ -453,11 +473,12 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 | 2026-12-12 | **Thiết kế Phần 2** (không code): ba tầng giao diện, chức vị, khảo hạch kỳ cố định, sự kiện hằng ngày 5 tháng, sự kiện thế giới, bỏ Địa phẩm khỏi Lịch Luyện, Phường Thị hai nơi; viết lại file kế hoạch | Người dùng duyệt, rồi "bắt đầu làm" 5a |
 | 2026-12-12 | **Giai đoạn 5a**: sự kiện 5 tháng, bỏ Đại/Thiên khỏi sự kiện hằng ngày, bỏ Địa phẩm khỏi Lịch Luyện (140 test qua) | Người dùng chạy thử; 5b khi bảo "bắt đầu làm" |
 | 2026-12-12 | **Giai đoạn 5b**: tông môn, bản đồ, Vụ Công Đường, khảo hạch chương 1, 3 NPC (chờ nội dung), thu mua (151 test qua) | Dán 2 file JSON theo `PROMPT_5B.md`, chơi thử; 5c khi bảo "bắt đầu làm" |
+| 2026-12-12 | **5c-1 (đang làm)**: chốt thiết kế bí cảnh kiểu cổng + engine kịch bản chung; xong `game/kich_ban.py` (171 test qua) | Nối DB, popup, nội dung; xem mục 5c |
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** 5a đã chạy ổn trên máy người dùng. 5b đã code, chưa chạy trên máy người dùng, chờ dán 2 file JSON.
-- **Việc kế tiếp:** làm theo `PROMPT_5B.md`, chạy `pytest`, chơi thử. Khi người dùng bảo "bắt đầu làm" thì làm **5c**.
+- **Đang ở:** 5b đã chạy ổn. **5c-1** đang làm: engine kịch bản (`game/kich_ban.py`) xong và có test; chưa nối DB, chưa có popup, chưa có nội dung.
+- **Việc kế tiếp:** các mục chưa tick trong 5c-1 (nạp kịch bản từ JSON, bảng tiến trình, popup, bí cảnh, đấu tập). Mỗi mục chỉ làm khi người dùng bảo.
 - Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---

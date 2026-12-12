@@ -105,6 +105,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Việc kế tiếp
 
+00. **5c-1 đang làm.** Đã chốt: khảo hạch bắt buộc theo kỳ (popup toàn màn hình); bí cảnh là sự kiện thế giới riêng kiểu cổng (ngẫu nhiên, tồn tại 1 tháng, tốn 1 lượt, vào rồi không rút, thường 1-2 vòng / lớn 5-6 vòng, có thể nhiều cổng); đi dở thì lưu DB và tiếp tục đúng chỗ. Xong `game/kich_ban.py`: engine kịch bản chung dạng đồ thị nút trong JSON (lua_chon, dau nhiều trận, kiem_tra, ket_thuc; xác suất; cờ; hiệu ứng), `kiem_tra()` bắt lỗi dữ liệu, 18 test (tổng 171 qua). Chưa làm: nạp từ JSON, bảng tiến trình DB, popup, bí cảnh, đấu tập, nội dung (chi tiết ở `KE_HOACH.md` mục 5c). Chương 1 vẫn chạy bằng `game/khao_hach.py` cũ.
 0. 5b đã chạy ổn trên máy người dùng. Vừa xong giao diện thế giới mở: mỗi địa điểm là một trang riêng `/ban-do/<tên>` với hiệu ứng mây (`static/may.js`, GSAP), ẩn thanh tab khi ở ngoài; Phường Thị tông môn (Đan Dược, Phù Lục, Thu Mua, lọc phẩm theo chức vị) và Tiên Thành (Công Pháp, Pháp Bảo, Trận Pháp) bán hàng khác nhau. Việc tiếp: người dùng chạy thử mây (chưa xem trên trình duyệt, có thể cần chỉnh tốc độ/độ dày, tiếng gió chưa làm), rồi bàn tiếp 5c (xem `KE_HOACH.md`), chỉ làm khi người dùng bảo "bắt đầu làm".
 1. Dùng thử trận pháp, đan dược và dưỡng thương mới, chỉnh số liệu trong `data/chi_so/` (`vat_pham.json`, `chien_dau.json`, xem README ở đó), chạy `python kiem_tra_chi_so.py`.
 2. Bảng `TranPhap` là bảng mới nên `db.create_all()` tự tạo, không cần xóa bảng cũ.
