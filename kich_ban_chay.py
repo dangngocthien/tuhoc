@@ -10,8 +10,9 @@ from game import combat, cultivation as cv, kich_ban as kb, vat_pham as vp
 from models import ChienDau, Character, HoSo, KichBanDangChay, TongMon, db
 
 
-def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats):
-    """Gắn route vào app. `ds` = {ma: {"kb", "nd"}} từ game/kich_ban_nap.py. Trả về hàm `mo(ma)` -> id lượt chạy."""
+def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats, khi_xong):
+    """Gắn route vào app. `ds` = {ma: {"kb", "nd"}} từ game/kich_ban_nap.py.
+    `khi_xong(ma, ket_qua)` chạy khi kịch bản kết thúc (trước commit), trả về dòng báo. Trả về hàm `mo(ma)` -> id lượt chạy."""
 
     def nang_luc():
         char, ho_so = db.session.get(Character, 1), db.session.get(HoSo, 1)
@@ -86,6 +87,7 @@ def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats):
             if kq["state"]["thuong"]:
                 db.session.get(ChienDau, 1).duong_thuong += kq["state"]["thuong"]
                 thay_doi.append(f"Thương nặng: cần dưỡng thương thêm {kq['state']['thuong']} tháng")
+            thay_doi += khi_xong(row.ma, row.ket_qua)
         db.session.commit()
         return hien(row, [t for e in kq["nhat_ky"] for t in doan(k, e)], thay_doi)
 

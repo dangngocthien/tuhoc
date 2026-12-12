@@ -218,6 +218,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .ban-do svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ban-do .noi { position: absolute; transform: translate(-50%, -50%); padding: 0.3rem 0.6rem; font: inherit; font-size: 0.82rem; line-height: 1.2; text-align: center; max-width: 7.5rem; color: var(--ngoc-dam); background: var(--giay); border: 1px solid var(--kim); border-radius: 10px; cursor: pointer; }
 .ban-do a.noi { text-decoration: none; }
+.ban-do .noi.cong { border: 2px solid #6b4fa3; box-shadow: 0 0 10px 3px rgba(107, 79, 163, 0.45); animation: cong-tho 2.4s ease-in-out infinite; }
+.ban-do .noi.cong small { display: block; font-size: 0.7em; opacity: 0.75; }
+.ban-do .noi.cong.lon { border-color: #c2452d; box-shadow: 0 0 16px 6px rgba(194, 69, 45, 0.55); font-weight: 700; }
+@keyframes cong-tho { 50% { filter: brightness(1.12); transform: translate(-50%, -50%) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .ban-do .noi.cong { animation: none; } }
 .ban-do .noi.suong { color: var(--muc-nhat); background: rgba(230, 238, 233, 0.92); border-style: dashed; box-shadow: 0 0 22px 14px rgba(230, 238, 233, 0.9); cursor: default; }
 .ban-do .dot { position: static; display: inline-block; width: 0.55rem; height: 0.55rem; margin-left: 0.3rem; border-radius: 50%; background: #c2452d; }
 .nut-la .dot { position: static; display: inline-block; width: 0.55rem; height: 0.55rem; margin-left: 0.35rem; border-radius: 50%; background: #c2452d; }

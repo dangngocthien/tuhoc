@@ -79,3 +79,5 @@ Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp the
 - `thu_mua_phan_tram`: giá Phường Thị tông môn mua lại, tính theo giá gốc.
 - `bac.<bậc>`: `linh_khi` (hệ số nhân linh lực hấp thụ), `luong` (linh thạch mỗi tháng tu luyện), `dan` (`ma`, `moi_thang`, hoặc null), `pham_ban` (phẩm cao nhất cửa tiệm tông môn bán).
 - `khao_hach.<bậc đích>`: `chu_ky` (tháng), `level` (tầng tối thiểu), `cong_hien` (tích lũy tối thiểu), `buoc` (danh sách ải: `do_bia` có `level`; `loi_dai` có `chenh_tang` là số tầng địch hơn ta mỗi trận; `bien_co` có `lua_chon` với `mat_cong_hien`, `mat_linh_thach`, `tran_chenh_tang`).
+
+`bi_canh.json` (cổng bí cảnh) và khảo hạch chạy bằng `kich_ban` trong `tong_mon.json`: xem `PROMPT_5C_SO.md`.

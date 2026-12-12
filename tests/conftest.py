@@ -1,7 +1,7 @@
 import pytest
 
 import config
-from game import tong_mon
+from game import bi_canh, tong_mon
 
 
 @pytest.fixture(autouse=True)
@@ -14,3 +14,9 @@ def khong_goi_api_that(monkeypatch):
 def tong_mon_chua_mo(monkeypatch):
     """Test cũ không phụ thuộc số liệu tông môn người dùng dán vào; test tông môn tự đặt số liệu riêng."""
     monkeypatch.setattr(tong_mon, "load", lambda: None)
+
+
+@pytest.fixture(autouse=True)
+def bi_canh_chua_mo(monkeypatch):
+    """Như trên: test bí cảnh tự đặt số liệu riêng."""
+    monkeypatch.setattr(bi_canh, "load", lambda: None)

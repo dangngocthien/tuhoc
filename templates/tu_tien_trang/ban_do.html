@@ -22,7 +22,11 @@
     <span class="noi suong" style="left: {{ n.x }}%; top: {{ n.y }}%" title="Chưa mở">???</span>
     {% endif %}
     {% endfor %}
+    {% for c in bd.cong %}
+    <button type="button" class="noi cong{% if c.lon %} lon{% endif %}" style="left: {{ c.x }}%; top: {{ c.y }}%" hx-post="/ban-do/bi-canh/{{ c.id }}" hx-target="#main" hx-confirm="Vào {{ c.ten }}? Tốn một lượt lịch luyện, đã vào thì không rút lui được.">{{ "✨" if c.lon else "🌀" }} {{ c.ten }}<small>còn {{ c.con }} tháng</small></button>
+    {% endfor %}
   </div>
+  {% if bd.cong %}<p class="hint">Cổng bí cảnh đang mở: vào tốn một lượt lịch luyện.</p>{% endif %}
 </section>
 {% endif %}
 

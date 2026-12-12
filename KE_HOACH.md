@@ -372,8 +372,8 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 - [x] Nạp kịch bản từ `data/chi_so/kich_ban/` (cấu trúc) + `data/noi_dung/kich_ban/` (lời kể theo id nút), kiểm tra lúc nạp, nối vào `kiem_tra_chi_so.py`
 - [x] Bảng lưu tiến trình kịch bản đang chạy (kịch bản nào, nút nào, cờ, thương) + route chạy từng bước, áp hiệu ứng và lưu trong cùng một lần commit
 - [x] Popup toàn màn hình dùng chung cho khảo hạch và bí cảnh
-- [ ] Khảo hạch Nội môn (Luyện Khí đại viên mãn, đấu lôi đài tranh Top, phe phái ám sát) viết bằng kịch bản mới
-- [ ] Bí cảnh: bảng cổng (kịch bản, độ hiếm, tháng xuất hiện, tháng hết hạn), chu kỳ và tỉ lệ hiếm ở `data/chi_so/`, cổng hiện trên bản đồ kèm đếm ngược, trừ 1 lượt hành động khi vào
+- [x] Khảo hạch Nội môn (Luyện Khí đại viên mãn, đấu lôi đài tranh Top, phe phái ám sát) viết bằng kịch bản mới
+- [x] Bí cảnh: bảng cổng (kịch bản, độ hiếm, tháng xuất hiện, tháng hết hạn), chu kỳ và tỉ lệ hiếm ở `data/chi_so/`, cổng hiện trên bản đồ kèm đếm ngược, trừ 1 lượt hành động khi vào
 - [x] Chế độ đấu tập trong `combat.py` (thua không hậu quả, không rơi đồ, không kết thù)
 - [x] Hệ thống thương tích (thương nhẹ / nặng) nếu code hiện tại chưa có; kiểm tra khi làm (đã có sẵn: `ChienDau.duong_thuong` tính bằng tháng, không làm thêm)
 - [x] Tạo file rỗng cho nội dung, soạn `PROMPT_5C.md` để AI khác viết kịch bản (13 cặp tệp rỗng đã tạo; chờ người dùng dán nội dung)
@@ -477,8 +477,8 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** 5b đã chạy ổn. **5c-1** đang làm: engine kịch bản (`game/kich_ban.py`) xong và có test; chưa nối DB, chưa có popup, chưa có nội dung.
-- **Việc kế tiếp:** các mục chưa tick trong 5c-1 (nạp kịch bản từ JSON, bảng tiến trình, popup, bí cảnh, đấu tập). Mỗi mục chỉ làm khi người dùng bảo.
+- **Đang ở:** 5c-1 đã code xong, chờ người dùng dán số liệu (`PROMPT_5C_SO.md`) và chạy thử.
+- **Việc kế tiếp:** 5c-2, chỉ làm khi người dùng bảo.
 - Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---

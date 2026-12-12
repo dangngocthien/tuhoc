@@ -315,12 +315,15 @@ def _loi_tong_mon(d):
         return loi
     for ma, k in d["khao_hach"].items():
         ten = f"khao_hach.{ma}"
-        if not _dt(loi, ten, k, ("chu_ky", "level", "cong_hien", "buoc")):
+        if not _dt(loi, ten, k, ("chu_ky", "level", "cong_hien")):
             continue
         _so(loi, f"{ten}.chu_ky", k["chu_ky"], 1, nguyen=True)
         _so(loi, f"{ten}.level", k["level"], 1, nguyen=True)
         _so(loi, f"{ten}.cong_hien", k["cong_hien"], 0, nguyen=True)
-        if not _ds(loi, f"{ten}.buoc", k["buoc"]):
+        if "kich_ban" in k:  # khảo hạch chạy bằng engine kịch bản, không có "buoc"
+            _chuoi(loi, f"{ten}.kich_ban", k["kich_ban"])
+            continue
+        if not _ds(loi, f"{ten}.buoc", k.get("buoc")):
             continue
         for i, b in enumerate(k["buoc"], 1):
             tb = f"{ten}.buoc[{i}]"
@@ -353,14 +356,25 @@ def _loi_tong_mon(d):
     return loi
 
 
-KIEM = {"tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+def _loi_bi_canh(d):
+    loi = []
+    khoa = ("chu_ky", "ti_le_xuat_hien", "ti_le_lon", "ton_tai", "toi_da_cong")
+    if _dt(loi, "bi_canh", d, khoa):
+        for k in ("chu_ky", "ton_tai", "toi_da_cong"):
+            _so(loi, k, d[k], 1, nguyen=True)
+        for k in ("ti_le_xuat_hien", "ti_le_lon"):
+            _so(loi, k, d[k], 0, 100)
+    return loi
+
+
+KIEM = {"bi_canh": _loi_bi_canh, "tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
         "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha, "loi_ke_api": _loi_loi_ke_api}
 
 
 # ---------- Đọc ----------
 
-DUOC_TRONG = ("tong_mon",)
+DUOC_TRONG = ("tong_mon", "bi_canh")
 
 def _doc_tho(ten, thu_muc):
     """Trả về (dữ liệu hoặc None, danh sách lỗi)."""

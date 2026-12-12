@@ -667,10 +667,11 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         db.session.commit()
         return bao("kho_do", text)
 
-    ban_do_context, linh_khi, tong_mon_hap_thu = ban_do.dang_ky(
-        app, thu_muc_tong_mon, nhan_vat, kho, render_tu_tien, bao, realms, roots, stats)
+    ban_do_context, linh_khi, tong_mon_hap_thu, khi_xong_kich_ban = ban_do.dang_ky(
+        app, thu_muc_tong_mon, nhan_vat, kho, render_tu_tien, bao, realms, roots, stats, kich_ban_ds)
 
-    app.mo_kich_ban = kich_ban_chay.dang_ky(app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats)
+    app.mo_kich_ban = kich_ban_chay.dang_ky(app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats,
+                                          khi_xong_kich_ban)
 
     return app
 

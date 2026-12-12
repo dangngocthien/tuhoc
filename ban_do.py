@@ -3,8 +3,8 @@ import random
 
 from flask import abort, request
 
-from game import combat, cultivation as cv, khao_hach as kh, tong_mon as tm
-from models import Character, HoSo, TongMon, VatPhamSoHuu, db
+from game import bi_canh as bc, combat, cultivation as cv, khao_hach as kh, tong_mon as tm
+from models import ChienDau, Character, CongBiCanh, HoSo, KichBanDangChay, TongMon, VatPhamSoHuu, db
 
 # Địa điểm: (mã, tên, x%, y%, bậc cần có). Bậc None = ai cũng tới được.
 NOI = (
@@ -27,11 +27,14 @@ MO_TA = {
     "tien_thanh": "Thành lớn trung lập, ai cũng vào được.",
     "son_mach": "Núi rừng ngoài tông môn, nơi lịch luyện.",
     "ngoai_mon": "Động phủ đá lưng chừng núi, có tụ linh trận cấp thấp.",
+    "noi_mon": "Động phủ độc lập trên núi chính, linh khí dày đặc.",
 }
+# Chỗ đặt cổng bí cảnh trên bản đồ (x%, y%).
+CHO_CONG = ((20, 33), (79, 22), (70, 62), (20, 58), (79, 91))
 NPC_O = {"phan_dien": "vu_cong_duong", "dong_minh": "khu_tap_dich", "dan_duong": "khao_hach_dai"}
 
 
-def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
+def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich_ban_ds):
     """Gắn route vào app. Trả về các hàm app.py cần dùng khi hấp thụ và khi vẽ trang."""
 
     def dong():
@@ -45,13 +48,39 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
         cfg = tm.load()
         return bac(cfg)["linh_khi"] if cfg else 1.0
 
-    def hap_thu(diem, thang_truoc, ho_so, them_vat_pham):
-        """Lương, đan, lượt tông môn và mở kỳ khảo hạch sau khi tu luyện `diem` tháng. Trả về thông báo."""
-        cfg = tm.load()
+    def cong_bi_canh(thang_truoc, ho_so):
+        """Đóng cổng hết hạn, thử mở cổng mới. Trả về thông báo."""
+        cfg = bc.load()
         if not cfg:
             return []
-        t, b = dong(), bac(cfg)
+        thang = ho_so.thang_tu_luyen
+        CongBiCanh.query.filter(CongBiCanh.thang_het <= thang).delete()
+        canh = bc.ma_canh_gioi(realms[cv.vi_tri(db.session.get(Character, 1).level, realms)[0]]["name"])
+        moi = bc.sinh(cfg, list(kich_ban_ds), canh, thang_truoc, thang, [c.ma for c in CongBiCanh.query.all()], app.rng)
         tin = []
+        for ma in moi:
+            db.session.add(CongBiCanh(ma=ma, thang_het=thang + cfg["ton_tai"]))
+            loai = "đại bí cảnh" if bc.la_lon(ma) else "bí cảnh"
+            tin.append(("up", f"Một cổng {loai} vừa mở: {kich_ban_ds[ma]['nd']['ten']}. Xem trên bản đồ."))
+        return tin
+
+    def khi_xong(ma, ket_qua):
+        """Kịch bản khảo hạch kết thúc: đạt thì thăng chức."""
+        t, cfg = dong(), tm.load()
+        dich = tm.bac_ke(t.chuc_vi)
+        k = cfg["khao_hach"].get(dich) if cfg else None
+        if not k or k.get("kich_ban") != ma or ket_qua not in ("dat", "dat_top"):
+            return []
+        t.chuc_vi, t.dan_du = dich, 0
+        return [f"Thăng chức {tm.TEN_BAC[dich]}"]
+
+    def hap_thu(diem, thang_truoc, ho_so, them_vat_pham):
+        """Cổng bí cảnh, lương, đan, lượt tông môn và mở kỳ khảo hạch sau khi tu luyện `diem` tháng. Trả về thông báo."""
+        tin = cong_bi_canh(thang_truoc, ho_so)
+        cfg = tm.load()
+        if not cfg:
+            return tin
+        t, b = dong(), bac(cfg)
         if b["luong"]:
             ho_so.linh_thach += b["luong"] * diem
             tin.append(("gain", f"Lương {tm.TEN_BAC[t.chuc_vi].lower()}: +{b['luong'] * diem} linh thạch"))
@@ -66,7 +95,12 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
         if not t.khao_hach:
             ma = tm.mo_ky(cfg, t.chuc_vi, db.session.get(Character, 1).level, t.cong_hien_tich_luy,
                           thang_truoc, ho_so.thang_tu_luyen)
-            if ma:
+            kich_ban = cfg["khao_hach"][ma].get("kich_ban") if ma else None
+            if kich_ban:  # bắt buộc: popup toàn màn hình mở ngay
+                if kich_ban in kich_ban_ds:
+                    app.mo_kich_ban(kich_ban)
+                    tin.append(("up", f"Kỳ khảo hạch {tm.TEN_BAC[ma]} bắt đầu."))
+            elif ma:
                 t.khao_hach = {"ma": ma, "buoc": 0}
                 tin.append(("up", f"Kỳ khảo hạch {tm.TEN_BAC[ma]} đã mở, hãy tới Khảo Hạch Đài."))
         return tin
@@ -81,6 +115,10 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
         chon = next((n for n in noi if n["ma"] == chon and n["mo"]), None)
         ra = {"cfg": bool(cfg), "noi": noi, "chon": chon, "chuc_vi": tm.TEN_BAC[t.chuc_vi], "tm": t,
               "ket_qua": ket_qua, "npc": [], "mo_ta": ""}
+        cong = CongBiCanh.query.filter(CongBiCanh.thang_het > ho_so.thang_tu_luyen).order_by(CongBiCanh.id).all()
+        ra["cong"] = [{"id": c.id, "ten": kich_ban_ds[c.ma]["nd"]["ten"], "lon": bc.la_lon(c.ma),
+                       "con": c.thang_het - ho_so.thang_tu_luyen, "x": x, "y": y}
+                      for c, (x, y) in zip([c for c in cong if c.ma in kich_ban_ds], CHO_CONG)]
         if cfg:
             ra.update(luot_toi_da=cfg["luot_toi_da"], thang_moi_luot=cfg["thang_moi_luot"])
         if not chon:
@@ -140,6 +178,23 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
 
     def ve(noi, ket_qua=None, **kwargs):
         return render("ban_do", ban_do=context(ket_qua), noi_mac_dinh=noi, **kwargs)
+
+    @app.post("/ban-do/bi-canh/<int:cong_id>")
+    def vao_bi_canh(cong_id):
+        cong, cd = db.session.get(CongBiCanh, cong_id), db.session.get(ChienDau, 1)
+        if cong is None or cong.ma not in kich_ban_ds or cong.thang_het <= db.session.get(HoSo, 1).thang_tu_luyen:
+            return bao("ban_do", "Cổng này đã đóng.")
+        if KichBanDangChay.query.filter_by(xong=False).first():
+            return bao("ban_do", "Hãy hoàn thành sự kiện đang dở trước.")
+        if cd.duong_thuong:
+            return bao("ban_do", "Đang dưỡng thương, không thể vào bí cảnh.")
+        if not cd.luot:
+            return bao("ban_do", "Chưa có lượt lịch luyện, hãy tu luyện thêm.")
+        cd.luot -= 1
+        ma = cong.ma
+        db.session.delete(cong)
+        app.mo_kich_ban(ma)  # commit cả việc trừ lượt và đóng cổng
+        return bao("ban_do", "Cổng khép lại sau lưng.")
 
     @app.post("/ban-do/viec-vat")
     def viec_vat():
@@ -236,4 +291,4 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats):
         db.session.commit()
         return ve("khao_hach_dai", {"tieu_de": tieu_de, "text": text, "dong": dong_kq}, hieu_ung=hieu_ung)
 
-    return context, linh_khi, hap_thu
+    return context, linh_khi, hap_thu, khi_xong
