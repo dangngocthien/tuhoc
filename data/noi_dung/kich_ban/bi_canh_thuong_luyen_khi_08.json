@@ -1,0 +1,47 @@
+{
+  "ten": "Tử Hà Hoa Phố",
+  "nut": {
+    "man_suong_ngu_sac": {
+      "loi_ke": "Ẩn sau hẻm núi yên tĩnh là một màn sương ngũ sắc tỏa ra hương thơm dịu nhẹ mê hoặc lòng người. Đây là cửa vào của vườn linh hoa cổ bị phong ấn, bên ngoài có vài cột đá nhỏ khắc hoa văn trận pháp.",
+      "nhan": {
+        "tim_mat_tran_ngoai_suong": "Quan sát cột đá tìm lối phá màn sương ảo giác",
+        "buoc_thang_qua_man_suong": "Giữ vững tâm thần bước thẳng vào trong"
+      }
+    },
+    "vuon_linh_hoa": {
+      "loi_ke": "Qua màn sương là một khu vườn rực rỡ sắc tím, những đóa hoa Tử Hà nở rộ rung rinh trong gió nhẹ. Tuy nhiên, có vài bông hoa tỏa ánh sáng khác thường như đang giấu bẫy dây leo dưới mặt đất.",
+      "nhan": {
+        "hai_hoa_tu_ha_that": "Nhận diện đúng gốc hoa thật để hái",
+        "cham_vao_hoa_o_giua": "Tiến tới hái đóa hoa lớn nhất giữa vườn"
+      }
+    },
+    "gap_moc_linh": {
+      "loi_ke": "Đóa hoa giả bất ngờ biến dạng, vô số dây leo gai nhọn từ dưới đất trồi lên cùng một tinh linh mộc hệ hung dữ quấn lấy chân ngươi.",
+      "thang": "Ngươi chém đứt mạng lưới dây leo và đánh tan mộc linh, thu được tinh hoa linh khí tụ lại giữa vườn.",
+      "thua": "Dây leo gai nhọn siết chặt làm trầy xước khắp người, buộc ngươi phải cắt đứt dây mà bỏ chạy khỏi khu vườn."
+    },
+    "ket_thanh_cong_tu_ha": {
+      "loi_ke": "Ngươi hái trọn vẹn những đóa Tử Hà linh hoa quý giá và tìm thấy cây Sinh Mộc Linh Trượng ẩn dưới gốc cổ thụ giữa vườn, sinh khí dồi dào tràn ngập cơ thể.",
+      "nhan": {}
+    },
+    "duoi_goc_co_thu": {
+      "loi_ke": "Sau khi hái đúng những đóa hoa thật, ngươi phát hiện một lớp đất mới xới dưới gốc cổ thụ tỏa ra sinh khí mộc hệ nồng đậm.",
+      "nhan": {
+        "dao_lay_linh_truong": "Đào lớp đất dưới gốc cổ thụ kiểm tra",
+        "chi_hai_hoa_roi_ve": "Giữ an toàn, mang hoa hái được rời khỏi vườn"
+      }
+    },
+    "ket_hoa_hoa_tu_ha": {
+      "loi_ke": "Ngươi thận trọng mang số linh hoa vừa hái rời khỏi màn sương ngũ sắc, đổi được một khoản linh thạch vừa đủ.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_hoa_phu": {
+      "loi_ke": "Ngươi may mắn hái được một đóa linh hoa còn nguyên tinh khí cùng lá Dưỡng Khí Phù nằm dưới bệ đá, thu hoạch tuy vừa phải nhưng bình an vô sự.",
+      "nhan": {}
+    },
+    "ket_that_bai_day_leo": {
+      "loi_ke": "Thoát ra khỏi màn sương ngũ sắc với thân thể đầy vết gai cào, ngươi mất một phần linh lực để tự ép độc nhẹ ra ngoài.",
+      "nhan": {}
+    }
+  }
+}

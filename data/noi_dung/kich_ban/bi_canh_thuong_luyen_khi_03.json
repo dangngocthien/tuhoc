@@ -1,0 +1,54 @@
+{
+  "ten": "Hắc Thủy Độc Trạch",
+  "nut": {
+    "bo_dam_lay": {
+      "loi_ke": "Mặt đầm lầy đen kịt sủi bọt khí âm u, mùi lưu huỳnh và chướng khí bốc lên ngột ngạt. Dưới những tán cây khô héo mọc lác đác vài cụm nấm phát sáng màu lam nhạt. Nếu nhìn kỹ mặt nước, có thể thấy những dải đất cứng ẩn hiện dưới lớp bùn.",
+      "nhan": {
+        "che_mui_kiem_tra_huong_gio": "Quan sát hướng gió tìm dải đất cứng",
+        "loi_thang_qua_bun_den": "Lội thẳng qua bãi bùn hướng về gò đất"
+      }
+    },
+    "giua_dam_lay": {
+      "loi_ke": "Theo dải đất cứng lắt léo giữa vùng nước độc, ngươi tiến vào khu vực trung tâm đầm lầy mà không hề bị lún. Ở giữa đầm sừng sững một gốc cổ mộc bị sét đánh cháy đen, dưới rễ cây tỏa ra ánh sáng mờ ảo.",
+      "nhan": {
+        "theo_loi_kho_den_co_moc": "Tiến tới kiểm tra gốc cổ mộc giữa đầm",
+        "hai_nam_u_linh_gan_bo": "Hái cụm nấm u linh gần đó rồi quay về"
+      }
+    },
+    "gap_doc_thiem_thu": {
+      "loi_ke": "Bước chân nặng nề trong bùn lầy đánh động một con độc thiềm thừ to như chiếc chậu đồng. Nó phồng cổ lên, phun ra hàng loạt bong bóng độc dịch lao thẳng tới ngươi.",
+      "thang": "Ngươi tung người đạp lên tảng đá trồi giữa bùn, liên tiếp xuất chiêu đánh vỡ bụng con quái thú rồi leo lên gò đất có gốc cổ mộc.",
+      "thua": "Chân bị bùn lầy níu chặt khiến ngươi không kịp né tránh, trúng phải chất dịch ăn mòn làm da thịt bỏng rát và đành rút chạy."
+    },
+    "duoi_goc_co_moc": {
+      "loi_ke": "Dưới hốc rễ cổ mộc có một trận nhãn nhỏ đang phong ấn một cây phất trần đen tuyền. Trận văn xung quanh đã rạn nứt nhưng vẫn cần linh lực kích hoạt đúng cách mới lấy ra an toàn.",
+      "nhan": {
+        "dung_linh_thach_kich_hoat_trung_tinh": "Dùng linh thạch thay thế mở khóa phong ấn",
+        "dao_truc_tiep_duoi_re_cay": "Dùng binh khí cạy thẳng lớp đất đá"
+      }
+    },
+    "ket_thanh_cong_nam": {
+      "loi_ke": "Ngươi thu hoạch được trọn vẹn cụm nấm u linh tỏa sáng rực rỡ cùng vài mảnh linh thạch sót lại trong hốc cây, mang về một chuyến đi khá mỹ mãn.",
+      "nhan": {}
+    },
+    "kiem_tra_chuong_khi": {
+      "loi_ke": "Càng tiến gần gốc cổ mộc, làn chướng khí tím sẫm càng cuồn cuộn bủa vây khiến tầm nhìn thu hẹp lại.",
+      "nhan": {
+        "nen_tho_di_nhanh": "Nín thở lao nhanh tới gốc cổ mộc",
+        "bo_cuoc_quay_lai": "Cảm thấy bất an, thu ít đồ rồi quay về"
+      }
+    },
+    "ket_hoa_rut_lui": {
+      "loi_ke": "Ngươi thận trọng dừng bước trước làn chướng khí đặc quánh, nhặt vài viên linh thạch nhỏ ven đầm rồi an toàn trở về.",
+      "nhan": {}
+    },
+    "ket_dai_thanh_cong_chau": {
+      "loi_ke": "Khi viên linh thạch vừa đặt vào mắt trận, lớp sương đen lập tức tan biến, để lộ cây Nhiếp Hồn Phiên tỏa ra âm khí thuần khiết. Ngươi thu lấy bảo vật và hấp thu luồng linh khí cuối cùng còn đọng lại trong cổ mộc.",
+      "nhan": {}
+    },
+    "ket_that_bai_bun_lay": {
+      "loi_ke": "Chướng khí độc hại cùng vết thương từ đầm lầy khiến kinh mạch ngươi đau nhức không yên. Ngươi vội vã rửa sạch bùn đen và trở về tông môn dưỡng thương.",
+      "nhan": {}
+    }
+  }
+}

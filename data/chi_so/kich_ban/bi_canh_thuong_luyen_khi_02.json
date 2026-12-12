@@ -1,0 +1,80 @@
+{
+  "nut_dau": "cong_duoc_vien",
+  "nut": {
+    "cong_duoc_vien": {
+      "lua_chon": [
+        {
+          "ma": "hai_co_giai_doc_o_ria",
+          "hieu_ung": [{"loai": "co", "ten": "co_thao_duoc_giai"}],
+          "den": "bai_thuoc_hoang"
+        },
+        {
+          "ma": "xong_thang_vao_vuon_giua",
+          "den": "bai_thuoc_hoang"
+        }
+      ]
+    },
+    "bai_thuoc_hoang": {
+      "lua_chon": [
+        {
+          "ma": "dung_thao_giai_doc_tien_sau",
+          "dieu_kien": {"co": ["co_thao_duoc_giai"]},
+          "den": "hang_yeu_xa"
+        },
+        {
+          "ma": "hai_linh_chi_tren_vach",
+          "den": [
+            {"ti_le": 55, "den": "thu_hoach_linh_chi"},
+            {"ti_le": 45, "den": "bi_suong_doc_xam_nhap"}
+          ]
+        },
+        {
+          "ma": "dao_nhanh_o_luong_ngoai",
+          "den": "ket_hoa_luong_ngoai"
+        }
+      ]
+    },
+    "hang_yeu_xa": {
+      "dau": {
+        "tran": [0],
+        "thang": "nha_kho_duoc_lieu",
+        "thua": "ket_that_bai_xa_can"
+      }
+    },
+    "bi_suong_doc_xam_nhap": {
+      "hieu_ung": [{"loai": "thuong", "so": 1}],
+      "dau": {
+        "tran": [1],
+        "thang": "thu_hoach_linh_chi",
+        "thua": "ket_that_bai_xa_can"
+      }
+    },
+    "nha_kho_duoc_lieu": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 200},
+        {"loai": "linh_thach", "so": 80},
+        {"loai": "cong_hien", "so": 20},
+        {"loai": "vat_pham", "ma": "dan_boi_nguyen_hoang"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "thu_hoach_linh_chi": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 150},
+        {"loai": "vat_pham", "ma": "dan_hoi_xuan_pham"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_hoa_luong_ngoai": {
+      "hieu_ung": [{"loai": "linh_thach", "so": 30}],
+      "ket_thuc": "hoa"
+    },
+    "ket_that_bai_xa_can": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 2},
+        {"loai": "linh_thach", "so": -25}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

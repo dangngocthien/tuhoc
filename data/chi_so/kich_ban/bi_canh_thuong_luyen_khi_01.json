@@ -1,0 +1,86 @@
+{
+  "nut_dau": "cua_mo_kiem",
+  "nut": {
+    "cua_mo_kiem": {
+      "lua_chon": [
+        {
+          "ma": "rut_tan_kiem_ngoai_san",
+          "hieu_ung": [{"loai": "co", "ten": "cam_nhan_kiem_y"}],
+          "den": "san_bia_da"
+        },
+        {
+          "ma": "di_thang_vao_ham_mo",
+          "den": "hanh_lang_kiem_khi"
+        }
+      ]
+    },
+    "san_bia_da": {
+      "lua_chon": [
+        {
+          "ma": "ngam_nghia_kiem_van",
+          "den": [
+            {"ti_le": 70, "den": "ngo_duoc_kiem_chieu"},
+            {"ti_le": 30, "den": "hanh_lang_kiem_khi"}
+          ]
+        },
+        {
+          "ma": "bo_qua_tien_vao_trong",
+          "den": "hanh_lang_kiem_khi"
+        }
+      ]
+    },
+    "ngo_duoc_kiem_chieu": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 180},
+        {"loai": "vat_pham", "ma": "pb_kim_pham"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "hanh_lang_kiem_khi": {
+      "lua_chon": [
+        {
+          "ma": "dung_kiem_y_pha_tran",
+          "dieu_kien": {"co": ["cam_nhan_kiem_y"]},
+          "den": "phong_mo_chinh"
+        },
+        {
+          "ma": "cung_dau_xong_qua",
+          "den": "gap_kiem_khoi_loi"
+        },
+        {
+          "ma": "rut_lui_giu_mang",
+          "den": "ket_hoa_ngoai_cua"
+        }
+      ]
+    },
+    "gap_kiem_khoi_loi": {
+      "dau": {
+        "tran": [0, 1],
+        "thang": "phong_mo_chinh",
+        "thua": "ket_that_bai_bi_kiem_chem"
+      }
+    },
+    "phong_mo_chinh": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 240},
+        {"loai": "linh_thach", "so": 95},
+        {"loai": "cong_hien", "so": 25},
+        {"loai": "vat_pham", "ma": "pb_kim_hoang"}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "ket_hoa_ngoai_cua": {
+      "hieu_ung": [
+        {"loai": "linh_thach", "so": 20}
+      ],
+      "ket_thuc": "hoa"
+    },
+    "ket_that_bai_bi_kiem_chem": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 2},
+        {"loai": "tu_vi", "so": -50}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

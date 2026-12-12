@@ -1,0 +1,87 @@
+{
+  "nut_dau": "cua_dan_phong",
+  "nut": {
+    "cua_dan_phong": {
+      "lua_chon": [
+        {
+          "ma": "nhat_binh_dan_vo",
+          "hieu_ung": [{"loai": "co", "ten": "biet_lo_lua_co"}],
+          "den": "san_lo_dong"
+        },
+        {
+          "ma": "tien_thang_toi_dan_dinh",
+          "den": "san_lo_dong"
+        }
+      ]
+    },
+    "san_lo_dong": {
+      "lua_chon": [
+        {
+          "ma": "dieu_khien_dia_hoa_mo_nap",
+          "dieu_kien": {"co": ["biet_lo_lua_co"]},
+          "den": "mo_nap_an_toan"
+        },
+        {
+          "ma": "dung_suc_cay_nap_dinh",
+          "den": "gap_hoa_linh"
+        },
+        {
+          "ma": "thu_gom_tro_duoc",
+          "den": "ket_thanh_cong_tro"
+        }
+      ]
+    },
+    "mo_nap_an_toan": {
+      "lua_chon": [
+        {
+          "ma": "lay_bao_vat_trong_dinh",
+          "den": "ket_dai_thanh_cong_dan_lo"
+        },
+        {
+          "ma": "chi_hap_thu_hoa_khi",
+          "den": "ket_hoa_hoa_khi"
+        }
+      ]
+    },
+    "ket_hoa_hoa_khi": {
+      "hieu_ung": [{"loai": "tu_vi", "so": 80}],
+      "ket_thuc": "hoa"
+    },
+    "gap_hoa_linh": {
+      "dau": {
+        "tran": [0],
+        "thang": "ket_thanh_cong_dan_lo",
+        "thua": "ket_that_bai_bong_lua"
+      }
+    },
+    "ket_dai_thanh_cong_dan_lo": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 220},
+        {"loai": "linh_thach", "so": 100},
+        {"loai": "vat_pham", "ma": "pb_hoa_hoang"}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "ket_thanh_cong_dan_lo": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 160},
+        {"loai": "vat_pham", "ma": "dan_tuc_cot_hoang"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_thanh_cong_tro": {
+      "hieu_ung": [
+        {"loai": "linh_thach", "so": 70},
+        {"loai": "vat_pham", "ma": "dan_kim_sang_pham"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_that_bai_bong_lua": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 2},
+        {"loai": "tu_vi", "so": -45}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

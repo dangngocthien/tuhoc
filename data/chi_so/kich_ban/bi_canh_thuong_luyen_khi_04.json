@@ -1,0 +1,74 @@
+{
+  "nut_dau": "khe_nui_tuyet",
+  "nut": {
+    "khe_nui_tuyet": {
+      "lua_chon": [
+        {
+          "ma": "dot_hoa_phu_suoi_am",
+          "dieu_kien": {"linh_thach_min": 30},
+          "hieu_ung": [
+            {"loai": "linh_thach", "so": -30},
+            {"loai": "co", "ten": "giu_than_nhiet"}
+          ],
+          "den": "dong_bang_tinh_mich"
+        },
+        {
+          "ma": "van_linh_luc_chong_ret",
+          "den": "dong_bang_tinh_mich"
+        }
+      ]
+    },
+    "dong_bang_tinh_mich": {
+      "lua_chon": [
+        {
+          "ma": "tien_sau_vao_long_dong",
+          "den": "kiem_tra_chong_ret"
+        },
+        {
+          "ma": "dap_bang_lay_tuyet_tinh",
+          "den": "ket_hoa_tuyet_tinh"
+        }
+      ]
+    },
+    "kiem_tra_chong_ret": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["giu_than_nhiet"]},
+        "dung": "gap_bang_ho_yeu_yeu",
+        "sai": "gap_bang_ho_yeu_manh"
+      }
+    },
+    "gap_bang_ho_yeu_yeu": {
+      "dau": {
+        "tran": [-1],
+        "thang": "ket_thanh_cong_han_ngoc",
+        "thua": "ket_that_bai_dong_cung"
+      }
+    },
+    "gap_bang_ho_yeu_manh": {
+      "dau": {
+        "tran": [1],
+        "thang": "ket_thanh_cong_han_ngoc",
+        "thua": "ket_that_bai_dong_cung"
+      }
+    },
+    "ket_thanh_cong_han_ngoc": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 190},
+        {"loai": "linh_thach", "so": 110},
+        {"loai": "vat_pham", "ma": "pb_bang_hoang"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_hoa_tuyet_tinh": {
+      "hieu_ung": [{"loai": "linh_thach", "so": 35}],
+      "ket_thuc": "hoa"
+    },
+    "ket_that_bai_dong_cung": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 2},
+        {"loai": "tu_vi", "so": -60}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

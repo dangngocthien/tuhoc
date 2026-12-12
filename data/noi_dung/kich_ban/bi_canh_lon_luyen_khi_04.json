@@ -1,0 +1,205 @@
+{
+  "ten": "Thái Hư Liệt Phùng",
+  "nut": {
+    "ria_khe_nut": {
+      "loi_ke": "Giữa sườn núi hoang vắng xuất hiện một vết nứt không gian dài hàng trượng, xung quanh mép nứt ánh sáng vặn vẹo kỳ dị. Bên trong là một thế giới hư vô nơi những tảng đá khổng lồ lơ lửng giữa bầu trời đầy sao tím.",
+      "nhan": {
+        "buoc_len_tang_da_bay": "Nhảy lên dãy tảng đá đang lơ lửng",
+        "chui_vao_duong_ham_anh_sang": "Đi vào đường hầm ánh sáng bẻ cong",
+        "vuot_qua_vung_trong_luc_loan": "Tiến qua vùng trọng lực hỗn loạn"
+      }
+    },
+    "tang_da_lo_lung": {
+      "loi_ke": "Đứng trên tảng đá trôi nổi giữa khoảng không bao la, chỉ một bước sẩy chân là rơi vào hư vô vô tận. Trên bề mặt tảng đá cạnh bên lấp lánh một viên tinh thạch không gian tỏa ánh sáng bạc dịu nhẹ.",
+      "nhan": {
+        "nhat_tinh_thach_khong_gian": "Vươn tay nhặt viên tinh thạch không gian",
+        "nhay_sang_tram_quan_sat": "Bật nhảy thẳng sang trạm quan sát cổ"
+      }
+    },
+    "duong_ham_anh_sang": {
+      "loi_ke": "Đường hầm ánh sáng chiếu rọi vô số hình ảnh lặp đi lặp lại của quá khứ và hiện tại. Nếu nhìn kỹ từng nhịp dao động của ánh sáng, có thể nhận ra quy luật đóng mở của các vết nứt nhỏ.",
+      "nhan": {
+        "quan_sat_ao_anh_thoi_gian": "Dừng lại lĩnh ngộ quy luật dao động",
+        "chay_thang_qua_duong_ham": "Nhắm mắt chạy thẳng qua đường hầm"
+      }
+    },
+    "vung_trong_luc_loan": {
+      "loi_ke": "Trọng lực nơi đây lúc nặng tựa núi, lúc nhẹ như lông hồng. Từ khe đá lao ra một con dị thú hư không toàn thân trong suốt.",
+      "thang": "Ngươi thích nghi nhanh chóng với trọng lực đảo lộn, tung đòn đánh vỡ lớp vỏ năng lượng của con dị thú.",
+      "thua": "Bị trọng lực kéo ghì bất ngờ khiến ngươi mất thăng bằng, trúng một cú húc mạnh của con dị thú."
+    },
+    "thang_di_thu_trong_luc": {
+      "loi_ke": "Sau khi con dị thú tan biến, giữa không trung rơi lại một viên tinh hạch phát sáng rực rỡ và vài mảnh linh thạch tinh thuần.",
+      "nhan": {
+        "tien_toi_tram_quan_sat": "Tiến tới trạm quan sát cổ phía trước"
+      }
+    },
+    "bi_trong_luc_ep": {
+      "loi_ke": "Ngươi nén cơn đau tức ngực, cố gắng lăn ra khỏi vùng trọng lực hỗn loạn để hướng về trạm quan sát cổ.",
+      "nhan": {
+        "bo_toi_tram_quan_sat": "Lê bước tới trạm quan sát cổ"
+      }
+    },
+    "tram_quan_sat_co": {
+      "loi_ke": "Trạm quan sát xây bằng đá tinh không cổ xưa nằm yên ả trên một bình nguyên nhỏ. Giữa sảnh có một chiếc la bàn không gian thiếu năng lượng và một con khôi lỗi đồng bị hỏng nhẹ phần ngực.",
+      "nhan": {
+        "kich_hoat_la_ban_khong_gian": "Bỏ linh thạch kích hoạt la bàn không gian",
+        "sua_chua_khoi_loi_hong": "Sửa lại mạch linh lực cho con khôi lỗi",
+        "bo_qua_tien_thang": "Không đụng vào vật lạ, đi thẳng tiếp"
+      }
+    },
+    "vong_ba_bao_khong_gian": {
+      "loi_ke": "Phía trước hiện ra một cơn bão không gian đầy những mảnh kính vỡ vô hình xoay tròn dữ dội.",
+      "dung": "Viên tinh thạch không gian trong tay ngươi tỏa sáng, mở ra một hành lang bình yên xuyên qua tâm bão.",
+      "sai": "Những luồng gió cắt không gian rít lên chói tai ngay trước mặt ngươi."
+    },
+    "kiem_tra_quy_luat": {
+      "loi_ke": "Ngươi tập trung quan sát sự dịch chuyển của những vết cắt không gian trong cơn bão.",
+      "dung": "Nhờ quy luật đã lĩnh ngộ trong đường hầm ánh sáng, ngươi bước đúng vào khoảng lặng an toàn giữa các đợt cắt.",
+      "sai": "Không có vật dẫn hay kinh nghiệm, ngươi buộc phải vận linh lực cứng rắn xông qua cơn bão."
+    },
+    "qua_bao_bang_tinh_thach": {
+      "loi_ke": "Nhờ viên tinh thạch dẫn lối, ngươi bước qua cơn bão không gian nhẹ nhàng không chút tổn hại.",
+      "nhan": {
+        "tien_toi_hanh_lang_vo_cuc": "Bước vào hành lang vô cực"
+      }
+    },
+    "qua_bao_bang_quy_luat": {
+      "loi_ke": "Mỗi bước chân đều chuẩn xác theo nhịp điệu không gian giúp ngươi vượt bão an toàn và cảm ngộ thêm nhiều huyền cơ.",
+      "nhan": {
+        "tien_toi_hanh_lang_vo_cuc": "Bước vào hành lang vô cực"
+      }
+    },
+    "tram_nghi_tinh_khong": {
+      "loi_ke": "Bên kia cơn bão là một bệ đá phẳng lặng giữa biển sao, nơi linh khí không gian hội tụ êm ả.",
+      "nhan": {
+        "dieu_tuc_ho_hap_tinh_khong": "Ngồi xuống điều tức hấp thu linh khí",
+        "buoc_ngay_vao_hanh_lang": "Tiến thẳng vào hành lang vô cực",
+        "thu_linh_thach_roi_quay_ra": "Nhặt ít linh thạch quanh bệ đá rồi về"
+      }
+    },
+    "ket_hoa_tram_nghi": {
+      "loi_ke": "Ngươi thu gọn số linh thạch rải rác quanh bệ đá rồi men theo lối cũ rời khỏi khe nứt an toàn.",
+      "nhan": {}
+    },
+    "dinh_bao_khong_gian": {
+      "loi_ke": "Những vết cắt không gian li ti sượt qua tay áo làm da thịt rỉ máu, nhưng cuối cùng ngươi cũng vượt qua được vành đai bão.",
+      "nhan": {
+        "co_vuot_qua_hanh_lang": "Cố gắng tiến vào hành lang vô cực",
+        "dung_chan_nhat_manh_tinh_thach": "Nhặt vài mảnh tinh thạch rồi quay về"
+      }
+    },
+    "hanh_lang_vo_cuc": {
+      "loi_ke": "Hành lang dài nối tới trung tâm khe nứt được lát bằng tinh thể trong suốt phản chiếu bầu trời sao. Phía cuối hành lang có những vệ binh hư vô lơ lửng canh giữ.",
+      "nhan": {
+        "dung_la_ban_mo_cua_an": "Dùng la bàn mở cánh cửa ẩn bên hông hành lang",
+        "danh_bai_ve_binh_hu_vo": "Tấn công trực diện đội vệ binh hư vô"
+      }
+    },
+    "kho_tinh_khong": {
+      "loi_ke": "Cánh cửa ẩn dẫn vào một kho báu nhỏ chứa đầy linh thạch và một lá Thổ Độn Thiên Lý Phù quý giá, mở thẳng lối vào lõi khe nứt.",
+      "nhan": {
+        "tien_vao_loi_khe_nut": "Bước vào lõi khe nứt không gian"
+      }
+    },
+    "dau_ve_binh_hu_vo": {
+      "loi_ke": "Những vệ binh hư vô không có hình dạng cố định, phóng ra các tia sáng xé rách không khí.",
+      "thang": "Ngươi phá tan lõi năng lượng của đám vệ binh, mở thông con đường tiến vào lõi trung tâm.",
+      "thua": "Đòn đánh của vệ binh đẩy ngươi trượt vào một vòng xoáy không gian phụ bên rìa."
+    },
+    "thang_ve_binh_hu_vo": {
+      "loi_ke": "Sau khi đánh bại vệ binh hư vô, linh lực trong đan điền ngươi trở nên cô đọng và thuần khiết hơn hẳn.",
+      "nhan": {
+        "buoc_vao_loi_khe_nut": "Tiến vào lõi khe nứt không gian"
+      }
+    },
+    "lac_vao_vong_xoay_phu": {
+      "loi_ke": "Vòng xoáy đưa ngươi tới một không gian đổ nát bên rìa, từ đây có thể thoát thẳng ra ngoài núi hoặc liều mình nhảy ngược vào lõi trung tâm.",
+      "nhan": {
+        "chay_theo_vet_nut_ra_ngoai": "Thoát ra ngoài giữ mạng an toàn",
+        "nhay_vao_loi_trung_tam": "Liều mình nhảy vào lõi trung tâm",
+        "mat_phuong_huong_trong_vong_xoay": "Bước nhầm vào khe nứt hỗn loạn bên cạnh"
+      }
+    },
+    "loi_khe_nut": {
+      "loi_ke": "Trung tâm khe nứt là một vùng không gian tĩnh lặng tuyệt đối, chính giữa lơ lửng một chiếc thần ấn cổ xưa tỏa ánh sáng hỗn độn. Phía trên thần ấn, một con Cự Thú Hư Không khổng lồ đang cuộn mình ngủ say.",
+      "nhan": {
+        "nem_tinh_hach_lam_nhieu_trum": "Ném tinh hạch dị thú đánh lạc hướng Cự Thú",
+        "chinh_dien_khieu_chien_di_thu": "Rút binh khí khiêu chiến Cự Thú Hư Không",
+        "tham_do_dan_tinh_khong": "Thăm dò bệ đá tinh không bên cạnh",
+        "lay_bao_vat_ngoai_ria_roi_chay": "Nhanh tay lấy bảo vật ngoài rìa rồi rút"
+      }
+    },
+    "dan_tinh_khong_phu": {
+      "loi_ke": "Trên bệ đá tinh không phụ gắn đầy những mảnh ngọc phát sáng dịu nhẹ, nhưng kết cấu đá xung quanh có vẻ đã rạn nứt.",
+      "nhan": {
+        "rut_manh_tinh_khong_ngoc": "Khẽ rút mảnh tinh không ngọc ra ngoài",
+        "quay_lai_chien_dau_cu_thu": "Bỏ qua bệ đá, quay lại đối đầu Cự Thú"
+      }
+    },
+    "tinh_khong_sap_do": {
+      "loi_ke": "Bệ đá bất ngờ sụp đổ tạo ra sóng chấn động mạnh đánh ngươi lùi lại, đồng thời đánh thức Cự Thú Hư Không.",
+      "nhan": {
+        "chay_khoi_loi_khe_nut": "Nhanh chân thoát ra khỏi lõi khe nứt",
+        "co_vuot_qua_cham_mat_cu_thu": "Nghiến răng đối mặt với Cự Thú"
+      }
+    },
+    "ket_that_bai_lac_vao_hu_vo": {
+      "loi_ke": "Ngươi bị luồng khí hỗn loạn cuốn trôi khỏi khe nứt, rơi xuống sườn núi trong tình trạng choáng váng và thương tích.",
+      "nhan": {}
+    },
+    "kiem_tra_trum_hu_vo": {
+      "loi_ke": "Cự Thú Hư Không bừng tỉnh, đôi mắt tím sẫm gầm lên làm rung chuyển cả không gian.",
+      "dung": "Viên tinh hạch ném ra phát nổ khiến Cự Thú rối loạn phương hướng và mất đi phần lớn sức phòng ngự.",
+      "sai": "Cự Thú Hư Không tập trung toàn bộ uy áp khóa chặt lấy thân hình ngươi."
+    },
+    "kiem_tra_khoi_loi_ho_tro": {
+      "loi_ke": "Trước sức ép nghẹt thở của Cự Thú Hư Không, ngươi chuẩn bị bước vào trận tử chiến.",
+      "dung": "Con khôi lỗi đồng được ngươi sửa chữa bất ngờ lao tới từ phía sau, thu hút bớt hỏa lực của Cự Thú.",
+      "sai": "Chỉ còn một mình ngươi đối diện với chúa tể của khe nứt không gian."
+    },
+    "dau_di_thu_phan_tam": {
+      "loi_ke": "Nhân lúc Cự Thú còn đang rối loạn, ngươi dốc toàn lực tung ra liên hoàn công kích.",
+      "thang": "Ngươi chớp thời cơ đánh trúng yếu huyệt trên trán Cự Thú, khiến nó tan biến vào hư không.",
+      "thua": "Cự Thú quẫy đuôi đánh ngươi văng khỏi lõi trung tâm, may mắn vẫn kịp vơ lấy ít linh thạch."
+    },
+    "dau_di_thu_co_khoi_loi": {
+      "loi_ke": "Con khôi lỗi đồng dũng cảm lao vào kìm chân Cự Thú để ngươi tìm cơ hội tung đòn quyết định.",
+      "thang": "Khôi lỗi đồng hy sinh thân mình giữ chặt Cự Thú, giúp ngươi tung nhát kiếm kết liễu thành công.",
+      "thua": "Cự Thú nghiền nát con khôi lỗi rồi quét tia sáng tím đánh ngươi trọng thương."
+    },
+    "dau_di_thu_toan_luc": {
+      "loi_ke": "Đối mặt với Cự Thú Hư Không toàn thịnh, từng khoảnh khắc đều là cuộc đấu trí sinh tử.",
+      "thang": "Bằng bản lĩnh phi thường, ngươi vượt qua giới hạn và đánh bại hoàn toàn Cự Thú Hư Không.",
+      "thua": "Sức mạnh không gian nghiền nát lớp phòng ngự khiến ngươi trọng thương nặng nề."
+    },
+    "ket_dai_thanh_cong_hu_vo": {
+      "loi_ke": "Cự Thú tan rã thành luồng tinh lực thuần khiết hòa vào cơ thể ngươi. Chiếc Hỗn Độn Khai Thiên Thần Ấn Địa phẩm từ từ hạ xuống lòng bàn tay cùng lượng lớn linh thạch vô giá.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_khoi_loi": {
+      "loi_ke": "Dù con khôi lỗi đã vỡ nát, ngươi vẫn thu được viên Thái Hư Vô Cực Châu Huyền phẩm và phần lớn kho tàng trong lõi khe nứt trước khi rời đi.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_nhat_ngoai": {
+      "loi_ke": "Không đánh thức Cự Thú, ngươi khéo léo thu lấy lá Hư Không Na Di Phù Huyền phẩm và túi linh thạch ngoài rìa rồi lặng lẽ thoát khỏi khe nứt.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_thoat_khe": {
+      "loi_ke": "Dù không hạ gục được Cự Thú, ngươi vẫn mang về được một khoản linh thạch kha khá và những trải nghiệm không gian quý giá.",
+      "nhan": {}
+    },
+    "ket_hoa_manh_tinh_thach": {
+      "loi_ke": "Ngươi thu gom vài mảnh tinh thạch không gian bên rìa cơn bão rồi quay trở ra an toàn, vừa đủ chi phí chuyến đi.",
+      "nhan": {}
+    },
+    "ket_hoa_thoat_vong_xoay": {
+      "loi_ke": "Ngươi thoát ra khỏi khe nứt qua vòng xoáy phụ, tuy không có bảo vật lớn nhưng tu vi vẫn tăng nhẹ nhờ cảm ngộ không gian.",
+      "nhan": {}
+    },
+    "ket_that_bai_bi_nuot": {
+      "loi_ke": "Vết thương từ sức mạnh không gian làm kinh mạch ngươi rối loạn nghiêm trọng, phải vất vả lắm mới lết được ra khỏi khe nứt.",
+      "nhan": {}
+    }
+  }
+}

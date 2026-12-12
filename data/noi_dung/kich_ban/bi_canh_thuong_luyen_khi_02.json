@@ -1,0 +1,46 @@
+{
+  "ten": "Bách Thảo Phế Viên",
+  "nut": {
+    "cong_duoc_vien": {
+      "loi_ke": "Hàng rào trúc mục nát bao quanh một khu dược viên rộng lớn đã bị bỏ hoang hàng trăm năm. Bên trong sương mù tím nhạt lờ lững trôi, thoang thoảng mùi hương ngọt ngào lẫn với vị tanh nồng của thảo dược biến dị. Ngay sát cổng đá có vài bụi thanh tâm thảo mọc chen giữa đám cỏ dại.",
+      "nhan": {
+        "hai_co_giai_doc_o_ria": "Hái nắm thanh tâm thảo phòng độc trước",
+        "xong_thang_vao_vuon_giua": "Vội vã tiến thẳng vào khu vườn trung tâm"
+      }
+    },
+    "bai_thuoc_hoang": {
+      "loi_ke": "Những luống thuốc cổ xưa nay mọc um tùm dây leo gai góc, giữa đám sương tím thấp thoáng vài gốc linh chi huyết sắc tỏa sáng rực rỡ trên vách đá. Sâu hơn nữa là căn nhà gỗ đổ nát, nơi từng dùng để cất giữ thành phẩm luyện đan.",
+      "nhan": {
+        "dung_thao_giai_doc_tien_sau": "Nhai cỏ giải độc rồi tiến về căn nhà gỗ",
+        "hai_linh_chi_tren_vach": "Trèo lên vách đá hái gốc linh chi huyết sắc",
+        "dao_nhanh_o_luong_ngoai": "Đào ít dược liệu phổ thông ngoài rìa rồi về"
+      }
+    },
+    "hang_yeu_xa": {
+      "loi_ke": "Vừa tới trước cửa nhà gỗ, một con thanh lân độc xà to bằng bắp đùi trườn ra từ đống gạch vụn, phun phì phì làn khói xanh lục về phía ngươi.",
+      "thang": "Nhờ đã uống cỏ giải độc từ trước, ngươi không bị sương độc làm choáng váng, nhanh tay chém đứt đầu con yêu xà và đẩy cửa bước vào nhà kho.",
+      "thua": "Con yêu xà di chuyển quá nhanh giữa đám cỏ rậm, quấn chặt lấy chân ngươi khiến ngươi phải bỏ lại ít đồ mới thoát thân ra được."
+    },
+    "bi_suong_doc_xam_nhap": {
+      "loi_ke": "Khi ngươi vừa vươn tay chạm vào gốc linh chi, lớp phấn hoa độc ẩn dưới tán nấm bất ngờ bùng nổ, kéo theo một con độc xà từ kẽ đá lao ra tấn công.",
+      "thang": "Dù bị choáng nhẹ vì hít phải phấn độc, ngươi vẫn kịp tung chiêu đánh gục con xà và thu gọn gốc linh chi quý vào túi.",
+      "thua": "Độc khí khiến mắt ngươi hoa lên, bị con yêu xà quật ngã xuống sườn đá và đành phải rút chạy khỏi vườn."
+    },
+    "nha_kho_duoc_lieu": {
+      "loi_ke": "Bên trong căn nhà gỗ ẩm thấp vẫn còn sót lại một chiếc tủ gốm niêm phong kỹ lưỡng. Ngươi mở nắp hũ sứ liền ngửi thấy hương thuốc thơm ngát lan tỏa khắp phòng, bên trong chứa đan dược quý giá cùng một túi linh thạch của chủ nhân cũ để lại.",
+      "nhan": {}
+    },
+    "thu_hoach_linh_chi": {
+      "loi_ke": "Ngươi cẩn thận bọc gốc linh chi huyết sắc bằng lá sen khô rồi cất vào túi trữ vật. Linh khí tinh thuần từ dược liệu và chuyến lịch luyện giúp kinh mạch ngươi thông suốt hẳn lên.",
+      "nhan": {}
+    },
+    "ket_hoa_luong_ngoai": {
+      "loi_ke": "Biết rõ rừng sâu lắm rắn độc, ngươi chỉ loanh quanh ngoài rìa đào vài gốc hoàng tinh thông thường mang về bán lấy chút linh thạch lộ phí.",
+      "nhan": {}
+    },
+    "ket_that_bai_xa_can": {
+      "loi_ke": "Ngươi chạy thục mạng ra khỏi hàng rào trúc, bắp chân sưng tấy và rỉ máu đen. Trong lúc hoảng loạn tháo chạy, túi hành lý va vào đá làm rơi mất một ít linh thạch.",
+      "nhan": {}
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "nut_dau": "bo_dam_lay",
+  "nut": {
+    "bo_dam_lay": {
+      "lua_chon": [
+        {
+          "ma": "che_mui_kiem_tra_huong_gio",
+          "hieu_ung": [{"loai": "co", "ten": "biet_duong_kho"}],
+          "den": "giua_dam_lay"
+        },
+        {
+          "ma": "loi_thang_qua_bun_den",
+          "den": "gap_doc_thiem_thu"
+        }
+      ]
+    },
+    "giua_dam_lay": {
+      "lua_chon": [
+        {
+          "ma": "theo_loi_kho_den_co_moc",
+          "dieu_kien": {"co": ["biet_duong_kho"]},
+          "den": "kiem_tra_chuong_khi"
+        },
+        {
+          "ma": "hai_nam_u_linh_gan_bo",
+          "den": "ket_thanh_cong_nam"
+        }
+      ]
+    },
+    "kiem_tra_chuong_khi": {
+      "lua_chon": [
+        {
+          "ma": "nen_tho_di_nhanh",
+          "den": "duoi_goc_co_moc"
+        },
+        {
+          "ma": "bo_cuoc_quay_lai",
+          "den": "ket_hoa_rut_lui"
+        }
+      ]
+    },
+    "ket_hoa_rut_lui": {
+      "hieu_ung": [{"loai": "linh_thach", "so": 25}],
+      "ket_thuc": "hoa"
+    },
+    "gap_doc_thiem_thu": {
+      "dau": {
+        "tran": [0],
+        "thang": "duoi_goc_co_moc",
+        "thua": "ket_that_bai_bun_lay"
+      }
+    },
+    "duoi_goc_co_moc": {
+      "lua_chon": [
+        {
+          "ma": "dung_linh_thach_kich_hoat_trung_tinh",
+          "dieu_kien": {"linh_thach_min": 40},
+          "hieu_ung": [{"loai": "linh_thach", "so": -40}],
+          "den": "ket_dai_thanh_cong_chau"
+        },
+        {
+          "ma": "dao_truc_tiep_duoi_re_cay",
+          "den": [
+            {"ti_le": 60, "den": "ket_thanh_cong_nam"},
+            {"ti_le": 40, "den": "ket_that_bai_bun_lay"}
+          ]
+        }
+      ]
+    },
+    "ket_thanh_cong_nam": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 140},
+        {"loai": "linh_thach", "so": 50},
+        {"loai": "vat_pham", "ma": "phu_tang_ne_pham"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_dai_thanh_cong_chau": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 210},
+        {"loai": "cong_hien", "so": 25},
+        {"loai": "vat_pham", "ma": "pb_am_hoang"}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "ket_that_bai_bun_lay": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 3},
+        {"loai": "tu_vi", "so": -40}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

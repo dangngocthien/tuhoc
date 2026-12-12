@@ -1,0 +1,52 @@
+{
+  "ten": "Xích Đỉnh Phế Lư",
+  "nut": {
+    "cua_dan_phong": {
+      "loi_ke": "Phòng luyện đan dưới lòng đất ngập tràn hơi nóng âm ỉ dù đã bỏ hoang hàng trăm năm. Trên mặt đất vương vãi những mảnh bình sứ vỡ và một vài trang thẻ tre cháy dở ghi chép cách khống chế địa hỏa.",
+      "nhan": {
+        "nhat_binh_dan_vo": "Nhặt thẻ tre cháy dở lên xem qua",
+        "tien_thang_toi_dan_dinh": "Bước thẳng tới chiếc đan đỉnh giữa phòng"
+      }
+    },
+    "san_lo_dong": {
+      "loi_ke": "Ở chính giữa gian phòng sừng sững một chiếc đỉnh đồng đỏ sẫm khắc hình rồng uốn lượn. Dưới đáy đỉnh vẫn còn tia lửa địa hỏa lập lòe, còn xung quanh vương vãi ít tro dược quý giá.",
+      "nhan": {
+        "dieu_khien_dia_hoa_mo_nap": "Làm theo thẻ tre dẫn dụ địa hỏa mở nắp",
+        "dung_suc_cay_nap_dinh": "Dùng binh khí nạy mạnh nắp đỉnh đồng",
+        "thu_gom_tro_duoc": "Gom phần tro dược quý rồi rời đi"
+      }
+    },
+    "gap_hoa_linh": {
+      "loi_ke": "Lực va chạm mạnh làm bùng phát ngọn lửa bị giam giữ lâu ngày, hóa thành một con hỏa linh hung dữ lao ra thiêu đốt xung quanh.",
+      "thang": "Ngươi nhanh trí tung thủy khí dập tắt thế công của hỏa linh, đánh tan nó thành những tia lửa nhỏ và mở được nắp đỉnh.",
+      "thua": "Luồng nhiệt nóng rực táp thẳng vào mặt khiến ngươi bỏng rát, buộc phải lùi ra khỏi mật thất."
+    },
+    "ket_dai_thanh_cong_dan_lo": {
+      "loi_ke": "Khi ngươi vươn tay rút thanh Liệt Diễm Huyết Đao ra khỏi đỉnh đồng, luồng hỏa linh khí tinh thuần tràn vào kinh mạch khiến tu vi tăng tiến rõ rệt.",
+      "nhan": {}
+    },
+    "mo_nap_an_toan": {
+      "loi_ke": "Theo đúng pháp quyết trên thẻ tre, ngọn địa hỏa ngoan ngoãn rút xuống đáy lò, để lộ bên trong một thanh huyết đao rực lửa.",
+      "nhan": {
+        "lay_bao_vat_trong_dinh": "Thu lấy thanh huyết đao và linh thạch",
+        "chi_hap_thu_hoa_khi": "Chỉ tọa thiền hấp thu hỏa khí rồi rời đi"
+      }
+    },
+    "ket_hoa_hoa_khi": {
+      "loi_ke": "Ngươi ngồi điều tức bên miệng đỉnh đồng, hấp thu làn hơi ấm tinh khiết rồi bình an rời khỏi phế tích.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_dan_lo": {
+      "loi_ke": "Trong lòng đỉnh đồng nguội dần chỉ còn lại một lọ Tục Cốt Đan vẫn giữ nguyên dược tính. Ngươi cẩn thận cất giữ viên linh đan quý và tranh thủ hấp thu chút linh khí ấm áp còn sót lại.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_tro": {
+      "loi_ke": "Ngươi thu gọn phần tro linh dược còn nguyên tinh hoa và tìm thấy một bình Kim Sang Đan dưới gầm bàn đá, nhẹ nhàng rút lui an toàn.",
+      "nhan": {}
+    },
+    "ket_that_bai_bong_lua": {
+      "loi_ke": "Ngươi chạy thoát khỏi gian phòng nóng bức với vài vết bỏng nhẹ trên cánh tay và linh lực tiêu hao không ít.",
+      "nhan": {}
+    }
+  }
+}

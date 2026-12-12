@@ -1,0 +1,202 @@
+{
+  "ten": "Chiến Trường Cổ Huyết Sát",
+  "nut": {
+    "cua_chien_truong": {
+      "loi_ke": "Bầu trời phía trên vùng bình nguyên đổ nát luôn phủ một màu đỏ thẫm như máu khô. Gió thổi qua những thanh thương gãy và giáp sắt rỉ sét tạo thành âm thanh rít gào tựa tiếng hò reo của vạn quân thuở thượng cổ. Sát khí nặng nề bao trùm khắp nơi, phía trước chia làm ba lối dẫn vào sâu trong chiến địa.",
+      "nhan": {
+        "theo_hao_chien_dong": "Men theo hào chiến sâu phía Đông",
+        "leo_len_go_co_ky": "Leo lên gò đất có lá cờ rách nát",
+        "lan_vao_rung_binh_khi": "Len qua rừng binh khí gãy đổ"
+      }
+    },
+    "hao_chien_co": {
+      "loi_ke": "Dưới lòng hào chiến ẩm ướt ngổn ngang xương trắng đã hóa thạch từ ngàn năm trước. Giữa đống giáp trụ vỡ nát, ngươi chợt thấy ánh kim loại lóe lên từ một tấm thẻ bài đồng khắc hình mãnh hổ.",
+      "nhan": {
+        "nhat_the_bai_tuong_quan": "Cúi xuống nhặt tấm thẻ bài đồng lên",
+        "bo_qua_tien_nhanh": "Không đụng vào di vật, đi nhanh về phía doanh trại"
+      }
+    },
+    "go_co_ky": {
+      "loi_ke": "Đứng trên đỉnh gò đất cao, toàn bộ thế trận cổ xưa hiện ra rõ mồn một với những vết nứt địa mạch và tàn dư trận pháp. Bên cạnh cột cờ gãy còn cắm một lá cờ lệnh nhỏ tuy rách nát nhưng vẫn tỏa ra uy áp nhàn nhạt.",
+      "nhan": {
+        "nho_co_lenh_ran_nut": "Nhổ lá cờ lệnh rạn nứt mang theo bên mình",
+        "quan_sat_toan_canh": "Ghi nhớ vị trí các mắt trận từ trên cao"
+      }
+    },
+    "rung_binh_khi": {
+      "loi_ke": "Vừa bước vào rừng binh khí, sát khí tụ lại thành hình những oán hồn chiến binh áo giáp rách rưới, gào thét lao tới chém giết kẻ sống.",
+      "thang": "Ngươi vung chiêu đánh tan lũ oán hồn lảng vảng, thu lấy chút sát khí tinh thuần và vài mảnh linh thạch sót lại trên mặt đất.",
+      "thua": "Số lượng oán hồn quá đông, vây chặt lấy ngươi khiến khắp người bị trầy xước trước khi kịp phá vòng vây."
+    },
+    "thu_kiem_ran": {
+      "loi_ke": "Sau trận chiến ngắn ngủi, luồng sát khí quanh thân giúp tinh thần ngươi trở nên sắc bén lạ thường. Ngươi chỉnh trang lại y phục rồi tiến về phía doanh trại hoang phía trước.",
+      "nhan": {
+        "ve_doanh_trai_hoang": "Tiến vào khu doanh trại đổ nát"
+      }
+    },
+    "bi_am_hon_vay": {
+      "loi_ke": "Ngươi vừa thở dốc vừa băng bó tạm vết thương ngoài da, may mắn vẫn kịp thoát khỏi rừng binh khí để tiến về phía doanh trại hoang.",
+      "nhan": {
+        "pha_vong_vay_chay_thoat": "Khẩn trương tiến vào khu doanh trại"
+      }
+    },
+    "doanh_trai_hoang": {
+      "loi_ke": "Khu doanh trại cổ chỉ còn lại vài bức tường đất sụp đổ. Bên đống lửa tàn có một tán tu mặt mày lấm lem đang ngồi nghỉ. Thấy ngươi tới, hắn cảnh giác đặt tay lên chuôi đao nhưng vẫn mở lời hỏi thăm tình hình phía trước.",
+      "nhan": {
+        "giao_dich_tan_tu": "Dùng linh thạch mua lá phù phá trận của hắn",
+        "ket_minh_cung_tan_tu": "Đề nghị kết minh cùng nhau tiến sâu",
+        "cuop_do_cua_tan_tu": "Ra tay bất ngờ cướp lấy túi trữ vật của hắn",
+        "di_mot_minh_lang_le": "Từ chối giao tiếp rồi lặng lẽ đi tiếp"
+      }
+    },
+    "dau_tan_tu": {
+      "loi_ke": "Tên tán tu không ngờ ngươi ra tay tàn độc như vậy, lập tức rút đao phản kích dữ dội giữa đống đổ nát.",
+      "thang": "Chỉ sau vài hiệp giao phong ác liệt, ngươi đánh gục tên tán tu và đoạt lấy toàn bộ linh thạch trong túi hắn.",
+      "thua": "Tên tán tu kia vốn là kẻ lão luyện giang hồ, thủ đoạn cực kỳ hiểm ác khiến ngươi trúng trọng thương và phải bỏ chạy bán sống bán chết."
+    },
+    "cuop_duoc_tu_tinh": {
+      "loi_ke": "Ngươi cất túi linh thạch nặng trĩu vào lòng, ánh mắt lạnh lùng nhìn qua những túp lều cháy đen rồi tiến thẳng tới huyết trận phía trước.",
+      "nhan": {
+        "tien_vao_huyet_tran": "Bước tới rìa đại trận huyết sát"
+      }
+    },
+    "vong_ba_huyet_tran": {
+      "loi_ke": "Chắn ngang con đường dẫn vào khu trung tâm là một màn sương đỏ rực xoay tròn không ngừng, bên trong ẩn chứa vô số đao khí cuồng bạo.",
+      "dung": "Lá phù mua từ tên tán tu lập tức phát sáng rực rỡ, mở ra một lối đi an toàn xuyên qua màn sương huyết sát.",
+      "sai": "Ngươi dừng bước trước màn sương đỏ ngầu, cố gắng tìm cách vượt qua cửa ải chết chóc này."
+    },
+    "kiem_tra_ban_do": {
+      "loi_ke": "Ngươi vận dụng nhãn lực quan sát kỹ sự vận chuyển của linh khí trong huyết trận.",
+      "dung": "Nhờ đã ghi nhớ toàn bộ địa hình từ trên gò cao, ngươi dễ dàng nhận ra kẽ hở an toàn giữa các mắt trận.",
+      "sai": "Không có chỉ dẫn hay bảo vật trợ giúp, ngươi buộc phải mạo hiểm bước vào vùng sương đỏ đầy sát khí."
+    },
+    "qua_tran_em_ai": {
+      "loi_ke": "Nhờ lá phù hộ thân, ngươi bình an vô sự bước qua huyết trận mà không tốn một giọt linh lực nào.",
+      "nhan": {
+        "tien_toi_kho_quan_nhu": "Tiến tới trước cửa kho quân nhu cổ"
+      }
+    },
+    "qua_tran_nho_ban_do": {
+      "loi_ke": "Đi đúng theo quỹ tích đã vạch sẵn từ gò cao, ngươi lách qua từng đợt đao khí như chỗ không người, thậm chí còn ngộ ra chút đạo lý về trận pháp.",
+      "nhan": {
+        "tien_toi_kho_quan_nhu": "Tiến tới trước cửa kho quân nhu cổ"
+      }
+    },
+    "dinh_huyet_tran": {
+      "loi_ke": "Những luồng đao khí vô hình từ bốn phía chém tới tấp khiến y phục ngươi rách bươm, vai và lưng đều rỉ máu. Cuối cùng ngươi cũng lăn lộn thoát được sang bờ bên kia nhưng thể lực đã hao tổn đáng kể.",
+      "nhan": {
+        "giat_minh_chay_khoi_tran": "Cố nén đau bước tiếp tới kho quân nhu",
+        "thu_gom_manh_linh_kim_roi_lui": "Nhặt vài mảnh linh kim bên rìa rồi rút lui"
+      }
+    },
+    "truoc_kho_quan_nhu": {
+      "loi_ke": "Trước mắt ngươi là tòa kho quân nhu bằng đá đen kiên cố, cánh cửa sắt khổng lồ khép chặt với khe khóa hình mãnh hổ. Xung quanh cổng đứng sừng sững đội hình âm binh khoác giáp đen kịt.",
+      "nhan": {
+        "dung_the_bai_mo_cua": "Đưa thẻ bài tướng quân vào khe khóa cửa",
+        "pha_cua_vao_kho": "Tấn công đội hình âm binh mở đường vào kho"
+      }
+    },
+    "lay_bao_vat_kho_phu": {
+      "loi_ke": "Tấm thẻ bài vừa chạm vào khe khóa, đội âm binh lập tức quỳ rạp xuống nhường lối. Ngươi ung dung bước vào kho lấy đi lượng lớn linh thạch và bình Tục Cốt Đan quý giá.",
+      "nhan": {
+        "tien_vao_dien_trung_tam": "Tiến về phía điện thờ trung tâm"
+      }
+    },
+    "dau_am_binh_giu_kho": {
+      "loi_ke": "Đội âm binh đồng loạt rút trường mâu gầm thét lao tới, thế trận phối hợp chặt chẽ như một quân đoàn thực thụ.",
+      "thang": "Ngươi tả xung hữu đột giữa vòng vây, chém gục từng tên âm binh một cho tới khi cánh cửa kho đá mở toang.",
+      "thua": "Thế công liên hoàn của đội âm binh quá áp đảo, ép ngươi phải phá tường chạy trốn xuống đường hầm ngầm bên dưới."
+    },
+    "thang_am_binh_kho": {
+      "loi_ke": "Trải qua trận huyết chiến khốc liệt, thực lực và kinh nghiệm chiến đấu của ngươi tăng vọt. Ngươi tiến vào trung tâm chiến trường với khí thế ngút trời.",
+      "nhan": {
+        "buoc_vao_dien_trung_tam": "Bước vào điện thờ trung tâm"
+      }
+    },
+    "duong_thoat_ham_ngam": {
+      "loi_ke": "Đường hầm ngầm tối om dẫn xuống lòng đất ẩm thấp. Một nhánh thông thẳng ra ngoài bìa rừng an toàn, nhánh còn lại tỏa ra linh khí nồng đậm dẫn thẳng vào dưới nền điện thờ trung tâm.",
+      "nhan": {
+        "chay_theo_duong_ham_ra_ngoai": "Thoát ra ngoài giữ mạng an toàn",
+        "mo_theo_mach_khi_vao_dien": "Liều mình lần theo mạch khí vào điện trung tâm"
+      }
+    },
+    "vong_nam_bi_mat": {
+      "loi_ke": "Giữa điện thờ đổ nát dựng một tế đàn huyết sắc khổng lồ, trên đỉnh đặt một viên huyết tinh tỏa ánh sáng ma mị. Khí tức của một vị chiến tướng thượng cổ đang dần thức tỉnh từ sâu dưới lòng tế đàn.",
+      "nhan": {
+        "cam_co_lenh_len_te_dan": "Cắm lá cờ lệnh cổ lên bệ đá tế đàn",
+        "hap_thu_huyet_tinh_te_dan": "Mạo hiểm hấp thu tinh hoa huyết tinh",
+        "giu_vung_tam_canh_tien_toi": "Không đụng vào tế đàn, chuẩn bị nghênh chiến"
+      }
+    },
+    "te_dan_co_lenh": {
+      "loi_ke": "Ngay khi lá cờ lệnh cắm xuống bệ đá, ánh sáng đỏ rực trên tế đàn lập tức dịu lại, tiếng gầm giận dữ dưới lòng đất cũng hóa thành tiếng thở dài bất lực. Uy áp của tàn hồn chiến tướng đã bị áp chế phân nửa.",
+      "nhan": {
+        "doi_mat_chien_tuong_tan_hon": "Đối mặt tàn hồn chiến tướng đã suy yếu"
+      }
+    },
+    "kiem_tra_truoc_trum": {
+      "loi_ke": "Mặt đất rung chuyển dữ dội khi một bóng giáp vàng khổng lồ cầm đại kích từ trong màn sương bước ra, sát khí ngút trời khóa chặt lấy ngươi.",
+      "dung": "Bị lá cờ lệnh áp chế, bóng chiến tướng chỉ còn giữ được một phần uy lực thuở xưa.",
+      "sai": "Chiến tướng tàn hồn hiện nguyên hình với khí thế cuồng bạo không gì cản nổi."
+    },
+    "kiem_tra_dong_hanh": {
+      "loi_ke": "Trước uy áp nghẹt thở của chiến tướng thượng cổ, ngươi liếc nhìn xung quanh tìm kiếm sự trợ giúp.",
+      "dung": "Tên tán tu đồng minh lập tức xông lên cùng ngươi chia lửa, giúp giảm bớt áp lực tử vong.",
+      "sai": "Chỉ còn một mình ngươi đơn độc đối diện với cơn thịnh nộ của vị tướng quân bất tử."
+    },
+    "dau_trum_bi_suy_yeu": {
+      "loi_ke": "Ngươi dồn toàn bộ linh lực vào thanh binh khí, lao vào quyết chiến với tàn hồn chiến tướng đang suy yếu.",
+      "thang": "Sau trận đấu nghẹt thở, ngươi đánh tan lớp giáp vàng của chiến tướng, giải thoát cho linh hồn ông ta.",
+      "thua": "Dù đã suy yếu, một kích cuối cùng của chiến tướng vẫn đánh ngươi văng khỏi tế đàn, may mắn kịp vơ lấy ít bảo vật rồi tháo chạy."
+    },
+    "dau_trum_co_dong_hanh": {
+      "loi_ke": "Ngươi và tên tán tu phối hợp tả hữu công kích, liên tiếp tung ra những đòn đánh hiểm hóc vào tàn hồn chiến tướng.",
+      "thang": "Nhờ phối hợp ăn ý, hai người cùng nhau đánh sụp chiến tướng và chia đều chiến lợi phẩm quý giá.",
+      "thua": "Chiến tướng quét ngang đại kích đánh gục cả hai, buộc ngươi phải liều mạng thoát thân trong thương tích."
+    },
+    "dau_trum_toan_luc": {
+      "loi_ke": "Một mình đối mặt với uy lực toàn thịnh của chiến tướng thượng cổ, mỗi hơi thở đều nặng như đeo chì.",
+      "thang": "Bằng ý chí sinh tồn phi thường và bản lĩnh vượt trội, ngươi đã tạo nên kỳ tích khi đánh bại được tàn hồn chiến tướng.",
+      "thua": "Chênh lệch thực lực quá lớn khiến ngươi nhanh chóng bị đánh bại, trọng thương lết ra khỏi chiến trường."
+    },
+    "chon_ket_dai_thanh_cong": {
+      "loi_ke": "Tàn hồn chiến tướng tan biến thành vô số đốm sáng vàng rực, để lại trên tế đàn hai báu vật: một thanh đại kích hỏa diễm nóng rực và luồng chiến ý tinh thuần lơ lửng giữa không trung.",
+      "nhan": {
+        "nhan_than_binh_huyet_chien": "Thu lấy thần kích và toàn bộ kho báu tế đàn",
+        "hap_thu_chien_y_thuong_co": "Hấp thu luồng chiến ý và chọn thanh danh kiếm"
+      }
+    },
+    "ket_dai_thanh_cong_than_binh": {
+      "loi_ke": "Khi ngươi nắm lấy chuôi Cửu Nhật Phần Thiên Kích, sức mạnh Địa phẩm cuồn cuộn chảy khắp kinh mạch. Toàn bộ linh thạch và chiến ý thượng cổ hòa vào đan điền khiến tu vi ngươi bứt phá vượt bậc, trở thành người thắng lớn nhất trong bí cảnh.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_chien_y": {
+      "loi_ke": "Ngươi chọn cách an toàn hơn là hấp thu luồng chiến ý thuần khiết và mang theo thanh Thiên Cương Phá Quân Kiếm cùng túi linh thạch đầy ắp trở về tông môn.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_chia_bau": {
+      "loi_ke": "Ngươi và người đồng hành chia nhau phần thưởng sau trận chiến cam go. Với lá phù Huyền phẩm, lượng lớn tu vi và linh thạch thu được, chuyến thám hiểm lần này hoàn toàn xứng đáng.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_thoat_ra": {
+      "loi_ke": "Dù không đánh bại hoàn toàn tàn hồn chiến tướng, ngươi vẫn kịp đoạt được kha khá linh thạch và lĩnh ngộ được chút chiến ý trước khi rút lui an toàn.",
+      "nhan": {}
+    },
+    "ket_hoa_bo_cuoc_giua_chung": {
+      "loi_ke": "Biết lượng sức mình trước huyết trận tàn khốc, ngươi nhặt ít mảnh linh kim rơi vãi bên ngoài rồi quay đầu rời khỏi chiến trường cổ.",
+      "nhan": {}
+    },
+    "ket_hoa_thoat_ham_ngam": {
+      "loi_ke": "Ngươi men theo đường hầm ngầm thoát ra khỏi vùng đất chết chóc, tuy không lấy được bảo vật lớn nhưng kinh nghiệm sinh tử giúp tu vi tăng nhẹ.",
+      "nhan": {}
+    },
+    "ket_that_bai_phan_don": {
+      "loi_ke": "Ngươi ôm vết thương nặng lê bước khỏi chiến trường cổ, không những mất sạch đồ đạc mà còn hao tổn nguyên khí vì lòng tham nhất thời.",
+      "nhan": {}
+    },
+    "ket_that_bai_bi_duoi": {
+      "loi_ke": "Sát khí từ chiến trường cổ xâm nhập kinh mạch khiến ngươi thổ huyết liên hồi, phải mất rất nhiều thời gian tịnh dưỡng mới mong hồi phục như xưa.",
+      "nhan": {}
+    }
+  }
+}

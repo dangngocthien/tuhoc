@@ -1,0 +1,48 @@
+{
+  "ten": "Trấn Linh Cổ Tỉnh",
+  "nut": {
+    "mieng_gieng_co": {
+      "loi_ke": "Giữa rừng già âm u hiện ra một chiếc giếng đá cổ rêu phong, trên thành giếng khắc đầy phù văn trấn áp đã mờ nhạt theo năm tháng. Từ đáy giếng vọng lên tiếng nước chảy róc rách lẫn hơi lạnh thấu xương.",
+      "nhan": {
+        "nem_da_tham_do": "Ném đá nhỏ xuống giếng nghe tiếng vọng",
+        "tha_day_leo_xuong": "Buộc dây thừng trèo thẳng xuống giếng"
+      }
+    },
+    "long_gieng_sau": {
+      "loi_ke": "Lòng giếng rộng bất ngờ khi càng xuống sâu, nước dưới đáy trong vắt như gương nhưng lại phảng phất oán khí mờ ảo. Trên vách đá ngang tầm mắt có một viên gạch khắc hình thủy văn hơi nhô ra ngoài.",
+      "nhan": {
+        "an_vao_vien_gach_noi": "Ấn nhẹ vào viên gạch nhô ra trên vách",
+        "pha_phong_an_day_gieng": "Phá vỡ lớp phù văn dưới đáy giếng",
+        "muc_nuoc_linh_tuyen": "Múc đầy bình nước linh tuyền rồi leo lên"
+      }
+    },
+    "gap_thuy_oán": {
+      "loi_ke": "Phong ấn bị phá làm oán khí dưới đáy giếng cuộn trào, ngưng tụ thành một bóng nước lạnh lẽo lao tới siết cổ ngươi.",
+      "thang": "Ngươi dồn linh lực vào tay, đánh tan bóng nước oán linh và mở ra lối thông vào mật thất khô ráo phía sau thành giếng.",
+      "thua": "Dòng nước lạnh buốt cuốn ngươi va mạnh vào vách đá, khiến ngươi sặc nước và phải vội vàng bám dây leo thoát lên."
+    },
+    "mat_that_duoi_gieng": {
+      "loi_ke": "Vách đá tách ra để lộ một gian thất nhỏ sạch sẽ, trên bệ đá đặt ngay ngắn một chiếc Huyền Thủy Bảo Kính lấp lánh ánh xanh cùng túi linh thạch còn nguyên vẹn.",
+      "nhan": {}
+    },
+    "cua_mat_that": {
+      "loi_ke": "Viên gạch lún xuống mở ra một khe cửa hẹp tối om sau thành giếng, bên trong tỏa ra luồng thủy khí mát lạnh.",
+      "nhan": {
+        "buoc_vao_lay_bao_kinh": "Bước hẳn vào mật thất kiểm tra bảo vật",
+        "lay_it_linh_thach_roi_len": "Nhặt vài viên linh thạch ngay cửa rồi trèo lên"
+      }
+    },
+    "ket_hoa_gieng_co": {
+      "loi_ke": "Ngươi cẩn thận không tiến quá sâu vào bóng tối, chỉ thu gom ít linh thạch gần cửa rồi bám dây leo lên khỏi giếng an toàn.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_nuoc": {
+      "loi_ke": "Nước linh tuyền mát lạnh giúp ngươi gột rửa mệt mỏi, cảm thấy tu vi tăng tiến nhẹ nhàng. Ngoài miệng giếng ngươi còn nhặt được một lá Hồi Khí Phù kẹt dưới khe đá.",
+      "nhan": {}
+    },
+    "ket_that_bai_duoi_gieng": {
+      "loi_ke": "Ngươi ướt sũng trèo lên khỏi miệng giếng, lồng ngực đau tức và làm rơi mất một ít linh thạch xuống dòng nước đen ngòm.",
+      "nhan": {}
+    }
+  }
+}

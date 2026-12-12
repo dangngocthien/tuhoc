@@ -1,0 +1,80 @@
+{
+  "nut_dau": "mieng_gieng_co",
+  "nut": {
+    "mieng_gieng_co": {
+      "lua_chon": [
+        {
+          "ma": "nem_da_tham_do",
+          "hieu_ung": [{"loai": "co", "ten": "biet_do_sau_gieng"}],
+          "den": "long_gieng_sau"
+        },
+        {
+          "ma": "tha_day_leo_xuong",
+          "den": "long_gieng_sau"
+        }
+      ]
+    },
+    "long_gieng_sau": {
+      "lua_chon": [
+        {
+          "ma": "an_vao_vien_gach_noi",
+          "dieu_kien": {"co": ["biet_do_sau_gieng"]},
+          "den": "cua_mat_that"
+        },
+        {
+          "ma": "pha_phong_an_day_gieng",
+          "den": "gap_thuy_oán"
+        },
+        {
+          "ma": "muc_nuoc_linh_tuyen",
+          "den": "ket_thanh_cong_nuoc"
+        }
+      ]
+    },
+    "cua_mat_that": {
+      "lua_chon": [
+        {
+          "ma": "buoc_vao_lay_bao_kinh",
+          "den": "mat_that_duoi_gieng"
+        },
+        {
+          "ma": "lay_it_linh_thach_roi_len",
+          "den": "ket_hoa_gieng_co"
+        }
+      ]
+    },
+    "ket_hoa_gieng_co": {
+      "hieu_ung": [{"loai": "linh_thach", "so": 30}],
+      "ket_thuc": "hoa"
+    },
+    "gap_thuy_oán": {
+      "dau": {
+        "tran": [0],
+        "thang": "mat_that_duoi_gieng",
+        "thua": "ket_that_bai_duoi_gieng"
+      }
+    },
+    "mat_that_duoi_gieng": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 180},
+        {"loai": "linh_thach", "so": 85},
+        {"loai": "vat_pham", "ma": "pb_thuy_hoang"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_thanh_cong_nuoc": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 110},
+        {"loai": "vat_pham", "ma": "phu_hoi_xuan_pham"}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "ket_that_bai_duoi_gieng": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 2},
+        {"loai": "linh_thach", "so": -30}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

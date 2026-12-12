@@ -1,0 +1,206 @@
+{
+  "ten": "Thành Ma Bạch Cốt",
+  "nut": {
+    "cong_thanh_ma": {
+      "loi_ke": "Cánh cổng thành bằng đá đen sừng sững giữa màn sương xám xịt, bên trên treo những chiếc đèn lồng cháy lửa ma xanh rờn. Không khí lạnh lẽo thấm tận xương tủy, từ bên trong vọng ra tiếng bước chân đều đặn của tuần tra âm binh.",
+      "nhan": {
+        "hoa_trang_am_hon": "Khoác áo choàng đen lẫn vào dòng âm hồn",
+        "dot_duoc_duong_khi": "Đốt ngọn đuốc dương khí xua tan sương mù",
+        "dot_nhap_qua_tuong_vo": "Trèo qua đoạn tường thành đổ nát phía bên"
+      }
+    },
+    "hanh_lang_den_ma": {
+      "loi_ke": "Hành lang dẫn vào thành treo đầy đèn lồng lửa ma xanh biếc, ánh sáng lập lòe phản chiếu bóng dáng vật vờ của âm hồn qua lại.",
+      "nhan": {
+        "tat_den_ma_lay_tinh_hoa": "Hấp thu chút tinh hoa từ ngọn đèn ma",
+        "im_lang_di_qua": "Cúi đầu lặng lẽ tiến vào khu chợ ma"
+      }
+    },
+    "duong_pho_tro": {
+      "loi_ke": "Con phố phủ đầy tro tàn lạnh lẽo, dưới lớp tro vương vãi vài mảnh linh thạch bị bỏ sót từ trận hỏa hoạn thuở xưa.",
+      "nhan": {
+        "nhat_linh_thach_duoi_tro": "Nhặt vài mảnh linh thạch dưới lớp tro",
+        "tien_nhanh_vao_cho_ma": "Đi thẳng tới khu chợ ma phía trước"
+      }
+    },
+    "tuong_thanh_vo": {
+      "loi_ke": "Vừa nhảy qua đoạn tường vỡ, ngươi chạm trán ngay một tên âm binh đang đi tuần lẻ loi ở góc khuất.",
+      "thang": "Ngươi nhanh tay khóa cổ đánh tan tên âm binh trước khi nó kịp hú còi báo động.",
+      "thua": "Tên âm binh kịp vung đao chém sượt vai ngươi rồi biến mất vào màn sương báo tin."
+    },
+    "nhat_lenh_bai_am_binh": {
+      "loi_ke": "Từ đống tro tàn của tên âm binh rơi ra một tấm lệnh bài bằng xương trắng khắc ký hiệu tuần tra trong thành.",
+      "nhan": {
+        "tien_vao_pho_cho_ma": "Cất lệnh bài rồi tiến vào khu chợ ma"
+      }
+    },
+    "bi_am_binh_phat_hien": {
+      "loi_ke": "Ngươi vội vàng băng bó vết chém rồi lẩn nhanh vào đám đông mờ ảo trong khu chợ ma để cắt đuôi kẻ truy đuổi.",
+      "nhan": {
+        "lan_tron_vao_cho_ma": "Lẩn sâu vào khu chợ ma"
+      }
+    },
+    "pho_cho_ma": {
+      "loi_ke": "Khu chợ ma âm u nhộn nhịp những bóng người áo mũ kín mít trao đổi đủ thứ kỳ vật kỳ quái dưới ánh đèn xanh. Một tên thương nhân quỷ dị đang rao bán phù lục trấn hồn, bên cạnh có một lão quỷ lưng còng đang thẫn thờ tìm kiếm di vật người thân.",
+      "nhan": {
+        "mua_phu_tranh_hon_tu_quy_thuong": "Mua lá phù trấn hồn từ quỷ thương nhân",
+        "giup_quy_gia_tim_cot_nhuc": "Giúp lão quỷ lưng còng tìm lại chiếc trâm cổ",
+        "di_thang_qua_khu_pho_toi": "Bỏ qua mọi thứ, đi thẳng qua khu phố tối"
+      }
+    },
+    "quy_gia_cam_on": {
+      "loi_ke": "Lão quỷ lưng còng run rẩy nhận lại chiếc trâm cổ, tặng ngươi một nắm linh thạch cũ và thì thầm chỉ lối tắt bên dưới chân tháp bạch cốt.",
+      "nhan": {
+        "tiep_tuc_toi_tram_tuan_tra": "Tiến tới trạm kiểm soát nội thành"
+      }
+    },
+    "khu_pho_toi": {
+      "loi_ke": "Con phố tối om vắng bóng người, hai bên là những cửa hiệu sụp đổ từ lâu mang theo mùi ẩm mốc kỳ lạ.",
+      "nhan": {
+        "luc_loi_cua_hang_hoang": "Thử lục lọi một cửa hiệu đổ nát bên đường",
+        "di_nhanh_qua_khu_pho": "Bước nhanh tới trạm kiểm soát nội thành"
+      }
+    },
+    "bi_o_hon_can_trom": {
+      "loi_ke": "Một bóng quỷ đói bất ngờ lao ra từ góc tủ tối cào rách tay áo ngươi rồi biến mất vào bóng đêm.",
+      "nhan": {
+        "thoat_khoi_khu_pho_toi": "Vội vã chạy tới trạm kiểm soát"
+      }
+    },
+    "vong_ba_tuan_tra": {
+      "loi_ke": "Cuối khu chợ ma là cổng kiểm soát dẫn vào nội thành, nơi một đội âm binh giáp sắt đang soi xét từng người đi qua.",
+      "dung": "Lệnh bài xương trắng trong tay áo giúp ngươi ngang nhiên đi qua trạm kiểm soát mà không bị nghi ngờ.",
+      "sai": "Đội trưởng âm binh nheo mắt nhìn chằm chằm vào khí tức người sống trên thân ngươi."
+    },
+    "kiem_tra_phu_tran": {
+      "loi_ke": "Bầu không khí quanh trạm kiểm soát bỗng trở nên căng thẳng tột độ.",
+      "dung": "Lá phù trấn hồn lập tức che giấu hoàn toàn sinh khí người sống, giúp ngươi lướt qua đội tuần tra êm ái.",
+      "sai": "Sinh khí trên người bị phát hiện, còi xương lập tức vang lên inh ỏi khắp khu phố."
+    },
+    "qua_cua_tuan_tra_em": {
+      "loi_ke": "Nhờ lệnh bài tuần tra, ngươi bước vào nội thành dễ dàng và tiến thẳng tới tòa tháp bạch cốt cao ngất giữa thành.",
+      "nhan": {
+        "tien_toi_thap_xuong": "Tiến tới chân tháp bạch cốt"
+      }
+    },
+    "qua_cua_tuan_tra_phu": {
+      "loi_ke": "Không một âm binh nào nhận ra sự tồn tại của ngươi, mở ra con đường thông thoáng tới tòa tháp trung tâm.",
+      "nhan": {
+        "tien_toi_thap_xuong": "Tiến tới chân tháp bạch cốt"
+      }
+    },
+    "san_truoc_thap": {
+      "loi_ke": "Khoảng sân rộng trước tháp bạch cốt lát đá xám lạnh lẽo, chính giữa dựng một tấm bia đá ghi chép lai lịch tòa tháp cổ.",
+      "nhan": {
+        "kiem_tra_bia_da_co": "Đọc kỹ văn bia tìm hiểu quy luật âm khí",
+        "buoc_thang_vao_thap": "Bước thẳng qua cửa tháp bạch cốt",
+        "nhat_linh_thach_roi_lui": "Thu gom ít linh thạch ngoài sân rồi về"
+      }
+    },
+    "ket_hoa_san_thap": {
+      "loi_ke": "Ngươi dừng bước trước sự uy nghiêm âm u của tòa tháp, nhặt ít linh thạch rơi vãi ngoài sân rồi quay đầu rời khỏi thành ma.",
+      "nhan": {}
+    },
+    "bi_tuan_tra_chan": {
+      "loi_ke": "Đội tuần tra âm binh đồng loạt lao tới vây kín bốn phía không cho ngươi đường thoát.",
+      "thang": "Ngươi chém gục toàn bộ đội tuần tra, thu về luồng tinh khí thuần khiết rồi bước tới chân tháp.",
+      "thua": "Số lượng âm binh kéo tới ngày càng đông, ép ngươi phải phá nắp cống ngầm nhảy xuống thoát thân."
+    },
+    "thang_tuan_tra": {
+      "loi_ke": "Khí thế sau trận chiến giúp ngươi tự tin sải bước về phía tòa tháp bạch cốt âm u trước mặt.",
+      "nhan": {
+        "buoc_toi_thap_bach_cot": "Tiến vào tòa tháp bạch cốt"
+      }
+    },
+    "thoat_xuong_cong_ngam": {
+      "loi_ke": "Đường cống ngầm tối tăm hôi hám có một lối thông ra ngoài thành, nhưng cũng có một bậc thang dẫn thẳng lên tầng dưới của tháp bạch cốt.",
+      "nhan": {
+        "chay_ra_ngoai_thanh_ma": "Thoát ra ngoài thành giữ lấy tính mạng",
+        "bo_len_tang_duoi_thap": "Cắn răng bò lên tầng dưới tòa tháp"
+      }
+    },
+    "thap_bach_cot": {
+      "loi_ke": "Bên trong tòa tháp xây hoàn toàn bằng xương trắng, những ngọn lửa ma lập lòe soi sáng các tầng bậc thang xoắn ốc. Dưới chân tháp có một tế đàn phụ đang truyền âm khí lên đỉnh.",
+      "nhan": {
+        "theo_loi_tat_cua_quy_gia": "Đi theo lối tắt do lão quỷ chỉ dẫn để phá mạch",
+        "pha_huy_te_dan_phu": "Tấn công âm sĩ gác tháp phá hủy tế đàn phụ",
+        "thu_nhat_linh_thach_roi_rut": "Thu gom bảo vật tầng dưới rồi rút lui"
+      }
+    },
+    "dau_am_si_gac_thap": {
+      "loi_ke": "Tên âm sĩ khoác áo choàng đen xuất hiện bảo vệ tế đàn phụ, triệu hồi những làn sóng oán khí đen ngòm.",
+      "thang": "Ngươi áp sát tung đòn chí mạng đánh vỡ tế đàn phụ và hạ gục tên âm sĩ.",
+      "thua": "Phép thuật âm độc của tên âm sĩ đánh ngươi văng khỏi cửa tháp trong tình trạng thương tích."
+    },
+    "pha_te_dan_thanh_cong": {
+      "loi_ke": "Tế đàn phụ vỡ vụn khiến nguồn cung cấp âm khí lên đỉnh tháp bị cắt đứt hoàn toàn.",
+      "nhan": {
+        "tien_len_dinh_thap": "Bước lên đỉnh tháp đối mặt Quỷ Tướng"
+      }
+    },
+    "te_dan_quy_vuong": {
+      "loi_ke": "Đỉnh tháp bạch cốt rộng lớn, chính giữa là bảo tọa bằng hắc ngọc nơi một vị Quỷ Tướng mặc giáp đen đang ngồi bất động, bên cạnh đặt nhiều hộp gấm quý giá.",
+      "nhan": {
+        "giao_chien_quy_tuong": "Khiêu chiến Quỷ Tướng đoạt lấy chí bảo",
+        "tim_mat_that_sau_ngai": "Lén lút vòng ra sau ngai tìm mật thất",
+        "nhan_bo_do_te_dan_roi_chay": "Nhanh tay lấy hộp gấm bên rìa rồi rút lui"
+      }
+    },
+    "mat_that_sau_ngai": {
+      "loi_ke": "Phía sau bảo tọa hắc ngọc ẩn giấu một chiếc rương bạch cốt khóa kín bằng phù chú cổ xưa.",
+      "nhan": {
+        "mo_ruong_bach_cot": "Thử mở chiếc rương bạch cốt xem bên trong",
+        "bo_qua_quay_lai_giao_chien": "Quay lại chính diện đối đầu Quỷ Tướng"
+      }
+    },
+    "bay_doc_mat_that": {
+      "loi_ke": "Nắp rương vừa bật mở liền phụt ra làn khói độc tím ngắt, làm kinh động toàn bộ tòa tháp buộc ngươi phải vội vã thoát thân.",
+      "nhan": {
+        "chay_thoat_khoi_thap": "Phá cửa sổ nhảy khỏi tháp bạch cốt"
+      }
+    },
+    "kiem_tra_quy_tuong": {
+      "loi_ke": "Quỷ Tướng mở đôi mắt xanh lè, đứng dậy với sát khí ngút trời.",
+      "dung": "Do tế đàn phụ đã bị phá hủy, sức mạnh của Quỷ Tướng giảm sút rõ rệt.",
+      "sai": "Quỷ Tướng hấp thu trọn vẹn âm khí toàn thành, uy áp khủng khiếp bao trùm cả đỉnh tháp."
+    },
+    "dau_quy_tuong_yeu": {
+      "loi_ke": "Ngươi lao vào giao chiến với vị Quỷ Tướng đang trong trạng thái suy yếu.",
+      "thang": "Sau hồi kịch chiến, ngươi đánh tan hắc giáp của Quỷ Tướng và đoạt được thần binh trấn thành.",
+      "thua": "Dù suy yếu, Quỷ Tướng vẫn tung ra đòn quét ngang buộc ngươi phải nhảy qua cửa sổ thoát thân."
+    },
+    "dau_quy_tuong_manh": {
+      "loi_ke": "Đối mặt với Quỷ Tướng ở trạng thái toàn thịnh, từng nhát liêm đao của hắn đều mang theo sát khí diệt hồn.",
+      "thang": "Vượt qua lằn ranh sinh tử, ngươi xuất kỳ bất ý đánh trúng yếu huyệt và tiêu diệt được Quỷ Tướng.",
+      "thua": "Sức mạnh quỷ dị của Quỷ Tướng đánh ngươi trọng thương nặng nề trước khi kịp bỏ chạy."
+    },
+    "ket_dai_thanh_cong_thanh_ma": {
+      "loi_ke": "Quỷ Tướng tan thành làn khói đen, để lại thanh Cửu U Diệt Hồn Ma Liêm Địa phẩm cùng kho báu tích lũy hàng trăm năm của thành ma. Tu vi ngươi tăng tiến vượt bậc sau trận đại thắng.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_te_dan": {
+      "loi_ke": "Không tham lam đối đầu trực diện, ngươi nhanh tay vơ lấy cây Vạn Quỷ Phệ Hồn Phiên Huyền phẩm và túi linh thạch nặng trĩu rồi rút lui trước khi Quỷ Tướng kịp phản ứng.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_nhat_cua": {
+      "loi_ke": "Ngươi thu hoạch được khá nhiều linh thạch và lá phù Huyền phẩm ở tầng dưới tòa tháp rồi bình an rời khỏi thành ma.",
+      "nhan": {}
+    },
+    "ket_hoa_cong_ngam": {
+      "loi_ke": "Ngươi thoát ra ngoài thành theo đường cống ngầm, tuy lấm lem bùn đất nhưng vẫn nhặt được ít linh thạch lộ phí.",
+      "nhan": {}
+    },
+    "ket_hoa_bo_chay_khoi_thap": {
+      "loi_ke": "Dù phải bỏ chạy khỏi đỉnh tháp, ngươi vẫn kịp lĩnh ngộ chút kinh nghiệm thực chiến bù đắp cho vết thương ngoài da.",
+      "nhan": {}
+    },
+    "ket_that_bai_bi_am_si_danh": {
+      "loi_ke": "Ngươi ôm vết thương từ pháp thuật âm độc chạy thục mạng khỏi thành ma, phải dưỡng thương một thời gian mới hồi phục.",
+      "nhan": {}
+    },
+    "ket_that_bai_bi_quy_tuong_danh": {
+      "loi_ke": "Hàn khí từ lưỡi liêm của Quỷ Tướng làm tổn thương kinh mạch nặng nề, ngươi mất nhiều tài nguyên khi chạy thoát khỏi tòa thành chết chóc.",
+      "nhan": {}
+    }
+  }
+}

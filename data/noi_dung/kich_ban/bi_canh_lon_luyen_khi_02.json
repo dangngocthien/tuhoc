@@ -1,0 +1,202 @@
+{
+  "ten": "Đảo Nổi Vân Tiêu",
+  "nut": {
+    "ben_thuyen_may": {
+      "loi_ke": "Đứng trên bến đá giữa tầng mây trắng xóa, trước mắt ngươi là một hòn đảo khổng lồ lơ lửng giữa không trung, thác nước từ đỉnh đảo đổ thẳng xuống biển mây vô tận. Gió lốc thổi mạnh mang theo linh khí phong hệ thanh khiết. Từ bến thuyền chia thành ba con đường dẫn lên khu vực quảng trường trên cao.",
+      "nhan": {
+        "di_cau_may_tre_cung": "Bước qua cây cầu mây lắc lư phía trái",
+        "vuot_thac_linh_tuyen": "Lội ngược dòng thác linh tuyền leo lên",
+        "theo_loi_bac_da_cu": "Men theo dãy bậc đá cổ bên vách núi"
+      }
+    },
+    "cau_may_dut_gay": {
+      "loi_ke": "Cây cầu đung đưa dữ dội giữa luồng gió mạnh, nhiều tấm ván gỗ đã mục nát rơi xuống biển mây sâu thẳm. Giữa nhịp cầu đứt gãy, ngươi thấy một viên ngọc nhỏ tỏa ánh sáng xanh nhạt đang mắc kẹt trong khe dây thừng.",
+      "nhan": {
+        "nhat_phong_linh_chau_roi": "Vươn tay nhặt viên ngọc nhỏ rồi nhảy qua",
+        "nhay_thang_qua_khe_may": "Dồn lực vào chân nhảy thẳng sang bờ bên kia"
+      }
+    },
+    "thac_linh_tuyen": {
+      "loi_ke": "Dòng thác linh tuyền mát lạnh đổ từ trên cao xuống, nhưng ẩn dưới bọt nước trắng xóa là một con thủy quái hình rắn đang canh giữ nguồn nước.",
+      "thang": "Ngươi tung chiêu đánh bật con thủy quái xuống vực mây và thuận lợi leo lên đỉnh thác.",
+      "thua": "Dòng nước chảy xiết kết hợp cú quất đuôi của yêu thú khiến ngươi trượt chân đập mạnh vào vách đá."
+    },
+    "tam_linh_tuyen": {
+      "loi_ke": "Nước linh tuyền gột rửa hết bụi trần và tạp chất trên thân thể ngươi, giúp tâm thần thanh tịnh và kinh mạch mở rộng rõ rệt.",
+      "nhan": {
+        "leo_len_quang_truong": "Tiếp tục leo lên quảng trường gió"
+      }
+    },
+    "truot_chan_thac_nuoc": {
+      "loi_ke": "Ngươi cố bám chặt lấy rễ cây bên vách đá, thở dốc trèo lên bờ trên với vài vết bầm tím trên người.",
+      "nhan": {
+        "bo_len_bo_da": "Lê bước lên quảng trường gió"
+      }
+    },
+    "bac_da_phong_van": {
+      "loi_ke": "Dọc theo dãy bậc đá cổ kính, trên vách núi khắc đầy những đường vân uốn lượn mô phỏng hướng đi của gió trời. Nhìn kỹ dường như đây là bản đồ chỉ dẫn cách tránh cuồng phong.",
+      "nhan": {
+        "chep_lai_phong_van": "Dừng lại ghi nhớ quy luật của phong văn",
+        "di_nhanh_len_dinh": "Vội vã chạy thẳng lên đỉnh bậc đá"
+      }
+    },
+    "quang_truong_gio": {
+      "loi_ke": "Quảng trường rộng lớn lát đá trắng bị gió thổi lồng lộng, xung quanh đổ nát nhiều cột đá cổ. Ở góc quảng trường, một nữ tu áo xanh đang bị vài luồng phong linh bao vây tấn công, gần đó lại có một thương nhân tán tu đang thu dọn hành lý.",
+      "nhan": {
+        "cuu_nu_tu_bi_vay": "Xông vào giải cứu nữ tu áo xanh",
+        "trao_doi_linh_thach_thong_tin": "Mua bản đồ mật đạo từ người thương nhân",
+        "bo_mac_tien_ve_phong_bao": "Không xen vào chuyện người khác, đi thẳng tiếp"
+      }
+    },
+    "cuu_nu_tu": {
+      "loi_ke": "Những luồng phong linh sắc bén xoay tròn như lưỡi dao lao thẳng về phía ngươi khi ngươi vừa nhảy vào vòng chiến.",
+      "thang": "Ngươi phối hợp nhịp nhàng đánh tan đám phong linh, giải vây an toàn cho nữ tu áo xanh.",
+      "thua": "Cơn lốc phong linh quá hung hãn quét ngươi văng mạnh vào cột đá gãy."
+    },
+    "nu_tu_cam_on": {
+      "loi_ke": "Nữ tu chắp tay cảm tạ ân cứu mạng, tặng ngươi một lá phù tăng tốc quý giá và xin được đồng hành cùng ngươi tiến vào khu vực trung tâm.",
+      "nhan": {
+        "cung_tien_vao_phong_bao": "Cùng nữ tu tiến vào vành đai phong bão"
+      }
+    },
+    "bi_phong_linh_danh_lui": {
+      "loi_ke": "Ngươi ôm vết thương lùi lại phía sau cột đá trong lúc nữ tu kia đã kịp nhân cơ hội phá vòng vây chạy mất. Phía trước là vành đai phong bão đang gầm rú.",
+      "nhan": {
+        "rut_ve_khu_vuc_ngoai": "Cảm thấy nguy hiểm, rút lui về rìa đảo",
+        "vong_qua_hanh_lang_phu": "Đi vòng qua hành lang phụ tiến vào bão"
+      }
+    },
+    "vong_ba_phong_bao": {
+      "loi_ke": "Chắn ngang lối lên điện thờ trên đỉnh đảo là một bức tường cuồng phong cao ngất trời, cuốn theo đá vụn bay rít gào.",
+      "dung": "Viên ngọc phong linh nhặt được trên cầu bất ngờ phát sáng, tách đôi bức tường gió thành một lối đi êm ả.",
+      "sai": "Sức gió ngày càng mạnh khiến y phục ngươi phần phật, không thể tiến lên một cách thông thường."
+    },
+    "kiem_tra_phong_van": {
+      "loi_ke": "Ngươi nheo mắt quan sát hướng xoay của cơn cuồng phong trước mặt.",
+      "dung": "Áp dụng quy luật phong văn đã học trên vách đá, ngươi nương theo mắt bão lướt nhẹ nhàng sang bên kia.",
+      "sai": "Thiếu sự che chở, ngươi buộc phải gồng mình lao thẳng vào cơn lốc xoáy dữ dội."
+    },
+    "vuot_bao_bang_chau": {
+      "loi_ke": "Nhờ viên ngọc thần kỳ dẫn đường, ngươi đi qua vùng bão tố nhẹ nhàng như dạo bước trong sân vườn.",
+      "nhan": {
+        "tien_toi_hanh_lang_may": "Bước vào hành lang mây phía trước"
+      }
+    },
+    "vuot_bao_bang_van": {
+      "loi_ke": "Thân pháp nương theo chiều gió giúp ngươi vượt bão an toàn, đồng thời cảm nhận sâu sắc hơn về đạo lý của phong hệ.",
+      "nhan": {
+        "tien_toi_hanh_lang_may": "Bước vào hành lang mây phía trước"
+      }
+    },
+    "bi_bao_cuon": {
+      "loi_ke": "Đá vụn trong cơn bão va đập tới tấp vào người khiến ngươi trầy xước khắp mình mẩy trước khi lăn được sang phía bên kia.",
+      "nhan": {
+        "bam_vach_da_tien_tiep": "Cố bám vách đá tiến tới hành lang mây",
+        "dung_chan_thu_linh_thach": "Nhặt ít linh thạch kẹt trong khe đá rồi về"
+      }
+    },
+    "hanh_lang_may": {
+      "loi_ke": "Hành lang dài nối liền hai đỉnh núi mây trắng bồng bềnh, ở giữa có tượng đá hộ vệ sừng sững canh giữ. Ngươi nhớ lại lời đồn về những mật đạo ẩn giấu quanh đây.",
+      "nhan": {
+        "di_mat_dao_bi_mat": "Lần theo mật đạo trên bản đồ đã mua",
+        "xong_qua_doi_thu_ho_ve": "Chính diện giao đấu với hộ vệ phong linh"
+      }
+    },
+    "phong_bao_vat_phu": {
+      "loi_ke": "Mật đạo dẫn thẳng vào một mật thất nhỏ không người canh giữ, bên trong bày sẵn lượng lớn linh thạch và cây Ngự Phong Phiến tỏa linh quang dịu nhẹ.",
+      "nhan": {
+        "buoc_vao_dien_phong_than": "Tiến vào chính điện Phong Thần"
+      }
+    },
+    "dau_phong_linh_ve": {
+      "loi_ke": "Đôi hộ vệ phong linh vung trường thương gió lao tới chặn đứng hành lang mây.",
+      "thang": "Ngươi dứt khoát phá tan đội hình hộ vệ, mở toang cánh cửa dẫn vào chính điện.",
+      "thua": "Sức ép từ hai hộ vệ quá mạnh, đánh ngươi rơi xuyên qua lớp mây xuống tầng đá phía dưới."
+    },
+    "thang_phong_linh_ve": {
+      "loi_ke": "Sau trận chiến sảng khoái, linh lực trong cơ thể ngươi càng thêm tinh thuần, sẵn sàng đối mặt với thử thách cuối cùng.",
+      "nhan": {
+        "tien_vao_dien_phong_than": "Bước vào chính điện Phong Thần"
+      }
+    },
+    "roi_xuong_tang_duoi": {
+      "loi_ke": "Ngươi đập mạnh xuống nền đá tầng dưới với cơn đau buốt khắp sống lưng. May mắn dưới đây có luồng gió ngược thổi thẳng lên đỉnh điện, bên cạnh lại là rìa đảo dễ dàng thoát thân.",
+      "nhan": {
+        "theo_luong_gio_bay_len_dien": "Mượn gió ngược bay trở lại chính điện",
+        "nhay_xuong_bien_may_thoat_than": "Thả mình xuống biển mây giữ mạng"
+      }
+    },
+    "dien_phong_than": {
+      "loi_ke": "Chính điện Phong Thần trang nghiêm rực rỡ ánh sáng xanh biếc. Giữa điện đặt một bệ ngọc lơ lửng chứa Phong Thần Ấn cổ xưa, nhưng xung quanh lại tụ tập một luồng uy áp khổng lồ của thủ hộ linh hồn.",
+      "nhan": {
+        "dung_tam_thanh_chao_phong_nhan": "Giữ tâm thanh tịnh cúi chào thủ hộ linh",
+        "doat_phong_nhan_giua_dien": "Trực tiếp lao tới đoạt lấy Phong Thần Ấn",
+        "thu_thap_ngoc_gian_ben_ngoai": "Chỉ thu thập ngọc giản ngoài điện rồi rời đi"
+      }
+    },
+    "thu_thach_truoc_phong_an": {
+      "loi_ke": "Thủ hộ linh khẽ gật đầu hài lòng trước sự tôn kính của ngươi, mở ra lựa chọn tỷ thí công bằng hoặc nhận lễ vật nhập môn rồi rời đi.",
+      "nhan": {
+        "chap_nhan_ty_thi_phong_than": "Chấp nhận tỷ thí để giành chí bảo tối thượng",
+        "xin_nhan_truyen_thua_phu_roi_lui": "Xin nhận truyền thừa ngoài điện rồi lui"
+      }
+    },
+    "kiem_tra_trum_phong": {
+      "loi_ke": "Thủ hộ linh hồn hiện thân thành bóng dáng một vị thần tướng cưỡi gió nhìn xuống ngươi.",
+      "dung": "Cảm nhận được khí tức thanh khiết từ dòng nước linh tuyền trên người ngươi, thủ hộ linh chỉ dùng một phần sức mạnh để thử thách.",
+      "sai": "Thủ hộ linh nổi giận trước sự tham lam của kẻ xâm nhập, triệu hồi cuồng phong ngút trời."
+    },
+    "kiem_tra_minh_huu_nu": {
+      "loi_ke": "Giữa cơn bão tố trong chính điện, ngươi chuẩn bị dốc toàn lực nghênh chiến.",
+      "dung": "Nữ tu áo xanh đồng hành cùng ngươi lập tức xuất kiếm hỗ trợ từ hai phía.",
+      "sai": "Ngươi đơn độc đứng giữa tâm bão đối mặt với thần uy tối thượng."
+    },
+    "dau_phong_than_nhe": {
+      "loi_ke": "Cuộc tỷ thí diễn ra công bằng và trang trọng dưới ánh sáng xanh biếc của chính điện.",
+      "thang": "Ngươi xuất sắc vượt qua bài kiểm tra của thủ hộ linh, nhận được sự công nhận hoàn toàn.",
+      "thua": "Không địch lại chiêu cuối của thủ hộ linh, ngươi đành lùi bước nhưng vẫn kịp thu về ít bảo vật bên điện."
+    },
+    "dau_phong_than_co_ban": {
+      "loi_ke": "Ngươi và nữ tu đồng minh phối hợp tung ra những đòn đánh liên hoàn giữa luồng gió xoáy.",
+      "thang": "Hai người cùng nhau khuất phục thủ hộ linh và chia sẻ phần thưởng hậu hĩnh từ chính điện.",
+      "thua": "Cơn cuồng phong quá hung bạo hất văng cả hai khỏi chính điện trong tình trạng trọng thương."
+    },
+    "dau_phong_than_manh": {
+      "loi_ke": "Thủ hộ linh tung ra toàn bộ uy lực phong thần, mỗi nhát chém đều xé rách không khí.",
+      "thang": "Bằng thân pháp phi phàm và quyết tâm sắt đá, ngươi đánh bại thủ hộ linh trong khoảnh khắc nghẹt thở.",
+      "thua": "Sức mạnh áp đảo của thủ hộ linh đánh ngươi rơi thẳng khỏi chính điện."
+    },
+    "ket_dai_thanh_cong_phong_than": {
+      "loi_ke": "Thủ hộ linh mỉm cười tan vào làn gió nhẹ, trao lại cho ngươi đôi Vô Ảnh Thiên Phong Thần Ngoa phẩm Địa cùng toàn bộ kho tàng linh thạch tích tụ ngàn năm trên đảo nổi.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_chia_bau_phong": {
+      "loi_ke": "Ngươi và nữ tu áo xanh chia nhau bảo vật trong điện. Thanh Cửu Tiêu Truy Phong Ngoa Huyền phẩm cùng lượng lớn tu vi giúp thực lực ngươi tăng tiến vượt bậc.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_ngoc_gian": {
+      "loi_ke": "Ngươi khôn ngoan không chọc giận thủ hộ linh, chỉ thu gom toàn bộ ngọc giản tâm pháp và lá phù Huyền phẩm ngoài hành lang rồi bình an rời đảo.",
+      "nhan": {}
+    },
+    "ket_thanh_cong_thoat_dien": {
+      "loi_ke": "Dù không vượt qua được bài kiểm tra cuối cùng, sự nỗ lực của ngươi vẫn được ghi nhận, mang về kha khá linh thạch và kinh nghiệm quý báu.",
+      "nhan": {}
+    },
+    "ket_hoa_chay_khoi_dao": {
+      "loi_ke": "Ngươi rời khỏi đảo nổi trước khi mọi chuyện trở nên tồi tệ hơn, chỉ nhặt được chút linh thạch lộ phí dọc đường.",
+      "nhan": {}
+    },
+    "ket_hoa_nhat_linh_thach": {
+      "loi_ke": "Ngươi dừng lại ở vành đai phong bão, thu thập đủ số linh thạch lộ phí rồi an toàn xuống khỏi đảo nổi.",
+      "nhan": {}
+    },
+    "ket_that_bai_roi_tang_may": {
+      "loi_ke": "Ngươi rơi xuyên qua tầng mây dày đặc xuống chân núi, may mắn giữ được tính mạng nhưng thương thế không nhẹ.",
+      "nhan": {}
+    },
+    "ket_that_bai_phong_bao": {
+      "loi_ke": "Cuồng phong xé nát y phục và đánh tổn thương kinh mạch, ngươi chật vật thoát khỏi đảo nổi với bàn tay trắng.",
+      "nhan": {}
+    }
+  }
+}

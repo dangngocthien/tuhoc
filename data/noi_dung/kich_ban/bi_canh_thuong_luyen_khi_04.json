@@ -1,0 +1,46 @@
+{
+  "ten": "Hàn Băng Tuyệt Cốc",
+  "nut": {
+    "khe_nui_tuyet": {
+      "loi_ke": "Gió bắc gào thét qua khe núi hẹp phủ đầy tuyết trắng, hơi lạnh buốt xương như muốn đóng băng cả linh lực trong kinh mạch. Phía trước hiện ra cửa hang băng trong suốt như pha lê, ánh sáng phản chiếu lấp lánh từ vách đá.",
+      "nhan": {
+        "dot_hoa_phu_suoi_am": "Đốt lá hỏa phù giữ ấm trước khi vào",
+        "van_linh_luc_chong_ret": "Tự vận chuyển linh lực chống lại giá rét"
+      }
+    },
+    "dong_bang_tinh_mich": {
+      "loi_ke": "Bên trong động băng tĩnh mịch đến đáng sợ, từng nhũ băng khổng lồ treo lơ lửng trên trần động. Trên vách đá gần cửa lộ ra vài khối tuyết tinh sáng lấp lánh, còn sâu bên trong lại tỏa ra hàn khí nồng đậm hơn hẳn.",
+      "nhan": {
+        "tien_sau_vao_long_dong": "Tiến sâu vào lõi động tìm bảo vật",
+        "dap_bang_lay_tuyet_tinh": "Đập lấy vài khối tuyết tinh rồi rút lui"
+      }
+    },
+    "kiem_tra_chong_ret": {
+      "loi_ke": "Càng vào sâu, mặt đất càng trơn trượt và hàn khí càng bức người. Từ phía sau tảng băng lớn bỗng vang lên tiếng gầm trầm đục của một con băng hồ yêu thú.",
+      "dung": "Nhờ ngọn lửa ấm từ lá phù vẫn còn cháy âm ỉ, thân pháp ngươi không hề bị cóng cứng, giữ vững ưu thế trước con yêu thú.",
+      "sai": "Hàn khí xâm nhập làm tay chân ngươi tê cóng, linh lực vận chuyển chậm chạp hẳn đi khi đối mặt với yêu thú."
+    },
+    "gap_bang_ho_yeu_yeu": {
+      "loi_ke": "Con băng hồ lông trắng muốt vồ tới với hàm răng sắc nhọn, nhưng trước khí thế sung mãn của ngươi nó có phần dè chừng.",
+      "thang": "Ngươi nhẹ nhàng tránh né cú vồ rồi tung một đòn dứt khoát đánh gục con băng hồ, mở đường vào lõi động.",
+      "thua": "Mặt băng trơn trượt khiến ngươi hụt chân ngay khoảnh khắc quyết định, bị vuốt băng cào rách áo và phải tháo chạy."
+    },
+    "gap_bang_ho_yeu_manh": {
+      "loi_ke": "Con băng hồ gầm vang giữa hang động, mượn địa lợi băng giá lao tới tấn công liên tiếp không cho ngươi kịp thở.",
+      "thang": "Dù tay chân tê buốt, ngươi vẫn cố gắng tung ra chiêu thức mạnh nhất đánh bật con yêu thú xuống khe băng.",
+      "thua": "Không chịu nổi cái lạnh thấu xương cộng với sức ép từ con yêu thú, ngươi bị hất văng ra khỏi lòng động."
+    },
+    "ket_thanh_cong_han_ngoc": {
+      "loi_ke": "Tại trung tâm động băng là một hồ nước không đóng băng, chính giữa đặt thanh Hàn Sương Kiếm tỏa hàn quang dịu nhẹ cùng đống linh thạch lấp lánh. Ngươi thu lấy chiến lợi phẩm và hấp thu hàn khí tinh thuần để tôi luyện kinh mạch.",
+      "nhan": {}
+    },
+    "ket_hoa_tuyet_tinh": {
+      "loi_ke": "Ngươi dùng kiếm gõ vỡ mấy khối tuyết tinh bên vách động rồi nhanh chóng rút ra ngoài trước khi bão tuyết kéo tới, vừa đủ bù đắp chi phí chuyến đi.",
+      "nhan": {}
+    },
+    "ket_that_bai_dong_cung": {
+      "loi_ke": "Ngươi run rẩy thoát ra khỏi khe núi tuyết với mấy vết cào và hàn độc ngấm nhẹ vào phổi. Phải mất một thời gian tịnh dưỡng mới có thể hồi phục nguyên khí.",
+      "nhan": {}
+    }
+  }
+}

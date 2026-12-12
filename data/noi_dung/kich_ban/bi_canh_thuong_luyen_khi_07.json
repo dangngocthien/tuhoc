@@ -1,0 +1,48 @@
+{
+  "ten": "Tàn Quyển Cổ Các",
+  "nut": {
+    "truoc_co_cac": {
+      "loi_ke": "Tòa lầu gỗ ba tầng đổ nát nằm lặng lẽ giữa tàn tích một tiểu tông môn cổ xưa. Cánh cửa gỗ chạm trổ đã mục phân nửa, trên khung cửa còn treo một tấm biển đá khắc chữ cổ hơi mờ.",
+      "nhan": {
+        "doc_tam_bien_phong_linh": "Dừng lại đọc kỹ những dòng chữ trên biển đá",
+        "day_cua_buoc_vao": "Đẩy cánh cửa gỗ bước thẳng vào trong"
+      }
+    },
+    "tang_mot_thu_vien": {
+      "loi_ke": "Bên trong tầng trệt, giá sách ngả nghiêng phủ đầy bụi thời gian, dưới sàn vương vãi nhiều mảnh ngọc giản. Ở cầu thang dẫn lên tầng trên có một con khôi lỗi bằng gỗ lim đứng bất động như đang chờ đợi.",
+      "nhan": {
+        "doc_mat_khau_qua_khoi_loi": "Niệm câu khẩu quyết vừa đọc trên biển đá",
+        "danh_bai_khoi_loi_giu_sach": "Rút binh khí tấn công khôi lỗi mở đường",
+        "nhat_ngoc_gian_duoi_dat": "Nhặt vài mảnh ngọc giản dưới sàn rồi rời đi"
+      }
+    },
+    "gap_khoi_loi_sach": {
+      "loi_ke": "Khôi lỗi gỗ lim bật dậy với tốc độ đáng kinh ngạc, đôi tay sắt thép vung tới ngăn cản kẻ xâm nhập.",
+      "thang": "Ngươi nhắm thẳng vào khớp nối ở thắt lưng khôi lỗi mà đánh, khiến nó đổ sụp xuống sàn và mở thông cầu thang.",
+      "thua": "Đòn đánh của khôi lỗi quá nặng nề, hất văng ngươi qua khung cửa sổ vỡ nát xuống sân gạch."
+    },
+    "tang_hai_mat_thu": {
+      "loi_ke": "Tầng trên cùng vẫn giữ được sự tĩnh lặng trang nghiêm. Trên bàn đọc sách còn nguyên vẹn một bộ ngọc giản tâm pháp và bản vẽ Vô Cực Ngưng Linh Trận quý giá, giúp ngươi ngộ ra nhiều điều mới mẻ về tu luyện.",
+      "nhan": {}
+    },
+    "cau_thang_co_cac": {
+      "loi_ke": "Con khôi lỗi nghe khẩu quyết liền cúi đầu nhường lối. Trên cầu thang dẫn lên tầng trên có một kệ sách phụ tỏa ánh sáng mờ nhạt.",
+      "nhan": {
+        "len_tang_hai_doc_sach": "Đi thẳng lên tầng cao nhất tìm truyền thừa",
+        "kiem_tra_ke_sach_tang_giua": "Kiểm tra kệ sách phụ rồi rời đi"
+      }
+    },
+    "ket_thanh_cong_phu": {
+      "loi_ke": "Trong kệ sách phụ cất giấu một lá Thiết Bì Phù cùng vài quyển tâm pháp cơ bản, giúp chuyến đi của ngươi thu hoạch kha khá.",
+      "nhan": {}
+    },
+    "ket_hoa_ngoc_gian": {
+      "loi_ke": "Ngươi nhặt lấy mấy mảnh ngọc giản còn đọc được ngoài hành lang rồi lặng lẽ rút lui an toàn, thu hoạch tuy không lớn nhưng cũng giúp tâm cảnh thông suốt hơn đôi chút.",
+      "nhan": {}
+    },
+    "ket_that_bai_khoi_loi": {
+      "loi_ke": "Ngươi ôm vai đau nhức chạy khỏi tòa cổ các khi con khôi lỗi vẫn đứng lừng lững sau lưng, tiếc nuối nhìn kho tàng sách cổ bị bỏ lại.",
+      "nhan": {}
+    }
+  }
+}
