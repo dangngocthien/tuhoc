@@ -1,0 +1,182 @@
+[
+  {
+    "ten": "Thanh trừ hắc lâm",
+    "mo_ta": "Yêu thú gần đây lộng hành ở rìa hắc lâm, quấy nhiễu người đi đường. Ngươi hãy vào rừng sâu tiễu trừ mối họa để giữ yên bờ cõi.",
+    "thang": "Ngươi thu gọn chiến lợi phẩm rồi lặng lẽ rời khỏi khu rừng đã lắng yên.",
+    "thua": "Ngươi bị đánh bật khỏi hắc lâm, đành nén vết thương quay về phục mệnh."
+  },
+  {
+    "ten": "Săn thú nơi khe đá",
+    "mo_ta": "Dưới khe đá ẩm ướt sau núi có dị thú mới tụ về tranh giành địa bàn. Ngươi cần xuống khe hạ gục kẻ xâm nhập trước khi chúng sinh sôi.",
+    "thang": "Dư chấn trận chiến tan dần, ngươi hoàn thành ủy thác và trở về tông môn.",
+    "thua": "Ngươi thất thế giữa địa hình hiểm trở, buộc phải rút lui để giữ mạng."
+  },
+  {
+    "ten": "Dẹp loạn đầm lầy",
+    "mo_ta": "Vùng đầm lầy phía nam xuất hiện sát khí bất thường từ bầy yêu vật ẩn nấp. Ngươi hãy tiến vào dò xét và đánh tan thế lực chiếm cứ nơi đó.",
+    "thang": "Sát khí trong đầm tiêu tan, ngươi bước lên bờ với dấu tích chiến thắng.",
+    "thua": "Bùn lầy kéo chậm bước chân khiến ngươi thua cuộc và phải thoát thân vội vã."
+  },
+  {
+    "ten": "Trấn áp hang cổ",
+    "mo_ta": "Một hang đá cổ bị yêu thú biến thành sào huyệt ngay sát đường hành hương. Ngươi hãy xông vào dọn sạch hang ổ trước khi trời tối.",
+    "thang": "Cửa hang trở lại yên tĩnh, ngươi ghi nhận chiến công rồi quay bước.",
+    "thua": "Sức ép từ bóng tối quá lớn, ngươi bị đẩy ngược ra ngoài hang cổ."
+  },
+  {
+    "ten": "Tuần thú biên sơn",
+    "mo_ta": "Dọc sống núi giáp ranh xuất hiện dấu vết yêu thú xuống núi phá phách. Ngươi phải lần theo dấu chân, đón đánh và đuổi chúng khỏi vùng núi.",
+    "thang": "Ngươi quét sạch mối nguy trên đường tuần tra, biên sơn tạm thời bình yên.",
+    "thua": "Ngươi rơi vào thế hạ phong trên vách núi, đành rút về báo tin."
+  },
+  {
+    "ten": "Diệt thú bảo hộ thôn",
+    "mo_ta": "Thôn nhỏ dưới chân núi bị thú dữ bao vây suốt nhiều đêm liền. Ngươi hãy tới ứng cứu, nghênh chiến kẻ gây rối để dân làng yên giấc.",
+    "thang": "Tiếng hò reo vang lên sau trận đánh, ngươi khẽ gật đầu rồi rời thôn.",
+    "thua": "Ngươi không trụ nổi trước đợt tấn công hung hãn, phải quay về cầu viện."
+  },
+  {
+    "ten": "Hộ tống xe linh thảo",
+    "mo_ta": "Chuyến xe chở linh thảo sắp băng qua hẻm núi thường có kẻ rình rập cướp bóc. Ngươi hãy theo sát đoàn xe và đánh lui mọi kẻ chặn đường.",
+    "thang": "Đoàn xe cập bến an toàn, người áp tải cúi đầu cảm tạ công sức của ngươi.",
+    "thua": "Phòng tuyến bị chọc thủng giữa hẻm núi, ngươi buộc phải rút về nhận lỗi."
+  },
+  {
+    "ten": "Áp tải cống phẩm",
+    "mo_ta": "Một rương cống phẩm quan trọng cần chuyển gấp từ ngoại vi về sơn môn. Ngươi hãy hộ tống suốt chặng đường và sẵn sàng giao đấu bảo vệ hàng hóa.",
+    "thang": "Rương cống phẩm nguyên vẹn về tới nơi, nhiệm vụ của ngươi hoàn tất viên mãn.",
+    "thua": "Ngươi bị đánh ngã bên vệ đường, chuyến áp tải đành thất bại giữa chừng."
+  },
+  {
+    "ten": "Dẫn đường thương đội",
+    "mo_ta": "Thương đội phàm nhân phải đi qua rừng trúc hoang vắng để kịp phiên chợ. Ngươi nhận lệnh đi kèm, trực tiếp ra tay nếu gặp kẻ phục kích.",
+    "thang": "Thương đội qua khỏi rừng trúc bình yên, ngươi lặng lẽ thu kiếm trở về.",
+    "thua": "Trước đòn đánh bất ngờ trong rừng trúc, ngươi thất bại và đành rút lui."
+  },
+  {
+    "ten": "Bảo vệ đệ tử du lịch",
+    "mo_ta": "Một nhóm đệ tử nhỏ tuổi đi rèn luyện tại vùng ven nhưng lạc vào khu vực nguy hiểm. Ngươi hãy kịp thời tiếp ứng và đánh dạt kẻ cản đường.",
+    "thang": "Mọi người đều bình an trở lại tông môn nhờ đường mở máu của ngươi.",
+    "thua": "Ngươi gục xuống vì không địch nổi kẻ địch, đành gắng sức thoát vòng vây."
+  },
+  {
+    "ten": "Hộ tống thư tín mật",
+    "mo_ta": "Bức mật thư cần đưa tận tay trưởng lão trấn thủ ở trạm gác xa. Ngươi hãy vượt qua đoạn đường đầy cạm bẫy và phá vỡ mọi đợt chặn giết.",
+    "thang": "Mật thư được trao đi đúng hẹn, ngươi thở phào rồi quay về sơn môn.",
+    "thua": "Kẻ chặn đường quá mạnh khiến ngươi không thể tiến bước, đành quay lại."
+  },
+  {
+    "ten": "Canh giữ bến thuyền đêm",
+    "mo_ta": "Bến thuyền chở vật tư thường bị đột kích vào lúc sương mù dày đặc. Ngươi hãy túc trực tại bến và giao chiến bảo vệ hàng hóa suốt đêm.",
+    "thang": "Trời sáng dần trên bến yên ả, ngươi hoàn thành ca canh gác xuất sắc.",
+    "thua": "Màn sương che mắt khiến ngươi thua trận, bến thuyền rơi vào hỗn loạn."
+  },
+  {
+    "ten": "Khai thác linh thạch thô",
+    "mo_ta": "Mạch linh khoáng mới lộ ra ở sườn đá đỏ nhưng đã có kẻ tranh chiếm. Ngươi hãy giành quyền khai thác rồi mang phần khoáng sản về nộp.",
+    "thang": "Ngươi giữ vững mỏ khoáng và đưa trọn số linh thạch thô về tông môn.",
+    "thua": "Bị đánh bật khỏi sườn đá đỏ, ngươi tay trắng quay về phục mệnh."
+  },
+  {
+    "ten": "Thu hồi khoáng mạch bỏ hoang",
+    "mo_ta": "Hầm mỏ cũ của tông môn vừa bị thế lực lạ lẻn vào đào trộm. Ngươi hãy xuống hầm đánh đuổi kẻ xâm phạm và kiểm tra lại mạch khoáng.",
+    "thang": "Hầm mỏ được thu hồi trọn vẹn, dấu vết xâm nhập bị xóa sạch.",
+    "thua": "Khói bụi trong hầm che khuất tầm nhìn khiến ngươi bại trận phải rút lui."
+  },
+  {
+    "ten": "Đào quặng hàn thiết",
+    "mo_ta": "Vách băng phía bắc ẩn chứa quặng hàn thiết quý nhưng luôn bị hộ vệ thú canh giữ. Ngươi hãy phá tan vòng vây để khai thác đủ quặng mang về.",
+    "thang": "Quặng hàn thiết lấp lánh trong túi, ngươi rời vách băng khi gió đã dịu.",
+    "thua": "Cái lạnh và đòn phản kích dữ dội buộc ngươi buông cuốc rút lui."
+  },
+  {
+    "ten": "Mở lối vào mỏ ngầm",
+    "mo_ta": "Đường dẫn xuống mỏ ngầm bị sập và xuất hiện kẻ mai phục trong lòng đất. Ngươi hãy dọn lối, giao chiến đẩy lui địch thủ để thông tuyến vận chuyển.",
+    "thang": "Tuyến mỏ ngầm thông suốt trở lại, ngươi được ghi nhận công lao lớn.",
+    "thua": "Ngươi kiệt sức trong lòng đất tối tăm, đành lần đường quay lên."
+  },
+  {
+    "ten": "Tìm mảnh tinh thạch",
+    "mo_ta": "Đáy suối cạn rải rác nhiều mảnh tinh thạch rơi từ trên đỉnh núi. Ngươi hãy thu gom chúng và đánh bại kẻ định cướp giữa chừng.",
+    "thang": "Ngươi cất kỹ các mảnh tinh thạch rồi hiên ngang rời khỏi lòng suối.",
+    "thua": "Trong lúc giằng co dưới suối, ngươi thua trận và phải thoát thân."
+  },
+  {
+    "ten": "Giữ chốt khai khoáng",
+    "mo_ta": "Đội đào khoáng đang gấp rút thu hoạch tại thung lũng đá xám. Ngươi hãy trấn giữ cửa thung lũng và đánh bật mọi kẻ lăm le áp sát.",
+    "thang": "Đội khoáng hoàn tất công việc an toàn nhờ phòng tuyến vững chắc của ngươi.",
+    "thua": "Ngươi không thể cầm cự nổi ở cửa thung lũng, buộc phải lui quân."
+  },
+  {
+    "ten": "Truy kích kẻ trộm đan",
+    "mo_ta": "Một tên đạo tặc vừa lẻn vào kho dược cuỗm đi bình đan quý rồi trốn về phía tây. Ngươi hãy đuổi theo giao chiến và đoạt lại tang vật.",
+    "thang": "Bình đan được thu hồi nguyên vẹn, ngươi mang chiến lợi phẩm về tông môn.",
+    "thua": "Đối phương ra đòn hiểm hóc khiến ngươi gục ngã và để mất dấu vết."
+  },
+  {
+    "ten": "Quét sạch trại cướp",
+    "mo_ta": "Bọn đạo tặc dựng trại trên ngọn đồi hoang, chuyên cướp bóc tán tu qua lại. Ngươi hãy xông thẳng lên đồi phá tan sào huyệt của chúng.",
+    "thang": "Trại cướp tan rã hoàn toàn, con đường qua đồi lại thông thoáng như xưa.",
+    "thua": "Vòng vây trên đồi siết chặt khiến ngươi thua cuộc và phải mở đường máu thoát."
+  },
+  {
+    "ten": "Bắt sống kẻ đào tẩu",
+    "mo_ta": "Một kẻ phản đồ mang theo bí thuật sơ cấp đang lẩn trốn ở thị trấn biên giới. Ngươi hãy lần ra nơi ẩn náu, giao đấu khuất phục và giải về.",
+    "thang": "Ngươi trói gọn kẻ đào tẩu sau trận giao phong rồi đưa thẳng về tông môn.",
+    "thua": "Kẻ địch quá giảo hoạt khiến ngươi trúng đòn thất thế, đành quay về báo cáo."
+  },
+  {
+    "ten": "Phá ổ buôn lậu",
+    "mo_ta": "Trong hẻm tối của phường thị ngoại thành có ổ buôn lậu vật phẩm cấm. Ngươi hãy bất ngờ tập kích, đánh ngã kẻ cầm đầu để thu giữ hàng lậu.",
+    "thang": "Vật phẩm cấm bị niêm phong đầy đủ, công vụ của ngươi hoàn thành gọn gàng.",
+    "thua": "Địch thủ phản công quyết liệt trong hẻm hẹp, ngươi thất bại phải rút lui."
+  },
+  {
+    "ten": "Chặn đường tẩu thoát",
+    "mo_ta": "Nhóm đạo tặc vừa cướp lương thực đang tìm đường vượt qua cầu đá cũ. Ngươi hãy phục kích ở đầu cầu và giao chiến giữ chân toàn bộ bọn chúng.",
+    "thang": "Cây cầu bị phong tỏa trọn vẹn, ngươi đoạt lại tài vật rồi quay về.",
+    "thua": "Sức tấn công của đối thủ quá mạnh, ngươi bị đánh dạt khỏi cầu đá."
+  },
+  {
+    "ten": "Lần dấu ám khí",
+    "mo_ta": "Tông môn thu được dấu vết kẻ dùng ám khí tập kích người tuần tra đêm qua. Ngươi hãy men theo manh mối tới miếu hoang và trừng trị thủ phạm.",
+    "thang": "Trận đấu trong miếu hoang ngã ngũ, ngươi thu lại tang chứng mang về nộp.",
+    "thua": "Trong bóng tối miếu hoang, ngươi không chống đỡ nổi và đành rút lui."
+  },
+  {
+    "ten": "Hái linh dược vách đá",
+    "mo_ta": "Trên vách đá cheo leo mọc một khóm linh dược quý đang độ chín muồi. Ngươi hãy leo lên hái lấy và đánh bại kẻ canh giữ gần đó.",
+    "thang": "Linh dược còn nguyên sương sớm được ngươi cẩn thận cất vào hộp ngọc.",
+    "thua": "Chưa kịp chạm tới khóm dược, ngươi đã bị đánh rơi khỏi thế thượng phong."
+  },
+  {
+    "ten": "Tìm cỏ huyết linh",
+    "mo_ta": "Đầm sương phía đông có cỏ huyết linh hiếm gặp nhưng sát khí quanh đó rất nặng. Ngươi hãy tiến vào tìm dược thảo và vượt qua kẻ cản đường.",
+    "thang": "Ngươi hái trọn cỏ huyết linh sau trận chiến cam go rồi rời khỏi đầm sương.",
+    "thua": "Ngươi thua cuộc giữa màn sương đặc quánh, đành tay không trở về."
+  },
+  {
+    "ten": "Thu hoạch vườn dược hoang",
+    "mo_ta": "Một vườn dược cổ bỏ hoang bất ngờ bị lộ tung tích trên bản đồ cũ. Ngươi hãy nhanh chân tới nơi, đánh lui kẻ tranh giành để thu hoạch phần tốt nhất.",
+    "thang": "Những gốc dược quý nhất đã nằm gọn trong túi, ngươi thong dong quay về.",
+    "thua": "Cuộc tranh đoạt bất thành, ngươi bị thương nên buộc phải rút khỏi vườn dược."
+  },
+  {
+    "ten": "Gom rêu hàn nguyệt",
+    "mo_ta": "Đêm trăng là lúc rêu hàn nguyệt nở rộ bên dòng thác bạc lạnh buốt. Ngươi hãy tới thác gom đủ dược liệu và đối phó với kẻ rình rập xung quanh.",
+    "thang": "Hương dược thanh mát tỏa ra từ túi vải khi ngươi rời dòng thác trở về.",
+    "thua": "Dòng nước xiết và đòn tấn công dồn dập khiến ngươi thất bại giữa đêm."
+  },
+  {
+    "ten": "Lấy nấm linh chi núi sâu",
+    "mo_ta": "Trong rừng già sương phủ có cây nấm linh chi lâu năm tỏa ra dược hương nồng đậm. Ngươi hãy tiến sâu tìm kiếm và đánh thắng kẻ bảo vệ gốc nấm.",
+    "thang": "Ngươi thu hái được gốc nấm quý giá rồi lặng lẽ men theo đường cũ về núi.",
+    "thua": "Ngươi không thắng nổi trận giao đấu trong rừng sâu, đành ngậm ngùi rút lui."
+  },
+  {
+    "ten": "Bảo vệ người hái thuốc",
+    "mo_ta": "Dược đồng được phái vào thung lũng gió để thu thập dược thảo luyện đan. Ngươi hãy đi cùng, trực tiếp giao chiến khi gặp mối nguy bất ngờ.",
+    "thang": "Dược đồng thu đủ nguyên liệu và bình an quay về nhờ sự che chở của ngươi.",
+    "thua": "Ngươi gục ngã trong thung lũng gió, chuyến hái thuốc buộc phải hủy bỏ."
+  }
+]

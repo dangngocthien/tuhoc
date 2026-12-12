@@ -1,0 +1,18 @@
+{
+  "nhiem_vu": [
+    {"ten": "Dễ", "chenh_tang": -2, "cong_hien": [20, 30], "linh_thach": [10, 20]},
+    {"ten": "Vừa", "chenh_tang": -1, "cong_hien": [35, 50], "linh_thach": [25, 40]},
+    {"ten": "Khó", "chenh_tang": 1, "cong_hien": [60, 80], "linh_thach": [50, 80]}
+  ],
+  "dien_vo": [
+    {"ten": "Đấu sư đệ", "chenh_tang": -1, "cong_hien": [4, 6], "danh_tieng": 1},
+    {"ten": "Đấu đồng lứa", "chenh_tang": 0, "cong_hien": [7, 10], "danh_tieng": 2},
+    {"ten": "Đấu sư huynh", "chenh_tang": 1, "cong_hien": [12, 16], "danh_tieng": 3}
+  ],
+  "bao_kho": {"he_so_gia": 0.5, "pham": ["Hoàng", "Huyền"]},
+  "tang_kinh": {"he_so_gia": 0.5, "pham": {"ngoai_mon": ["Phàm"], "noi_mon": ["Phàm", "Hoàng", "Huyền"]}},
+  "dia_diem": {
+    "moc": {"dai_01": 10, "dai_02": 12, "dai_03": 14, "dai_04": 16, "dai_05": 18},
+    "thuong_phap_bao": "Địa"
+  }
+}

@@ -20,6 +20,15 @@
         "moi_thang": 12
       },
       "pham_ban": "Hoàng"
+    },
+    "noi_mon": {
+      "linh_khi": 1.4,
+      "luong": 10,
+      "dan": {
+        "ma": "dan_kim_sang_pham",
+        "moi_thang": 6
+      },
+      "pham_ban": "Huyền"
     }
   },
   "khao_hach": {
@@ -54,6 +63,12 @@
           "chenh_tang": [-1, 0]
         }
       ]
+    },
+    "noi_mon": {
+      "chu_ky": 36,
+      "level": 9,
+      "cong_hien": 250,
+      "kich_ban": "khao_hach_noi_mon"
     }
   }
 }
