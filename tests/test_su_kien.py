@@ -65,14 +65,21 @@ def test_chon_thuong_hoac_co_duyen_theo_ti_le():
     assert sk.chon_su_kien(DATA, [], Rng(0.0))["loai"] == "co_duyen"
 
 
-def test_het_dai_thien_thi_roi_xuong_cap_duoi():
-    # random() = 0.0 luôn rơi cấp đầu tiên của choices (tieu); ép cấp cao bằng cách chỉ để Thiên/Đại đã lấy.
-    r = Rng(0.0)
-    r.choices = lambda thu_tu, weights: ["thien"]
-    cho = sk.chon_su_kien(DATA, ["thien_a"], r)
-    assert (cho["cap"], cho["ma"]) == ("dai", "dai_a")
-    cho = sk.chon_su_kien(DATA, ["thien_a", "dai_a"], r)
-    assert cho["cap"] == "trung"
+def test_su_kien_hang_ngay_moi_5_thang():
+    assert sk.THANG_MOI_SU_KIEN == 5
+
+
+def test_dai_thien_khong_roi_o_su_kien_hang_ngay():
+    assert (sk.CAP["dai"]["trong"], sk.CAP["thien"]["trong"]) == (0, 0)
+    rng = random.Random(7)
+    cap = {sk.chon_su_kien(DATA, [], rng).get("cap") for _ in range(2000)}
+    assert cap == {None, "tieu", "trung"}  # None là sự kiện thường
+
+
+def test_cap_roi_trung_ma_het_noi_dung_thi_thanh_su_kien_thuong():
+    data = {**DATA, "tieu": [], "trung": []}
+    cho = sk.chon_su_kien(data, [], Rng(0.0))
+    assert cho["loai"] == "thuong"
 
 
 def test_khong_co_noi_dung_thi_khong_co_su_kien():
@@ -208,7 +215,7 @@ def test_chon_xong_thi_het_va_nhan_thuong(client):
 
 
 def test_thang_du_con_lai_sinh_su_kien_tiep_sau_khi_chon(client):
-    dat(client, tien_thang_du=10, tien_cho={"loai": "thuong", "ma": "t1"})
+    dat(client, tien_thang_du=sk.THANG_MOI_SU_KIEN, tien_cho={"loai": "thuong", "ma": "t1"})
     client.post("/tu-tien/su-kien/chon", data={"chon": "0"})
     assert lay(client, TienTrinhSuKien, "cho") is not None
     assert lay(client, TienTrinhSuKien, "thang_du") == 0
@@ -221,15 +228,15 @@ def test_chua_chon_thi_su_kien_van_con_va_khong_sinh_them(client):
     assert lay(client, TienTrinhSuKien, "thang_du") == 25
 
 
-def test_hap_thu_sinh_su_kien_khi_du_10_thang(client):
+def test_hap_thu_sinh_su_kien_khi_du_thang(client):
     with client.app.app_context():
         from models import Task
         db.session.add(Task(title="x", difficulty=5, done=True))
-        db.session.add(Task(title="y", difficulty=5, done=True))
+        db.session.add(Task(title="y", difficulty=5, done=True))  # 10 tháng tu luyện
         db.session.commit()
     html = client.post("/tu-tien/hap-thu").get_data(as_text=True)
     assert lay(client, TienTrinhSuKien, "cho") is not None
-    assert "su-kien" in html and lay(client, TienTrinhSuKien, "thang_du") == 0
+    assert "su-kien" in html and lay(client, TienTrinhSuKien, "thang_du") == 10 - sk.THANG_MOI_SU_KIEN
 
 
 def test_cung_cap_bien_mat_sau_khi_lay_dai(client):

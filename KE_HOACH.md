@@ -73,9 +73,9 @@ Tóm tắt, chi tiết số liệu xem `TINH_TRANG.md` và `data/chi_so/README.m
 - Lịch Luyện: lượt khiêu chiến, đánh theo lượt, kẻ thù cũ (tối đa 3), dưỡng thương theo chênh lệch tầng.
 - Pháp bảo (đeo tối đa 2), phù lục (mang 1), trận pháp Tụ Linh (đặt ở Động Phủ), đan dược hồi phục (giảm tháng dưỡng thương), Kho Đồ.
 
-### 5.4 Sự kiện (hiện tại, sẽ chỉnh ở 5a)
+### 5.4 Sự kiện (đã chỉnh ở 5a)
 
-- Cứ 10 tháng tu luyện một sự kiện: thường 70%, cơ duyên 30% (Tiểu, Trung, Đại, Thiên).
+- Cứ 5 tháng tu luyện một sự kiện: thường 70%, cơ duyên 30% (chỉ Tiểu 69 và Trung 31; Đại và Thiên tỉ lệ rơi 0, chờ làm sự kiện thế giới).
 - Nội dung đã viết: thường 10, Tiểu 8, Trung 6, Đại 5, Thiên 4, đột phá 8.
 - API Gemini viết lời kể cho đột phá và cơ duyên Đại, Thiên.
 
@@ -321,7 +321,7 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 
 - [x] Định dạng sự kiện trong `data/noi_dung/su_kien/*.json` (chỉ lời kể; tỉ lệ và thưởng ở `data/chi_so/su_kien.json`)
 - [x] Đột phá đại cảnh giới có thể thất bại, có bảo hiểm
-- [x] Sự kiện định kỳ (hiện 10 tháng; **sẽ đổi 5 tháng ở 5a**)
+- [x] Sự kiện định kỳ (đã đổi 10 → 5 tháng ở 5a)
 - [x] Nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá
 - [x] API sinh lời kể kết quả (`game/loi_ke_api.py`)
 
@@ -336,10 +336,11 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 
 ### Giai đoạn 5a: Điều chỉnh nền tảng (nhỏ, làm trước)
 
-- [ ] Sự kiện hằng ngày: chu kỳ 5 tháng; bỏ Đại và Thiên khỏi bốc thăm; tính lại tỉ lệ Tiểu / Trung; bỏ luật rơi xuống cấp dưới; sửa kiểm tra trong `game/cau_hinh.py` và test
-- [ ] Giữ `dai.json`, `thien.json` (không xóa), đánh dấu thuộc sự kiện thế giới (có thể chuyển thư mục khi làm 5b)
-- [ ] Bỏ Địa phẩm khỏi rơi ở Lịch Luyện; sửa kiểm tra và test
-- [ ] Cập nhật `TINH_TRANG.md` (quyết định sự kiện 5 tháng, Địa phẩm)
+- [x] Sự kiện hằng ngày: chu kỳ 5 tháng; bỏ Đại và Thiên khỏi bốc thăm (tỉ lệ rơi 0, giữ khóa trong `su_kien.json` để không đổi cấu trúc); Tiểu 69 / Trung 31; bỏ luật rơi xuống cấp dưới; test mới
+- [x] Giữ `dai.json`, `thien.json` (không xóa); chuyển thư mục / đánh dấu sự kiện thế giới khi làm 5b
+- [x] Bỏ Địa phẩm khỏi rơi ở Lịch Luyện: thêm `pham_roi_toi_da` = Huyền trong `vat_pham.json`, kiểm tra ở `cau_hinh.py`, `vat_pham.roi()` kẹp theo đó, test mới; đổi chữ ở tab Phường Thị
+- [x] Cập nhật `TINH_TRANG.md` và `data/chi_so/README.md`
+- Ghi chú: người dùng chưa chạy lại trên máy mình; `pytest` 140 test qua trên máy Claude
 - **Kiểm tra:** `pytest` và `python kiem_tra_chi_so.py` qua; không còn sự kiện Đại / Thiên ở Động Phủ; Lịch Luyện không rơi Địa phẩm
 
 ### Giai đoạn 5b: Lát cắt dọc chương 1 (Tạp dịch → Ngoại môn)
@@ -448,11 +449,12 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 | 2026-12-11 | API Gemini viết lời kể đột phá và cơ duyên Đại/Thiên (113 test qua, mock)                                                                                                                                | Thử với key thật                       |
 | 2026-12-12 | Trận pháp, đan dược, dưỡng thương, xáo thứ tự địch (136 test qua)                                                                                                                                        | Dùng thử, chỉnh số liệu                |
 | 2026-12-12 | **Thiết kế Phần 2** (không code): ba tầng giao diện, chức vị, khảo hạch kỳ cố định, sự kiện hằng ngày 5 tháng, sự kiện thế giới, bỏ Địa phẩm khỏi Lịch Luyện, Phường Thị hai nơi; viết lại file kế hoạch | Người dùng duyệt, rồi "bắt đầu làm" 5a |
+| 2026-12-12 | **Giai đoạn 5a**: sự kiện 5 tháng, bỏ Đại/Thiên khỏi sự kiện hằng ngày, bỏ Địa phẩm khỏi Lịch Luyện (140 test qua) | Người dùng chạy thử; 5b khi bảo "bắt đầu làm" |
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 4 đã xong. Phần 2 **đã thiết kế xong, chưa code**.
-- **Việc kế tiếp:** người dùng duyệt file này và trả lời các câu hỏi ở mục 11; khi người dùng bảo "bắt đầu làm" thì làm **5a**.
+- **Đang ở:** Giai đoạn 5a đã xong (chưa chạy trên máy người dùng). Phần 2 từ 5b trở đi **đã thiết kế, chưa code**.
+- **Việc kế tiếp:** người dùng chạy `pytest` trên máy mình, trả lời các câu hỏi ở mục 11; khi người dùng bảo "bắt đầu làm" thì làm **5b**.
 - Việc dùng thử trận pháp, đan dược, dưỡng thương mới (4c) vẫn còn: chạy `pytest` trên máy người dùng và chỉnh số liệu.
 
 ---

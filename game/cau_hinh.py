@@ -245,7 +245,7 @@ def _loi_chien_dau(d):
 
 def _loi_vat_pham(d):
     loi = []
-    khoa = ("gia", "pham_khong_ban", "so_o", "ti_le_roi_phan_tram", "roi_ra_phap_bao_phan_tram",
+    khoa = ("gia", "pham_khong_ban", "pham_roi_toi_da", "so_o", "ti_le_roi_phan_tram", "roi_ra_phap_bao_phan_tram",
             "roi_ra_dan_phan_tram", "roi_ra_tran_phap_phan_tram", "khac_he_con", "phu_phan_tram",
             "tran_phap", "dan_giam_thang")
     if not _dt(loi, "vat_pham", d, khoa):
@@ -281,6 +281,8 @@ def _loi_vat_pham(d):
     _so(loi, "khac_he_con", d["khac_he_con"], 0, 1)
     if d["pham_khong_ban"] not in ("Phàm", "Hoàng", "Huyền", "Địa"):
         loi.append("pham_khong_ban: phải là Phàm, Hoàng, Huyền hoặc Địa")
+    if d["pham_roi_toi_da"] not in ("Phàm", "Hoàng", "Huyền", "Địa"):
+        loi.append("pham_roi_toi_da: phải là Phàm, Hoàng, Huyền hoặc Địa")
     loai = ("tang", "loi_kich", "ho_thuan", "hoi_xuan", "phan_chan", "pha_khac", "don_than", "tu_bao")
     if _dt(loi, "phu_phan_tram", d["phu_phan_tram"], loai):
         for k in loai:

@@ -37,7 +37,7 @@ Sau khi đổi, chạy thêm `python kiem_tra_cong_phap.py` để thấy công p
 - `thuong`: sự kiện thường. `tu_vi_phan_tram`: thưởng tu vi bằng ngần này % tu vi của một tầng. `linh_thach`, `mat_linh_thach`: khoảng [nhỏ, lớn], nhân theo cảnh giới (Luyện Khí ×1, Trúc Cơ ×2...).
 - `can_than`: lựa chọn "Cẩn thận": dễ hơn `de_hon_phan_tram`%, chỉ nhận `thuong_phan_tram`% thưởng, tỉ lệ lấy không quá `lay_toi_da_phan_tram`.
 - `cap`: bốn cấp cơ duyên **theo thứ tự tieu, trung, dai, thien (đừng đổi)**:
-  - `ti_le_roi_phan_tram`: tỉ lệ rơi trong số cơ duyên (bốn cấp cộng lại phải bằng 100).
+  - `ti_le_roi_phan_tram`: tỉ lệ rơi trong số cơ duyên (bốn cấp cộng lại phải bằng 100). **Đại và Thiên đặt 0**: chúng là sự kiện thế giới (Phần 2), không còn rơi ở sự kiện hằng ngày. Đặt lại số dương thì chúng rơi trở lại.
   - `ti_le_lay_phan_tram`: tỉ lệ lấy được khi "Xông vào".
   - `linh_thach`: khoảng thưởng linh thạch. `tu_vi_phan_tram`: thưởng tu vi so với một tầng.
   - Trượt thì mất: `phat_linh_thach` (khoảng, hoặc `null` là không mất) và `phat_tu_vi_phan_tram` (% tu vi hiện có).
@@ -62,7 +62,7 @@ Lượt đánh, dưỡng thương (`duong_thuong`: thua thì `co_ban` tháng, m�
 ## vat_pham.json
 
 Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp theo phẩm Phàm, Hoàng, Huyền, Địa.
-`gia` giá mua; `pham_khong_ban` phẩm chỉ rơi từ trận; `so_o` số ô trang bị (phù chỉ được 1);
+`gia` giá mua; `pham_khong_ban` phẩm không bán; `pham_roi_toi_da` phẩm cao nhất rơi được ở Lịch Luyện (hiện Huyền: Địa phẩm không bán và không rơi, chỉ đến từ sự kiện thế giới); `so_o` số ô trang bị (phù chỉ được 1);
 `ti_le_roi_phan_tram` tỉ lệ rơi đồ theo hạng địch; `roi_ra_phap_bao_phan_tram`, `roi_ra_dan_phan_tram`, `roi_ra_tran_phap_phan_tram` phần rơi ra là pháp bảo, đan dược, trận pháp (còn lại là phù, tổng không quá 100);
 `khac_he_con` phần chỉ số còn lại của pháp bảo khác hệ linh căn; `phu_phan_tram` sức của từng loại phù (`tang` dùng cho mọi phù tăng chỉ số: phù Công, Thủ, Khí huyết, Tốc đánh **nhân** thêm ngần này %; phù Né, Tỉ lệ chí mạng, Sát thương chí mạng **cộng thẳng** ngần này điểm %, ví dụ Né 3% + phù Địa 40 = 43%).
 

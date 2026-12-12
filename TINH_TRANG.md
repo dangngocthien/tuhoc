@@ -61,6 +61,8 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 **Chưa xác nhận:** trận pháp, đan dược, dưỡng thương theo chênh lệch tầng và xáo thứ tự địch ở Lịch Luyện (làm ngày 2026-12-12, `pytest` 136 test qua trên máy Claude, chưa chạy trên máy người dùng).
 
+**Giai đoạn 5a (2026-12-12, `pytest` 140 test qua trên máy Claude, chưa chạy trên máy người dùng):** sự kiện hằng ngày 5 tháng, bỏ Đại/Thiên khỏi bốc thăm (Tiểu 69, Trung 31), bỏ Địa phẩm khỏi rơi ở Lịch Luyện. Chưa làm 5b trở đi; Phần 2 đã thiết kế trong `KE_HOACH.md`.
+
 **Đang chờ:** không có. Nội dung sự kiện đã đủ (10, 8, 6, 5, 4, 8). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21. Pháp bảo 44, phù 56.
 
 **Đã làm thêm (sau giai đoạn 4):** gọi API viết lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (cách B). Chưa đổi database, không lưu lời kể.
@@ -78,16 +80,16 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 - Không phụ thuộc API (Gemini): hết token hoặc lỗi gọi thì vẫn dùng bình thường bằng dữ liệu viết sẵn; không gọi API cho việc vô bổ.
 - Bỏ đạo lữ.
 - Trang bị tối đa 2 pháp bảo và 1 phù. Pháp bảo khác hệ linh căn còn một nửa chỉ số, hệ Vô luôn đủ. Phù mất sau mỗi trận.
-- Địa phẩm (pháp bảo và phù) không bán, chỉ rơi khi thắng ở Lịch Luyện. Pháp bảo rơi trùng thì đổi thành nửa giá linh thạch.
-- Sự kiện: cứ 10 tháng tu luyện (tính khi hấp thụ) có một sự kiện, chỉ một sự kiện chờ cùng lúc, chưa chọn thì vẫn nằm đó. 70% thường, 30% cơ duyên. Thưởng và phạt chỉ là tu vi và linh thạch, phạt không xuống dưới 0, không tụt tầng.
-- Cơ duyên 4 cấp (tỉ lệ rơi / lấy được): Tiểu 60/85, Trung 27/70, Đại 10/45, Thiên 3/25. Đại và Thiên lấy được thì biến mất (trượt vẫn gặp lại), Tiểu và Trung lặp lại bằng biến thể. Hết Đại hoặc Thiên thì rơi xuống cấp dưới. Lựa chọn: Xông vào / Cẩn thận (dễ hơn 15%, nửa thưởng) / Rời đi.
+- Địa phẩm (pháp bảo, phù, trận pháp, đan dược) không bán và **không còn rơi ở Lịch Luyện** (`pham_roi_toi_da` = Huyền); sau này chỉ đến từ sự kiện thế giới, khảo hạch, Bảo Khố (Phần 2). Đồ Địa đã có trong Kho Đồ giữ nguyên. Pháp bảo rơi trùng thì đổi thành nửa giá linh thạch.
+- Sự kiện hằng ngày (Động Phủ): cứ **5** tháng tu luyện (tính khi hấp thụ) có một sự kiện, chỉ một sự kiện chờ cùng lúc, chưa chọn thì vẫn nằm đó. 70% thường, 30% cơ duyên. Thưởng và phạt chỉ là tu vi và linh thạch, phạt không xuống dưới 0, không tụt tầng. Giữ nguyên mức thưởng dù chu kỳ ngắn lại (người dùng chốt).
+- Cơ duyên hằng ngày chỉ còn 2 cấp (tỉ lệ rơi / lấy được): Tiểu 69/85, Trung 31/70. Tiểu và Trung lặp lại bằng biến thể. **Đại và Thiên (tỉ lệ rơi 0) là sự kiện thế giới của Phần 2**, chưa có chỗ kích hoạt nên hiện không xuất hiện; `dai.json`, `thien.json` giữ nguyên để dùng lại. Lựa chọn: Xông vào / Cẩn thận (dễ hơn 15%, nửa thưởng) / Rời đi. Cấp rơi trúng mà hết nội dung thì thành sự kiện thường (không còn luật rơi xuống cấp dưới).
 - Đột phá đại cảnh giới có thể trượt: tỉ lệ 90, 82, 74, 66, 58, 50, 42, 35% (lên Trúc Cơ đến Độ Kiếp). Trượt mất 30% tu vi cần của tầng 9, mỗi lần trượt lần sau cộng 5% (cộng dồn, thành công thì về 0). Đột phá là sự kiện, không có sự kiện riêng sau đó.
 - Việc đã xong vẫn xóa được. Việc đã xong không sửa được.
 - Dưỡng thương khi thua theo chênh lệch tầng: 5 tháng khi bằng tầng, +1 tháng mỗi tầng địch hơn ta, −0.5 tháng mỗi tầng địch yếu hơn, tối thiểu 1, tối đa 24. Phù `don_than` vẫn giảm theo % sau đó.
 - Thứ tự 4 địch ở Lịch Luyện bị xáo trộn (không còn xếp từ yếu đến mạnh); hạng và tỉ lệ rơi đồ vẫn theo sức thật, thứ tự giữ nguyên cho tới khi đánh một trận.
 - Trận pháp: chỉ loại Tụ Linh (tăng linh lực hấp thụ), đặt ở Động Phủ từ Kho Đồ, mỗi lần một trận, hạn tính theo tháng tu luyện, hết hạn thì mất và phải mua lại. Có hệ như pháp bảo (khác hệ còn một nửa); trận Vô hệ yếu hơn (`vo_he_so`). Địa phẩm không bán, chỉ rơi.
 - Đan dược: chỉ loại hồi phục, chỉ giảm số tháng dưỡng thương (không hồi lượt Lịch Luyện, không cộng tu vi, không hỗ trợ đột phá). Phàm 3, Hoàng 6, Huyền 12 tháng, Địa chữa khỏi hoàn toàn; Địa không bán, chỉ rơi. Giá khoảng 1.5 đến 2 lần số tháng đan tiết kiệm được.
-- API (Gemini `gemini-3.5-flash-lite`, hạn mức 15 RPM / 250K TPM / 500 RPD): chỉ viết lời kể **sau khi code đã tính xong kết quả**; dùng cho đột phá đại cảnh giới và cơ duyên Đại, Thiên; không dùng cho sự kiện thường, Tiểu, Trung, rời đi, Lịch Luyện. Gọi một lần, không thử lại; lỗi, quá giờ, bị cắt, có chữ số hay ký hiệu thì dùng lời viết sẵn. Không gửi tên việc. Key chỉ ở `.env`.
+- API (Gemini `gemini-3.5-flash-lite`, hạn mức 15 RPM / 250K TPM / 500 RPD): chỉ viết lời kể **sau khi code đã tính xong kết quả**; dùng cho đột phá đại cảnh giới và cơ duyên Đại, Thiên (Đại/Thiên sẽ là sự kiện thế giới); không dùng cho sự kiện thường, Tiểu, Trung, rời đi, Lịch Luyện. Gọi một lần, không thử lại; lỗi, quá giờ, bị cắt, có chữ số hay ký hiệu thì dùng lời viết sẵn. Không gửi tên việc. Key chỉ ở `.env`.
 - Phần 2 (thế giới mở): API chỉ cho nhân vật cốt lõi (từ 10 người), mỗi người có thẻ nhân vật và lời thoại dự phòng viết sẵn, chọn bằng nút chứ không gõ tự do; NPC thường không dùng API. Chưa làm.
 
 ## Quy ước khi sửa code
@@ -101,6 +103,7 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 ## Việc kế tiếp
 
+0. Chạy `pytest` trên máy mình sau khi áp 5a; thấy sự kiện hằng ngày ra mỗi 5 tháng và chỉ có Tiểu/Trung. Rồi tới giai đoạn 5b (xem `KE_HOACH.md`), chỉ làm khi người dùng bảo "bắt đầu làm".
 1. Dùng thử trận pháp, đan dược và dưỡng thương mới, chỉnh số liệu trong `data/chi_so/` (`vat_pham.json`, `chien_dau.json`, xem README ở đó), chạy `python kiem_tra_chi_so.py`.
 2. Bảng `TranPhap` là bảng mới nên `db.create_all()` tự tạo, không cần xóa bảng cũ.
 

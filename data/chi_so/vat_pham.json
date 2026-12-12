@@ -4,6 +4,7 @@
  "tran_phap": {"thang": [24, 36, 48, 60], "phan_tram": [10, 18, 28, 40], "vo_he_so": 0.6},
  "dan_giam_thang": [3, 6, 12, 24],
  "pham_khong_ban": "Địa",
+ "pham_roi_toi_da": "Huyền",
  "so_o": {"phap_bao": 2, "phu": 1},
  "ti_le_roi_phan_tram": {"yeu": 10, "ngang": 20, "manh": 35, "thu_linh": 60},
  "roi_ra_phap_bao_phan_tram": 30, "roi_ra_dan_phan_tram": 15, "roi_ra_tran_phap_phan_tram": 10,

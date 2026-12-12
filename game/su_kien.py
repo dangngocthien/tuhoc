@@ -139,16 +139,16 @@ def loi_ke_dot_pha(data, canh_gioi, thanh_cong):
 def chon_su_kien(data, da_lay, rng):
     """Chọn sự kiện kế tiếp, hoặc None nếu không có nội dung nào dùng được.
 
-    Hết cơ duyên ở cấp rơi trúng thì rơi xuống cấp dưới, hết cả bốn cấp thì thành sự kiện thường.
+    Cơ duyên chỉ rơi ở cấp có tỉ lệ rơi lớn hơn 0 (hiện là Tiểu và Trung; Đại và Thiên là sự kiện thế giới,
+    tỉ lệ rơi 0). Cấp rơi trúng mà không có nội dung dùng được thì thành sự kiện thường.
     """
     if rng.random() < TI_LE_CO_DUYEN:
         thu_tu = list(CAP)
         cap = rng.choices(thu_tu, weights=[CAP[c]["trong"] for c in thu_tu])[0]
-        for c in thu_tu[thu_tu.index(cap)::-1]:
-            ds = [m for m in data.get(c, []) if m["ma"] not in da_lay]
-            if ds:
-                m = rng.choice(ds)
-                return {"loai": "co_duyen", "cap": c, "ma": m["ma"], "bv": rng.randrange(len(m["bien_the"]))}
+        ds = [m for m in data.get(cap, []) if m["ma"] not in da_lay]
+        if ds:
+            m = rng.choice(ds)
+            return {"loai": "co_duyen", "cap": cap, "ma": m["ma"], "bv": rng.randrange(len(m["bien_the"]))}
     ds = data.get("thuong", [])
     if ds:
         return {"loai": "thuong", "ma": rng.choice(ds)["ma"]}

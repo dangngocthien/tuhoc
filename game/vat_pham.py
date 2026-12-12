@@ -10,6 +10,7 @@ BAC = list(PHAM)  # Phàm, Hoàng, Huyền, Địa
 # Số liệu: data/chi_so/vat_pham.json
 VP = cau_hinh.doc("vat_pham")
 GIA, KHONG_BAN, SO_O = VP["gia"], VP["pham_khong_ban"], VP["so_o"]
+PHAM_ROI_TOI_DA = VP["pham_roi_toi_da"]  # phẩm cao nhất rơi được ở Lịch Luyện (Địa chỉ đến từ sự kiện thế giới)
 TI_LE_ROI, ROI_PHAP_BAO = VP["ti_le_roi_phan_tram"], VP["roi_ra_phap_bao_phan_tram"]
 KHAC_HE_CON, PHAN_TRAM = VP["khac_he_con"], VP["phu_phan_tram"]
 TRAN, DAN_GIAM = VP["tran_phap"], VP["dan_giam_thang"]
@@ -125,10 +126,10 @@ def ap_phu(ta, phu):
 
 
 def roi(ds, hang, canh_gioi, rng):
-    """Vật phẩm rơi sau trận thắng hoặc None. Phẩm theo cảnh giới của địch."""
+    """Vật phẩm rơi sau trận thắng hoặc None. Phẩm theo cảnh giới của địch, không vượt PHAM_ROI_TOI_DA."""
     if rng.random() * 100 >= TI_LE_ROI[hang]:
         return None
-    pham = BAC[min(canh_gioi, len(BAC) - 1)]
+    pham = BAC[min(canh_gioi, BAC.index(PHAM_ROI_TOI_DA))]
     r = rng.random() * 100
     kieu = ("phap_bao" if r < ROI_PHAP_BAO else "dan_duoc" if r < ROI_PHAP_BAO + ROI_DAN
             else "tran_phap" if r < ROI_PHAP_BAO + ROI_DAN + ROI_TRAN else "phu")

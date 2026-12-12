@@ -1,5 +1,5 @@
 {
-  "thang_moi_su_kien": 10,
+  "thang_moi_su_kien": 5,
   "co_duyen_phan_tram": 30,
   "thuong": {
     "tu_vi_phan_tram": 6,
@@ -20,7 +20,7 @@
   "cap": {
     "tieu": {
       "ten": "Tiểu cơ duyên",
-      "ti_le_roi_phan_tram": 60,
+      "ti_le_roi_phan_tram": 69,
       "ti_le_lay_phan_tram": 85,
       "linh_thach": [
         15,
@@ -33,7 +33,7 @@
     },
     "trung": {
       "ten": "Trung cơ duyên",
-      "ti_le_roi_phan_tram": 27,
+      "ti_le_roi_phan_tram": 31,
       "ti_le_lay_phan_tram": 70,
       "linh_thach": [
         40,
@@ -49,7 +49,7 @@
     },
     "dai": {
       "ten": "Đại cơ duyên",
-      "ti_le_roi_phan_tram": 10,
+      "ti_le_roi_phan_tram": 0,
       "ti_le_lay_phan_tram": 45,
       "linh_thach": [
         120,
@@ -62,7 +62,7 @@
     },
     "thien": {
       "ten": "Thiên đại cơ duyên",
-      "ti_le_roi_phan_tram": 3,
+      "ti_le_roi_phan_tram": 0,
       "ti_le_lay_phan_tram": 25,
       "linh_thach": [
         400,

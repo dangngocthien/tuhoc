@@ -46,6 +46,13 @@ def test_roi_do_theo_canh_gioi():
     assert {m["pham"] for m in roi if m} == {"Hoàng"}
 
 
+def test_dia_pham_khong_roi_o_lich_luyen():
+    ds, rng = vp.load()[0], random.Random(1)
+    for canh_gioi in (3, 5, 8):  # từ cảnh giới 3 trở lên trước đây rơi Địa
+        pham = {m["pham"] for m in (vp.roi(ds, "thu_linh", canh_gioi, rng) for _ in range(300)) if m}
+        assert pham == {"Huyền"}, canh_gioi
+
+
 def test_dia_pham_khong_ban(client):  # noqa: F811
     assert "không bán" in client.post("/tu-tien/vat-pham/pb_kim_dia/mua").get_data(as_text=True)
 

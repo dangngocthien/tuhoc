@@ -71,6 +71,12 @@ def test_duong_thuong_va_ti_le_roi_sai_thi_bao(tmp_path):
     assert "tổng pháp bảo + đan + trận pháp" in loi
 
 
+def test_pham_roi_toi_da_phai_la_pham_hop_le(tmp_path):
+    thu_muc = sao_chep(tmp_path)
+    sua(thu_muc, "vat_pham", lambda d: d.update(pham_roi_toi_da="Thiên"))
+    assert any("pham_roi_toi_da" in x for x in ch.kiem_tra_tat_ca(thu_muc))
+
+
 def test_dan_dia_phai_chua_khoi_hoan_toan(tmp_path):
     thu_muc = sao_chep(tmp_path)
     sua(thu_muc, "vat_pham", lambda d: d["dan_giam_thang"].__setitem__(3, 5))
