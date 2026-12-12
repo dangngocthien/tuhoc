@@ -10,8 +10,9 @@ from flask import Flask, abort, render_template, request
 
 import ban_do
 import config
+import kich_ban_chay
 from game import chi_so, cultivation as cv, linh_can as lc
-from game import combat, cong_phap as cph, loi_ke_api, su_kien as sk, tong_mon as tm, vat_pham as vp
+from game import combat, cong_phap as cph, kich_ban_nap as knap, loi_ke_api, su_kien as sk, tong_mon as tm, vat_pham as vp
 from models import (ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TongMon,
                     TranPhap, VatPhamSoHuu, db)
 
@@ -20,7 +21,7 @@ LOI_FORM = "Hãy nhập tên việc và chọn độ khó."
 
 
 def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien=sk.THU_MUC, rng=None,
-               thu_muc_tong_mon=tm.THU_MUC):
+               thu_muc_tong_mon=tm.THU_MUC, thu_muc_kich_ban=(knap.THU_MUC_CAU_TRUC, knap.THU_MUC_NOI_DUNG)):
     app = Flask(__name__)
     app.rng = rng = rng or random.Random()
     app.config["SQLALCHEMY_DATABASE_URI"] = database_uri or config.database_uri()
@@ -29,6 +30,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
     roots = lc.load_roots()
     stats = chi_so.load_stats()
     tm.load()  # sai số liệu tông môn thì báo ngay lúc khởi động
+    kich_ban_ds = knap.doc_tat_ca(*thu_muc_kich_ban, ma_vat_pham=set(vp.load()[0]))  # sai kịch bản thì báo ngay
 
     with app.app_context():
         db.create_all()
@@ -666,6 +668,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
     ban_do_context, linh_khi, tong_mon_hap_thu = ban_do.dang_ky(
         app, thu_muc_tong_mon, nhan_vat, kho, render_tu_tien, bao, realms, roots, stats)
+
+    app.mo_kich_ban = kich_ban_chay.dang_ky(app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats)
 
     return app
 

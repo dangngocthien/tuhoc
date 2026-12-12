@@ -90,3 +90,12 @@ class TongMon(db.Model):
     thang_du = db.Column(db.Integer, nullable=False, default=0)
     dan_du = db.Column(db.Integer, nullable=False, default=0)              # tháng tích lũy tới lần phát đan
     khao_hach = db.Column(db.JSON(none_as_null=True))                      # {"ma": bậc đang thi, "buoc": thứ tự}
+
+
+class KichBanDangChay(db.Model):
+    """Mỗi lần chạy một kịch bản (khảo hạch, bí cảnh...) là một dòng; đóng trang rồi vào lại vẫn tiếp tục đúng nút."""
+    id = db.Column(db.Integer, primary_key=True)
+    ma = db.Column(db.String(60), nullable=False)       # mã kịch bản (tên tệp)
+    state = db.Column(db.JSON, nullable=False)          # trạng thái engine: nút, cờ, thương, bước
+    xong = db.Column(db.Boolean, nullable=False, default=False)
+    ket_qua = db.Column(db.String(60))                  # tên kết quả ở nút ket_thuc

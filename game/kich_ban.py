@@ -204,6 +204,8 @@ def kiem_tra(kb):
                 _loi_hieu_ung(loi, f"{dc}.hieu_ung", c.get("hieu_ung"))
                 _loi_den(loi, f"{dc}.den", c["den"], nut)
                 ra[i] += _den_ra(c["den"])
+            if not any(isinstance(c, dict) and not c.get("dieu_kien") for c in ds):
+                loi.append(f"{d}.lua_chon: phải có ít nhất một lựa chọn không kèm dieu_kien, nếu không người chơi có thể bị kẹt")
         elif loai[0] == "dau":
             x = n["dau"]
             if not (isinstance(x, dict) and isinstance(x.get("tran"), list) and x["tran"]

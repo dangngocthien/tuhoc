@@ -110,3 +110,9 @@ def test_kiem_tra_bat_loi(sua, mong):
     k = kich_ban()
     sua(k)
     assert any(mong in l for l in kb.kiem_tra(k)), kb.kiem_tra(k)
+
+
+def test_nut_lua_chon_toan_co_dieu_kien_bi_bao_ket():
+    k = kich_ban()
+    k["nut"]["mo"]["lua_chon"] = [c for c in k["nut"]["mo"]["lua_chon"] if c.get("dieu_kien")]
+    assert any("bị kẹt" in x for x in kb.kiem_tra(k))
