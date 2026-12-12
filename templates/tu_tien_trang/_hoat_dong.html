@@ -1,0 +1,48 @@
+{# Các mục ở Ngoại Môn và Nội Môn: nhiệm vụ, đấu tập, đổi cống hiến. #}
+{% set goc = "/ban-do/" ~ (bd.noi_muc | replace("_", "-")) %}
+{% set q = "?noi=" ~ bd.noi_muc ~ "&muc=" ~ bd.muc %}
+<div class="filters" role="group" aria-label="Khu vực">
+  {% for m, t in bd.cac_muc %}
+  <button hx-get="{{ goc }}?muc={{ m }}" hx-target="#main" aria-pressed="{{ 'true' if m == bd.muc else 'false' }}">{{ t }}</button>
+  {% endfor %}
+</div>
+<p class="hint">Cống hiến khả dụng: {{ bd.tm.cong_hien_kha_dung }} · Lượt tông môn: {{ bd.tm.luot }}/{{ bd.luot_toi_da }} · Danh tiếng: {{ bd.danh_tieng }}</p>
+
+{% if bd.muc == "nhiem_vu" %}
+<div class="grid">
+  {% for n in bd.nhiem_vu %}
+  <article class="card">
+    <h3>{{ n.viec.ten }}</h3>
+    <p><small>{{ n.ten }} · +{{ n.cong_hien[0] }}–{{ n.cong_hien[1] }} cống hiến · +{{ n.linh_thach[0] }}–{{ n.linh_thach[1] }} linh thạch</small></p>
+    {% if n.viec.mo_ta %}<p>{{ n.viec.mo_ta }}</p>{% endif %}
+    <button type="button" class="ghost" hx-post="/ban-do/nhiem-vu{{ q }}" hx-vals='{"chon": "{{ loop.index0 }}"}' hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Nhận (1 lượt)</button>
+  </article>
+  {% endfor %}
+</div>
+<p class="hint">Thua thì phải dưỡng thương.</p>
+{% elif bd.muc == "dien_vo" %}
+<div class="grid">
+  {% for n in bd.dien_vo %}
+  <article class="card">
+    <h3>{{ n.ten }}</h3>
+    <p><small>Thắng: +{{ n.cong_hien[0] }}–{{ n.cong_hien[1] }} cống hiến, +{{ n.danh_tieng }} danh tiếng. Thua không mất gì.</small></p>
+    <button type="button" class="ghost" hx-post="/ban-do/dien-vo{{ q }}" hx-vals='{"chon": "{{ loop.index0 }}"}' hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Đấu (1 lượt)</button>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+{% set ds, duong = (bd.tang_kinh, "tang-kinh") if bd.muc == "tang_kinh" else (bd.bao_kho, "bao-kho") %}
+<div class="grid">
+  {% for ma_mon, m in ds.items() %}
+  {% set da_co = m.kieu == "phap_bao" and ma_mon in kho_do %}
+  <article class="card pham-{{ ma_pham[m.pham] }}">
+    <h3>{{ m.ten }}</h3>
+    <p><small>{{ m.pham }} phẩm{% if ma_mon in kho_do %} · đang có ×{{ kho_do[ma_mon].so_luong }}{% endif %}</small></p>
+    <p>{{ m.mo_ta }}</p>
+    <button type="button" class="ghost" hx-post="/ban-do/{{ duong }}/{{ ma_mon }}{{ q }}" hx-target="#main" {% if da_co or bd.tm.cong_hien_kha_dung < m.gia_ch %}disabled{% endif %}>{{ "Đã có" if da_co else "Đổi · " ~ m.gia_ch ~ " cống hiến" }}</button>
+  </article>
+  {% else %}
+  <p class="hint">Chưa có gì đổi được (đã lĩnh ngộ hết, hoặc chưa hợp linh căn, chưa đủ cảnh giới).</p>
+  {% endfor %}
+</div>
+{% endif %}

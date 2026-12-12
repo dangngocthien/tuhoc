@@ -380,10 +380,10 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 - **Kiểm tra:** khảo hạch Nội môn chạy được; cổng bí cảnh xuất hiện và hết hạn đúng tháng; đóng trang giữa chừng rồi vào lại vẫn ở đúng nút
 
 **5c-2:**
-- [ ] Nhiệm Vụ Đường (nhiệm vụ ghép từ mẫu, lọc theo chức vị), Bảo Khố, Tàng Kinh Các tầng 2 và 3
-- [ ] Diễn Võ Trường (dùng chế độ đấu tập của 5c-1)
-- [ ] Sự kiện thế giới loại **địa điểm** (Đại): bản đồ hiện địa điểm khi đạt mốc; hiệu ứng riêng
-- [ ] Ghi lại "đã thắng ai"; chuyển `da_lay`
+- [x] Nhiệm Vụ Đường (nhiệm vụ ghép từ mẫu, lọc theo chức vị), Bảo Khố, Tàng Kinh Các tầng 2 và 3
+- [x] Diễn Võ Trường (dùng chế độ đấu tập của 5c-1)
+- [x] Sự kiện thế giới loại **địa điểm** (Đại): bản đồ hiện địa điểm khi đạt mốc; hiệu ứng riêng
+- [x] Ghi lại "đã thắng ai"; chuyển `da_lay`
 - **Kiểm tra:** địa điểm Đại xuất hiện, lấy được thì biến mất, trượt thì còn
 
 ### Giai đoạn 5d: Chương 3 và 4 (Chân truyền, Thánh tử)
@@ -477,8 +477,8 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** 5c-1 đã code xong, chờ người dùng dán số liệu (`PROMPT_5C_SO.md`) và chạy thử.
-- **Việc kế tiếp:** 5c-2, chỉ làm khi người dùng bảo.
+- **Đang ở:** 5c-1 và 5c-2 đã code xong, chờ người dùng dán số liệu (`PROMPT_5C_SO.md`, `PROMPT_5C2.md`) và chạy thử.
+- **Việc kế tiếp:** 5d, chỉ làm khi người dùng bảo.
 - Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---

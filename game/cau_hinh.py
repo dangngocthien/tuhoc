@@ -367,14 +367,56 @@ def _loi_bi_canh(d):
     return loi
 
 
-KIEM = {"bi_canh": _loi_bi_canh, "tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+def _loi_the_gioi(d):
+    loi = []
+    if not _dt(loi, "the_gioi", d, ("nhiem_vu", "dien_vo", "bao_kho", "tang_kinh", "dia_diem")):
+        return loi
+    for nhom in ("nhiem_vu", "dien_vo"):
+        if not _ds(loi, nhom, d[nhom]):
+            continue
+        khoa = ("ten", "chenh_tang", "cong_hien", "linh_thach" if nhom == "nhiem_vu" else "danh_tieng")
+        for i, m in enumerate(d[nhom], 1):
+            ten = f"{nhom}[{i}]"
+            if not _dt(loi, ten, m, khoa):
+                continue
+            _chuoi(loi, f"{ten}.ten", m["ten"])
+            _so(loi, f"{ten}.chenh_tang", m["chenh_tang"], -8, 8, nguyen=True)
+            _doan(loi, f"{ten}.cong_hien", m["cong_hien"], True)
+            if nhom == "nhiem_vu":
+                _doan(loi, f"{ten}.linh_thach", m["linh_thach"], True)
+            else:
+                _so(loi, f"{ten}.danh_tieng", m["danh_tieng"], 0, nguyen=True)
+    pham = ("Phàm", "Hoàng", "Huyền")  # Địa phẩm không đổi được
+    if _dt(loi, "bao_kho", d["bao_kho"], ("he_so_gia", "pham")):
+        _so(loi, "bao_kho.he_so_gia", d["bao_kho"]["he_so_gia"], 0.01)
+        if _ds(loi, "bao_kho.pham", d["bao_kho"]["pham"]) and not set(map(str, d["bao_kho"]["pham"])) <= set(pham):
+            loi.append("bao_kho.pham: chỉ gồm Phàm, Hoàng, Huyền")
+    if _dt(loi, "tang_kinh", d["tang_kinh"], ("he_so_gia", "pham")):
+        _so(loi, "tang_kinh.he_so_gia", d["tang_kinh"]["he_so_gia"], 0.01)
+        if _dt(loi, "tang_kinh.pham", d["tang_kinh"]["pham"], ("ngoai_mon", "noi_mon")):
+            for bac, ds in d["tang_kinh"]["pham"].items():
+                if not isinstance(ds, list) or not set(map(str, ds)) <= set(pham):
+                    loi.append(f"tang_kinh.pham.{bac}: danh sách chỉ gồm Phàm, Hoàng, Huyền")
+    dd = d["dia_diem"]
+    if _dt(loi, "dia_diem", dd, ("moc", "thuong_phap_bao")):
+        if not isinstance(dd["moc"], dict):
+            loi.append("dia_diem.moc: phải là đối tượng {mã sự kiện: tầng}")
+        else:
+            for ma, level in dd["moc"].items():
+                _so(loi, f"dia_diem.moc.{ma}", level, 1, nguyen=True)
+        if dd["thuong_phap_bao"] not in (None, "Phàm", "Hoàng", "Huyền", "Địa"):
+            loi.append("dia_diem.thuong_phap_bao: phải là null, Phàm, Hoàng, Huyền hoặc Địa")
+    return loi
+
+
+KIEM = {"the_gioi": _loi_the_gioi, "bi_canh": _loi_bi_canh, "tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
         "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha, "loi_ke_api": _loi_loi_ke_api}
 
 
 # ---------- Đọc ----------
 
-DUOC_TRONG = ("tong_mon", "bi_canh")
+DUOC_TRONG = ("tong_mon", "bi_canh", "the_gioi")
 
 def _doc_tho(ten, thu_muc):
     """Trả về (dữ liệu hoặc None, danh sách lỗi)."""

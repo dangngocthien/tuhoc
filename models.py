@@ -92,6 +92,20 @@ class TongMon(db.Model):
     khao_hach = db.Column(db.JSON(none_as_null=True))                      # {"ma": bậc đang thi, "buoc": thứ tự}
 
 
+class TienTrinhTheGioi(db.Model):
+    """Một dòng duy nhất (id=1): danh tiếng, địch đã thắng, cơ duyên cấp cao đã lấy."""
+    id = db.Column(db.Integer, primary_key=True)
+    danh_tieng = db.Column(db.Integer, nullable=False, default=0)
+    da_thang = db.Column(db.JSON, nullable=False, default=dict)  # {tên địch: số lần thắng}
+    da_lay = db.Column(db.JSON, nullable=False, default=list)    # mã Đại/Thiên đã lấy
+
+
+def ghi_thang(ten):
+    """Ghi thêm một lần thắng địch `ten` (chưa commit)."""
+    tg = db.session.get(TienTrinhTheGioi, 1)
+    tg.da_thang = {**tg.da_thang, ten: tg.da_thang.get(ten, 0) + 1}
+
+
 class CongBiCanh(db.Model):
     """Cổng bí cảnh đang mở trên bản đồ. Vào hoặc hết hạn thì xóa."""
     id = db.Column(db.Integer, primary_key=True)

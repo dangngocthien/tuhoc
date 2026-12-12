@@ -6,7 +6,7 @@ import pytest
 from app import create_app
 import config
 from game import cultivation as cv, loi_ke_api as lka, su_kien as sk
-from models import Character, HoSo, TienTrinhSuKien, db
+from models import Character, HoSo, TienTrinhSuKien, TienTrinhTheGioi, db
 
 REALMS = cv.load_realms()
 
@@ -243,7 +243,7 @@ def test_cung_cap_bien_mat_sau_khi_lay_dai(client):
     dat(client, tien_cho={"loai": "co_duyen", "cap": "dai", "ma": "dai_a", "bv": 0})
     client.app.rng.random = lambda: 0.0
     client.post("/tu-tien/su-kien/chon", data={"chon": "xong"})
-    assert lay(client, TienTrinhSuKien, "da_lay") == ["dai_a"]
+    assert lay(client, TienTrinhTheGioi, "da_lay") == ["dai_a"]
 
 
 def test_su_kien_bi_xoa_khoi_du_lieu_thi_bo_qua(client):
@@ -303,7 +303,7 @@ def test_co_duyen_dai_dung_loi_ke_api_va_giu_nguyen_ket_qua(client, api):
     html = client.post("/tu-tien/su-kien/chon", data={"chon": "xong"}).get_data(as_text=True)
     assert "LỜI KỂ TỪ API" in html and "OK" not in html  # lời viết sẵn bị thay, không hiện song song
     assert len(api) == 1 and "thành công" not in api[0]["ket_qua"] and "lấy được" in api[0]["ket_qua"]
-    assert lay(client, Character, "tu_vi") > 0 and lay(client, TienTrinhSuKien, "da_lay") == ["dai_a"]
+    assert lay(client, Character, "tu_vi") > 0 and lay(client, TienTrinhTheGioi, "da_lay") == ["dai_a"]
 
 
 def test_co_duyen_that_bai_bao_ket_qua_that_bai_cho_api(client, api):

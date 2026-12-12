@@ -1,5 +1,5 @@
 {% set bd = ban_do %}
-{% if not bd.chon %}
+{% if not bd.chon and not bd.dai %}
 <section class="panel">
   <h2>Bản Đồ {% if bd.cfg %}<span class="chip">{{ bd.chuc_vi }}</span>{% endif %}</h2>
   {% if bd.cfg %}
@@ -22,10 +22,20 @@
     <span class="noi suong" style="left: {{ n.x }}%; top: {{ n.y }}%" title="Chưa mở">???</span>
     {% endif %}
     {% endfor %}
+    {% for d in bd.dia_diem %}
+    <a class="noi dai" style="left: {{ d.x }}%; top: {{ d.y }}%" href="/ban-do/dia-diem/{{ d.ma }}" hx-get="/ban-do/dia-diem/{{ d.ma }}" hx-target="#main" hx-push-url="true" data-may title="{{ d.ten }}" aria-label="{{ d.ten }}">⚔️</a>
+    {% endfor %}
     {% for c in bd.cong %}
     <button type="button" class="noi cong{% if c.lon %} lon{% endif %}" style="left: {{ c.x }}%; top: {{ c.y }}%" hx-post="/ban-do/bi-canh/{{ c.id }}" hx-target="#main" hx-confirm="Vào {{ c.ten }}? Tốn một lượt lịch luyện, đã vào thì không rút lui được.">{{ "✨" if c.lon else "🌀" }} {{ c.ten }}<small>còn {{ c.con }} tháng</small></button>
     {% endfor %}
   </div>
+  {% if bd.dia_diem %}
+  <div class="filters small" role="group" aria-label="Địa điểm cơ duyên">
+    {% for d in bd.dia_diem %}
+    <button hx-get="/ban-do/dia-diem/{{ d.ma }}" hx-target="#main" hx-push-url="true" data-may>⚔️ {{ d.ten }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
   {% if bd.cong %}<p class="hint">Cổng bí cảnh đang mở: vào tốn một lượt lịch luyện.</p>{% endif %}
 </section>
 {% endif %}
@@ -38,6 +48,18 @@
 </div>
 {% endif %}
 
+{% if bd.dai %}
+<section class="panel dai-panel center">
+  <p><span class="chip">{{ bd.dai.cap }}</span></p>
+  <h2>{{ bd.dai.ten }}</h2>
+  <p>{{ bd.dai.noi_dung }}</p>
+  <p class="hint">Mỗi lần thử tốn một lượt lịch luyện. Lấy được thì nơi này biến mất, trượt thì quay lại sau được.</p>
+  {% for c in bd.dai.lua_chon if c.gia_tri != "roi_di" %}
+  <button type="button" class="{{ 'primary' if c.gia_tri == 'xong' else 'ghost' }}" hx-post="/ban-do/dia-diem/{{ bd.dai.ma }}" hx-vals='{"chon": "{{ c.gia_tri }}"}' hx-target="#main">{{ c.nhan }} <small>({{ c.ghi_chu }})</small></button>
+  {% endfor %}
+</section>
+{% endif %}
+
 {% if bd.chon %}
 {% set ma = bd.chon.ma %}
 <section class="panel">
@@ -46,6 +68,8 @@
   {% for p in bd.npc %}
   <p><strong>{{ p.ten }}</strong>{% if p.chuc_danh %} <small>({{ p.chuc_danh }})</small>{% endif %}{% if p.loi %}: “{{ p.loi }}”{% endif %}</p>
   {% endfor %}
+
+  {% if bd.muc %}{% include "tu_tien_trang/_hoat_dong.html" %}{% endif %}
 
   {% if ma == "tien_thanh" %}
   <button type="button" class="primary" hx-get="/tu-tien/phuong-thi" hx-target="#main" hx-push-url="true" data-may>Vào thành mua sắm</button>

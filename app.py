@@ -11,9 +11,10 @@ from flask import Flask, abort, render_template, request
 import ban_do
 import config
 import kich_ban_chay
+import the_gioi
 from game import chi_so, cultivation as cv, linh_can as lc
 from game import combat, cong_phap as cph, kich_ban_nap as knap, loi_ke_api, su_kien as sk, tong_mon as tm, vat_pham as vp
-from models import (ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TongMon,
+from models import (ghi_thang, ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TienTrinhTheGioi, TongMon,
                     TranPhap, VatPhamSoHuu, db)
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
@@ -46,6 +47,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             db.session.add(TranPhap(id=1))
         if db.session.get(TongMon, 1) is None:
             db.session.add(TongMon(id=1))
+        if db.session.get(TienTrinhTheGioi, 1) is None:  # chuyển da_lay cũ sang tiến trình thế giới
+            db.session.add(TienTrinhTheGioi(id=1, da_lay=db.session.get(TienTrinhSuKien, 1).da_lay or []))
         db.session.commit()
 
     # ---------- Trang học ----------
@@ -270,7 +273,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
         return {
             "vat_pham": vat_pham,
-            "ban_do": (ban_do or ban_do_context()) if trang == "ban_do" else None,
+            "ban_do": bo_sung_ban_do(ban_do or ban_do_context()) if trang == "ban_do" else None,
             "he_so_noi_o": linh_khi(),
             "khao_hach_mo": bool(tm.load() and db.session.get(TongMon, 1).khao_hach),
             "kich_ban_id": getattr(KichBanDangChay.query.filter_by(xong=False).order_by(KichBanDangChay.id).first(), "id", ""),
@@ -351,7 +354,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         """Đủ tháng và chưa có sự kiện nào đang chờ thì sinh sự kiện mới."""
         if tien.cho is None and tien.thang_du >= sk.THANG_MOI_SU_KIEN:
             tien.thang_du -= sk.THANG_MOI_SU_KIEN
-            tien.cho = sk.chon_su_kien(sk.load_su_kien(thu_muc_su_kien)[0], tien.da_lay or [], rng)
+            tien.cho = sk.chon_su_kien(sk.load_su_kien(thu_muc_su_kien)[0],
+                                       db.session.get(TienTrinhTheGioi, 1).da_lay, rng)
 
     @app.post("/tu-tien/hap-thu")
     def hap_thu():
@@ -451,7 +455,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             char.tu_vi = max(0, char.tu_vi + kq["d_tu_vi"])
         ho_so.linh_thach = max(0, ho_so.linh_thach + kq["d_linh_thach"])
         if kq["bien_mat"]:
-            tien.da_lay = (tien.da_lay or []) + [tien.cho["ma"]]
+            the = db.session.get(TienTrinhTheGioi, 1)
+            the.da_lay = the.da_lay + [tien.cho["ma"]]
         tien.cho = None
         phat_sinh(tien)
         db.session.commit()
@@ -504,6 +509,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             elif mon:
                 them_vat_pham(mon["ma"])
                 dong.append(f"Chiến lợi phẩm: {mon['ten']} ({mon['pham']} phẩm)")
+            ghi_thang(d["ten"])
             if ke_thu:
                 db.session.delete(ke_thu)
                 dong.append("Ân oán đã dứt.")
@@ -672,6 +678,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
     app.mo_kich_ban = kich_ban_chay.dang_ky(app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats,
                                           khi_xong_kich_ban)
+    bo_sung_ban_do = the_gioi.dang_ky(app, nhan_vat, kho, them_vat_pham, render_tu_tien, bao, realms, roots, stats,
+                                      thu_muc_cong_phap, thu_muc_su_kien, viet_loi_ke)
 
     return app
 

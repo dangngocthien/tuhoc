@@ -81,3 +81,5 @@ Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp the
 - `khao_hach.<bậc đích>`: `chu_ky` (tháng), `level` (tầng tối thiểu), `cong_hien` (tích lũy tối thiểu), `buoc` (danh sách ải: `do_bia` có `level`; `loi_dai` có `chenh_tang` là số tầng địch hơn ta mỗi trận; `bien_co` có `lua_chon` với `mat_cong_hien`, `mat_linh_thach`, `tran_chenh_tang`).
 
 `bi_canh.json` (cổng bí cảnh) và khảo hạch chạy bằng `kich_ban` trong `tong_mon.json`: xem `PROMPT_5C_SO.md`.
+
+`the_gioi.json` (nhiệm vụ, đấu tập, đổi cống hiến, địa điểm cấp Đại): xem `PROMPT_5C2.md`.

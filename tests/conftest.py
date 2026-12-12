@@ -1,7 +1,7 @@
 import pytest
 
 import config
-from game import bi_canh, tong_mon
+from game import bi_canh, the_gioi, tong_mon
 
 
 @pytest.fixture(autouse=True)
@@ -20,3 +20,8 @@ def tong_mon_chua_mo(monkeypatch):
 def bi_canh_chua_mo(monkeypatch):
     """Như trên: test bí cảnh tự đặt số liệu riêng."""
     monkeypatch.setattr(bi_canh, "load", lambda: None)
+
+
+@pytest.fixture(autouse=True)
+def the_gioi_chua_mo(monkeypatch):
+    monkeypatch.setattr(the_gioi, "load", lambda: None)

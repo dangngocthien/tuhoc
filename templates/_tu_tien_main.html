@@ -24,7 +24,7 @@
 </div>
 
 {# Đang ở một địa điểm ngoài thế giới thì ẩn thanh tab và hiện nút về bản đồ. #}
-{% set ngoai = trang in ("phuong_thi", "lich_luyen") or (trang == "ban_do" and ban_do.chon) %}
+{% set ngoai = trang in ("phuong_thi", "lich_luyen") or (trang == "ban_do" and (ban_do.chon or ban_do.dai)) %}
 {% if ngoai %}
 <a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" data-may aria-current="page">🍃 Bản đồ</a>
 {% elif trang != "ban_do" %}
