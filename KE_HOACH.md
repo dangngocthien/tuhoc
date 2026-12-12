@@ -1,7 +1,14 @@
 # KẾ HOẠCH DỰ ÁN: WEB TỰ HỌC TU TIÊN
 
-> File này là bản đồ của dự án. Mỗi khi làm xong một việc, đổi `[ ]` thành `[x]`.
-> Cập nhật mục **Tiến độ hiện tại** ở cuối file sau mỗi lần làm việc.
+> File này là bản đồ của dự án (bản viết lại ngày 2026-12-12, thay bản cũ).
+> Mỗi khi làm xong một việc, đổi `[ ]` thành `[x]`. Cập nhật mục **Tiến độ hiện tại** sau mỗi lần làm việc.
+> Trạng thái thật của code nằm ở `TINH_TRANG.md` (đọc file đó trước). File này là lộ trình.
+
+**Cách đọc các nhãn trong file:**
+
+- **[Đã chốt]**: người dùng đã xác nhận, không hỏi lại.
+- **[Đề xuất]**: Claude đề xuất, người dùng chưa phản đối nhưng chưa xác nhận rõ. Chỉnh khi làm.
+- **[Còn mở]**: chưa quyết, cần hỏi người dùng trước khi làm.
 
 ---
 
@@ -9,90 +16,291 @@
 
 Một web **chạy local, dùng một mình**, vừa là danh sách việc cần làm (kiểu Google Tasks), vừa là game tu tiên dạng chữ. Làm việc học thật → nhận linh lực → tăng tu vi → mạnh lên trong thế giới tu tiên.
 
-**Nguyên tắc:** nhẹ, dễ mở rộng, làm cốt lõi trước, ảnh để sau cùng. Game không phụ thuộc API (Gemini): hết token hoặc không gọi được thì mọi chức năng vẫn dùng bình thường; tránh gọi API cho việc không cần thiết.
+**Nguyên tắc dự án:** nhẹ, dễ mở rộng, làm cốt lõi trước, ảnh để sau cùng. Game không phụ thuộc API (Gemini): hết token hoặc không gọi được thì mọi chức năng vẫn dùng bình thường; tránh gọi API cho việc không cần thiết.
 
-## 2. Công nghệ
+## 2. Nguyên tắc làm việc (Claude và người dùng)
 
-| Phần | Lựa chọn | Ghi chú |
-|---|---|---|
-| Server | Python + Flask | Đã từng dùng |
-| Giao diện | Jinja2 + HTMX | Không cần build, cập nhật trang không tải lại |
-| Database | MariaDB (đã có) | Dùng SQLAlchemy; Alembic nếu cần đổi cấu trúc bảng |
-| Nội dung game | File JSON trong `data/` | Thêm công pháp/sự kiện không cần sửa code |
+- **Chỉ viết code khi người dùng nói "bắt đầu làm"** (hoặc yêu cầu rõ ràng). Trước đó chỉ bàn, đề xuất, vẽ sơ đồ.
+- **Không viết nội dung JSON.** Khi code, chỉ tạo **file JSON rỗng** (hoặc chỉ có khung), rồi đưa **prompt cho ChatGPT** viết nội dung; người dùng tự dán vào. Sau khi dán thì chạy script kiểm tra.
+- Viết code đúng phần cần, không viết lại cả project, tiết kiệm token.
+- Làm theo **lát cắt dọc** nhỏ, mỗi lát dùng được độc lập rồi mới sang lát sau.
+- Mọi con số chỉnh được nằm ở `data/chi_so/`, chữ nằm ở `data/noi_dung/` (xem `TINH_TRANG.md`, mục Quy ước khi sửa code).
 
-**Quyết định còn mở:** (điền khi chốt)
-- [x] Sự kiện: dùng dữ liệu viết sẵn trước; nếu thêm API thì chỉ để viết lời kể
-- [x] Tên database / user / cổng MariaDB: `tuhoc` / `root` / 3306 (mật khẩu để trong file `.env`, không ghi ở đây)
+## 3. Công nghệ
 
-## 3. Cấu trúc thư mục
+| Phần          | Lựa chọn                                                                | Ghi chú                                                                                      |
+| ------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Server        | Python + Flask                                                          |                                                                                              |
+| Giao diện     | Jinja2 + HTMX, SVG/CSS cho bản đồ, GSAP, Howler (đã có trong `static/`) | Không cần build, không dùng ảnh                                                              |
+| Database      | MariaDB, SQLAlchemy                                                     | Chưa có migration: bảng mới thì `create_all()` tự tạo, đổi cột bảng cũ thì phải `DROP TABLE` |
+| Nội dung game | File JSON trong `data/`                                                 | Thêm nội dung không cần sửa code                                                             |
+| API           | Gemini (`gemini-3.5-flash-lite`)                                        | Chỉ viết lời kể, sau khi code đã tính xong kết quả. Hạn mức 15 RPM / 250K TPM / 500 RPD      |
+
+## 4. Cấu trúc thư mục
 
 ```
 app.py, config.py, models.py
-game/           cultivation, linh_can, cong_phap, chi_so, su_kien, combat, vat_pham, cau_hinh  (logic thuần Python)
-data/noi_dung/  cong_phap, su_kien, chien_dau, vat_pham (*.json)
-data/chi_so/    mọi con số chỉnh được (+ README.md giải thích từng số)
+game/           cultivation, linh_can, cong_phap, chi_so, su_kien, combat, vat_pham, cau_hinh, loi_ke_api   (hiện có)
+                tong_mon, khao_hach, the_gioi, npc                                                         (Phần 2, đề xuất)
+data/noi_dung/  cong_phap, su_kien, chien_dau, vat_pham                                                    (hiện có)
+                the_gioi (địa điểm, cốt truyện), khao_hach, npc, tong_mon                                  (Phần 2, đề xuất)
+data/chi_so/    mọi con số chỉnh được (+ README.md)  ->  thêm tong_mon.json, khao_hach.json, the_gioi.json (đề xuất)
 templates/, static/, tests/
-kiem_tra_chi_so.py, kiem_tra_cong_phap.py, kiem_tra_su_kien.py
+kiem_tra_chi_so.py, kiem_tra_cong_phap.py, kiem_tra_su_kien.py   (+ script kiểm tra cho nội dung Phần 2)
 ```
-
-## 4. Thiết kế hệ thống tu luyện
-
-### 4.1 Linh căn (nhân vật có khi bắt đầu)
-- Linh căn gồm **Ngũ hành**: Kim, Mộc, Thủy, Hỏa, Thổ.
-- Linh căn **biến dị** (hiếm): Lôi, Băng, Phong, Quang, Ám.
-- Nhân vật có 1 linh căn chính (có thể thêm phụ). Số linh căn ít, thuần = hiếm và mạnh hơn; nhiều = tu chậm hơn.
-
-### 4.2 Công pháp
-Mỗi công pháp có: `tên`, `phẩm cấp`, `hệ`, `hệ số linh lực`, `yêu cầu cảnh giới`, `giá`.
-- **Hợp linh căn** → hệ số linh lực được cộng thêm. **Không hợp** → công pháp không có tác dụng.
-- Phẩm cấp (từ thấp đến cao): **Phàm → Hoàng → Huyền → Địa → Thiên**.
-- Công pháp tu luyện (tăng linh lực nhận được) và công pháp chiến đấu (tăng lực chiến) là hai loại khác nhau.
-
-### 4.3 Vật phẩm
-| Loại | Tác dụng chính |
-|---|---|
-| Pháp bảo | Tăng lực chiến, có hệ riêng (kiếm lôi, lò lửa...) |
-| Phù lục | Dùng một lần: tăng tỉ lệ đột phá, hỗ trợ chiến đấu |
-| Trận pháp | Đặt tại động phủ: tăng linh lực nhận được trong một thời gian |
-| Đan dược | Hồi phục, tăng tu vi, hỗ trợ đột phá |
-
-Mỗi món cũng có phẩm cấp Phàm → Thiên và có thể có hệ.
-
-### 4.4 Quan hệ tương sinh tương khắc (dùng trong chiến đấu)
-- Ngũ hành: Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim.
-- Khắc chế → lực chiến nhân hệ số (đề xuất ×1.2); bị khắc → ×0.8.
-- Hệ biến dị (Lôi, Băng...): **đã chốt** là giúp tăng linh lực nhận được khi hoàn thành việc và tăng sát thương (dmg). Mức tăng cụ thể chỉnh sau; quy tắc khắc riêng của hệ biến dị làm ở giai đoạn 4.
-
-### 4.5 Công thức
-Công thức hiện hành nằm trong `TINH_TRANG.md` và `game/*.py`, số liệu ở `data/chi_so/` (linh lực = độ khó × 10 × hệ số linh căn × hệ số công pháp; tu vi cần theo `canh_gioi.json`). Chiến đấu sẽ tính theo lượt ở giai đoạn 4, không dùng một số lực chiến duy nhất.
-Không có trần linh lực mỗi ngày: người dùng tự giới hạn bản thân.
-
-### 4.6 Tách trang học và trang chơi
-- **Trang học** (`/`): chỉ là danh sách việc cần làm (thêm, sửa, xóa, hoàn thành, độ khó). Không có gì liên quan đến trò chơi. Có một nút hình lá trúc ở góc phải để sang trang tu tiên.
-- **Trang tu tiên** (`/tu-tien`): giao diện riêng. Không hiện tên việc. Chỉ hiện linh lực chờ hấp thụ, nhân vật, cảnh giới... và nút "Về trang học".
-- Cầu nối duy nhất: việc đã xong ở trang học thành linh lực chờ hấp thụ (độ khó × 10). Bấm "Hấp thụ linh lực" ở trang tu tiên thì cộng vào tu vi. Trang học không bao giờ ghi vào dữ liệu nhân vật.
-- Mỗi trang có CSS riêng (`static/hoc.css`, `static/tu_tien.css`).
-
-### 4.7 Giữ hứng thú (kiểm tra lại khi thiết kế mỗi giai đoạn)
-- [x] Hấp thụ linh lực có phản hồi tức thì (hiệu ứng linh lực, thanh tu vi chạy)
-- [x] Đột phá là khoảnh khắc đặc biệt (sự kiện, có tỉ lệ thành công)
-- [x] Có phần thưởng bất ngờ (cơ duyên xác suất thấp)
-- [x] Thua trận không mất vĩnh viễn (chỉ mất ít linh lực hoặc phải dưỡng thương)
 
 ---
 
-## 5. Các giai đoạn
+## 5. Hệ thống hiện có (đã xong, giai đoạn 1 đến 4)
 
-Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi giai đoạn trước dùng được.
+Tóm tắt, chi tiết số liệu xem `TINH_TRANG.md` và `data/chi_so/README.md`.
+
+### 5.1 Trang học và trang tu tiên
+
+- **Trang học** `/`: danh sách việc, không có gì về game. Nút lá trúc ở góc phải để sang trang tu tiên.
+- **Trang tu tiên** `/tu-tien`: giao diện riêng, không hiện tên việc.
+- Cầu nối duy nhất: việc xong thành linh lực chờ hấp thụ (độ khó × 10). Trang học không bao giờ ghi vào dữ liệu nhân vật.
+
+### 5.2 Tu luyện
+
+- 9 cảnh giới × 9 tầng (81 level). Linh lực = độ khó × 10 × hệ số linh căn × hệ số công pháp.
+- Thời gian tu luyện không theo đồng hồ thật: 1 điểm độ khó = 1 tháng tu luyện. Linh thạch = tổng điểm độ khó.
+- Qua cảnh giới mới phải bấm Đột phá, tỉ lệ thành công giảm dần, có bảo hiểm +5% mỗi lần trượt.
+- Linh căn: Ngũ hành và biến dị (gacha). Công pháp 4 phẩm (Phàm, Hoàng, Huyền, Địa), 21 mỗi phẩm. Khắc chế: khắc ×1.2, bị khắc ×0.8.
+
+### 5.3 Chiến đấu và đồ
+
+- Lịch Luyện: lượt khiêu chiến, đánh theo lượt, kẻ thù cũ (tối đa 3), dưỡng thương theo chênh lệch tầng.
+- Pháp bảo (đeo tối đa 2), phù lục (mang 1), trận pháp Tụ Linh (đặt ở Động Phủ), đan dược hồi phục (giảm tháng dưỡng thương), Kho Đồ.
+
+### 5.4 Sự kiện (hiện tại, sẽ chỉnh ở 5a)
+
+- Cứ 10 tháng tu luyện một sự kiện: thường 70%, cơ duyên 30% (Tiểu, Trung, Đại, Thiên).
+- Nội dung đã viết: thường 10, Tiểu 8, Trung 6, Đại 5, Thiên 4, đột phá 8.
+- API Gemini viết lời kể cho đột phá và cơ duyên Đại, Thiên.
+
+### 5.5 Giữ hứng thú (kiểm tra lại khi thiết kế mỗi giai đoạn)
+
+- [x] Hấp thụ linh lực có phản hồi tức thì (hiệu ứng, thanh tu vi chạy)
+- [x] Đột phá là khoảnh khắc đặc biệt (sự kiện, có tỉ lệ thành công)
+- [x] Có phần thưởng bất ngờ (cơ duyên xác suất thấp)
+- [x] Thua trận không mất vĩnh viễn (chỉ dưỡng thương, kết thù)
+
+---
+
+## 6. Phần 2: Thế giới mở (thiết kế chi tiết)
+
+### 6.1 Ba tầng giao diện [Đã chốt]
+
+| Tầng                      | Nội dung                                                                                              | Ghi chú                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Trang học `/`             | Việc cần làm                                                                                          | Như cũ                                                         |
+| Trang tu tiên (UI cũ)     | Phần **của bản thân, không di chuyển**: Động Phủ, Đạo Thân, Linh Căn, Công Pháp, Kho Đồ               | Giữ nguyên giao diện hiện tại                                  |
+| **Bản đồ thế giới** (mới) | Mọi thứ phải "đi ra ngoài": tông môn, Phường Thị và Tiên Thành, Lịch Luyện, địa điểm sự kiện thế giới | Giao diện đặc biệt, vì đây là phần cốt truyện, phấn khích nhất |
+
+- Vào bản đồ bằng một nút riêng kiểu nút lá trúc.
+- Bản đồ là các địa điểm, mỗi nơi có nút bấm; bấm thì mở khung chi tiết với các nút hành động. Không chuyển trang.
+- **Bản đồ mở dần theo chức vị** [Đã chốt]: ban đầu chỉ thấy khu Tạp dịch; thăng chức thì khu mới hiện ra (sương mù tan, có hiệu ứng và âm thanh).
+- Phong cách: thủy mặc bằng SVG/CSS, không ảnh. Vị trí các điểm đặt trong `data/chi_so/the_gioi.json`, mô tả địa điểm trong `data/noi_dung/the_gioi/`. Ảnh bản đồ thật để giai đoạn 6.
+- **Chuyển ra bản đồ** [Đã chốt]: Phường Thị (tách thành hai, xem 6.7) và Lịch Luyện. Các tab còn lại ở lại UI cũ.
+- [Đề xuất] Lịch Luyện mở từ đầu (không khóa sau chức vị) để không mất lối chơi sớm đang có.
+
+### 6.2 Chức vị và mở khóa
+
+Năm bậc: **Tạp dịch → Ngoại môn → Nội môn → Chân truyền → Thánh tử**. Thăng chức không chỉ đổi tên mà **mở khóa quyền hạn** (nguồn: tiểu thuyết tiên hiệp, Gemini tổng hợp, người dùng đưa).
+
+| Chức vị     | Nơi ở (linh khí)                             | Công pháp, vũ khí                                                                                   | Tài nguyên                                         | Đặc quyền                                                         |
+| ----------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------- |
+| Tạp dịch    | Khu tập thể chân núi (loãng nhất)            | Công pháp dẫn khí đại trà, công cụ lao động                                                         | Vài linh thạch hạ phẩm, cơm thường                 | Vào Vụ Công Đường nhận việc vặt; cấm vào nội môn và Tàng Kinh Các |
+| Ngoại môn   | Động phủ đá sườn núi, tụ linh trận cấp thấp  | Tàng Kinh Các tầng 1, Khí Các / Đan Các tầng 1, pháp khí chế thức                                   | Lương tháng cố định + đan dược cơ bản              | Ra ngoài làm nhiệm vụ treo thưởng; nghe giảng đạo mỗi tháng       |
+| Nội môn     | Động phủ độc lập núi chính (gấp 3 đến 5 lần) | Tàng Kinh Các tầng 2 và 3, bí thuật; Linh Thú Viên, Linh Dược Viên                                  | Tăng vọt, đan dược đột phá, **danh ngạch bế quan** | Sai khiến tạp dịch và ngoại môn; bái sư; mua giảm giá             |
+| Chân truyền | Ngọn núi phụ riêng / tiểu bí cảnh            | Tàng Kinh Các tầng cao nhất (Trấn Phái Bí Điển), pháp bảo bản mệnh, phù hộ mệnh; sư phụ thân truyền | Cung cấp theo nhu cầu tu luyện                     | Quyền nghị sự; lập thế lực riêng; dẫn đội chinh phạt              |
+| Thánh tử    | Thánh Tử Điện (linh mạch chính)              | Cấm Địa Tổ Sư, truyền thừa tổ sư, mượn Trấn Tông Chi Bảo                                            | Ngân khố tông môn + khí vận                        | Điều động trưởng lão, ngoại giao, quyền kế vị                     |
+
+**Cách mỗi mục nối vào hệ thống hiện có** [Đề xuất, số cụ thể chỉnh trong `data/chi_so/tong_mon.json`]:
+
+- **Nơi ở** = hệ số linh khí nhân vào linh lực hấp thụ (cùng chỗ với trận pháp Tụ Linh).
+- **Tàng Kinh Các theo tầng** = phẩm công pháp mua được: tầng 1 Phàm, tầng 2 và 3 Hoàng và Huyền, tầng cao nhất mở Địa.
+- **Lương tháng** từ Ngoại môn: mỗi tháng tu luyện nhận một lượng linh thạch cố định (Tạp dịch nhận rất ít).
+- **Giảm giá** từ Nội môn: áp dụng ở phường thị của tông môn (6.7).
+- **Danh ngạch bế quan**: nơi tu luyện có hệ số linh lực cao, hạn theo tháng (cùng kiểu trận pháp).
+- **Để sau cùng** (chưa vào lát nào): Linh Thú Viên, Linh Dược Viên, sai khiến người dưới, lập thế lực, nghị sự, quyền kế vị.
+
+### 6.3 Điểm cống hiến
+
+- **Hai số** [Đề xuất]: **cống hiến tích lũy** (làm ngưỡng thăng chức, không bị trừ) và **cống hiến khả dụng** (tiêu ở Bảo Khố). Tránh tình huống đổi đồ xong thì tụt khỏi điều kiện thăng chức.
+- **Nguồn cống hiến khác nhau theo bậc**:
+
+| Bậc         | Nguồn cống hiến                                                              |
+| ----------- | ---------------------------------------------------------------------------- |
+| Tạp dịch    | Làm việc vặt, trồng trọt, dọn dẹp (Vụ Công Đường)                            |
+| Ngoại môn   | Săn yêu thú, hộ tống, khai thác ngoài tông môn (Nhiệm Vụ Đường, treo thưởng) |
+| Nội môn     | Lập chiến công, phá cứ điểm địch, tìm tài nguyên lớn                         |
+| Chân truyền | Công huân cứu tông môn, mang về bảo vật trấn phái                            |
+
+- **Không lấy trực tiếp từ việc học** [Đề xuất]: để trang học vẫn không dính gì đến game. Việc học chỉ tạo linh lực và tháng tu luyện.
+- **Cần cơ chế "tốn gì để làm nhiệm vụ"** [Đề xuất]: mỗi tháng tu luyện hấp thụ được cấp lượt hành động tông môn, nên việc học vẫn là động lực duy nhất. **Kiểm tra cơ chế lượt Lịch Luyện hiện có (`ChienDau.luot`, `thang_du`) trước khi quyết dùng chung hay thêm riêng.**
+- Nhiệm Vụ Đường: nhiệm vụ ghép ngẫu nhiên từ mẫu (đi đâu, làm gì, thưởng gì), lọc theo chức vị. Lịch Luyện là một loại nhiệm vụ trong đây.
+
+### 6.4 Khảo hạch thăng chức
+
+**Là một sự kiện đặc biệt của thế giới mở** [Đã chốt], không thuộc sự kiện hằng ngày ở Động Phủ.
+
+**Điều kiện và lịch:**
+
+- Khi đủ **cảnh giới + cống hiến tích lũy** thì đủ điều kiện dự thi.
+- **Tổ chức cố định theo thời gian** [Đã chốt]: theo tháng tu luyện. Thất bại thì **phải chờ đúng kỳ tổ chức sau** mới đăng ký thi lại. Thất bại không mất gì khác.
+- [Đề xuất] Chu kỳ mỗi chương (số tháng, chỉnh trong `data/chi_so/khao_hach.json`): Ngoại môn 12, Nội môn 24, Chân truyền 36, Thánh tử 60 (trùng Đại Bỉ).
+- [Đề xuất] Tới kỳ mà chưa đủ điều kiện thì bỏ qua kỳ đó. Tháng tu luyện nhảy vọt qua nhiều kỳ thì chỉ xử lý **kỳ gần nhất** (giống quy tắc "chỉ một sự kiện chờ cùng lúc"). Khảo hạch nằm ở **hàng chờ riêng**, tách khỏi sự kiện hằng ngày.
+
+**Bốn khảo hạch** (nguồn: tiểu thuyết, người dùng đưa):
+
+| Chuyển bậc             | Yêu cầu cảnh giới                                 | Hình thức khảo hạch                                   | Nút thắt kịch tính                           |
+| ---------------------- | ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------- |
+| Tạp dịch → Ngoại môn   | Luyện Khí sơ / trung kỳ                           | Đo tu vi bia đá, đấu lôi đài cơ bản                   | Quản sự chèn ép, nuốt điểm cống hiến         |
+| Ngoại môn → Nội môn    | Luyện Khí đại viên mãn (đỉnh phong cảnh giới đầu) | Thí luyện bí cảnh + lôi đài tranh Top                 | Phe phái ám sát, tranh giành danh ngạch      |
+| Nội môn → Chân truyền  | Đột phá đại cảnh giới (Trúc Cơ / Kim Đan)         | Vượt tháp Vấn Tâm + trưởng lão nhận đồ đệ             | Trưởng lão phe địch gài bẫy tăng độ khó      |
+| Chân truyền → Thánh tử | Đứng đầu thế hệ trẻ (Kim Đan đỉnh / Nguyên Anh)   | Quyết chiến giữa các Chân truyền + nhận chủ Thánh khí | Nội phản, chính biến ngay trong lễ sắc phong |
+
+**Engine khảo hạch dùng chung** [Đề xuất]: mỗi khảo hạch là một dữ liệu JSON liệt kê **các bước**, mỗi bước thuộc một loại có sẵn. Code viết engine một lần, nội dung do ChatGPT viết.
+
+| Loại bước                                     | Dùng ở         | Tái dùng                       |
+| --------------------------------------------- | -------------- | ------------------------------ |
+| Đo bia đá (kiểm tra ngưỡng tu vi)             | Chương 1       | Công thức tu vi                |
+| Lôi đài (một hay nhiều trận)                  | Chương 1, 2, 4 | `combat.py`                    |
+| Thí luyện bí cảnh (chuỗi trận + sự kiện nhỏ)  | Chương 2       | Lịch Luyện, sự kiện            |
+| Tháp Vấn Tâm (chuỗi lựa chọn)                 | Chương 3       | Cách làm lựa chọn của cơ duyên |
+| Quyết chiến, nhận chủ Thánh khí, lễ sắc phong | Chương 4       | `combat.py`, bước kể chuyện    |
+
+Mỗi chương chỉ thêm 1 đến 2 loại bước mới, nên làm tăng dần.
+
+**Nút thắt kịch tính = bước rẽ nhánh** [Đề xuất]: mỗi khảo hạch có **một biến cố cố định** (theo bảng trên), nhưng **cách xử lý do người chơi chọn** (2 đến 3 hướng). Kết quả: thành công, thành công nhưng trả giá, hoặc thất bại (chờ kỳ sau). Code quyết định số liệu. Các phản diện (quản sự, phe phái, trưởng lão phe địch) có thể trở thành **kẻ thù cũ** tái xuất ở Lịch Luyện.
+
+### 6.5 Sự kiện: hằng ngày và thế giới
+
+**Sự kiện hằng ngày** (ở Động Phủ):
+
+- [Đã chốt] **Cứ 5 tháng tu luyện một sự kiện** (đổi từ 10). Giữ nguyên mức thưởng và phạt (không giảm).
+- [Đã chốt] Chỉ còn 3 loại: **thường, Tiểu, Trung**. Đại và Thiên chuyển sang sự kiện thế giới.
+- Tỉ lệ thường 70% / cơ duyên 30% giữ nguyên. Tỉ lệ Tiểu / Trung tính lại cho cân bằng (khoảng 69 / 31, theo 60 : 27 cũ). Tỉ lệ "lấy được" giữ: Tiểu 85, Trung 70.
+- Chỉ một sự kiện chờ cùng lúc, chưa chọn thì vẫn nằm đó. Lựa chọn Xông vào / Cẩn thận / Rời đi giữ nguyên.
+- Bỏ luật "hết Đại hoặc Thiên thì rơi xuống cấp dưới".
+- **Đột phá (`dot_pha.json`) giữ nguyên**, không thuộc chu kỳ 5 tháng.
+
+**Sự kiện thế giới** [Đã chốt: kích hoạt theo vài mốc cố định]:
+
+- Kích hoạt khi: **đạt tu vi (level) nào đó**, **đánh bại bao nhiêu người**, **đánh bại một người cụ thể**, hoặc **gặp một nhân vật cốt lõi**.
+- Hai loại:
+
+| Loại                    | Nội dung                                                                                                                                                                                                    | Kích hoạt                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Địa điểm**            | Dùng lại 5 mục Đại + 4 mục Thiên đã viết (Di Tích Kiếm Tiên, Huyền Thiên Bí Cảnh, Vạn Niên Dược Viên, Thái Cổ Long Mộ, Cửu U Luân Hồi Hải, Thiên Đạo Thần Điện...). Lời kể chung chung nên dùng lại nguyên. | Mốc tu vi (và chức vị). Địa điểm **hiện lên bản đồ**.         |
+| **Cốt truyện nhân vật** | Nội dung **mới** (lời kể Đại/Thiên không nhắc nhân vật nào)                                                                                                                                                 | Đánh bại người cụ thể, đánh bại N người, gặp nhân vật cốt lõi |
+
+- Địa điểm: **lấy được thì biến mất, trượt thì vẫn nằm trên bản đồ** để thử lại khi mạnh hơn. Tỉ lệ lấy được giữ như cũ (Đại 45%, Thiên 25%; Cẩn thận dễ hơn 15%, nửa thưởng).
+- **Hoành tráng**: sự kiện xịn nhận **pháp bảo** (hạng Địa), nên phải có hiệu ứng, âm thanh và khung riêng.
+- API Gemini vẫn viết lời kể kết quả cho Đại/Thiên như hiện nay (lỗi thì dùng lời viết sẵn).
+- Số liệu mốc kích hoạt nằm trong `data/chi_so/the_gioi.json`.
+- **Cần ghi lại "đã thắng ai"** (danh sách mã địch đã đánh bại, đếm số lần thắng). Kiểm tra dữ liệu hiện có (`ChienDau.so_tran`, `KeThu`) có đủ chưa trước khi làm.
+- `da_lay` (mã Đại/Thiên đã lấy) chuyển từ `TienTrinhSuKien` sang bảng tiến trình thế giới [Đã chốt].
+
+### 6.6 NPC cốt lõi
+
+- [Đề xuất] **12 nhân vật cốt lõi = 4 chương × 3 vai**: một **phản diện** (nút thắt), một **đồng minh**, một **người dẫn đường**. Mỗi nhân vật có lý do tồn tại rõ ràng. Hạng của "đối thủ tranh Top" lấy từ nhóm này.
+- Mỗi người có **thẻ nhân vật**: tên, tính cách, cách xưng hô, câu cửa miệng, điều không nói; và **lời thoại dự phòng viết sẵn** theo mốc (gặp lần đầu, thân thiết tăng, sau đột phá).
+- **Độ thân thiết** 0 đến 100, tăng khi tặng quà, cùng làm nhiệm vụ, hoặc chọn đúng ở sự kiện. Chọn bằng **nút**, không gõ tự do.
+- Người thường chỉ có chức danh, không lưu trạng thái, **không dùng API**.
+- [Đề xuất] NPC **không chết hay rời tông**: chỉ "đi lịch luyện xa", vắng một thời gian (tránh phải viết thêm nội dung xử lý).
+- **API (Gemini) chỉ viết lời thoại nhân vật cốt lõi ở mốc quan trọng** (gặp lần đầu, thân thiết tăng, sau đột phá, Đại Bỉ) và đoạn nối chuyện nhiều hồi; code quyết định kết quả. Cần bảng lưu vài câu gần nhất và trần số lượt gọi mỗi ngày. **Làm bản không API trước**, ổn rồi mới cắm API.
+- Không hết nội dung: nhiệm vụ ghép ngẫu nhiên, NPC cũng tu luyện, chuyện nhiều hồi, sự kiện theo chu kỳ.
+- [Đã chốt từ trước] Bỏ đạo lữ.
+
+### 6.7 Phường Thị
+
+Tách thành **hai nơi trên bản đồ** [Đã chốt: điều chỉnh theo mô hình Gemini tổng hợp]:
+
+| Nơi                         | Mô tả                                                                                                                                                                     | Hàng hóa                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| **Phường thị của tông môn** | Khu thương mại dưới chân núi, do tông môn lập. Cửa tiệm kiểu Vạn Bảo Lâu, Bách Thảo Đường: **thu mua lại đồ** từ đệ tử. Gắn với chức vị: **giảm giá cho Nội môn trở lên** | Theo chức vị                                      |
+| **Tiên Thành trung lập**    | Thành phố lớn không thuộc môn phái nào, ai vào cũng được, không giảm giá                                                                                                  | Công pháp cơ bản, pháp khí phổ thông, nguyên liệu |
+
+- [Đề xuất] Tiên Thành bán **giống hệt Phường Thị hiện tại** (chỉ đổi tên và cách chia) để đỡ viết nội dung mới. [Còn mở: có muốn khác biệt thật về hàng hóa không.]
+- **Địa phẩm không bán** (giữ quyết định cũ).
+
+### 6.8 Địa phẩm: bỏ khỏi Lịch Luyện
+
+- [Đã chốt] **Bỏ đồ Địa phẩm ra khỏi rơi ở Lịch Luyện** (pháp bảo, phù, trận pháp, đan dược Địa). Code: đặt tỉ lệ rơi Địa về 0 trong `data/chi_so/vat_pham.json` và sửa kiểm tra ở `game/cau_hinh.py` cho phép; kiểm tra "đan Địa phẩm phải ≥ dưỡng thương tối đa" giữ nguyên.
+- [Đề xuất] Địa phẩm đến từ: **sự kiện thế giới Đại và Thiên** (thưởng pháp bảo), **thưởng khảo hạch Chân truyền** (pháp bảo bản mệnh, phù hộ mệnh), **Bảo Khố** (từ bậc Chân truyền, phù, trận pháp, đan dược), **Thánh tử** mượn Trấn Tông Chi Bảo (không giữ).
+- [Đề xuất] Đồ Địa đã rơi sẵn trong Kho Đồ của người dùng **giữ nguyên**.
+
+### 6.9 Nhiệm Vụ Đường, Bảo Khố, Diễn Võ Trường
+
+- **Nhiệm Vụ Đường**: xem 6.3.
+- **Bảo Khố**: đổi **cống hiến khả dụng** lấy đồ, mở từ Nội môn. Nguồn thứ hai của đồ cao cấp, cần cân với linh thạch (số liệu trong `data/chi_so/`).
+- **Diễn Võ Trường**: đấu tập với đồng môn. **Thua không hậu quả, không kết thù, không rơi đồ** (giữ quyết định không lấy đồ đồng môn). Thưởng là cống hiến và danh tiếng. Cần thêm **chế độ đấu tập** và **đánh nhiều trận liên tiếp** vào `combat.py`.
+
+### 6.10 Tông Môn Đại Bỉ và bên ngoài
+
+- **Đại Bỉ mỗi 60 tháng**: 3 vòng, bảng xếp hạng với NPC. **NPC cũng tu luyện**: mỗi tháng tu luyện của người chơi thì NPC tăng một lượng ngẫu nhiên theo tư chất. Hạng cao thưởng lớn, hạng thấp không phạt nặng (thua không mất vĩnh viễn).
+- **Bên ngoài** (làm sau cùng): các tông môn khác, thánh tử các tông, đại hội tông môn (nhiều vòng, nhiều lựa chọn, bảng xếp hạng local), trận pháp và phù lục hoạt động đầy đủ.
+- Game còn tới Độ Kiếp trong khi Thánh tử chỉ tới Nguyên Anh: Đại Bỉ và phần bên ngoài là nội dung cuối game.
+
+### 6.11 Database (bảng mới, đề xuất, tên cột là bản nháp)
+
+Bảng mới nên không phải `DROP` bảng cũ. Các bảng hiện có giữ nguyên, chỉ chuyển `da_lay`.
+
+```mermaid
+erDiagram
+  HOSO ||--|| TONG_MON_TIEN_TRINH : "thuộc"
+  TONG_MON_TIEN_TRINH ||--o| KHAO_HAO : "đang thi"
+  TONG_MON_TIEN_TRINH ||--o{ NPC : "quan hệ"
+  HOSO ||--|| TIEN_TRINH_THE_GIOI : "có"
+  TONG_MON_TIEN_TRINH {
+    int id PK
+    string chuc_vi
+    int cong_hien_tich_luy
+    int cong_hien_kha_dung
+    int luot_tong_mon
+  }
+  KHAO_HAO {
+    int id PK
+    string chuc_vi_dich
+    string buoc_hien_tai
+    json lua_chon
+    int thang_ky_sau
+  }
+  NPC {
+    string ma PK
+    int than_thiet
+  }
+  TIEN_TRINH_THE_GIOI {
+    int id PK
+    json da_lay
+    json dia_diem_mo
+    json da_thang
+    int so_lan_thang
+  }
+```
+
+Chức vị, khảo hạch đang dở, độ thân thiết, địa điểm đã mở, địch đã thắng: tất cả nằm ở bảng riêng, **không đụng `Character` và `HoSo`** (tránh phải `DROP`).
+
+---
+
+## 7. Các giai đoạn
+
+Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi giai đoạn trước dùng được. **Chỉ code khi người dùng bảo "bắt đầu làm".**
 
 ### Giai đoạn 0: Chuẩn bị
+
 > Chưa xác nhận trên máy người dùng. Hiện cấu hình dùng user `root`, chưa tạo user riêng.
+
 - [ ] Cài Python, tạo môi trường ảo (venv)
 - [ ] Tạo database trong MariaDB cho dự án
 - [ ] Tạo thư mục dự án, cài Flask, SQLAlchemy, driver MariaDB
 - **Kiểm tra:** chạy `flask run`, mở trình duyệt thấy trang "Xin chào"
 
 ### Giai đoạn 1: Vòng lặp cốt lõi
+
 - [x] Bảng `Task` và các thao tác thêm / sửa / xóa / hoàn thành
 - [x] Bảng `Character` (linh lực, tu vi, cảnh giới, tầng)
 - [x] Tính linh lực từ việc đã xong, hấp thụ ở trang tu tiên (không có trần)
@@ -100,81 +308,155 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 - [x] Thanh tiến độ tu vi trên giao diện
 - [x] Unit test cho công thức tu vi
 - [x] Tách trang học và trang tu tiên (2 giao diện, nút lá trúc)
-- **Kiểm tra:** hoàn thành việc ở trang học, sang trang tu tiên hấp thụ thì tu vi tăng đúng công thức; đủ tu vi thì lên tầng
 
 ### Giai đoạn 2: Linh căn, công pháp, cửa hàng
-- [x] Chọn / ngẫu nhiên linh căn khi tạo nhân vật
+
+- [x] Chọn / ngẫu nhiên linh căn khi tạo nhân vật (gacha, không bảo hiểm)
 - [x] File linh căn (`data/chi_so/linh_can.json`)
 - [x] Nội dung công pháp trong `data/noi_dung/cong_phap/` (đủ 4 phẩm, 21 mỗi phẩm)
-- [x] Cửa hàng mua công pháp (trừ linh thạch hoặc linh lực)
-- [x] Công pháp đang tu luyện ảnh hưởng hệ số linh lực
-- [x] Hợp / không hợp linh căn ảnh hưởng đúng như thiết kế
-- **Kiểm tra:** mua công pháp hợp hệ → linh lực task sau tăng; công pháp không hợp → bị chặn hoặc giảm
+- [x] Cửa hàng mua công pháp, công pháp đang tu luyện ảnh hưởng hệ số linh lực
+- [x] Hợp / không hợp linh căn ảnh hưởng đúng thiết kế
 
 ### Giai đoạn 3: Sự kiện
-- [x] Định dạng sự kiện trong `data/noi_dung/su_kien/*.json` (chỉ lời kể; tỉ lệ và thưởng nằm trong `data/chi_so/su_kien.json`, bỏ điều kiện cảnh giới/linh căn cho đơn giản)
+
+- [x] Định dạng sự kiện trong `data/noi_dung/su_kien/*.json` (chỉ lời kể; tỉ lệ và thưởng ở `data/chi_so/su_kien.json`)
 - [x] Đột phá đại cảnh giới có thể thất bại, có bảo hiểm
-- [x] Sự kiện định kỳ: cứ 10 tháng tu luyện một sự kiện (thường hoặc cơ duyên 4 cấp)
-- [x] Viết đủ nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá
-- [x] API sinh lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (`game/loi_ke_api.py`); code quyết định kết quả trước, lỗi thì dùng lời viết sẵn
-- **Kiểm tra:** mỗi lần đột phá đại cảnh giới có lời kể; cứ 10 tháng tu luyện có một sự kiện chờ chọn
+- [x] Sự kiện định kỳ (hiện 10 tháng; **sẽ đổi 5 tháng ở 5a**)
+- [x] Nội dung: 10 thường, 8 Tiểu, 6 Trung, 5 Đại, 4 Thiên, 8 đột phá
+- [x] API sinh lời kể kết quả (`game/loi_ke_api.py`)
 
 ### Giai đoạn 4: Chiến đấu và trang bị
-- [x] 4a: lượt khiêu chiến, kẻ thù, đánh theo lượt, khắc hệ
-- [x] 4a: thưởng sau trận (đã chốt không hiện tỉ lệ thắng)
-- [x] 4a: unit test cho `combat.py`
+
+- [x] 4a: lượt khiêu chiến, kẻ thù, đánh theo lượt, khắc hệ, thưởng sau trận, test `combat.py`
 - [x] 4b: pháp bảo và phù lục (mua, trang bị), Kho Đồ, rơi đồ
-- [x] 4c: trận pháp (loại Tụ Linh, đặt ở Động Phủ, hạn theo tháng tu luyện) và đan dược hồi phục (giảm tháng dưỡng thương)
-- [x] 4c: dưỡng thương theo chênh lệch tầng với địch; xáo thứ tự địch ở Lịch Luyện
+- [x] 4c: trận pháp (Tụ Linh) và đan dược hồi phục
+- [x] 4c: dưỡng thương theo chênh lệch tầng; xáo thứ tự địch ở Lịch Luyện
 - Đã quyết định không làm: phù tăng tỉ lệ đột phá
-- **Kiểm tra:** mạnh hơn hẳn thì gần như chắc thắng; chênh nhỏ thì kết quả ngẫu nhiên theo xác suất
+- > `pytest` 136 test qua trên máy Claude, **chưa chạy trên máy người dùng** cho phần 4c.
+
+### Giai đoạn 5a: Điều chỉnh nền tảng (nhỏ, làm trước)
+
+- [ ] Sự kiện hằng ngày: chu kỳ 5 tháng; bỏ Đại và Thiên khỏi bốc thăm; tính lại tỉ lệ Tiểu / Trung; bỏ luật rơi xuống cấp dưới; sửa kiểm tra trong `game/cau_hinh.py` và test
+- [ ] Giữ `dai.json`, `thien.json` (không xóa), đánh dấu thuộc sự kiện thế giới (có thể chuyển thư mục khi làm 5b)
+- [ ] Bỏ Địa phẩm khỏi rơi ở Lịch Luyện; sửa kiểm tra và test
+- [ ] Cập nhật `TINH_TRANG.md` (quyết định sự kiện 5 tháng, Địa phẩm)
+- **Kiểm tra:** `pytest` và `python kiem_tra_chi_so.py` qua; không còn sự kiện Đại / Thiên ở Động Phủ; Lịch Luyện không rơi Địa phẩm
+
+### Giai đoạn 5b: Lát cắt dọc chương 1 (Tạp dịch → Ngoại môn)
+
+Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn giản nhất.
+
+- [ ] Bảng mới (6.11) và `game/tong_mon.py`: chức vị, cống hiến (hai số), lượt hành động
+- [ ] **Bản đồ thế giới**: khung SVG/CSS, nút vào kiểu lá trúc, địa điểm mở dần theo chức vị, khung chi tiết với nút hành động
+- [ ] Chuyển **Phường Thị** và **Lịch Luyện** ra bản đồ; tách Phường Thị thành phường thị tông môn và Tiên Thành
+- [ ] Vụ Công Đường (việc vặt cho cống hiến)
+- [ ] Động Phủ theo bậc (hệ số linh khí), lương tháng
+- [ ] **Engine khảo hạch** (dữ liệu JSON gồm các bước) + lịch kỳ cố định; loại bước: đo bia, lôi đài
+- [ ] Biến cố chương 1: quản sự chèn ép (bước rẽ nhánh)
+- [ ] 3 NPC chương 1 (phản diện, đồng minh, người dẫn đường), **không API**
+- **Kiểm tra:** đủ điều kiện, tới kỳ thì khảo hạch nổ ra; đậu thì lên Ngoại môn, bản đồ mở thêm; thất bại thì chờ kỳ sau
+
+### Giai đoạn 5c: Chương 2 (Ngoại môn → Nội môn)
+
+- [ ] Nhiệm Vụ Đường (nhiệm vụ ghép từ mẫu, lọc theo chức vị), Bảo Khố, Tàng Kinh Các tầng 2 và 3
+- [ ] Loại bước mới: **thí luyện bí cảnh**
+- [ ] Diễn Võ Trường + chế độ đấu tập, đánh nhiều trận liên tiếp trong `combat.py`
+- [ ] Sự kiện thế giới loại **địa điểm** (Đại): bản đồ hiện địa điểm khi đạt mốc; hiệu ứng riêng
+- [ ] Ghi lại "đã thắng ai"; chuyển `da_lay`
+- **Kiểm tra:** khảo hạch Nội môn chạy được; địa điểm Đại xuất hiện, lấy được thì biến mất, trượt thì còn
+
+### Giai đoạn 5d: Chương 3 và 4 (Chân truyền, Thánh tử)
+
+- [ ] Loại bước mới: tháp Vấn Tâm, quyết chiến, nhận chủ Thánh khí, lễ sắc phong
+- [ ] Pháp bảo bản mệnh, phù hộ mệnh, Địa phẩm ở Bảo Khố, mượn Trấn Tông Chi Bảo
+- [ ] Sự kiện địa điểm cấp Thiên (thưởng pháp bảo Địa)
+- **Kiểm tra:** đi hết 4 chương; Địa phẩm chỉ có từ các nguồn đã định
+
+### Giai đoạn 5e: NPC cốt lõi đầy đủ và cốt truyện nhân vật
+
+- [ ] Đủ 12 NPC, độ thân thiết, lời thoại dự phòng theo mốc
+- [ ] Sự kiện thế giới loại **cốt truyện** (đánh bại người cụ thể, đánh bại N người, gặp nhân vật cốt lõi)
+- [ ] Phản diện thành kẻ thù cũ tái xuất
+- [ ] Cắm API cho lời thoại nhân vật cốt lõi (bảng lưu câu gần nhất, trần lượt gọi mỗi ngày), chỉ sau khi bản không API ổn
+- **Kiểm tra:** tắt API thì mọi thứ vẫn chạy bằng lời dự phòng
+
+### Giai đoạn 5f: Tông Môn Đại Bỉ
+
+- [ ] NPC tu luyện theo tháng, bảng xếp hạng, 3 vòng mỗi 60 tháng
+
+### Giai đoạn 5g: Bên ngoài (làm sau cùng)
+
+- [ ] Các tông môn khác, thánh tử các tông, đại hội tông môn, quyền lực (sai khiến, lập thế lực, kế vị)
 
 ### Giai đoạn 6: Hoàn thiện
-- [ ] Ảnh đại diện nhân vật / NPC
+
+- [ ] Ảnh đại diện nhân vật / NPC, ảnh bản đồ thật
 - [ ] Giao diện đẹp hơn
 - [ ] Sao lưu database
 - [ ] Cân bằng lại số liệu sau khi dùng thật vài tuần
 
 ---
 
-## 6. Nhật ký làm việc
+## 8. Việc phải sửa ở code hiện có (tóm tắt, làm ở 5a và 5b)
 
-| Ngày | Đã làm | Bước kế tiếp |
-|---|---|---|
-| 2026-12-11 | Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất (65 test qua) | Viết nội dung sự kiện, chạy `kiem_tra_su_kien.py`, dùng thử rồi chỉnh số liệu |
-| 2026-12-11 | Gom mọi con số vào `data/chi_so/`, chữ vào `data/noi_dung/`, thêm `cau_hinh.py` kiểm tra (71 test qua) | Dùng thử, chỉnh số liệu, rồi giai đoạn 4 |
-| 2026-12-11 | Thiết kế giai đoạn 4, sửa các chỗ lệch trong tài liệu | Duyệt thiết kế rồi mới viết code |
-| 2026-12-11 | Giai đoạn 4: Lịch Luyện, pháp bảo, phù lục, Kho Đồ, rơi đồ; chia tab Phường Thị và Kho Đồ | Dùng thử, chạy `pytest`, chỉnh số liệu |
-| 2026-12-11 | API Gemini viết lời kể đột phá và cơ duyên Đại/Thiên (113 test qua, mock) | Thử với key thật; đổi phù Né, chí mạng sang cộng thẳng |
-| 2026-12-12 | Trận pháp, đan dược, dưỡng thương theo chênh lệch tầng, xáo thứ tự địch (136 test qua) | Dùng thử, chỉnh số liệu |
+| Phần           | Sửa gì                                                                      | Chỗ                                                                                              |
+| -------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Chu kỳ sự kiện | 10 → 5 tháng                                                                | `data/chi_so/su_kien.json`                                                                       |
+| Cấp cơ duyên   | Bỏ Đại, Thiên khỏi bốc thăm; Tiểu / Trung chia lại; bỏ "rơi xuống cấp dưới" | `data/chi_so/su_kien.json`, `game/su_kien.py`, kiểm tra "cộng đủ 100" ở `game/cau_hinh.py`, test |
+| Địa phẩm rơi   | Tỉ lệ rơi Địa về 0                                                          | `data/chi_so/vat_pham.json`, `game/cau_hinh.py`, `game/vat_pham.py`, test                        |
+| `da_lay`       | Chuyển sang bảng tiến trình thế giới                                        | `models.py`, `game/su_kien.py`                                                                   |
+| Chiến đấu      | Chế độ đấu tập; nhiều trận liên tiếp                                        | `game/combat.py`, test                                                                           |
+| Giao diện      | Tab Phường Thị, Lịch Luyện ra bản đồ; thêm nút vào bản đồ                   | `templates/`, `static/tu_tien.js`                                                                |
+| Tài liệu       | Cập nhật quyết định mới                                                     | `TINH_TRANG.md`                                                                                  |
 
-## 7. Tiến độ hiện tại
+## 9. Nội dung cần ChatGPT viết (Claude tạo file rỗng và soạn prompt khi làm)
 
-- **Đang ở:** Giai đoạn 4 đã xong (kể cả trận pháp và đan dược).
-- **Việc kế tiếp:** dùng thử trận pháp, đan dược rồi chỉnh số liệu trong `data/chi_so/`.
+- [ ] Khảo hạch 4 chương (bước, lời kể, bước rẽ nhánh, kết quả)
+- [ ] Nhiệm vụ Vụ Đường và Nhiệm Vụ Đường (mẫu ghép)
+- [ ] 12 thẻ nhân vật + lời thoại dự phòng theo mốc
+- [ ] Cốt truyện nhân vật (sự kiện thế giới loại 2)
+- [ ] Mô tả địa điểm trên bản đồ
+- [ ] Hàng hóa phường thị tông môn và Tiên Thành (nếu khác Phường Thị cũ)
+- [ ] Bảo Khố (danh mục đổi đồ), nếu cần nội dung mới
+- Mỗi nhóm có script kiểm tra riêng như `kiem_tra_su_kien.py`.
+
+## 10. Rủi ro
+
+- **Nội dung phình nhanh** (NPC, nhiệm vụ, lời thoại, khảo hạch): chia prompt theo từng tệp nhỏ, có script kiểm tra.
+- **Thêm nhiều bảng**: giữ dữ liệu Phần 2 ở bảng riêng, không đụng `Character` và `HoSo`.
+- **Cân bằng kinh tế**: thêm Bảo Khố, lương, thưởng sự kiện 5 tháng (không giảm) có thể làm lệch giá trị linh thạch và tốc độ tu vi. Mọi số liệu ở `data/chi_so/`, chỉnh sau khi chơi thật.
+- **Hàng chờ chồng nhau**: sự kiện hằng ngày, khảo hạch, sự kiện thế giới cùng chờ. Giữ quy tắc mỗi loại một hàng chờ riêng, chỉ một mục mỗi hàng.
+
+## 11. Các câu hỏi còn mở
+
+1. Chu kỳ khảo hạch mỗi chương (đề xuất 12 / 24 / 36 / 60 tháng).
+2. Tiên Thành bán giống Phường Thị cũ hay khác thật.
+3. Mức lương tháng của Ngoại môn (con số do Claude đề xuất hay người dùng tự đặt trong `data/chi_so/`).
+4. Mốc tu vi cụ thể để địa điểm Đại, Thiên hiện lên bản đồ.
+5. Dùng chung hay thêm riêng cơ chế lượt hành động tông môn (sau khi kiểm tra code Lịch Luyện).
 
 ---
 
-## 8. Ý tưởng để dành (chưa làm)
+## 12. Nhật ký làm việc
+
+| Ngày       | Đã làm                                                                                                                                                                                                   | Bước kế tiếp                           |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 2026-12-11 | Giai đoạn 3: sự kiện, cơ duyên, đột phá có xác suất (65 test qua)                                                                                                                                        | Viết nội dung sự kiện, dùng thử        |
+| 2026-12-11 | Gom mọi con số vào `data/chi_so/`, chữ vào `data/noi_dung/`, thêm `cau_hinh.py` (71 test qua)                                                                                                            | Dùng thử, chỉnh số liệu                |
+| 2026-12-11 | Thiết kế giai đoạn 4                                                                                                                                                                                     | Duyệt rồi mới code                     |
+| 2026-12-11 | Giai đoạn 4: Lịch Luyện, pháp bảo, phù lục, Kho Đồ, rơi đồ                                                                                                                                               | Dùng thử                               |
+| 2026-12-11 | API Gemini viết lời kể đột phá và cơ duyên Đại/Thiên (113 test qua, mock)                                                                                                                                | Thử với key thật                       |
+| 2026-12-12 | Trận pháp, đan dược, dưỡng thương, xáo thứ tự địch (136 test qua)                                                                                                                                        | Dùng thử, chỉnh số liệu                |
+| 2026-12-12 | **Thiết kế Phần 2** (không code): ba tầng giao diện, chức vị, khảo hạch kỳ cố định, sự kiện hằng ngày 5 tháng, sự kiện thế giới, bỏ Địa phẩm khỏi Lịch Luyện, Phường Thị hai nơi; viết lại file kế hoạch | Người dùng duyệt, rồi "bắt đầu làm" 5a |
+
+## 13. Tiến độ hiện tại
+
+- **Đang ở:** Giai đoạn 4 đã xong. Phần 2 **đã thiết kế xong, chưa code**.
+- **Việc kế tiếp:** người dùng duyệt file này và trả lời các câu hỏi ở mục 11; khi người dùng bảo "bắt đầu làm" thì làm **5a**.
+- Việc dùng thử trận pháp, đan dược, dưỡng thương mới (4c) vẫn còn: chạy `pytest` trên máy người dùng và chỉnh số liệu.
+
+---
+
+## 14. Ý tưởng để dành (chưa làm)
 
 - (ghi vào đây những ý tưởng mới nảy ra, để không làm lệch giai đoạn đang làm)
-
----
-
-## 9. Phần 2: Thế giới mở (CHƯA LÀM)
-
-### 9.1 Tông môn của mình
-- Chức vị: Tạp dịch → Ngoại môn → Nội môn → Chân truyền → Thánh tử (cảnh giới + cống hiến + khảo hạch).
-- Nhiệm Vụ Đường (chứa Lịch Luyện), Diễn Võ Trường, Bảo Khố.
-- Từ 10 nhân vật cốt lõi trở lên (tên, tính cách, thân thiết, nhớ chuyện), mỗi người có thẻ nhân vật (tính cách, cách xưng hô, câu cửa miệng, điều không nói) và lời thoại dự phòng viết sẵn; người thường chỉ ghi chức danh.
-- API (Gemini) chỉ viết lời thoại của nhân vật cốt lõi ở mốc quan trọng (gặp lần đầu, thân thiết tăng, sau đột phá, Đại Bỉ) và đoạn nối chuyện nhiều hồi; code quyết định kết quả. Chọn bằng nút, không gõ tự do. Cần bảng lưu vài câu gần nhất và trần số lượt gọi mỗi ngày. NPC thường không dùng API.
-- Không hết nội dung: nhiệm vụ ghép ngẫu nhiên, NPC cũng tu luyện, chuyện nhiều hồi, sự kiện theo chu kỳ.
-- Tông Môn Đại Bỉ mỗi 60 tháng: 3 vòng, bảng xếp hạng với NPC.
-
-### 9.2 Bên ngoài
-- Các tông môn khác, thánh tử các tông.
-- Sự kiện cực lớn (đại hội tông môn): nhiều vòng, nhiều lựa chọn, bảng xếp hạng local.
-- Trận pháp, phù lục hoạt động đầy đủ.
-
-### 9.3 Hình ảnh
-- NPC chính có tên và ảnh riêng; NPC thường chỉ ghi chức danh.
