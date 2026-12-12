@@ -51,6 +51,10 @@
     } else if (hu === "co_duyen") {
       phat("ra_hiem");
       no(100, ["#f0c04a", "#fff3c4", "#2c7a68"]);
+    } else if (hu === "thang_chuc") {
+      phat("dot_pha");
+      no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
+      if (dong) gsap.from(".ban-do .noi.mo", { scale: 0, opacity: 0, duration: 0.7, stagger: 0.12, ease: "back.out(2)" });
     } else if (hu === "mua") {
       phat("mua");
     } else if (hu.startsWith("ra")) {

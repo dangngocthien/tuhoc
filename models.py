@@ -78,3 +78,15 @@ class TienTrinhSuKien(db.Model):
     cho = db.Column(db.JSON(none_as_null=True))                  # sự kiện đang chờ chọn
     da_lay = db.Column(db.JSON, default=list)                    # mã Đại/Thiên cơ duyên đã lấy (không gặp lại)
     bao_hiem = db.Column(db.Integer, nullable=False, default=0)  # % cộng thêm cho lần đột phá sau
+
+
+class TongMon(db.Model):
+    """Một dòng duy nhất (id=1): chức vị, cống hiến, lượt tông môn, khảo hạch đang mở."""
+    id = db.Column(db.Integer, primary_key=True)
+    chuc_vi = db.Column(db.String(20), nullable=False, default="tap_dich")
+    cong_hien_tich_luy = db.Column(db.Integer, nullable=False, default=0)  # ngưỡng thăng chức, không bị trừ
+    cong_hien_kha_dung = db.Column(db.Integer, nullable=False, default=0)  # để đổi đồ (Bảo Khố, giai đoạn sau)
+    luot = db.Column(db.Integer, nullable=False, default=0)
+    thang_du = db.Column(db.Integer, nullable=False, default=0)
+    dan_du = db.Column(db.Integer, nullable=False, default=0)              # tháng tích lũy tới lần phát đan
+    khao_hach = db.Column(db.JSON(none_as_null=True))                      # {"ma": bậc đang thi, "buoc": thứ tự}

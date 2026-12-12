@@ -21,10 +21,16 @@
   {% include "tu_tien_trang/" ~ trang ~ ".html" %}
 </div>
 
+{% if trang in ("phuong_thi", "lich_luyen") %}
+<a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" aria-current="page">🍃 Bản đồ</a>
+{% elif trang != "ban_do" %}
+<a class="nut-la" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true">🍃 Ra ngoài{% if khao_hach_mo %}<span class="dot" title="Khảo hạch đang mở"></span>{% endif %}</a>
+{% endif %}
+
 <nav class="tabs" aria-label="Các khu vực">
-  {% for ma, t in cac_trang.items() %}
+  {% for ma, t in cac_trang.items() if ma not in ("phuong_thi", "lich_luyen", "ban_do") %}
   <a href="{{ t[1] }}" hx-get="{{ t[1] }}" hx-target="#main" hx-push-url="true"{% if ma == trang %} aria-current="page"{% endif %}>
-    <span class="tab-icon" aria-hidden="true">{{ {"dong_phu": "府", "dao_than": "身", "linh_can": "根", "cong_phap": "法", "phuong_thi": "市", "lich_luyen": "戰", "kho_do": "寶"}[ma] }}</span>
+    <span class="tab-icon" aria-hidden="true">{{ {"dong_phu": "府", "dao_than": "身", "linh_can": "根", "cong_phap": "法", "kho_do": "寶"}[ma] }}</span>
     {{ t[0] }}{% if ma == "dong_phu" and (cho_hap_thu or dot_pha or su_kien_hien) %}<span class="dot" title="Có việc cần làm"></span>{% endif %}
   </a>
   {% endfor %}

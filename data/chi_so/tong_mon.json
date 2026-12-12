@@ -1,0 +1,59 @@
+{
+  "thang_moi_luot": 5,
+  "luot_toi_da": 6,
+  "viec_vat": {
+    "cong_hien": [8, 12]
+  },
+  "thu_mua_phan_tram": 50,
+  "bac": {
+    "tap_dich": {
+      "linh_khi": 1.0,
+      "luong": 1,
+      "dan": null,
+      "pham_ban": "Phàm"
+    },
+    "ngoai_mon": {
+      "linh_khi": 1.15,
+      "luong": 4,
+      "dan": {
+        "ma": "dan_kim_sang_pham",
+        "moi_thang": 12
+      },
+      "pham_ban": "Hoàng"
+    }
+  },
+  "khao_hach": {
+    "ngoai_mon": {
+      "chu_ky": 12,
+      "level": 4,
+      "cong_hien": 100,
+      "buoc": [
+        {
+          "ma": "bia_da",
+          "loai": "do_bia",
+          "level": 4
+        },
+        {
+          "ma": "quan_su",
+          "loai": "bien_co",
+          "lua_chon": {
+            "nhan_nhin": {
+              "mat_cong_hien": 30
+            },
+            "hoi_lo": {
+              "mat_linh_thach": 40
+            },
+            "doi_chat": {
+              "tran_chenh_tang": 1
+            }
+          }
+        },
+        {
+          "ma": "loi_dai",
+          "loai": "loi_dai",
+          "chenh_tang": [-1, 0]
+        }
+      ]
+    }
+  }
+}

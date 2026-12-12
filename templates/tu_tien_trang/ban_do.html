@@ -1,0 +1,89 @@
+{% set bd = ban_do %}
+<section class="panel">
+  <h2>Bản Đồ {% if bd.cfg %}<span class="chip">{{ bd.chuc_vi }}</span>{% endif %}</h2>
+  {% if bd.cfg %}
+  <p class="hint">Cống hiến: {{ bd.tm.cong_hien_tich_luy }} (khả dụng {{ bd.tm.cong_hien_kha_dung }}) · Lượt tông môn: {{ bd.tm.luot }}/{{ bd.luot_toi_da }}</p>
+  {% else %}
+  <p class="warn">Tông môn chưa mở: <code>data/chi_so/tong_mon.json</code> còn trống (xem <code>PROMPT_5B.md</code>).</p>
+  {% endif %}
+  <div class="ban-do">
+    <svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 28 L14 14 L24 24 L40 3 L54 15 L66 9 L82 27 L100 18 L100 70 L0 70Z" fill="#2c7a68" opacity=".12"/>
+      <path d="M0 46 L12 34 L26 42 L42 22 L58 36 L70 30 L86 46 L100 40 L100 70 L0 70Z" fill="#2c7a68" opacity=".2"/>
+      <path d="M0 62 L18 52 L36 60 L52 46 L70 62 L86 54 L100 60 L100 70 L0 70Z" fill="#1f5c4e" opacity=".26"/>
+      <path d="M57 62 C50 52 62 46 48 42 S30 32 42 24 S56 14 55 9" fill="none" stroke="#f5f7f2" stroke-width=".8" stroke-dasharray="2 1.4"/>
+    </svg>
+    {% for n in bd.noi %}
+    {% if n.mo %}
+    <button type="button" class="noi mo{% if bd.chon and bd.chon.ma == n.ma %} dang{% endif %}" style="left: {{ n.x }}%; top: {{ n.y }}%" hx-get="/ban-do?noi={{ n.ma }}" hx-target="#main">{{ n.ten }}{% if n.bao %}<span class="dot" title="Khảo hạch đang mở"></span>{% endif %}</button>
+    {% else %}
+    <span class="noi suong" style="left: {{ n.x }}%; top: {{ n.y }}%" title="Chưa mở">???</span>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% if bd.ket_qua %}
+<div class="panel center">
+  <h2>{{ bd.ket_qua.tieu_de }}</h2>
+  <p>{{ bd.ket_qua.text }}</p>
+  {% for d in bd.ket_qua.dong %}<p class="hint">{{ d }}</p>{% endfor %}
+</div>
+{% endif %}
+
+{% if bd.chon %}
+{% set ma = bd.chon.ma %}
+<section class="panel">
+  <h2>{{ bd.chon.ten }}</h2>
+  <p>{{ bd.mo_ta }}</p>
+  {% for p in bd.npc %}
+  <p><strong>{{ p.ten }}</strong>{% if p.chuc_danh %} <small>({{ p.chuc_danh }})</small>{% endif %}{% if p.loi %}: “{{ p.loi }}”{% endif %}</p>
+  {% endfor %}
+
+  {% if ma == "tien_thanh" %}
+  <button type="button" class="primary" hx-get="/tu-tien/phuong-thi" hx-target="#main" hx-push-url="true">Vào thành mua sắm</button>
+  {% elif ma == "son_mach" %}
+  <button type="button" class="primary" hx-get="/tu-tien/lich-luyen" hx-target="#main" hx-push-url="true">Đi lịch luyện</button>
+
+  {% elif ma == "vu_cong_duong" %}
+  <p class="hint">Mỗi {{ bd.thang_moi_luot }} tháng tu luyện được một lượt.</p>
+  <button type="button" class="primary" hx-post="/ban-do/viec-vat?noi=vu_cong_duong" hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Làm việc vặt (1 lượt)</button>
+
+  {% elif ma == "phuong_thi" %}
+  <h3>Cửa tiệm của tông môn</h3>
+  <table class="stats">
+    {% for m in bd.ban_ra %}
+    <tr><th scope="row">{{ m.ten }}<br><small>{{ m.mo_ta }}{% if m.hieu_ung %} {{ m.hieu_ung }}{% endif %}</small></th>
+      <td><button type="button" class="ghost" hx-post="/tu-tien/vat-pham/{{ m.ma }}/mua?tu=ban_do&noi=phuong_thi" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button></td></tr>
+    {% endfor %}
+  </table>
+  <h3>Thu mua</h3>
+  {% if not bd.thu_mua %}<p class="hint">Ngươi chưa có món gì để bán.</p>{% endif %}
+  <table class="stats">
+    {% for m in bd.thu_mua %}
+    <tr><th scope="row">{{ m.ten }} <small>×{{ m.so_luong }}{% if m.deo %} · đang trang bị{% endif %}</small></th>
+      <td><button type="button" class="ghost" hx-post="/ban-do/ban/{{ m.ma }}?noi=phuong_thi" hx-target="#main" hx-confirm="Bán {{ m.ten }} lấy {{ m.gia_thu }} linh thạch?" {% if m.deo %}disabled{% endif %}>Bán · 💎 {{ m.gia_thu }}</button></td></tr>
+    {% endfor %}
+  </table>
+
+  {% elif ma == "khao_hach_dai" %}
+  {% if not bd.ky %}<p class="hint">Kỳ khảo hạch tiếp theo sẽ mở ở bản cập nhật sau.</p>
+  {% elif bd.ky.buoc %}
+  {% set b = bd.ky.buoc %}
+  <h3>{{ bd.ky.ten }} · Ải {{ b.so }}/{{ b.tong }}: {{ b.ten }}</h3>
+  <p>{{ b.mo_ta }}</p>
+  {% if b.nut %}
+  <button type="button" class="primary" hx-post="/ban-do/khao-hach?noi=khao_hach_dai" hx-vals='{"buoc": "{{ b.so - 1 }}"}' hx-target="#main">{{ b.nut }}</button>
+  {% else %}
+  {% for c in b.lua_chon %}
+  <button type="button" class="ghost" hx-post="/ban-do/khao-hach?noi=khao_hach_dai" hx-vals='{"buoc": "{{ b.so - 1 }}", "chon": "{{ c.ma }}"}' hx-target="#main" {% if not c.du %}disabled{% endif %}>{{ c.nhan }}{% if c.ghi %} <small>({{ c.ghi }})</small>{% endif %}</button>
+  {% endfor %}
+  {% endif %}
+  {% else %}
+  <h3>{{ bd.ky.ten }}</h3>
+  <p>Tu vi cần {{ bd.ky.can_tu_vi }}: <strong>{{ "đủ" if bd.ky.du_tu_vi else "chưa đủ" }}</strong> · Cống hiến cần {{ bd.ky.can_cong_hien }}: <strong>{{ "đủ" if bd.ky.du_cong_hien else "chưa đủ" }}</strong></p>
+  <p class="hint">Tổ chức mỗi {{ bd.ky.chu_ky }} tháng tu luyện, kỳ tới còn {{ bd.ky.con }} tháng. Đủ điều kiện đúng lúc tới kỳ thì được dự thi.</p>
+  {% endif %}
+  {% endif %}
+</section>
+{% endif %}

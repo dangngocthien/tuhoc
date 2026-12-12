@@ -27,7 +27,7 @@
     <h2>Linh lực chờ hấp thụ</h2>
     <p class="amount">{{ cho_hap_thu }}</p>
     {% if cho_hap_thu %}
-    <p class="hint">Đã tính linh căn ×{{ he_so_linh_can }} và công pháp ×{{ he_so_cong_phap }}{% if he_so_tran > 1 %} và trận pháp ×{{ he_so_tran | round(2) }}{% endif %}.</p>
+    <p class="hint">Đã tính linh căn ×{{ he_so_linh_can }} và công pháp ×{{ he_so_cong_phap }}{% if he_so_tran > 1 %} và trận pháp ×{{ he_so_tran | round(2) }}{% endif %}{% if he_so_noi_o != 1 %} và nơi ở ×{{ he_so_noi_o }}{% endif %}.</p>
     <button class="primary" hx-post="/tu-tien/hap-thu" hx-target="#main">Hấp thụ linh lực</button>
     {% else %}
     <p class="hint">Hoàn thành việc ở trang học, linh lực sẽ tụ về đây.</p>

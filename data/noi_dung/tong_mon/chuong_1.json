@@ -1,0 +1,144 @@
+{
+  "dia_diem": {
+    "vu_cong_duong": "Gian điện gỗ cũ kỹ nằm cạnh lối lên núi, nơi treo đầy thẻ bài việc vặt cho đệ tử tạp dịch. Sau án thư, quản sự luôn nheo mắt cân đo từng điểm cống hiến của kẻ dưới quyền.",
+    "khu_tap_dich": "Dãy nhà đá thấp lè tè nép dưới chân núi, quanh năm ẩm ướt và linh khí thưa thớt. Đêm xuống, từ các gian phòng chỉ nghe tiếng thở đều đặn của những kẻ miệt mài tích cóp tu vi.",
+    "phuong_thi": "Khu chợ sầm uất do tông môn dựng lên ngay dưới chân núi, bày bán đủ loại phù lục và đan dược cấp thấp. Đệ tử thường ghé qua đây trao đổi vật phẩm lấy linh thạch phòng thân.",
+    "khao_hach_dai": "Bãi đá rộng lát phiến thanh thạch nằm giữa sườn núi, chính giữa dựng một tấm bia đo tu vi cổ kính. Mỗi độ mở kỳ khảo hạch, trống đồng nơi đây lại vang lên giục giã lòng người.",
+    "tien_thanh": "Tòa thành lớn nằm ngoài sơn môn, không thuộc riêng thế lực nào, tụ hội tán tu và thương nhân khắp phương. Ở đây mọi giao dịch đều sòng phẳng, miễn ngươi đủ thực lực giữ mình.",
+    "son_mach": "Rừng núi trùng điệp bao quanh tông môn, ẩn chứa nhiều linh thảo lẫn yêu thú hung dữ. Đây là nơi đệ tử rời núi lịch luyện, tôi rèn bản lĩnh giữa sinh tử.",
+    "ngoai_mon": "Những động phủ đục thẳng vào vách đá lưng chừng núi, linh khí đậm đặc hơn hẳn vùng chân núi. Chỉ những ai bước qua cửa khảo hạch mới được cấp lệnh bài đặt chân tới nơi này."
+  },
+  "viec_vat": [
+    {
+      "ten": "Gánh nước linh tuyền",
+      "ket_qua": "Ngươi gánh đầy mấy vò nước suối từ khe núi về bếp chung, vai đau nhức nhưng thân thể thêm phần dẻo dai."
+    },
+    {
+      "ten": "Bổ củi thiết mộc",
+      "ket_qua": "Ngươi vung rìu chẻ gọn đống gỗ cứng như sắt, từng mảnh củi xếp ngay ngắn trước sân."
+    },
+    {
+      "ten": "Chăm sóc linh điền",
+      "ket_qua": "Ngươi nhổ cỏ dại và dẫn nước tưới khắp mấy thửa ruộng, mầm linh cốc xanh mướt hẳn lên."
+    },
+    {
+      "ten": "Quét Tàng Kinh Các",
+      "ket_qua": "Ngươi lau sạch bụi bặm dọc hành lang cổ các, thoáng ngửi thấy mùi mực cũ và linh khí còn sót trên giá sách."
+    },
+    {
+      "ten": "Giã linh thảo",
+      "ket_qua": "Ngươi ngồi trước cối đá giã nhuyễn mấy bó dược liệu thô cho đan phòng dùng kịp buổi chiều."
+    },
+    {
+      "ten": "Dọn kho tạp vật",
+      "ket_qua": "Ngươi thu xếp lại hàng loạt hòm gỗ cũ kỹ và kiểm kê nông cụ sứt mẻ trong góc kho tối."
+    },
+    {
+      "ten": "Canh lò luyện đan",
+      "ket_qua": "Ngươi giữ cho ngọn lửa dưới đáy lò cháy đều suốt buổi, mặt mũi lấm lem tro bụi."
+    },
+    {
+      "ten": "Cho linh thú ăn",
+      "ket_qua": "Ngươi mang thịt khô và cỏ non tới chuồng thú, cẩn thận né tránh mấy con linh hạc hay mổ bậy."
+    },
+    {
+      "ten": "Rửa đan đỉnh",
+      "ket_qua": "Ngươi kỳ cọ lớp cặn thuốc cháy khét bám chặt trong lòng đỉnh đồng cho tới khi sáng bóng trở lại."
+    },
+    {
+      "ten": "Tuần tra sơn môn",
+      "ket_qua": "Ngươi đi dọc con đường đá chân núi từ sáng tới chiều, kịp xua mấy kẻ hiếu kỳ lảng vảng gần cổng."
+    },
+    {
+      "ten": "Phơi linh mộc",
+      "ket_qua": "Ngươi trở đều từng khúc gỗ quý ngoài sân nắng rồi thu vào kho trước khi sương núi kéo xuống."
+    },
+    {
+      "ten": "Sao chép ngọc giản",
+      "ket_qua": "Ngươi nắn nót chép lại mấy bản môn quy cũ nát sang thẻ tre mới để phát cho người mới nhập môn."
+    }
+  ],
+  "khao_hach": {
+    "ngoai_mon": {
+      "ten": "Khảo Hạch Tấn Thăng Ngoại Môn",
+      "do": "Tiếng trống khảo hạch vang vọng khắp sườn núi khi ngươi bước xuống khỏi lôi đài. Trưởng lão gật đầu trao tận tay ngươi lệnh bài Ngoại môn khắc vân mây xanh. Từ hôm nay, ngươi chính thức rời khỏi khu tạp dịch ẩm thấp để bước lên lưng chừng núi.",
+      "buoc": {
+        "bia_da": {
+          "ten": "Thử Bia Đo Tu Vi",
+          "mo_ta": "Tấm bia thanh thạch đứng sừng sững giữa đài thi. Ngươi cần đặt tay lên mặt bia lạnh buốt để kiểm nghiệm căn cơ hiện tại.",
+          "thanh_cong": "Linh văn trên mặt bia sáng rực lên từng vòng, xác nhận tu vi của ngươi đã đủ tư cách dự khảo.",
+          "that_bai": "Mặt bia chỉ lóe lên ánh sáng yếu ớt rồi tắt ngấm, ngươi đành ngậm ngùi lui xuống chờ kỳ sau."
+        },
+        "quan_su": {
+          "ten": "Quản Sự Chặn Đường",
+          "mo_ta": "Ngay trước bậc đá lên lôi đài, quản sự Vụ Công Đường bỗng bước ra chắn lối. Hắn cười nhạt, bóng gió rằng sổ sách cống hiến của ngươi có chỗ sai sót và đòi trích lại một phần.",
+          "lua_chon": {
+            "nhan_nhin": {
+              "nhan": "Nhẫn nhịn nộp cống hiến",
+              "ket_qua": "Ngươi nghiến răng bấm bụng để hắn gạch bớt điểm cống hiến trong sổ. Quản sự hài lòng gật gù rồi tránh sang một bên nhường đường."
+            },
+            "hoi_lo": {
+              "nhan": "Lót tay linh thạch",
+              "ket_qua": "Ngươi lặng lẽ nhét túi linh thạch vào tay áo hắn. Ánh mắt quản sự dịu hẳn xuống, giả vờ như chưa từng thấy sai sót nào."
+            },
+            "doi_chat": {
+              "nhan": "Đối chất phân cao thấp",
+              "ket_qua": "Ngươi thẳng thắn vạch trần trò ăn chặn giữa chốn đông người rồi đánh bại hắn ngay trước đài thi. Quản sự tái mặt lùi lại, chẳng dám mở miệng ngăn cản nữa.",
+              "that_bai": "Lời lẽ sắc bén của ngươi khiến hắn nổi giận ra tay trước mặt mọi người, nhưng thực lực của ngươi vẫn chưa đủ áp chế hắn. Ngươi bị hất văng khỏi bậc đá, mất luôn cơ hội bước lên lôi đài."
+            }
+          }
+        },
+        "loi_dai": {
+          "ten": "Luận Võ Lôi Đài",
+          "mo_ta": "Ngươi phải bước lên đài đá, lần lượt giao đấu liên tiếp với các đệ tử dự khảo khác để giành lấy danh ngạch Ngoại môn.",
+          "thanh_cong": "Sau hai trận giao phong quyết liệt, ngươi đứng vững giữa lôi đài trong ánh nhìn kính nể của đám đông.",
+          "that_bai": "Thế công dồn dập của đối thủ khiến ngươi không kịp xoay xở, đành nhận thua bước xuống đài."
+        }
+      }
+    }
+  },
+  "npc": [
+    {
+      "ma": "trieu_hac",
+      "ten": "Triệu Hắc",
+      "vai": "phan_dien",
+      "chuc_danh": "Quản sự Vụ Công Đường",
+      "tinh_cach": "Tham lam, hách dịch, nịnh trên nạt dưới",
+      "xung_ho": "Bổn quản sự - ngươi",
+      "cau_cua_mieng": "Làm tạp dịch mà không biết điều thì đừng mong ngóc đầu lên.",
+      "dieu_khong_noi": "Hắn giấu một cuốn sổ riêng ghi lại toàn bộ số điểm cống hiến đã bòn rút từ đệ tử để đổi đan dược.",
+      "loi": {
+        "gap_lan_dau": "Thẻ việc vặt nằm ở góc bàn kia, làm xong thì nộp cho đúng hạn. Cống hiến ít ỏi thế kia mà cũng mơ tưởng tới Ngoại môn sao?",
+        "sau_thang_chuc": "Hừ, không ngờ kẻ chân lấm tay bùn như ngươi lại trèo lên được tới đó. Gặp mặt ở Ngoại môn nhớ giữ lễ nghĩa với tiền bối."
+      }
+    },
+    {
+      "ma": "lam_binh",
+      "ten": "Lâm Bình",
+      "vai": "dong_minh",
+      "chuc_danh": "Đệ tử Tạp dịch đồng môn",
+      "tinh_cach": "Thật thà, chăm chỉ, trọng tình nghĩa bạn bè",
+      "xung_ho": "Ta - ngươi",
+      "cau_cua_mieng": "Chậm mà chắc, đừng để tên quản sự kia kiếm cớ bắt bẻ.",
+      "dieu_khong_noi": "Hắn từng bị quản sự ăn chặn mất cơ hội dự thi năm ngoái nên âm thầm mong ngươi thay mình vượt qua cửa ải.",
+      "loi": {
+        "gap_lan_dau": "Ngươi mới nhận việc về à, uống ngụm nước rồi nghỉ tay một chút đi. Dạo này lão Triệu ở Vụ Công Đường lại tìm cách bớt xén điểm của anh em đấy.",
+        "sau_thang_chuc": "Thật mừng cho ngươi, cuối cùng cũng thoát khỏi dãy nhà ẩm thấp này rồi! Lên Ngoại môn bảo trọng, kỳ sau ta nhất định sẽ theo kịp ngươi."
+      }
+    },
+    {
+      "ma": "bach_truong_lao",
+      "ten": "Bạch Hạc Chân Nhân",
+      "vai": "dan_duong",
+      "chuc_danh": "Trưởng lão coi Khảo Hạch Đài",
+      "tinh_cach": "Điềm tĩnh, công minh, ít nói nhưng tinh tường",
+      "xung_ho": "Lão phu - ngươi",
+      "cau_cua_mieng": "Tâm không loạn thì khí mới vững, đường tu tiên chớ vội vàng.",
+      "dieu_khong_noi": "Ông biết rõ những trò khuất tất dưới chân núi nhưng muốn đệ tử tự mình rèn bản lĩnh đối mặt trước khi bước lên cao.",
+      "loi": {
+        "gap_lan_dau": "Khảo Hạch Đài không chỉ đo linh lực mà còn thử lòng người. Khi nào tích đủ cống hiến và tu vi vững vàng, cứ tự tin bước tới đây.",
+        "sau_thang_chuc": "Vượt qua cửa ải này mới chỉ là khởi đầu của con đường dài phía trước. Hãy giữ lấy cái tâm ngay thẳng ngày hôm nay khi bước vào động phủ mới."
+      }
+    }
+  ]
+}

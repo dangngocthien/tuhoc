@@ -69,3 +69,13 @@ Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp the
 **Trận pháp** (đặt ở Động Phủ, mỗi lần một trận, hết hạn thì mất): `tran_phap.thang` số tháng tu luyện trận có hiệu lực; `tran_phap.phan_tram` linh lực hấp thụ được cộng thêm (khác hệ linh căn còn một nửa, theo `khac_he_con`); `tran_phap.vo_he_so` trận Vô hệ chỉ được ngần này phần sức. Hạn tính theo tháng tu luyện (1 điểm độ khó = 1 tháng), chỉ phần tháng còn trong hạn mới được cộng.
 
 **Đan dược** (chữa thương, dùng một lần): `dan_giam_thang` số tháng dưỡng thương được giảm. Số cuối (Địa) phải ≥ `duong_thuong.toi_da` trong `chien_dau.json` để chữa khỏi hoàn toàn; `kiem_tra_chi_so.py` sẽ báo nếu không.
+
+## tong_mon.json (giai đoạn 5b)
+
+Để trống thì tông môn chưa mở, phần còn lại của game chạy như cũ.
+
+- `thang_moi_luot`, `luot_toi_da`: lượt tông môn (riêng với lượt Lịch Luyện).
+- `viec_vat.cong_hien`: [nhỏ, lớn] cống hiến mỗi lượt việc vặt.
+- `thu_mua_phan_tram`: giá Phường Thị tông môn mua lại, tính theo giá gốc.
+- `bac.<bậc>`: `linh_khi` (hệ số nhân linh lực hấp thụ), `luong` (linh thạch mỗi tháng tu luyện), `dan` (`ma`, `moi_thang`, hoặc null), `pham_ban` (phẩm cao nhất cửa tiệm tông môn bán).
+- `khao_hach.<bậc đích>`: `chu_ky` (tháng), `level` (tầng tối thiểu), `cong_hien` (tích lũy tối thiểu), `buoc` (danh sách ải: `do_bia` có `level`; `loi_dai` có `chenh_tang` là số tầng địch hơn ta mỗi trận; `bien_co` có `lua_chon` với `mat_cong_hien`, `mat_linh_thach`, `tran_chenh_tang`).

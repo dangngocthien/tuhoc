@@ -291,18 +291,85 @@ def _loi_vat_pham(d):
     return loi
 
 
-KIEM = {"vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+def _loi_tong_mon(d):
+    loi = []
+    if not _dt(loi, "tong_mon", d, ("thang_moi_luot", "luot_toi_da", "viec_vat", "thu_mua_phan_tram", "bac", "khao_hach")):
+        return loi
+    _so(loi, "thang_moi_luot", d["thang_moi_luot"], 1, nguyen=True)
+    _so(loi, "luot_toi_da", d["luot_toi_da"], 1, nguyen=True)
+    _so(loi, "thu_mua_phan_tram", d["thu_mua_phan_tram"], 0, 100)
+    if _dt(loi, "viec_vat", d["viec_vat"], ("cong_hien",)):
+        _doan(loi, "viec_vat.cong_hien", d["viec_vat"]["cong_hien"], True)
+    if _dt(loi, "bac", d["bac"], ("tap_dich", "ngoai_mon")):
+        for ma, b in d["bac"].items():
+            if not _dt(loi, f"bac.{ma}", b, ("linh_khi", "luong", "dan", "pham_ban")):
+                continue
+            _so(loi, f"bac.{ma}.linh_khi", b["linh_khi"], 0.01)
+            _so(loi, f"bac.{ma}.luong", b["luong"], 0, nguyen=True)
+            if b["pham_ban"] not in ("Phàm", "Hoàng", "Huyền"):
+                loi.append(f"bac.{ma}.pham_ban: phải là Phàm, Hoàng hoặc Huyền")
+            if b["dan"] is not None and _dt(loi, f"bac.{ma}.dan", b["dan"], ("ma", "moi_thang")):
+                _chuoi(loi, f"bac.{ma}.dan.ma", b["dan"]["ma"])
+                _so(loi, f"bac.{ma}.dan.moi_thang", b["dan"]["moi_thang"], 1, nguyen=True)
+    if not _dt(loi, "khao_hach", d["khao_hach"], ("ngoai_mon",)):
+        return loi
+    for ma, k in d["khao_hach"].items():
+        ten = f"khao_hach.{ma}"
+        if not _dt(loi, ten, k, ("chu_ky", "level", "cong_hien", "buoc")):
+            continue
+        _so(loi, f"{ten}.chu_ky", k["chu_ky"], 1, nguyen=True)
+        _so(loi, f"{ten}.level", k["level"], 1, nguyen=True)
+        _so(loi, f"{ten}.cong_hien", k["cong_hien"], 0, nguyen=True)
+        if not _ds(loi, f"{ten}.buoc", k["buoc"]):
+            continue
+        for i, b in enumerate(k["buoc"], 1):
+            tb = f"{ten}.buoc[{i}]"
+            if not _dt(loi, tb, b, ("ma", "loai")):
+                continue
+            _chuoi(loi, f"{tb}.ma", b["ma"])
+            if b["loai"] == "do_bia":
+                _so(loi, f"{tb}.level", b.get("level"), 1, nguyen=True)
+            elif b["loai"] == "loi_dai":
+                if _ds(loi, f"{tb}.chenh_tang", b.get("chenh_tang")):
+                    for x in b["chenh_tang"]:
+                        _so(loi, f"{tb}.chenh_tang", x, -8, 8, nguyen=True)
+            elif b["loai"] == "bien_co":
+                lc = b.get("lua_chon")
+                if not isinstance(lc, dict) or not lc or not all(isinstance(c, dict) for c in lc.values()):
+                    loi.append(f"{tb}.lua_chon: phải là đối tượng không rỗng, mỗi lựa chọn là một đối tượng")
+                    continue
+                for m, c in lc.items():
+                    for khoa, x in c.items():
+                        if khoa in ("mat_cong_hien", "mat_linh_thach"):
+                            _so(loi, f"{tb}.{m}.{khoa}", x, 0, nguyen=True)
+                        elif khoa == "tran_chenh_tang":
+                            _so(loi, f"{tb}.{m}.{khoa}", x, -8, 8, nguyen=True)
+                        else:
+                            loi.append(f"{tb}.{m}: khóa lạ '{khoa}'")
+                if not any("mat_linh_thach" not in c for c in lc.values()):
+                    loi.append(f"{tb}: phải có ít nhất một lựa chọn không tốn linh thạch")
+            else:
+                loi.append(f"{tb}.loai: phải là do_bia, bien_co hoặc loi_dai")
+    return loi
+
+
+KIEM = {"tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
         "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha, "loi_ke_api": _loi_loi_ke_api}
 
 
 # ---------- Đọc ----------
 
+DUOC_TRONG = ("tong_mon",)
+
 def _doc_tho(ten, thu_muc):
     """Trả về (dữ liệu hoặc None, danh sách lỗi)."""
     duong_dan = Path(thu_muc) / f"{ten}.json"
     try:
-        d = json.loads(duong_dan.read_text(encoding="utf-8-sig"))
+        tho = duong_dan.read_text(encoding="utf-8-sig")
+        if ten in DUOC_TRONG and not tho.strip():
+            return None, []  # chưa dán nội dung: tính năng đó chưa mở
+        d = json.loads(tho)
     except OSError as e:
         return None, [f"không đọc được file ({e.strerror or e})"]
     except ValueError as e:

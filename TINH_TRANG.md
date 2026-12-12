@@ -63,11 +63,13 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 **Giai đoạn 5a (2026-12-12, `pytest` 140 test qua trên máy Claude, chưa chạy trên máy người dùng):** sự kiện hằng ngày 5 tháng, bỏ Đại/Thiên khỏi bốc thăm (Tiểu 69, Trung 31), bỏ Địa phẩm khỏi rơi ở Lịch Luyện. Chưa làm 5b trở đi; Phần 2 đã thiết kế trong `KE_HOACH.md`.
 
-**Đang chờ:** không có. Nội dung sự kiện đã đủ (10, 8, 6, 5, 4, 8). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21. Pháp bảo 44, phù 56.
+**Giai đoạn 5b (2026-12-12, `pytest` 151 test qua trên máy Claude, chưa chạy trên máy người dùng):** chức vị Tạp dịch và Ngoại môn, cống hiến, lượt tông môn, bản đồ `/ban-do` (vào bằng nút lá; Tiên Thành và Lịch Luyện mở từ bản đồ), Vụ Công Đường, lương và đan theo bậc, hệ số linh khí nơi ở, thu mua đồ, khảo hạch Ngoại môn (bia đá, biến cố quản sự, lôi đài), 3 NPC không API. Code ở `ban_do.py`, `game/tong_mon.py`, `game/khao_hach.py`, bảng mới `TongMon`.
+
+**Đang chờ:** người dùng dán `data/chi_so/tong_mon.json` và `data/noi_dung/tong_mon/chuong_1.json` theo `PROMPT_5B.md`, rồi chạy `python kiem_tra_tong_mon.py`. Claude không viết nội dung JSON. Nội dung sự kiện đã đủ (10, 8, 6, 5, 4, 8). Công pháp Phàm, Hoàng, Huyền, Địa đã đủ 21/21. Pháp bảo 44, phù 56.
 
 **Đã làm thêm (sau giai đoạn 4):** gọi API viết lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (cách B). Chưa đổi database, không lưu lời kể.
 
-**Chưa làm:** lịch sử sự kiện, tông môn, NPC, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`. **Đã bỏ hẳn:** phù tăng tỉ lệ đột phá.
+**Chưa làm:** lịch sử sự kiện, tông môn từ Nội môn trở lên, NPC đầy đủ, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`. **Đã bỏ hẳn:** phù tăng tỉ lệ đột phá.
 
 ## Quyết định đã chốt (đừng hỏi lại)
 

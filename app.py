@@ -8,17 +8,19 @@ from datetime import datetime
 
 from flask import Flask, abort, render_template, request
 
+import ban_do
 import config
 from game import chi_so, cultivation as cv, linh_can as lc
-from game import combat, cong_phap as cph, loi_ke_api, su_kien as sk, vat_pham as vp
-from models import (ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TranPhap,
-                    VatPhamSoHuu, db)
+from game import combat, cong_phap as cph, loi_ke_api, su_kien as sk, tong_mon as tm, vat_pham as vp
+from models import (ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TongMon,
+                    TranPhap, VatPhamSoHuu, db)
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
 LOI_FORM = "Hãy nhập tên việc và chọn độ khó."
 
 
-def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien=sk.THU_MUC, rng=None):
+def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien=sk.THU_MUC, rng=None,
+               thu_muc_tong_mon=tm.THU_MUC):
     app = Flask(__name__)
     app.rng = rng = rng or random.Random()
     app.config["SQLALCHEMY_DATABASE_URI"] = database_uri or config.database_uri()
@@ -26,6 +28,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
     realms = cv.load_realms()
     roots = lc.load_roots()
     stats = chi_so.load_stats()
+    tm.load()  # sai số liệu tông môn thì báo ngay lúc khởi động
 
     with app.app_context():
         db.create_all()
@@ -39,6 +42,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             db.session.add(ChienDau(id=1))
         if db.session.get(TranPhap, 1) is None:
             db.session.add(TranPhap(id=1))
+        if db.session.get(TongMon, 1) is None:
+            db.session.add(TongMon(id=1))
         db.session.commit()
 
     # ---------- Trang học ----------
@@ -136,9 +141,10 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         "dao_than": ("Đạo Thân", "/tu-tien/dao-than"),
         "linh_can": ("Linh Căn", "/tu-tien/linh-can"),
         "cong_phap": ("Công Pháp", "/tu-tien/cong-phap"),
-        "phuong_thi": ("Phường Thị", "/tu-tien/phuong-thi"),
+        "phuong_thi": ("Tiên Thành", "/tu-tien/phuong-thi"),
         "lich_luyen": ("Lịch Luyện", "/tu-tien/lich-luyen"),
         "kho_do": ("Kho Đồ", "/tu-tien/kho-do"),
+        "ban_do": ("Bản Đồ", "/ban-do"),
     }
     KY = ["sơ kỳ", "trung kỳ", "hậu kỳ"]
 
@@ -226,7 +232,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
                            for k in KeThu.query.all()],
                 "toi_da": combat.CD["luot_toi_da"], "thang_moi_luot": combat.CD["thang_moi_luot"]}
 
-    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung="", ket_qua=None, ket_tran=None):
+    def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung="", ket_qua=None, ket_tran=None,
+                        ban_do=None, noi_mac_dinh=None):
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         ds, loi = cph.load_cong_phap(thu_muc_cong_phap)
@@ -261,6 +268,9 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
         return {
             "vat_pham": vat_pham,
+            "ban_do": (ban_do or ban_do_context()) if trang == "ban_do" else None,
+            "he_so_noi_o": linh_khi(),
+            "khao_hach_mo": bool(tm.load() and db.session.get(TongMon, 1).khao_hach),
             "loai_loc": loai,
             "hang_vp": hang_vp,
             "kho_do": kho_do,
@@ -285,7 +295,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             "ti_le_dot_pha": sk.ti_le_dot_pha(char.level, realms, tien.bao_hiem) if cho_dot_pha else None,
             "su_kien_hien": su_kien_hien,
             "ket_qua": ket_qua,
-            "cho_hap_thu": cv.linh_luc_nhan(goc, hs_can, hs_cp * hs_tran),
+            "cho_hap_thu": cv.linh_luc_nhan(goc, hs_can, hs_cp * hs_tran * linh_khi()),
             "he_so_linh_can": hs_can,
             "he_so_cong_phap": hs_cp,
             "ho_so": ho_so,
@@ -348,7 +358,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         diem = sum(t.difficulty for t in viec)
         hs_can, hs_cp = he_so(char, ho_so, cph.load_cong_phap(thu_muc_cong_phap)[0])
         tran, hs_tran = tran_hieu_luc(ho_so, diem)
-        nhan = cv.linh_luc_nhan(goc, hs_can, hs_cp * hs_tran)
+        nhan = cv.linh_luc_nhan(goc, hs_can, hs_cp * hs_tran * linh_khi())
         char.level, char.tu_vi, len_tang = cv.cong_tu_vi(char.level, char.tu_vi, nhan, realms)
         het_han = False
         if tran.ma:  # trận pháp tính hạn theo tháng tu luyện
@@ -357,6 +367,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             if het_han:
                 tran.ma = None
         ho_so.linh_thach += diem
+        thang_truoc = ho_so.thang_tu_luyen
         ho_so.thang_tu_luyen += diem
         for t in viec:
             t.absorbed = True
@@ -367,9 +378,10 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         them, cd.thang_du = divmod(cd.thang_du + diem, combat.CD["thang_moi_luot"])
         cd.luot = min(combat.CD["luot_toi_da"], cd.luot + them)
         cd.duong_thuong = max(0, cd.duong_thuong - diem)
+        tin_tong_mon = tong_mon_hap_thu(diem, thang_truoc, ho_so, them_vat_pham)
         db.session.commit()
 
-        flash = [("gain", f"Bế quan {diem} tháng: +{nhan} linh lực, +{diem} linh thạch")]
+        flash = [("gain", f"Bế quan {diem} tháng: +{nhan} linh lực, +{diem} linh thạch")] + tin_tong_mon
         if het_han:
             flash.append(("note", "Trận pháp đã hết hạn."))
         if len_tang:
@@ -590,6 +602,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         if viec != "mua" and m["kieu"] in ("tran_phap", "dan_duoc"):
             abort(404)
         trang = "phuong_thi" if viec == "mua" else "kho_do"
+        if viec == "mua" and request.args.get("tu") == "ban_do":
+            trang = "ban_do"
         x = so.get(ma)
         if viec == "mua":
             ho_so = db.session.get(HoSo, 1)
@@ -647,6 +661,9 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             db.session.delete(x)
         db.session.commit()
         return bao("kho_do", text)
+
+    ban_do_context, linh_khi, tong_mon_hap_thu = ban_do.dang_ky(
+        app, thu_muc_tong_mon, nhan_vat, kho, render_tu_tien, bao, realms, roots, stats)
 
     return app
 

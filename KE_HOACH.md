@@ -150,7 +150,7 @@ Năm bậc: **Tạp dịch → Ngoại môn → Nội môn → Chân truyền �
 
 - Khi đủ **cảnh giới + cống hiến tích lũy** thì đủ điều kiện dự thi.
 - **Tổ chức cố định theo thời gian** [Đã chốt]: theo tháng tu luyện. Thất bại thì **phải chờ đúng kỳ tổ chức sau** mới đăng ký thi lại. Thất bại không mất gì khác.
-- [Đề xuất] Chu kỳ mỗi chương (số tháng, chỉnh trong `data/chi_so/khao_hach.json`): Ngoại môn 12, Nội môn 24, Chân truyền 36, Thánh tử 60 (trùng Đại Bỉ).
+- [Đã chốt] Chu kỳ mỗi chương (tháng tu luyện): Ngoại môn 12, Nội môn 36, Chân truyền 60, Thánh tử 120. Số của chương 1 nằm ở `data/chi_so/tong_mon.json`.
 - [Đề xuất] Tới kỳ mà chưa đủ điều kiện thì bỏ qua kỳ đó. Tháng tu luyện nhảy vọt qua nhiều kỳ thì chỉ xử lý **kỳ gần nhất** (giống quy tắc "chỉ một sự kiện chờ cùng lúc"). Khảo hạch nằm ở **hàng chờ riêng**, tách khỏi sự kiện hằng ngày.
 
 **Bốn khảo hạch** (nguồn: tiểu thuyết, người dùng đưa):
@@ -224,7 +224,7 @@ Tách thành **hai nơi trên bản đồ** [Đã chốt: điều chỉnh theo m
 | **Phường thị của tông môn** | Khu thương mại dưới chân núi, do tông môn lập. Cửa tiệm kiểu Vạn Bảo Lâu, Bách Thảo Đường: **thu mua lại đồ** từ đệ tử. Gắn với chức vị: **giảm giá cho Nội môn trở lên** | Theo chức vị                                      |
 | **Tiên Thành trung lập**    | Thành phố lớn không thuộc môn phái nào, ai vào cũng được, không giảm giá                                                                                                  | Công pháp cơ bản, pháp khí phổ thông, nguyên liệu |
 
-- [Đề xuất] Tiên Thành bán **giống hệt Phường Thị hiện tại** (chỉ đổi tên và cách chia) để đỡ viết nội dung mới. [Còn mở: có muốn khác biệt thật về hàng hóa không.]
+- [Đã chốt] Tiên Thành: khoảng 70% hàng nâng cấp (Hoàng, Huyền) và 30% độc quyền. Làm dần: 5b giữ hàng như Phường Thị cũ; sau đó thêm Chợ Trời (hàng đổi ngẫu nhiên), rồi Đấu Giá, cuối cùng Tình Báo (khi đã có NPC). Đấu giá cũng không bán Địa phẩm.
 - **Địa phẩm không bán** (giữ quyết định cũ).
 
 ### 6.8 Địa phẩm: bỏ khỏi Lịch Luyện
@@ -347,14 +347,14 @@ Mỗi giai đoạn có tiêu chí kiểm tra. Chỉ sang giai đoạn sau khi gi
 
 Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn giản nhất.
 
-- [ ] Bảng mới (6.11) và `game/tong_mon.py`: chức vị, cống hiến (hai số), lượt hành động
-- [ ] **Bản đồ thế giới**: khung SVG/CSS, nút vào kiểu lá trúc, địa điểm mở dần theo chức vị, khung chi tiết với nút hành động
-- [ ] Chuyển **Phường Thị** và **Lịch Luyện** ra bản đồ; tách Phường Thị thành phường thị tông môn và Tiên Thành
-- [ ] Vụ Công Đường (việc vặt cho cống hiến)
-- [ ] Động Phủ theo bậc (hệ số linh khí), lương tháng
-- [ ] **Engine khảo hạch** (dữ liệu JSON gồm các bước) + lịch kỳ cố định; loại bước: đo bia, lôi đài
-- [ ] Biến cố chương 1: quản sự chèn ép (bước rẽ nhánh)
-- [ ] 3 NPC chương 1 (phản diện, đồng minh, người dẫn đường), **không API**
+- [x] Bảng mới (6.11) và `game/tong_mon.py`: chức vị, cống hiến (hai số), lượt hành động
+- [x] **Bản đồ thế giới**: khung SVG/CSS, nút vào kiểu lá trúc, địa điểm mở dần theo chức vị, khung chi tiết với nút hành động
+- [x] Chuyển **Phường Thị** và **Lịch Luyện** ra bản đồ; tách Phường Thị thành phường thị tông môn và Tiên Thành
+- [x] Vụ Công Đường (việc vặt cho cống hiến)
+- [x] Động Phủ theo bậc (hệ số linh khí), lương tháng
+- [x] **Engine khảo hạch** (dữ liệu JSON gồm các bước) + lịch kỳ cố định; loại bước: đo bia, lôi đài
+- [x] Biến cố chương 1: quản sự chèn ép (bước rẽ nhánh)
+- [x] 3 NPC chương 1 (phản diện, đồng minh, người dẫn đường), **không API**
 - **Kiểm tra:** đủ điều kiện, tới kỳ thì khảo hạch nổ ra; đậu thì lên Ngoại môn, bản đồ mở thêm; thất bại thì chờ kỳ sau
 
 ### Giai đoạn 5c: Chương 2 (Ngoại môn → Nội môn)
@@ -430,11 +430,13 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ## 11. Các câu hỏi còn mở
 
-1. Chu kỳ khảo hạch mỗi chương (đề xuất 12 / 24 / 36 / 60 tháng).
-2. Tiên Thành bán giống Phường Thị cũ hay khác thật.
-3. Mức lương tháng của Ngoại môn (con số do Claude đề xuất hay người dùng tự đặt trong `data/chi_so/`).
-4. Mốc tu vi cụ thể để địa điểm Đại, Thiên hiện lên bản đồ.
-5. Dùng chung hay thêm riêng cơ chế lượt hành động tông môn (sau khi kiểm tra code Lịch Luyện).
+Đã chốt ngày 2026-12-12:
+
+1. Khảo hạch: 12 / 36 / 60 / 120 tháng.
+2. Tiên Thành: xem 6.7.
+3. Lương: Tạp dịch 1, Ngoại môn 4 linh thạch mỗi tháng tu luyện; Ngoại môn thêm 1 đan hồi phục Phàm mỗi 12 tháng (không có đan cộng tu vi).
+4. Địa điểm hiện theo tu vi: Đại ở Trúc Cơ sơ kỳ, Thiên ở Kim Đan sơ kỳ.
+5. Lượt tông môn tách riêng lượt Lịch Luyện.
 
 ---
 
@@ -450,12 +452,13 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 | 2026-12-12 | Trận pháp, đan dược, dưỡng thương, xáo thứ tự địch (136 test qua)                                                                                                                                        | Dùng thử, chỉnh số liệu                |
 | 2026-12-12 | **Thiết kế Phần 2** (không code): ba tầng giao diện, chức vị, khảo hạch kỳ cố định, sự kiện hằng ngày 5 tháng, sự kiện thế giới, bỏ Địa phẩm khỏi Lịch Luyện, Phường Thị hai nơi; viết lại file kế hoạch | Người dùng duyệt, rồi "bắt đầu làm" 5a |
 | 2026-12-12 | **Giai đoạn 5a**: sự kiện 5 tháng, bỏ Đại/Thiên khỏi sự kiện hằng ngày, bỏ Địa phẩm khỏi Lịch Luyện (140 test qua) | Người dùng chạy thử; 5b khi bảo "bắt đầu làm" |
+| 2026-12-12 | **Giai đoạn 5b**: tông môn, bản đồ, Vụ Công Đường, khảo hạch chương 1, 3 NPC (chờ nội dung), thu mua (151 test qua) | Dán 2 file JSON theo `PROMPT_5B.md`, chơi thử; 5c khi bảo "bắt đầu làm" |
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** Giai đoạn 5a đã xong (chưa chạy trên máy người dùng). Phần 2 từ 5b trở đi **đã thiết kế, chưa code**.
-- **Việc kế tiếp:** người dùng chạy `pytest` trên máy mình, trả lời các câu hỏi ở mục 11; khi người dùng bảo "bắt đầu làm" thì làm **5b**.
-- Việc dùng thử trận pháp, đan dược, dưỡng thương mới (4c) vẫn còn: chạy `pytest` trên máy người dùng và chỉnh số liệu.
+- **Đang ở:** 5a đã chạy ổn trên máy người dùng. 5b đã code, chưa chạy trên máy người dùng, chờ dán 2 file JSON.
+- **Việc kế tiếp:** làm theo `PROMPT_5B.md`, chạy `pytest`, chơi thử. Khi người dùng bảo "bắt đầu làm" thì làm **5c**.
+- Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---
 
