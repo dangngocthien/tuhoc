@@ -109,3 +109,19 @@ def test_khoi_dong_bao_loi_khi_kich_ban_sai(tmp_path):
     ct["nut"]["ket_thang"]["hieu_ung"][1]["ma"] = "vat_pham_la"
     with pytest.raises(Exception, match="vat_pham_la"):
         tao_app(tmp_path, ct=ct)
+
+
+def test_trang_tu_tien_bao_popup_khi_co_luot_dang_do(app):
+    c = app.test_client()
+    assert 'id="kich-ban-cho" data-id=""' in c.get("/tu-tien").get_data(as_text=True)
+    luot = mo(app)
+    for duong in ("/tu-tien", "/ban-do"):
+        assert f'id="kich-ban-cho" data-id="{luot}"' in c.get(duong).get_data(as_text=True)
+    c.post(f"/kich-ban/{luot}/chon", data={"chon": "lui"})   # xong thì không bật lại popup
+    assert 'id="kich-ban-cho" data-id=""' in c.get("/tu-tien").get_data(as_text=True)
+
+
+def test_trang_nap_script_popup(app):
+    c = app.test_client()
+    assert "kich_ban.js" in c.get("/tu-tien").get_data(as_text=True)
+    assert c.get("/static/kich_ban.js").status_code == 200

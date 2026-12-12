@@ -13,7 +13,7 @@ import config
 import kich_ban_chay
 from game import chi_so, cultivation as cv, linh_can as lc
 from game import combat, cong_phap as cph, kich_ban_nap as knap, loi_ke_api, su_kien as sk, tong_mon as tm, vat_pham as vp
-from models import (ChienDau, Character, KeThu, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TongMon,
+from models import (ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TongMon,
                     TranPhap, VatPhamSoHuu, db)
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
@@ -273,6 +273,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             "ban_do": (ban_do or ban_do_context()) if trang == "ban_do" else None,
             "he_so_noi_o": linh_khi(),
             "khao_hach_mo": bool(tm.load() and db.session.get(TongMon, 1).khao_hach),
+            "kich_ban_id": getattr(KichBanDangChay.query.filter_by(xong=False).order_by(KichBanDangChay.id).first(), "id", ""),
             "loai_loc": loai,
             "hang_vp": hang_vp,
             "kho_do": kho_do,

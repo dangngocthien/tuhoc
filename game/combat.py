@@ -105,6 +105,15 @@ def tao_dich(stats, level, cr, bac, goc, rng):
     return d
 
 
+def dau_tap(ta, stats, level, cr, ti_le_bac, ten, he, rng):
+    """Đấu tập: tạo địch ở tầng `level` (cảnh giới thứ `cr`) rồi đánh một trận. Trả về (thắng, địch).
+
+    Chỉ tính toán, không đụng DB nên thua không có hậu quả: không dưỡng thương, không rơi đồ,
+    không kết thù, không tốn lượt. Nơi gọi tự quyết định có áp hậu quả nào khác hay không."""
+    d = tao_dich(stats, level, cr, quay_linh_can(ti_le_bac, rng), {"ten": ten, "he": he}, rng)
+    return danh(ta, d, rng), d
+
+
 def level_ke_thu(level, bac, so_thang, toi_da):
     """Kẻ thù cũ lên tầng theo tháng tu luyện, trần do linh căn."""
     them = min(CD["linh_can_dich"][bac]["tang_toi_da"], so_thang // CD["thang_moi_tang_ke_thu"])

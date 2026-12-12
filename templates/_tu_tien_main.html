@@ -1,5 +1,7 @@
 {# Khung chung của mọi trang tu tiên: thanh trạng thái, nội dung trang, thanh tab. #}
 <div data-hieu-ung="{{ hieu_ung }}"></div>
+{# Có kịch bản đang dở thì static/kich_ban.js mở popup toàn màn hình (bắt buộc, không đóng được cho tới khi xong). #}
+<div id="kich-ban-cho" data-id="{{ kich_ban_id }}" hidden></div>
 {% if flash %}
 <div class="toasts" role="status">
   {% for kind, text in flash %}<p class="toast {{ kind }}">{{ text }}</p>{% endfor %}

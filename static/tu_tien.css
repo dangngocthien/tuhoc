@@ -222,3 +222,15 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .ban-do .dot { position: static; display: inline-block; width: 0.55rem; height: 0.55rem; margin-left: 0.3rem; border-radius: 50%; background: #c2452d; }
 .nut-la .dot { position: static; display: inline-block; width: 0.55rem; height: 0.55rem; margin-left: 0.35rem; border-radius: 50%; background: #c2452d; }
 @media (max-width: 600px) { .ban-do { aspect-ratio: auto; height: 26rem; } .ban-do .noi { font-size: 0.72rem; max-width: 5.5rem; padding: 0.25rem 0.4rem; } }
+
+/* Popup kịch bản (khảo hạch, bí cảnh): toàn màn hình, không đóng được cho tới khi kết thúc */
+.kb-nen { z-index: 40; background: rgba(24, 40, 43, 0.82); }
+.kb-hop { width: min(100%, 38rem); max-height: 92vh; text-align: left; }
+.kb-hop h2 { margin: 0 0 0.8rem; text-align: center; }
+.kb-hop .dong-ke { margin: 0 0 0.7rem; line-height: 1.6; animation: hien-sau 0.4s ease-out both; }
+.kb-hop .kb-ket { text-align: center; font-weight: 700; color: var(--ngoc-dam); }
+.kb-hop .kb-doi { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 0.7rem; }
+.kb-lc { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.kb-lc .primary { text-align: left; }
+.kb-lc .primary:disabled { opacity: 0.5; cursor: wait; }
+@media (prefers-reduced-motion: reduce) { .kb-hop .dong-ke { animation: none; } }

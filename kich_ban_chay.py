@@ -20,10 +20,9 @@ def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats):
     def dau(chenh):
         char, r = db.session.get(Character, 1), app.rng
         level = max(1, min(cv.max_level(realms), char.level + chenh))
-        d = combat.tao_dich(stats, level, cv.vi_tri(level, realms)[0],
-                            combat.quay_linh_can([x["ti_le"] for x in roots["bac"]], r),
-                            {"ten": "Đối thủ", "he": r.choice(("Kim", "Mộc", "Thủy", "Hỏa", "Thổ"))}, r)
-        return combat.danh(nhan_vat()[0], d, r)
+        return combat.dau_tap(nhan_vat()[0], stats, level, cv.vi_tri(level, realms)[0],
+                              [x["ti_le"] for x in roots["bac"]], "Đối thủ",
+                              r.choice(("Kim", "Mộc", "Thủy", "Hỏa", "Thổ")), r)[0]
 
     def ap_dung(hieu_ung):
         """Áp hiệu ứng ngoài engine, trả về danh sách dòng báo thay đổi."""

@@ -89,3 +89,16 @@ def test_thu_tu_dich_bi_xao_tron_nhung_on_dinh(client):  # noqa: F811
     thu_tu = [tang_theo_thu_tu(n) for n in range(15)]
     assert all(len(t) == 4 for t in thu_tu)
     assert any(t != sorted(t) for t in thu_tu)  # không còn luôn xếp từ yếu đến mạnh
+
+
+def test_dau_tap_khong_dong_toi_database(client):  # noqa: F811
+    import random
+
+    from game import chi_so
+    from models import ChienDau, KeThu, db
+    stats, rng = chi_so.load_stats(), random.Random(3)
+    ti = [100] + [0] * (len(combat.CD["linh_can_dich"]) - 1)
+    thang, d = combat.dau_tap(nv(5), stats, 1, 0, ti, "Bạn tập", "Kim", rng)
+    assert thang is True and d["ten"] == "Bạn tập" and d["he"] == "Kim" and d["level"] == 1
+    with client.application.app_context():  # thua hay thắng cũng không có gì để ghi
+        assert db.session.get(ChienDau, 1).duong_thuong == 0 and KeThu.query.count() == 0

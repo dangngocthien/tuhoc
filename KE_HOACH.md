@@ -371,11 +371,11 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 - [x] **Engine kịch bản** `game/kich_ban.py`: nút `lua_chon` / `dau` (nhiều trận liên tiếp) / `kiem_tra` / `ket_thuc`; `den` là id nút hay xác suất; điều kiện theo cờ, level, linh thạch, thương; hiệu ứng `co`, `thuong`, `linh_thach`, `cong_hien`, `tu_vi`, `vat_pham`; trạng thái JSON lưu được; `kiem_tra()` bắt nút trỏ sai, mồ côi, cụt, vòng lặp tự động (18 test)
 - [x] Nạp kịch bản từ `data/chi_so/kich_ban/` (cấu trúc) + `data/noi_dung/kich_ban/` (lời kể theo id nút), kiểm tra lúc nạp, nối vào `kiem_tra_chi_so.py`
 - [x] Bảng lưu tiến trình kịch bản đang chạy (kịch bản nào, nút nào, cờ, thương) + route chạy từng bước, áp hiệu ứng và lưu trong cùng một lần commit
-- [ ] Popup toàn màn hình dùng chung cho khảo hạch và bí cảnh
+- [x] Popup toàn màn hình dùng chung cho khảo hạch và bí cảnh
 - [ ] Khảo hạch Nội môn (Luyện Khí đại viên mãn, đấu lôi đài tranh Top, phe phái ám sát) viết bằng kịch bản mới
 - [ ] Bí cảnh: bảng cổng (kịch bản, độ hiếm, tháng xuất hiện, tháng hết hạn), chu kỳ và tỉ lệ hiếm ở `data/chi_so/`, cổng hiện trên bản đồ kèm đếm ngược, trừ 1 lượt hành động khi vào
-- [ ] Chế độ đấu tập trong `combat.py` (thua không hậu quả, không rơi đồ, không kết thù)
-- [ ] Hệ thống thương tích (thương nhẹ / nặng) nếu code hiện tại chưa có; kiểm tra khi làm
+- [x] Chế độ đấu tập trong `combat.py` (thua không hậu quả, không rơi đồ, không kết thù)
+- [x] Hệ thống thương tích (thương nhẹ / nặng) nếu code hiện tại chưa có; kiểm tra khi làm (đã có sẵn: `ChienDau.duong_thuong` tính bằng tháng, không làm thêm)
 - [x] Tạo file rỗng cho nội dung, soạn `PROMPT_5C.md` để AI khác viết kịch bản (13 cặp tệp rỗng đã tạo; chờ người dùng dán nội dung)
 - **Kiểm tra:** khảo hạch Nội môn chạy được; cổng bí cảnh xuất hiện và hết hạn đúng tháng; đóng trang giữa chừng rồi vào lại vẫn ở đúng nút
 
