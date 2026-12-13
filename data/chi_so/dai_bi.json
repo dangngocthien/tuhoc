@@ -1,0 +1,66 @@
+{
+  "chu_ky": 60,
+  "so_nguoi": 16,
+  "tu_chat": {
+    "kem": { "thang_moi_tang": 18, "dao_dong": 1 },
+    "kha": { "thang_moi_tang": 14, "dao_dong": 1 },
+    "gioi": { "thang_moi_tang": 10, "dao_dong": 2 },
+    "thien_tai": { "thang_moi_tang": 7, "dao_dong": 2 }
+  },
+  "npc": {
+    "trieu_hac": { "level": 4, "tu_chat": "kem" },
+    "lam_binh": { "level": 3, "tu_chat": "kha" },
+    "bach_truong_lao": { "level": 8, "tu_chat": "kha" },
+    "lieu_vo_anh": { "level": 9, "tu_chat": "gioi" },
+    "co_thanh_phong": { "level": 8, "tu_chat": "gioi" },
+    "to_minh_nguyet": { "level": 11, "tu_chat": "kha" },
+    "han_thiet_son": { "level": 15, "tu_chat": "gioi" },
+    "diep_lang_van": { "level": 13, "tu_chat": "gioi" },
+    "thanh_hu_dao_nhan": { "level": 18, "tu_chat": "thien_tai" },
+    "mac_thien_ta": { "level": 23, "tu_chat": "thien_tai" },
+    "moc_tieu_vu": { "level": 20, "tu_chat": "gioi" },
+    "huyen_co_ton_gia": { "level": 27, "tu_chat": "thien_tai" }
+  },
+  "vo_danh": {
+    "lech": [-2, 2]
+  },
+  "tran_npc": {
+    "co_ban": 50,
+    "moi_tang": 6,
+    "toi_thieu": 5,
+    "toi_da": 95
+  },
+  "thuong": {
+    "vo_dich": {
+      "cong_hien": 500,
+      "linh_thach": 800,
+      "tu_vi": 1500,
+      "danh_tieng": 50,
+      "vat_pham": ["pb_quang_dia"]
+    },
+    "top_2": {
+      "cong_hien": 300,
+      "linh_thach": 450,
+      "tu_vi": 900,
+      "danh_tieng": 30
+    },
+    "top_4": {
+      "cong_hien": 180,
+      "linh_thach": 250,
+      "tu_vi": 500,
+      "danh_tieng": 18
+    },
+    "top_8": {
+      "cong_hien": 90,
+      "linh_thach": 120,
+      "tu_vi": 250,
+      "danh_tieng": 8
+    },
+    "top_16": {
+      "cong_hien": 30,
+      "linh_thach": 40,
+      "tu_vi": 100,
+      "danh_tieng": 2
+    }
+  }
+}

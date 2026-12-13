@@ -146,3 +146,12 @@ class KichBanDangChay(db.Model):
     state = db.Column(db.JSON, nullable=False)          # trạng thái engine: nút, cờ, thương, bước
     xong = db.Column(db.Boolean, nullable=False, default=False)
     ket_qua = db.Column(db.String(60))                  # tên kết quả ở nút ket_thuc
+
+
+class DaiBiKy(db.Model):
+    """Một kỳ Tông Môn Đại Bỉ đã có kết quả (lịch sử). `xep_hang`: danh sách {ten, level, he, la_ta, hang}."""
+    id = db.Column(db.Integer, primary_key=True)
+    ky = db.Column(db.Integer, nullable=False, unique=True)   # số thứ tự kỳ = tháng tu luyện // chu kỳ
+    thang = db.Column(db.Integer, nullable=False)              # tháng tu luyện lúc diễn ra
+    tham_gia = db.Column(db.Boolean, nullable=False, default=False)
+    xep_hang = db.Column(db.JSON, nullable=False, default=list)

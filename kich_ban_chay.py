@@ -53,6 +53,9 @@ def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats, khi_xong, ta
                 dong.append(f"Nhận {vp.load()[0].get(h['ma'], {}).get('ten', h['ma'])}")
         return dong
 
+    app.kich_ban_rieng = {}  # ma -> (hien(row), chon(row, ma)) cho lượt không theo đồ thị (Đại Bỉ)
+    app.ap_dung_hieu_ung = ap_dung
+
     def doan(k, e):
         """Lời kể của một mục nhật ký (bỏ qua mục ghi lại lựa chọn)."""
         if "chon" in e:
@@ -104,18 +107,24 @@ def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats, khi_xong, ta
 
     def tim(luot_id):
         row = db.session.get(KichBanDangChay, luot_id)
+        if row is not None and row.ma in app.kich_ban_rieng:
+            return row
         if row is None or row.ma not in ds or row.state["nut"] not in ds[row.ma]["kb"]["nut"]:
             abort(404)  # lượt không có, hoặc kịch bản đã bị đổi/xóa sau khi lưu
         return row
 
     @app.get("/kich-ban/<int:luot_id>")
     def kich_ban_xem(luot_id):
-        return jsonify(hien(tim(luot_id)))
+        row = tim(luot_id)
+        return jsonify(app.kich_ban_rieng[row.ma][0](row) if row.ma in app.kich_ban_rieng else hien(row))
 
     @app.post("/kich-ban/<int:luot_id>/chon")
     def kich_ban_chon(luot_id):
         row = tim(luot_id)
-        kq = None if row.xong else chay_buoc(row, request.form.get("chon", ""))
+        if row.ma in app.kich_ban_rieng:
+            kq = app.kich_ban_rieng[row.ma][1](row, request.form.get("chon", ""))
+        else:
+            kq = None if row.xong else chay_buoc(row, request.form.get("chon", ""))
         if kq is None:
             return jsonify({"loi": "Kịch bản đã kết thúc hoặc lựa chọn không hợp lệ."}), 400
         return jsonify(kq)

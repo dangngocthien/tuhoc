@@ -103,3 +103,14 @@ Theo `PROMPT_5E.md`. Không có khóa thì tính năng chưa mở.
 - `cot_truyen`: `{"cot_truyen_01": {"loai", "gia_tri", "noi"}, ...}`. Mã là mã kịch bản (tệp cùng tên ở `kich_ban/`, cả `data/chi_so` và `data/noi_dung`). `loai` = `thang_nguoi` (`gia_tri` là tên địch đã thắng ít nhất một lần, như hiện ở Kẻ Thù Cũ), `thang_so` (`gia_tri` là tổng số trận đã thắng, số nguyên từ 1), `gap_npc` (`gia_tri` là mã NPC trong `npc.json` hoặc `chuong_1.json`, mở khi NPC đã xuất hiện, tức đạt bậc của chương). `noi` là mã địa điểm trên bản đồ nơi hiện nút (ví dụ `ngoai_mon`). Xem xong (kịch bản kết thúc, kết quả nào cũng vậy) thì không hiện lại; không tốn lượt; đang dưỡng thương thì chưa vào được.
 - `tai_xuat`: `{"them_tang": số nguyên từ 0}`. Có khóa này thì sau khi kịch bản khảo hạch Nội môn, Chân truyền, Thánh tử kết thúc (đạt hay không), phản diện của chương đó (NPC `vai` = `phan_dien` trong `npc.json`) thành kẻ thù cũ ở Lịch Luyện, tầng = tầng người chơi + `them_tang`. Kẻ thù cũ đã đầy hoặc trùng tên thì bỏ qua.
 - NPC chương 2 đến 4 nằm ở `data/noi_dung/tong_mon/npc.json` (chữ, không phải số liệu); kiểm tra bằng `python kiem_tra_tong_mon.py`.
+
+## Giai đoạn 5f: Tông Môn Đại Bỉ (`dai_bi.json`, để trống = chưa mở)
+
+Theo `PROMPT_5F.md`. Chữ ở `data/noi_dung/dai_bi/` (`loi_ke.json`, `vo_danh.json`; thiếu thì dùng lời mặc định).
+- `chu_ky`: số tháng tu luyện giữa hai kỳ. Qua kỳ khi hấp thụ thì mở; nhiều kỳ trôi qua chỉ mở kỳ gần nhất; đang có kỳ dở thì kỳ mới bị bỏ.
+- `so_nguoi`: lũy thừa của 2 (4 đến 64). Vòng 1 đo bia giữ nửa số người có tầng cao nhất, sau đó đấu loại trực tiếp.
+- `tu_chat` + `npc`: NPC lõi có tầng gốc và tư chất; tầng ở kỳ k = gốc + tháng tu luyện / `thang_moi_tang` + ngẫu nhiên 0..`dao_dong` (cố định theo kỳ). Chỗ còn thiếu lấp bằng đệ tử vô danh, tầng = tầng người chơi + `vo_danh.lech`.
+- `tran_npc`: xác suất thắng của trận giữa hai NPC (phần trăm) = `co_ban` + chênh tầng × `moi_tang`, kẹp `toi_thieu`..`toi_da`.
+- `thuong.<nhãn>`: nhãn `vo_dich`, `top_2`, `top_4`, ... `top_<so_nguoi>` (bắt buộc đủ). Khóa tùy chọn: `cong_hien`, `linh_thach`, `tu_vi`, `danh_tieng`, `vat_pham` (danh sách mã). Không có phạt.
+- Từ Ngoại môn trở lên được dự (đấu thật bằng đấu tập, thua không thương, không kết thù, không tốn lượt). Tạp dịch chỉ xem bảng xếp hạng ở Khảo Hạch Đài. Lịch sử các kỳ ở bảng `DaiBiKy`.
+

@@ -10,6 +10,7 @@ from flask import Flask, abort, render_template, request
 
 import ban_do
 import config
+import dai_bi_chay
 import kich_ban_chay
 import the_gioi
 from game import chi_so, cultivation as cv, linh_can as lc
@@ -701,6 +702,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
     app.mo_kich_ban = kich_ban_chay.dang_ky(
         app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats,
         lambda ma, kq: khi_xong_kich_ban(ma, kq) + khi_xong_dia_diem(ma, kq), tang_goc)
+    dai_bi_chay.dang_ky(app, nhan_vat, realms, roots, stats)
 
     return app
 

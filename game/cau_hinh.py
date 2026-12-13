@@ -373,6 +373,65 @@ def _loi_bi_canh(d):
     return loi
 
 
+def _loi_dai_bi(d):
+    loi = []
+    khoa = ("chu_ky", "so_nguoi", "tu_chat", "npc", "vo_danh", "tran_npc", "thuong")
+    if not _dt(loi, "dai_bi", d, khoa):
+        return loi
+    _so(loi, "chu_ky", d["chu_ky"], 1, nguyen=True)
+    n = d["so_nguoi"]
+    _so(loi, "so_nguoi", n, 4, 64, nguyen=True)
+    if _la_so(n, 4, 64, True) and n & (n - 1):
+        loi.append(f"so_nguoi: {n!r} phải là lũy thừa của 2 (4, 8, 16, 32, 64)")
+    tc = d["tu_chat"]
+    if isinstance(tc, dict) and tc:
+        for ten, x in tc.items():
+            if _dt(loi, f"tu_chat.{ten}", x, ("thang_moi_tang", "dao_dong")):
+                _so(loi, f"tu_chat.{ten}.thang_moi_tang", x["thang_moi_tang"], 1, nguyen=True)
+                _so(loi, f"tu_chat.{ten}.dao_dong", x["dao_dong"], 0, nguyen=True)
+    else:
+        loi.append("tu_chat: phải là đối tượng không rỗng {tên tư chất: {...}}")
+        tc = {}
+    if not isinstance(d["npc"], dict):
+        loi.append("npc: phải là đối tượng {mã NPC: {level, tu_chat}}")
+    else:
+        if _la_so(n, 4, 64, True) and len(d["npc"]) > n - 1:
+            loi.append(f"npc: có {len(d['npc'])} người, nhiều hơn so_nguoi - 1 = {n - 1} chỗ")
+        for ma, x in d["npc"].items():
+            if _dt(loi, f"npc.{ma}", x, ("level", "tu_chat")):
+                _so(loi, f"npc.{ma}.level", x["level"], 1, nguyen=True)
+                if x["tu_chat"] not in tc:
+                    loi.append(f"npc.{ma}.tu_chat: '{x['tu_chat']}' không có trong tu_chat")
+    if _dt(loi, "vo_danh", d["vo_danh"], ("lech",)):
+        l = d["vo_danh"]["lech"]
+        if not (isinstance(l, list) and len(l) == 2 and all(_la_so(v, nguyen=True) for v in l) and l[0] <= l[1]):
+            loi.append(f"vo_danh.lech: cần dạng [nhỏ, lớn] gồm hai số nguyên (được âm), nhỏ ≤ lớn; đang là {l!r}")
+    if _dt(loi, "tran_npc", d["tran_npc"], ("co_ban", "moi_tang", "toi_thieu", "toi_da")):
+        t = d["tran_npc"]
+        _so(loi, "tran_npc.co_ban", t["co_ban"], 0, 100)
+        _so(loi, "tran_npc.moi_tang", t["moi_tang"], 0, 100)
+        _so(loi, "tran_npc.toi_thieu", t["toi_thieu"], 0, 100)
+        _so(loi, "tran_npc.toi_da", t["toi_da"], 0, 100)
+        if _la_so(t["toi_thieu"]) and _la_so(t["toi_da"]) and t["toi_thieu"] > t["toi_da"]:
+            loi.append("tran_npc: toi_thieu phải ≤ toi_da")
+    th = d["thuong"]
+    if isinstance(th, dict) and _la_so(n, 4, 64, True) and not n & (n - 1):
+        can = ["vo_dich"] + [f"top_{1 << i}" for i in range(n.bit_length() - 1, 0, -1)]
+        _dt(loi, "thuong", th, can)
+        for nhan in can:
+            x = th.get(nhan)
+            if not isinstance(x, dict):
+                continue
+            for k in ("cong_hien", "linh_thach", "tu_vi", "danh_tieng"):
+                if k in x:
+                    _so(loi, f"thuong.{nhan}.{k}", x[k], 0, nguyen=True)
+            if "vat_pham" in x and not (isinstance(x["vat_pham"], list) and all(isinstance(m, str) for m in x["vat_pham"])):
+                loi.append(f"thuong.{nhan}.vat_pham: phải là danh sách mã vật phẩm")
+    elif not isinstance(th, dict):
+        loi.append("thuong: phải là đối tượng {nhãn hạng: phần thưởng}")
+    return loi
+
+
 LOAI_COT_TRUYEN = ("thang_nguoi", "thang_so", "gap_npc")
 
 
@@ -459,14 +518,14 @@ def _loi_the_gioi(d):
     return loi
 
 
-KIEM = {"the_gioi": _loi_the_gioi, "bi_canh": _loi_bi_canh, "tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
+KIEM = {"dai_bi": _loi_dai_bi, "the_gioi": _loi_the_gioi, "bi_canh": _loi_bi_canh, "tong_mon": _loi_tong_mon, "vat_pham": _loi_vat_pham, "chien_dau": _loi_chien_dau, "tu_luyen": _loi_tu_luyen, "canh_gioi": _loi_canh_gioi, "linh_can": _loi_linh_can,
         "chi_so_nhan_vat": _loi_chi_so_nhan_vat, "cong_phap": _loi_cong_phap,
         "su_kien": _loi_su_kien, "dot_pha": _loi_dot_pha, "loi_ke_api": _loi_loi_ke_api}
 
 
 # ---------- Đọc ----------
 
-DUOC_TRONG = ("tong_mon", "bi_canh", "the_gioi")
+DUOC_TRONG = ("tong_mon", "bi_canh", "the_gioi", "dai_bi")
 
 def _doc_tho(ten, thu_muc):
     """Trả về (dữ liệu hoặc None, danh sách lỗi)."""

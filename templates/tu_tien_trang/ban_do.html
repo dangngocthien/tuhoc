@@ -143,6 +143,21 @@
   <p>Tu vi cần {{ bd.ky.can_tu_vi }}: <strong>{{ "đủ" if bd.ky.du_tu_vi else "chưa đủ" }}</strong> · Cống hiến cần {{ bd.ky.can_cong_hien }}: <strong>{{ "đủ" if bd.ky.du_cong_hien else "chưa đủ" }}</strong></p>
   <p class="hint">Tổ chức mỗi {{ bd.ky.chu_ky }} tháng tu luyện, kỳ tới còn {{ bd.ky.con }} tháng. Đủ điều kiện đúng lúc tới kỳ thì được dự thi.</p>
   {% endif %}
+  {% set di = bd.dai_bi %}
+  {% if di %}
+  <h3>Tông Môn Đại Bỉ</h3>
+  <p class="hint">Mở mỗi {{ di.chu_ky }} tháng tu luyện, kỳ tới còn {{ di.con }} tháng.
+    {% if di.du %}Đệ tử Ngoại môn trở lên được dự.{% else %}Chưa là đệ tử nên chỉ được xem.{% endif %}</p>
+  {% if di.dang %}<p>Đại Bỉ đang diễn ra, hãy hoàn tất trong cửa sổ đang mở.</p>{% endif %}
+  {% if di.cuoi %}
+  <p>Kỳ gần nhất (kỳ {{ di.cuoi.ky }}){% if not di.cuoi.tham_gia %} · ngươi chỉ xem{% endif %}:</p>
+  <ol class="bang-xep-hang">
+    {% for x in di.cuoi.xep_hang %}
+    <li{% if x.la_ta %} class="la-ta"{% endif %}><strong>{{ x.hang }}</strong> · {{ x.ten }} <small>({{ x.he }}, tầng {{ x.level }})</small></li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="hint">Chưa có kỳ Đại Bỉ nào.</p>{% endif %}
+  {% endif %}
   {% endif %}
 </section>
 {% endif %}

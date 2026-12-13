@@ -123,7 +123,7 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
             elif ma:
                 t.khao_hach = {"ma": ma, "buoc": 0}
                 tin.append(("up", f"Kỳ khảo hạch {tm.TEN_BAC[ma]} đã mở, hãy tới Khảo Hạch Đài."))
-        return tin
+        return tin + app.dai_bi_hap_thu(thang_truoc, ho_so)
 
     def chot_loi_thoai(ds, t, char, cr):
         """Chọn lời thoại từng NPC: lời API đã lưu cho mốc này, hoặc gọi API một lần (còn trần lượt mỗi ngày), hoặc lời viết sẵn."""
@@ -192,6 +192,7 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
                                for m, x in so.items() if loc(ds[m])])
         if cfg and ma == "khao_hach_dai":
             ra.update(khao_hach_context(cfg, nd, t, char, ho_so))
+            ra["dai_bi"] = app.dai_bi_xem(ho_so, t.chuc_vi)
         return ra
 
     def cfg_pham(cfg):
