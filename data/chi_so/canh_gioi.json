@@ -1,11 +1,11 @@
 [
-  {"name": "Luyện Khí",  "tang": 9, "diem": 200,  "he_so_chuan": 1.5},
-  {"name": "Trúc Cơ",    "tang": 9, "diem": 500,  "he_so_chuan": 5},
-  {"name": "Kim Đan",    "tang": 9, "diem": 900,  "he_so_chuan": 18},
-  {"name": "Nguyên Anh", "tang": 9, "diem": 1400, "he_so_chuan": 60},
-  {"name": "Hóa Thần",   "tang": 9, "diem": 1900, "he_so_chuan": 60},
-  {"name": "Luyện Hư",   "tang": 9, "diem": 2400, "he_so_chuan": 60},
-  {"name": "Hợp Thể",    "tang": 9, "diem": 3000, "he_so_chuan": 60},
-  {"name": "Đại Thừa",   "tang": 9, "diem": 3600, "he_so_chuan": 60},
-  {"name": "Độ Kiếp",    "tang": 9, "diem": 4400, "he_so_chuan": 60}
+  {"name": "Luyện Khí",  "tang": 9, "diem": 19,   "he_so_chuan": 1.5},
+  {"name": "Trúc Cơ",    "tang": 9, "diem": 48,   "he_so_chuan": 5},
+  {"name": "Kim Đan",    "tang": 9, "diem": 88,   "he_so_chuan": 18},
+  {"name": "Nguyên Anh", "tang": 9, "diem": 140,  "he_so_chuan": 60},
+  {"name": "Hóa Thần",   "tang": 9, "diem": 190,  "he_so_chuan": 60},
+  {"name": "Luyện Hư",   "tang": 9, "diem": 240,  "he_so_chuan": 60},
+  {"name": "Hợp Thể",    "tang": 9, "diem": 300,  "he_so_chuan": 60},
+  {"name": "Đại Thừa",   "tang": 9, "diem": 360,  "he_so_chuan": 60},
+  {"name": "Độ Kiếp",    "tang": 9, "diem": 440,  "he_so_chuan": 60}
 ]

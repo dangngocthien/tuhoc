@@ -51,9 +51,9 @@
   },
   "khao_hach": {
     "ngoai_mon": {
-      "chu_ky": 12,
+      "chu_ky": 6,
       "level": 4,
-      "cong_hien": 100,
+      "cong_hien": 20,
       "buoc": [
         {
           "ma": "bia_da",
@@ -83,21 +83,21 @@
       ]
     },
     "noi_mon": {
-      "chu_ky": 36,
+      "chu_ky": 10,
       "level": 9,
-      "cong_hien": 250,
+      "cong_hien": 85,
       "kich_ban": "khao_hach_noi_mon"
     },
     "chan_truyen": {
-      "chu_ky": 60,
+      "chu_ky": 15,
       "level": 19,
-      "cong_hien": 500,
+      "cong_hien": 420,
       "kich_ban": "khao_hach_chan_truyen"
     },
     "thanh_tu": {
-      "chu_ky": 120,
+      "chu_ky": 20,
       "level": 28,
-      "cong_hien": 1000,
+      "cong_hien": 950,
       "kich_ban": "khao_hach_thanh_tu"
     }
   }
