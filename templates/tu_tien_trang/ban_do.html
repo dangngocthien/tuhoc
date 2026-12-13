@@ -23,16 +23,16 @@
     {% endif %}
     {% endfor %}
     {% for d in bd.dia_diem %}
-    <a class="noi dai" style="left: {{ d.x }}%; top: {{ d.y }}%" href="/ban-do/dia-diem/{{ d.ma }}" hx-get="/ban-do/dia-diem/{{ d.ma }}" hx-target="#main" hx-push-url="true" data-may title="{{ d.ten }}" aria-label="{{ d.ten }}">⚔️</a>
+    <a class="noi dai" style="left: {{ d.x }}%; top: {{ d.y }}%" href="/ban-do/dia-diem/{{ d.ma }}" hx-get="/ban-do/dia-diem/{{ d.ma }}" hx-target="#main" hx-push-url="true" data-may title="{{ d.ten }}" aria-label="{{ d.ten }}"><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/kiem.png') }}" alt=""></a>
     {% endfor %}
     {% for c in bd.cong %}
-    <button type="button" class="noi cong{% if c.lon %} lon{% endif %}" style="left: {{ c.x }}%; top: {{ c.y }}%" hx-post="/ban-do/bi-canh/{{ c.id }}" hx-target="#main" hx-confirm="Vào {{ c.ten }}? Tốn một lượt lịch luyện, đã vào thì không rút lui được.">{{ "✨" if c.lon else "🌀" }} {{ c.ten }}<small>còn {{ c.con }} tháng</small></button>
+    <button type="button" class="noi cong{% if c.lon %} lon{% endif %}" style="left: {{ c.x }}%; top: {{ c.y }}%" hx-post="/ban-do/bi-canh/{{ c.id }}" hx-target="#main" hx-confirm="Vào {{ c.ten }}? Tốn một lượt lịch luyện, đã vào thì không rút lui được."><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/' ~ ('lap_lanh' if c.lon else 'xoay') ~ '.png') }}" alt=""> {{ c.ten }}<small>còn {{ c.con }} tháng</small></button>
     {% endfor %}
   </div>
   {% if bd.dia_diem %}
   <div class="filters small" role="group" aria-label="Địa điểm cơ duyên">
     {% for d in bd.dia_diem %}
-    <button hx-get="/ban-do/dia-diem/{{ d.ma }}" hx-target="#main" hx-push-url="true" data-may>⚔️ {{ d.ten }}</button>
+    <button hx-get="/ban-do/dia-diem/{{ d.ma }}" hx-target="#main" hx-push-url="true" data-may><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/kiem.png') }}" alt=""> {{ d.ten }}</button>
     {% endfor %}
   </div>
   {% endif %}
@@ -103,7 +103,7 @@
       <h3>{{ m.ten }} ×{{ m.so_luong }}</h3>
       <p><small>{{ m.pham }} phẩm{% if m.deo %} · đang trang bị{% endif %}</small></p>
       <p>{{ m.mo_ta }}</p>
-      <button type="button" class="ghost" hx-post="/ban-do/ban/{{ m.ma }}?noi=phuong_thi{{ q }}" hx-target="#main" hx-confirm="Bán {{ m.ten }} lấy {{ m.gia_thu }} linh thạch?" {% if m.deo %}disabled{% endif %}>Bán · 💎 {{ m.gia_thu }}</button>
+      <button type="button" class="ghost" hx-post="/ban-do/ban/{{ m.ma }}?noi=phuong_thi{{ q }}" hx-target="#main" hx-confirm="Bán {{ m.ten }} lấy {{ m.gia_thu }} linh thạch?" {% if m.deo %}disabled{% endif %}>Bán · <img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt=""> {{ m.gia_thu }}</button>
     </article>
     {% else %}
     <p class="hint">Không có món nào để bán ở mục này.</p>
@@ -117,7 +117,7 @@
       <p><small>{{ m.pham }} phẩm{% if m.ma in kho_do %} · đang có ×{{ kho_do[m.ma].so_luong }}{% endif %}</small></p>
       <p>{{ m.mo_ta }}</p>
       {% if m.hieu_ung %}<p class="buff">{{ m.hieu_ung }}</p>{% endif %}
-      <button type="button" class="ghost" hx-post="/tu-tien/vat-pham/{{ m.ma }}/mua?tu=ban_do&noi=phuong_thi{{ q }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button>
+      <button type="button" class="ghost" hx-post="/tu-tien/vat-pham/{{ m.ma }}/mua?tu=ban_do&noi=phuong_thi{{ q }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · <img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt=""> {{ m.gia }}</button>
     </article>
     {% else %}
     <p class="hint">Không có món nào ở mục này. Thăng chức để mở thêm hàng.</p>

@@ -34,7 +34,7 @@
       {% if m.ma in so_huu %}<span class="tag">Đã có</span>
       {% elif m.ma not in hop_he %}<span class="tag muted">Khác hệ</span>
       {% elif not du[m.pham] %}<span class="tag muted">Cần {{ m.yeu_cau_canh_gioi }}</span>
-      {% else %}<button class="ghost" hx-post="{{ url_for('cong_phap', ma=m.ma, viec='mua', pham=pham_loc, he=he_loc) }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button>{% endif %}
+      {% else %}<button class="ghost" hx-post="{{ url_for('cong_phap', ma=m.ma, viec='mua', pham=pham_loc, he=he_loc) }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · <img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt=""> {{ m.gia }}</button>{% endif %}
     </article>
     {% endfor %}
   </div>
@@ -51,7 +51,7 @@
       {% if m.hieu_ung %}<p class="buff">{{ m.hieu_ung }}</p>{% endif %}
       {% if m.kieu == "phap_bao" and m.ma in kho_do %}<span class="tag">Đã có</span>
       {% elif not du[m.pham] %}<span class="tag muted">Chưa đủ cảnh giới</span>
-      {% else %}<button class="ghost" hx-post="{{ url_for('vat_pham', ma=m.ma, viec='mua', loai=loai_loc, pham=pham_loc, he=he_loc) }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · 💎 {{ m.gia }}</button>{% endif %}
+      {% else %}<button class="ghost" hx-post="{{ url_for('vat_pham', ma=m.ma, viec='mua', loai=loai_loc, pham=pham_loc, he=he_loc) }}" hx-target="#main" {% if ho_so.linh_thach < m.gia %}disabled{% endif %}>Mua · <img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt=""> {{ m.gia }}</button>{% endif %}
     </article>
     {% endfor %}
   </div>

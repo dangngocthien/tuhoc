@@ -11,7 +11,7 @@
 <ul class="list">
   {% for t in viec %}
   <li class="task">
-    <button class="check" hx-post="/tasks/{{ t.id }}/done" hx-target="#main" hx-swap="innerHTML" aria-label="Hoàn thành: {{ t.title }}" title="Hoàn thành"><span aria-hidden="true">✓</span></button>
+    <button class="check" hx-post="/tasks/{{ t.id }}/done" hx-target="#main" hx-swap="innerHTML" aria-label="Hoàn thành: {{ t.title }}" title="Hoàn thành"><img  src="{{ url_for('static', filename='hinh/bt/tick.png') }}" alt=""></button>
     <div class="body">
       <p class="name">{{ t.title }}</p>
       <p class="meta">Độ khó: {{ do_kho[t.difficulty] }}</p>
@@ -33,7 +33,7 @@
   <ul class="list">
     {% for t in xong %}
     <li class="task">
-      <span class="tick" aria-hidden="true">✓</span>
+      <span class="tick" aria-hidden="true"><img src="{{ url_for('static', filename='hinh/bt/tick.png') }}" alt=""></span>
       <p class="name">{{ t.title }}</p>
       <button class="text danger" hx-delete="/tasks/{{ t.id }}" hx-confirm="Xóa việc này?" hx-target="#main" hx-swap="innerHTML">Xóa</button>
     </li>

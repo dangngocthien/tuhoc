@@ -3,7 +3,7 @@
 {% if cho %}
 <div class="gacha" role="dialog" aria-modal="true" aria-labelledby="gacha-ten">
   <div class="gacha-card sao{{ cho.sao }}">
-    <p class="stars">{{ "★" * cho.sao }}</p>
+    <p class="stars"><i class="sao-px" style="--n: {{ cho.sao }}" role="img" aria-label="{{ cho.sao }} sao"></i></p>
     <h2 id="gacha-ten">{{ cho.ten }}</h2>
     <p class="he">{% for h in cho.he %}{{ icon_he(h) }}{% endfor %}<br>{{ cho.he | join(" · ") }}</p>
     <p>Hệ số linh lực ×{{ cho.he_so }}</p>
@@ -20,7 +20,7 @@
   <h2>Trắc Linh Đài</h2>
   {% if ho_so.linh_can %}
   <div class="orb sao{{ ho_so.linh_can.sao }}">
-    <span class="stars">{{ "★" * ho_so.linh_can.sao }}</span>
+    <span class="stars"><i class="sao-px" style="--n: {{ ho_so.linh_can.sao }}" role="img" aria-label="{{ ho_so.linh_can.sao }} sao"></i></span>
     <span class="icons-he">{% for h in ho_so.linh_can.he %}{{ icon_he(h) }}{% endfor %}</span>
     <strong>{{ ho_so.linh_can.he | join(" · ") }}</strong>
     <span>{{ ho_so.linh_can.ten }} ×{{ ho_so.linh_can.he_so }}</span>
@@ -33,7 +33,7 @@
     {% if ho_so.so_lan_quay %}Quay lại ({{ gia_quay }} linh thạch){% else %}Thức tỉnh linh căn (miễn phí){% endif %}
   </button>
   <ul class="rates">
-    {% for b in bac %}<li class="sao{{ b.sao }}"><span class="stars">{{ "★" * b.sao }}</span><span>{{ b.ten }}</span><span>×{{ b.he_so }}</span><strong>{{ b.ti_le }}%</strong></li>{% endfor %}
+    {% for b in bac %}<li class="sao{{ b.sao }}"><span class="stars"><i class="sao-px" style="--n: {{ b.sao }}" role="img" aria-label="{{ b.sao }} sao"></i></span><span>{{ b.ten }}</span><span>×{{ b.he_so }}</span><strong>{{ b.ti_le }}%</strong></li>{% endfor %}
   </ul>
   <p class="hint">Không bảo hiểm.</p>
 </section>

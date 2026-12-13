@@ -1,0 +1,18 @@
+/* Bàn tu luyện ở Động Phủ (kiểu pixel). */
+.cave .dp-ban { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32rem) minmax(0, 1fr); gap: 1rem; align-items: center; width: 100%; margin-bottom: 1rem; }
+.cave .dp-giua { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.cave .figure.dp-canh { display: block; width: 100%; aspect-ratio: auto; }
+.dp-pixel { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.dp-cot { display: flex; flex-direction: column; gap: 1rem; }
+.dp-the { display: block; padding: 0.7rem 0.9rem; color: var(--muc, #18282b); text-decoration: none; background: #f4efd8; border: 3px solid #18282b; box-shadow: 5px 5px 0 rgba(24, 40, 43, 0.3); }
+a.dp-the:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 rgba(24, 40, 43, 0.3); }
+.dp-the small { display: block; color: #8a6516; }
+.dp-the strong { display: block; }
+.cave .panel.dp-hap { width: 100%; max-width: 28rem; background: #f4efd8; border: 3px solid #18282b; border-radius: 0; box-shadow: 5px 5px 0 rgba(24, 40, 43, 0.3); }
+.dp-hap h2 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+.dp-hap .amount { font-size: 2.4rem; }
+.dp-hap p { margin-bottom: 0.4rem; }
+@media (max-width: 900px) {
+  .cave .dp-ban { grid-template-columns: 1fr 1fr; }
+  .cave .dp-giua { grid-column: 1 / -1; grid-row: 1; }
+}

@@ -27,34 +27,49 @@
   veNut();
 
   const itDong = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Pháo giấy pixel: vẽ vào canvas độ phân giải thấp rồi phóng to bằng CSS, mỗi mảnh là một ô vuông to.
+  let lopPhao = null;
+  let phao = null;
+  const layPhao = () => {
+    const rong = Math.ceil(innerWidth / 4);
+    const cao = Math.ceil(innerHeight / 4);
+    if (!lopPhao) {
+      lopPhao = document.createElement("canvas");
+      lopPhao.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;image-rendering:pixelated";
+      document.body.appendChild(lopPhao);
+    }
+    if (lopPhao.width !== rong || lopPhao.height !== cao) { lopPhao.width = rong; lopPhao.height = cao; }
+    return phao || (phao = confetti.create(lopPhao, { resize: false, useWorker: false }));
+  };
   const no = (soHat, mau) => {
-    if (!itDong && window.confetti) confetti({ particleCount: soHat, spread: 100, origin: { y: 0.55 }, colors: mau, zIndex: 20 });
+    if (itDong || !window.confetti) return;
+    layPhao()({ particleCount: soHat, spread: 100, origin: { y: 0.55 }, colors: mau, shapes: ["square"], scalar: 0.5, flat: true });
   };
 
   document.body.addEventListener("htmx:afterSwap", (e) => {
     // Chuyển tab: trang mới trượt nhẹ vào và về đầu trang.
     if (e.detail.requestConfig?.elt?.closest(".tabs")) {
       scrollTo(0, 0);
-      if (window.gsap && !itDong) gsap.from(".screen", { x: 24, opacity: 0, duration: 0.3, ease: "power2.out" });
+      if (window.gsap && !itDong) gsap.from(".screen", { x: 24, opacity: 0, duration: 0.3, ease: "steps(4)" });
     }
     const hu = document.querySelector("[data-hieu-ung]")?.dataset.hieuUng;
     if (!hu) return;
     const dong = window.gsap && !itDong;
     if (hu === "hap_thu" || hu === "len_tang") {
       phat("hap_thu");
-      if (dong) gsap.from(".hud-realm", { scale: 1.2, duration: 0.6, ease: "back.out(2)" });
+      if (dong) gsap.from(".hud-realm", { scale: 1.2, duration: 0.5, ease: "steps(4)" });
       if (hu === "len_tang") no(60, ["#d4a94d", "#2c7a68", "#f1e3b8"]);
     } else if (hu === "dot_pha") {
       phat("dot_pha");
       no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
-      if (dong) gsap.from(".figure", { scale: 0.5, duration: 1.1, ease: "elastic.out(1, 0.4)" });
+      if (dong) gsap.from(".figure", { scale: 0.5, duration: 1.0, ease: "steps(8)" });
     } else if (hu === "co_duyen") {
       phat("ra_hiem");
       no(100, ["#f0c04a", "#fff3c4", "#2c7a68"]);
     } else if (hu === "thang_chuc") {
       phat("dot_pha");
       no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
-      if (dong) gsap.from(".ban-do .noi.mo", { scale: 0, opacity: 0, duration: 0.7, stagger: 0.12, ease: "back.out(2)" });
+      if (dong) gsap.from(".ban-do .noi.mo", { scale: 0, opacity: 0, duration: 0.7, stagger: 0.12, ease: "steps(6)" });
     } else if (hu === "mua") {
       phat("mua");
     } else if (hu.startsWith("ra")) {
@@ -66,7 +81,7 @@
       const the = document.querySelector(".gacha-card");
       if (the && dong) {
         phat("quay");
-        gsap.from(the, { rotationY: 720, scale: 0.2, opacity: 0, duration: 1.1, ease: "power3.out", onComplete: hien });
+        gsap.from(the, { rotationY: 360, scale: 0.2, opacity: 0, duration: 1.1, ease: "steps(10)", onComplete: hien });
       } else {
         hien();
       }
@@ -79,7 +94,7 @@
   const nut = document.getElementById("an-menu");
   const dat = (an) => {
     document.body.classList.toggle("an-menu", an);
-    nut.textContent = an ? "☰ Hiện menu" : "☰ Ẩn menu";
+    nut.textContent = an ? "Hiện menu" : "Ẩn menu";
     nut.setAttribute("aria-expanded", String(!an));
   };
   try { dat(localStorage.getItem("anMenu") === "1"); } catch (e) {}
