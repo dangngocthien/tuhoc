@@ -4,8 +4,8 @@ import random
 import pytest
 
 from app import create_app
-from game import combat, su_kien as sk, the_gioi as tg, tong_mon as tm
-from models import ChienDau, Character, CongPhapSoHuu, TienTrinhSuKien, TienTrinhTheGioi, TongMon, VatPhamSoHuu, db
+from game import combat, kich_ban_nap as knap, su_kien as sk, the_gioi as tg, tong_mon as tm
+from models import ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBanDangChay, TienTrinhSuKien, TienTrinhTheGioi, TongMon, VatPhamSoHuu, db
 
 BAC = {"linh_khi": 1.0, "luong": 0, "dan": None, "pham_ban": "Hoàng"}
 TM = {"thang_moi_luot": 5, "luot_toi_da": 6, "viec_vat": {"cong_hien": [1, 1]}, "thu_mua_phan_tram": 50,
@@ -77,20 +77,86 @@ def test_bao_kho_tru_kha_dung_khong_tru_tich_luy(app):
         assert db.session.get(VatPhamSoHuu, ma).so_luong == 1
 
 
-def test_dia_diem_truot_thi_con_lay_duoc_thi_mat(app, monkeypatch):
+KB = {"nut_dau": "vao", "nut_that_bai": "thua_han", "nut": {
+    "vao": {"lua_chon": [{"ma": "di", "den": "quai"}]},
+    "quai": {"dau": {"tran": [0], "thang": "boss", "thua": "bi_thuong"}},
+    "bi_thuong": {"lua_chon": [{"ma": "di", "den": "boss"}]},
+    "boss": {"dau": {"tran": [2], "thang": "duoc", "thua": "thua_han"}, },
+    "duoc": {"ket_thuc": "thanh_cong"},
+    "thua_han": {"hieu_ung": [{"loai": "thuong", "so": 3}], "ket_thuc": "that_bai"}}}
+KB["nut"]["boss"]["dau"]["boss"] = True
+
+
+def loi_ke(kb):
+    nut = {}
+    for i, n in kb["nut"].items():
+        nut[i] = {"loi_ke": "Kể.", "thang": "Thắng.", "thua": "Thua.",
+                  "nhan": {c["ma"]: "Đi" for c in n.get("lua_chon", [])}}
+    return {"ten": "Di Tích Thử", "nut": nut}
+
+
+@pytest.fixture
+def app_kb(tmp_path, monkeypatch):
+    for ten, x in (("ct", KB), ("nd", loi_ke(KB))):
+        (tmp_path / ten).mkdir()
+        (tmp_path / ten / "dia_diem_dai_01.json").write_text(json.dumps(x), encoding="utf-8")
+    (tmp_path / "dai.json").write_text(json.dumps(DAI), encoding="utf-8")
+    monkeypatch.setattr(tm, "load", lambda: TM)
+    monkeypatch.setattr(tg, "load", lambda: TG)
+    a = create_app(f"sqlite:///{tmp_path / 'kb.db'}", thu_muc_cong_phap=tmp_path, thu_muc_su_kien=tmp_path,
+                   thu_muc_tong_mon=tmp_path, thu_muc_kich_ban=(tmp_path / "ct", tmp_path / "nd"),
+                   rng=random.Random(1))
+    dat(a, Character, level=15)
+    dat(a, ChienDau, luot=3)
+    return a
+
+
+def di_het(app, monkeypatch, ket_qua_tran):
+    """Vào địa điểm và bấm lựa chọn tới hết; trả về (dữ liệu cuối, tầng các địch đã đánh)."""
+    tran, tang = iter(ket_qua_tran), []
+
+    def gia(ta, stats, level, *a):
+        tang.append(level)
+        return next(tran), {}
+    monkeypatch.setattr(combat, "dau_tap", gia)
     c = app.test_client()
-    assert "Di Tích Thử" not in c.get("/ban-do").get_data(as_text=True)
-    dat(app, Character, level=10)
-    dat(app, ChienDau, luot=3)
+    c.post("/ban-do/dia-diem/dai_01")
+    with app.app_context():
+        luot = KichBanDangChay.query.filter_by(xong=False).one().id
+    d = c.get(f"/kich-ban/{luot}").get_json()
+    while not d["xong"]:
+        d = c.post(f"/kich-ban/{luot}/chon", data={"chon": "di"}).get_json()
+    return d, tang
+
+
+def test_thang_thi_mat_han_dich_theo_moc(app_kb, monkeypatch):
+    d, tang = di_het(app_kb, monkeypatch, [False, True])  # thua một trận thường vẫn đi tiếp
+    assert d["ket_qua"] == "thanh_cong" and tang == [10, 12]  # theo mốc 10, không theo tầng 15
+    assert any("Nhận pháp bảo" in x for x in d["thay_doi"])
+    assert lay(app_kb, TienTrinhTheGioi, "da_lay") == ["dai_01"] and lay(app_kb, ChienDau, "luot") == 2
+
+
+@pytest.mark.parametrize("tran", [[True, False], [False, False]])
+def test_that_bai_thi_an_roi_hien_lai(app_kb, monkeypatch, tran):
+    c = app_kb.test_client()
     assert "Di Tích Thử" in c.get("/ban-do").get_data(as_text=True)
-    assert "Xông vào" in c.get("/ban-do/dia-diem/dai_01").get_data(as_text=True)
-    monkeypatch.setattr(app.rng, "random", lambda: 0.99)
-    post(app, "/ban-do/dia-diem/dai_01", chon="xong")
-    assert "Di Tích Thử" in c.get("/ban-do").get_data(as_text=True)
-    monkeypatch.setattr(app.rng, "random", lambda: 0.0)
-    assert "Nhận pháp bảo" in post(app, "/ban-do/dia-diem/dai_01", chon="xong").get_data(as_text=True)
-    assert lay(app, TienTrinhTheGioi, "da_lay") == ["dai_01"] and lay(app, ChienDau, "luot") == 1
+    d, _ = di_het(app_kb, monkeypatch, tran)
+    assert d["ket_qua"] == "that_bai" and lay(app_kb, ChienDau, "duong_thuong") == 3
+    with app_kb.app_context():
+        den = db.session.get(ChoDiaDiem, "dai_01").thang_hien_lai
+    assert 1 <= den - lay(app_kb, HoSo, "thang_tu_luyen") <= 24
+    dat(app_kb, HoSo, thang_tu_luyen=den - 1)
     assert "Di Tích Thử" not in c.get("/ban-do").get_data(as_text=True)
+    dat(app_kb, HoSo, thang_tu_luyen=den)
+    assert "Di Tích Thử" in c.get("/ban-do").get_data(as_text=True)
+    assert lay(app_kb, TienTrinhTheGioi, "da_lay") == []
+
+
+def test_kiem_tra_luat_dia_diem():
+    assert knap.kiem_dia_diem(KB) == []
+    hong = json.loads(json.dumps(KB))
+    del hong["nut_that_bai"], hong["nut"]["boss"]["dau"]["boss"]
+    assert len(knap.kiem_dia_diem(hong)) == 2
 
 
 def test_chuyen_da_lay_cu(tmp_path):

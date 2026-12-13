@@ -106,6 +106,12 @@ def ghi_thang(ten):
     tg.da_thang = {**tg.da_thang, ten: tg.da_thang.get(ten, 0) + 1}
 
 
+class ChoDiaDiem(db.Model):
+    """Địa điểm vừa thất bại: ẩn khỏi bản đồ cho tới tháng tu luyện `thang_hien_lai`."""
+    ma = db.Column(db.String(60), primary_key=True)     # mã địa điểm (dai_01...)
+    thang_hien_lai = db.Column(db.Integer, nullable=False)
+
+
 class CongBiCanh(db.Model):
     """Cổng bí cảnh đang mở trên bản đồ. Vào hoặc hết hạn thì xóa."""
     id = db.Column(db.Integer, primary_key=True)

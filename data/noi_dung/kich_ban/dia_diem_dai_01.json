@@ -1,0 +1,213 @@
+{
+  "ten": "Di Tích Kiếm Tiên",
+  "nut": {
+    "cua_da_noi_tinh": {
+      "loi_ke": "Cánh cửa đá nặng nề khép lại sau lưng ngươi, bụi trần ngàn năm cuộn lên rồi lắng xuống. Trước mặt là đại điện hoang phế tỏa ra kiếm khí lạnh buốt xương tủy, chia làm ba lối đi sâu vào lòng núi.",
+      "nhan": {
+        "vao_hanh_lang_bia": "Đi theo hành lang có hàng bia đá khắc kiếm phổ",
+        "xuong_vuc_sat_khi": "Men theo bậc thang xuống khe vực đầy sát khí",
+        "re_kho_kiem_tan": "Rẽ vào gian phòng chất đầy tàn kiếm gỉ sét"
+      }
+    },
+    "hanh_lang_bia_kiem": {
+      "loi_ke": "Trên vách đá hai bên hành lang chi chít vết kiếm hằn sâu như mới chém hôm qua. Dư âm kiếm ý vẫn luẩn quẩn quanh từng phiến đá, khiến tâm thần ngươi khẽ rung động.",
+      "nhan": {
+        "ngam_bia_co": "Dừng chân lĩnh hội một chút kiếm ý trên bia đá",
+        "luot_qua_nhanh": "Không nấn ná lâu, rảo bước thẳng về phía trước"
+      }
+    },
+    "vuc_sat_khi": {
+      "loi_ke": "Dưới khe vực lạnh lẽo, một đạo kiếm linh mờ ảo tụ hình từ tàn khí, rít lên rồi lao thẳng vào ngực ngươi.",
+      "thang": "Ngươi nhanh tay đánh tan đạo kiếm linh, thu lại một tia kiếm hồn tinh thuần cùng vài mảnh linh thạch sót lại bên vách đá.",
+      "thua": "Kiếm linh lướt qua sắc như băng tuyết, cứa một đường đau rát lên vai trước khi ngươi kịp rút lên trên."
+    },
+    "thang_kiem_linh_nhe": {
+      "loi_ke": "Tia kiếm hồn tinh thuần hòa vào thức hải giúp giác quan ngươi nhạy bén hơn hẳn. Ngươi cất linh thạch rồi leo lên con đường nối tới kiếm trận phía trước.",
+      "nhan": {
+        "tiep_toi_kiem_tran": "Bước tới khu vực kiếm trận cổ"
+      }
+    },
+    "thua_kiem_linh_nhe": {
+      "loi_ke": "Vết thương ngoài da rỉ máu khiến ngươi phải vận khí cầm máu tạm thời. May mắn đạo kiếm linh kia không đuổi theo, ngươi men bậc đá tiến về phía trước.",
+      "nhan": {
+        "thoat_len_kiem_tran": "Cố nén đau bước tới kiếm trận cổ"
+      }
+    },
+    "kho_kiem_tan": {
+      "loi_ke": "Hàng trăm thanh kiếm gãy cắm nghiêng ngả trên nền đá bám rêu. Trong góc phòng còn sót một thanh đoản kiếm có chuôi khắc cổ văn và một bình đan dược phủ bụi.",
+      "nhan": {
+        "rut_doan_kiem": "Rút thanh đoản kiếm cổ văn mang theo bên mình",
+        "lay_dan_duoc_cu": "Mở hộp gỗ lấy bình đan dược phòng thân"
+      }
+    },
+    "truong_kiem_tran": {
+      "loi_ke": "Chắn ngang lối đi là một khoảng sân rộng có hàng chục cột đá dựng đứng. Mỗi lần gió thổi qua, vô số luồng kiếm khí vô hình lại đan xen chém rách không khí.",
+      "dung": "Kiếm ý vừa lĩnh hội trên bia đá giúp ngươi cảm nhận rõ nhịp thở của trận pháp, nhẹ nhàng lách qua kẽ hở an toàn.",
+      "sai": "Những luồng kiếm khí loạn xạ không theo quy luật rõ ràng, buộc ngươi phải cẩn thận tìm cách vượt qua."
+    },
+    "kiem_tran_ngau_nhien": {
+      "loi_ke": "Ngươi đứng trước mép sân kiếm trận, lắng nghe tiếng gió rít qua từng cột đá để chọn thời cơ lao qua.",
+      "nhan": {
+        "dung_than_phap_luot": "Vận thân pháp lao nhanh xuyên qua kẽ hở kiếm khí",
+        "dung_linh_thach_kich_tran": "Đặt linh thạch vào mắt trận để tạm thời trấn áp kiếm khí"
+      }
+    },
+    "qua_kiem_tran_em": {
+      "loi_ke": "Kiếm khí rít gào sát bên tai nhưng không chạm được vào vạt áo ngươi. Phía trước đã hiện ra cây cầu đá bắc qua vực thẳm.",
+      "nhan": {
+        "tien_toi_cau_da": "Tiến lên đầu cầu đá"
+      }
+    },
+    "qua_kiem_tran_vua": {
+      "loi_ke": "Nhờ phản ứng kịp thời, ngươi lướt thoát khỏi phạm vi kiếm trận mà không hề bị thương. Trước mắt là cây cầu đá cổ dẫn vào nội điện.",
+      "nhan": {
+        "tien_toi_cau_da_2": "Bước nhanh tới cây cầu đá"
+      }
+    },
+    "bi_kiem_khi_chem": {
+      "loi_ke": "Một luồng kiếm khí lướt sượt qua cánh tay khiến y phục rách bươm và máu tươi ứa ra. Ngươi cắn răng lao nốt đoạn cuối rồi thoát sang bờ bên kia.",
+      "nhan": {
+        "giong_nguoi_qua_cau": "Vừa điều tức vừa tiến tới đầu cầu đá"
+      }
+    },
+    "cau_da_kiem_uyen": {
+      "loi_ke": "Cây cầu đá hẹp vắt ngang vực sâu không thấy đáy. Giữa cầu có một bóng giáp sĩ cầm trọng kiếm đứng bất động, còn bên mé cầu có lối nhỏ vòng sang gian điện phụ.",
+      "nhan": {
+        "di_chinh_dien_cau": "Đi thẳng qua cầu đối mặt với giáp sĩ canh gác",
+        "theo_me_cau_phu": "Men theo lối nhỏ bên mé cầu sang gian điện phụ",
+        "tim_hieu_cot_kiem": "Đưa thanh đoản kiếm cổ văn lại gần trụ đá đầu cầu"
+      }
+    },
+    "phat_hien_diem_yeu": {
+      "loi_ke": "Thanh đoản kiếm rung lên bần bật, chiếu ra một đoạn cổ văn trên trụ đá ghi rõ huyệt đạo vận hành của kiếm khôi canh giữ truyền thừa.",
+      "nhan": {
+        "xuong_dien_kiem_phu": "Ghé qua gian điện phụ tìm thêm cơ duyên",
+        "di_thang_ho_kiem": "Tiến thẳng tới kiếm trì phía sau cầu"
+      }
+    },
+    "dau_thu_ve_kiem": {
+      "loi_ke": "Vừa đặt chân lên giữa cầu, giáp sĩ bừng tỉnh, trọng kiếm vung lên kéo theo tiếng sấm rền vang vọng khắp vực sâu.",
+      "thang": "Ngươi phá giải được kiếm thế nặng nề của giáp sĩ, đánh vỡ lõi linh lực trên ngực nó và nhặt được một tấm phù ấn cổ cùng túi linh thạch.",
+      "thua": "Chiêu thức của giáp sĩ vừa nặng vừa gấp, hất văng ngươi sang bên cạnh khiến nội phủ chấn động."
+    },
+    "thang_thu_ve_kiem": {
+      "loi_ke": "Tấm phù ấn cổ tỏa ra hơi ấm dịu nhẹ, dường như có thể áp chế uy áp của cấm chế trong di tích này.",
+      "nhan": {
+        "vao_kiem_tri": "Băng qua cầu tiến tới kiếm trì huyền bí"
+      }
+    },
+    "thua_thu_ve_kiem": {
+      "loi_ke": "Ngươi lộn người né khỏi đòn truy sát, trượt sang lối nhỏ dẫn vào gian điện phụ để tránh giáp sĩ truy kích.",
+      "nhan": {
+        "lui_ve_dien_phu": "Tạm lánh vào gian điện phụ"
+      }
+    },
+    "dien_kiem_phu": {
+      "loi_ke": "Gian điện phụ yên tĩnh hơn hẳn, giữa phòng có một bệ thờ bám đầy mạng nhện và vài phiến nệm đá còn sạch sẽ.",
+      "nhan": {
+        "ngo_nghi_dieu_tuc": "Ngồi xuống vận công điều tức cho vết thương dịu lại",
+        "luc_loi_ban_tho": "Tìm kiếm manh mối dưới chân bệ thờ cổ",
+        "di_thang_kiem_tri": "Rời gian điện tiến thẳng tới kiếm trì"
+      }
+    },
+    "thay_bia_pha_khoi": {
+      "loi_ke": "Dưới tấm vải mục trên bệ thờ lộ ra một khối ngọc ghi chú chi tiết điểm yếu trong kiếm pháp của tượng đá canh giữ truyền thừa.",
+      "nhan": {
+        "huong_ve_kiem_tri": "Ghi nhớ kỹ rồi tiến tới kiếm trì"
+      }
+    },
+    "dinh_bay_kim_cham": {
+      "loi_ke": "Vừa chạm vào mép bệ thờ, mấy mũi kim sắt nhỏ phóng ra từ kẽ đá. Ngươi vội né nhưng vẫn trúng một mũi vào bả vai.",
+      "nhan": {
+        "rut_lui_kiem_tri": "Nhổ kim độc ra rồi rời sang kiếm trì"
+      }
+    },
+    "kiem_tri_huyen_bi": {
+      "loi_ke": "Qua khỏi cầu đá là một hồ nước trong vắt, đáy hồ cắm chi chít cổ kiếm sáng lấp lánh như sao đêm. Hơi nước bốc lên mang theo uy áp sắc bén.",
+      "dung": "Tia kiếm hồn tinh thuần trong người ngươi chợt hòa nhịp với hồ kiếm, mở ra một con đường bằng ánh sáng bắc thẳng sang bờ kia.",
+      "sai": "Mặt hồ bỗng dậy sóng, bóng một kiếm hộ bằng thủy khí từ giữa hồ trồi lên chặn đứng lối đi."
+    },
+    "ho_kiem_cho_qua": {
+      "loi_ke": "Khi bước qua con đường ánh sáng, tinh hoa kiếm đạo từ hồ nước tụ thành một ấn ký sáng rực trên mi tâm ngươi.",
+      "nhan": {
+        "den_cua_quang_truong": "Tiến tới cổng lớn của quảng trường trung tâm"
+      }
+    },
+    "lua_chon_kiem_tri": {
+      "loi_ke": "Kiếm hộ thủy khí đứng sừng sững giữa hồ, ánh mắt lạnh lẽo khóa chặt lấy ngươi. Bên bờ hồ còn có một dải đá trơn trượt vòng qua rìa vực.",
+      "nhan": {
+        "khieu_chien_kiem_ho": "Chính diện giao phong cùng kiếm hộ thủy khí",
+        "len_vong_qua_bo": "Lén lần theo dải đá trơn vòng sang bờ bên kia"
+      }
+    },
+    "dau_tinh_anh_kiem_ho": {
+      "loi_ke": "Kiếm hộ vung tay kéo cả mặt hồ dựng thành vách kiếm nước, đổ ập xuống đầu ngươi.",
+      "thang": "Ngươi chém vỡ lõi thủy khí của kiếm hộ, thu được ấn ký kiếm tâm tinh thuần cùng một ít linh thạch chìm dưới đáy bờ.",
+      "thua": "Sóng kiếm nước quật mạnh vào ngực khiến ngươi phun một ngụm máu, đành mượn sức bật văng sang bờ bên kia."
+    },
+    "thang_kiem_ho": {
+      "loi_ke": "Ấn ký kiếm tâm lặng lẽ lắng xuống trong thức hải, giúp ngươi càng thêm tự tin khi đối mặt với khảo nghiệm cuối cùng.",
+      "nhan": {
+        "vao_quang_truong_1": "Tiến tới cửa quảng trường trung tâm"
+      }
+    },
+    "thua_kiem_ho": {
+      "loi_ke": "Toàn thân ướt sũng và ê ẩm, ngươi gắng gượng bò dậy rồi bước về phía cánh cửa lớn cuối cùng.",
+      "nhan": {
+        "vao_quang_truong_2": "Nén đau tiến tới cửa quảng trường trung tâm"
+      }
+    },
+    "len_qua_an_toan": {
+      "loi_ke": "Ngươi nín thở bám sát vách đá trơn trượt, lặng lẽ vòng qua tầm mắt của kiếm hộ và đáp xuống bờ bên kia bình an.",
+      "nhan": {
+        "tien_den_cua_lon": "Đi tới trước cửa quảng trường trung tâm"
+      }
+    },
+    "bi_song_kiem_hat": {
+      "loi_ke": "Một con sóng kiếm bất ngờ dâng cao hất mạnh vào lưng ngươi khi gần tới bờ, để lại cơn đau nhói dọc sống lưng.",
+      "nhan": {
+        "bo_toi_cua_lon": "Gượng dậy bước tới cửa quảng trường trung tâm"
+      }
+    },
+    "cua_quang_truong": {
+      "loi_ke": "Phía sau cánh cổng đồng cao ngất là quảng trường rộng lớn nơi pho tượng đá kiếm tu cổ đại đang đứng im lìm. Khí tức áp bức nặng nề tỏa ra khiến hơi thở ngươi cũng trở nên gấp gáp.",
+      "nhan": {
+        "kich_hoat_an_kiem": "Vận dụng bí quyết điểm yếu vừa tìm được để chế trụ kiếm khôi",
+        "dung_phu_an_tran": "Tế tấm phù ấn cổ lên không trung làm suy yếu uy áp kiếm trận",
+        "buoc_thang_vao_trong": "Hít sâu một hơi rồi hiên ngang bước vào quảng trường"
+      }
+    },
+    "tien_quang_truong": {
+      "loi_ke": "Ngay khoảnh khắc ngươi đặt chân vào trung tâm quảng trường, lớp bụi đá trên pho tượng nứt vỡ. Đôi mắt đá bừng sáng, kiếm khôi canh giữ truyền thừa chính thức thức tỉnh.",
+      "dung": "Chuẩn bị trước đó phát huy tác dụng rõ rệt, khí thế của kiếm khôi bị áp chế mất vài phần, kiếm chiêu không còn hoàn mỹ không tì vết nữa.",
+      "sai": "Kiếm khôi toàn thịnh uy phong lẫm liệt, từng bước đi đều làm mặt đất rung chuyển dữ dội."
+    },
+    "dau_boss_yeu": {
+      "loi_ke": "Kiếm khôi nâng thanh thạch kiếm khổng lồ, dồn lực tung ra những đường kiếm sắc bén nhưng đã lộ ra sơ hở.",
+      "thang": "Sau hồi giao tranh nảy lửa, ngươi nắm đúng khoảnh khắc sơ hở chém vỡ lõi đá trên ngực kiếm khôi. Pho tượng từ từ sụp đổ hóa thành bụi mịn.",
+      "thua": "Kiếm khí cuồn cuộn đánh tan thế phòng thủ, hất văng ngươi khỏi trung tâm quảng trường."
+    },
+    "dau_boss_manh": {
+      "loi_ke": "Kiếm khôi bộc phát toàn bộ kiếm uy thượng cổ, mỗi đường kiếm đều xé toạc không gian lao tới.",
+      "thang": "Ngươi dốc toàn bộ tâm lực chống đỡ qua hàng loạt chiêu thức hung hiểm, cuối cùng cũng tìm được một khe hở chí mạng đánh sập pho tượng đá.",
+      "thua": "Thực lực kiếm khôi quá áp đảo, một kiếm xuyên phá phòng ngự khiến ngươi trọng thương ngã xuống."
+    },
+    "thang_kiem_khoi": {
+      "loi_ke": "Bụi đá lắng xuống, giữa quảng trường nổi lên một thanh ngọc giản sáng rực tỏa ra kiếm ý thuần khiết nhất của vị kiếm tiên năm xưa.",
+      "nhan": {
+        "hoa_giai_kiem_y": "Dùng ấn ký kiếm tâm cộng hưởng trọn vẹn với ngọc giản",
+        "kham_pha_tam_bia": "Đối chiếu kiếm ý từ hành lang bia đá để lĩnh hội sâu hơn",
+        "thu_ngoc_gian_roi_di": "Cẩn trọng thu lấy ngọc giản truyền thừa rồi rời khỏi di tích"
+      }
+    },
+    "nhan_truyen_thua_tron_ven": {
+      "loi_ke": "Kiếm đạo truyền thừa như dòng thác bạc rót thẳng vào thức hải ngươi, mọi nút thắt trong tu luyện bấy lâu bỗng chốc sáng tỏ. Khi ngươi mở mắt ra, toàn bộ di tích đã rung chuyển khép lại, tiễn ngươi ra ngoài núi rừng."
+    },
+    "nhan_truyen_thua_co_ban": {
+      "loi_ke": "Ngươi hấp thu phần lớn tinh hoa trong thanh ngọc giản cùng lượng lớn linh thạch tùy táng. Cánh cửa đá phía sau ầm ầm đóng lại ngay khi ngươi bước chân ra khỏi di tích."
+    },
+    "guc_nga": {
+      "loi_ke": "Sát khí trong di tích dâng trào nhấn chìm mọi thế chống đỡ của ngươi. Trong cơn choáng váng, ngươi dốc chút sức tàn lùi ngược về phía cửa đá, thoát ra ngoài trong tình trạng thương tích đầy mình."
+    }
+  }
+}

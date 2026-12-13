@@ -57,6 +57,22 @@ def kiem_noi_dung(kb, nd):
     return loi
 
 
+def kiem_dia_diem(kb):
+    """Luật riêng của tệp dia_diem_*: nút thất bại, trận boss, tên kết quả."""
+    loi, nut = [], kb["nut"]
+    tb = nut.get(kb.get("nut_that_bai"))
+    if not tb or tb.get("ket_thuc") != "that_bai":
+        loi.append("nut_that_bai: phải trỏ tới một nút có ket_thuc là that_bai")
+    elif not any(h["loai"] == "thuong" and h["so"] > 0 for h in tb.get("hieu_ung") or []):
+        loi.append("nut_that_bai: phải có hiệu ứng thuong dương (thua thì bị thương)")
+    if not any(n.get("dau", {}).get("boss") for n in nut.values()):
+        loi.append("phải có ít nhất một nút dau có \"boss\": true")
+    for i, n in nut.items():
+        if "ket_thuc" in n and n["ket_thuc"] not in ("dai_thanh_cong", "thanh_cong", "that_bai"):
+            loi.append(f"nut.{i}.ket_thuc: chỉ dùng dai_thanh_cong, thanh_cong, that_bai")
+    return loi
+
+
 def _ma_vat_pham(kb):
     """Mã vật phẩm mà hiệu ứng trong kịch bản sẽ phát."""
     for n in kb["nut"].values():
@@ -96,6 +112,8 @@ def nap(thu_cau_truc=THU_MUC_CAU_TRUC, thu_noi_dung=THU_MUC_NOI_DUNG, ma_vat_pha
         if rong:
             continue
         l = l or kich_ban.kiem_tra(kb)
+        if not l and ma.startswith("dia_diem_"):
+            l = kiem_dia_diem(kb)
         if not l and ma_vat_pham is not None:
             l = [f"hiệu ứng vat_pham phát mã '{m}' không có trong data/noi_dung/vat_pham/"
                  for m in sorted(set(_ma_vat_pham(kb)) - set(ma_vat_pham))]

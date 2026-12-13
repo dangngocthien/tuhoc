@@ -1,0 +1,213 @@
+{
+  "ten": "Động Phủ Vô Danh",
+  "nut": {
+    "hanh_lang_dong_phu": {
+      "loi_ke": "Cánh cửa đồng nặng trịch vừa đóng sập lại sau lưng, ánh đèn đá hai bên bỗng tự động bừng sáng màu xanh lục dịu mắt. Hành lang sâu hun hút tỏa ra hơi nóng nham thạch pha lẫn uy áp cổ đại, mở ra ba ngả rẽ bí ẩn.",
+      "nhan": {
+        "xem_tranh_co_tren_vach": "Đi theo hành lang có những bức bích họa mờ nhạt",
+        "di_khe_suoi_nham": "Xuống lối nhỏ men theo khe nham thạch rực đỏ",
+        "vao_thu_phong_bui": "Đẩy cánh cửa gỗ bước vào thư phòng phủ bụi"
+      }
+    },
+    "phong_bich_hoa": {
+      "loi_ke": "Những bức tranh trên vách vẽ lại cảnh một vị tu sĩ áo xám lặng lẽ bước qua núi lửa, biển sâu rồi ngồi thiền dưới trời sao. Mỗi nét vẽ đều ẩn chứa một tia đạo vận bình tĩnh lạ thường.",
+      "nhan": {
+        "tham_ngam_y_nghia_dao": "Dừng lại lĩnh hội đạo tâm bình thản trong tranh",
+        "tim_do_ben_duoi_den": "Nhặt những mảnh linh thạch rơi quanh chân đèn đá"
+      }
+    },
+    "khe_nham_nong": {
+      "loi_ke": "Hơi nóng hầm hập bốc lên từ khe đá nứt, một đạo hỏa linh đỏ rực bất ngờ trồi khỏi dòng nham thạch lao thẳng về phía ngươi.",
+      "thang": "Ngươi dập tắt được đạo hỏa linh, nhặt được một viên ngọc thanh tâm ấm áp cùng ít linh thạch còn sót bên bờ đá.",
+      "thua": "Luồng hỏa khí quét sượt qua cánh tay khiến da thịt bỏng rát trước khi ngươi kịp nhảy lên bậc đá cao."
+    },
+    "thang_hoa_linh": {
+      "loi_ke": "Viên ngọc thanh tâm tỏa hơi mát nhẹ dịu, giúp tâm trí ngươi lắng xuống giữa lòng đất nóng bức.",
+      "nhan": {
+        "len_cau_thang_tam_ma": "Leo lên cầu thang đá dẫn sâu hơn vào động phủ"
+      }
+    },
+    "thua_hoa_linh": {
+      "loi_ke": "Ngươi vội lùi thoát khỏi sức nóng ngạt thở, xoa nhẹ cánh tay bỏng rát rồi đi tới chân cầu thang đá.",
+      "nhan": {
+        "chay_len_cau_thang": "Bước nhanh lên cầu thang đá"
+      }
+    },
+    "thu_phong_co": {
+      "loi_ke": "Gian thư phòng nhỏ chỉ còn những giá sách trống trơn và một chiếc bàn đá. Trên bàn đặt một tấm kính đồng cổ bóng loáng cùng một bình đan dược còn nguyên nắp sáp.",
+      "nhan": {
+        "cam_tam_kinh_dong": "Cất tấm kính đồng soi tâm niệm mang theo",
+        "lay_dan_linh_tuy": "Lấy bình đan dược tục cốt phòng thân"
+      }
+    },
+    "cau_thang_tam_ma": {
+      "loi_ke": "Đoạn cầu thang đá xoắn ốc dường như kéo dài vô tận. Mỗi khi ngươi bước lên một bậc, đủ loại ảo thanh và ký ức dao động lại vang lên bên tai như muốn làm lung lay ý chí.",
+      "dung": "Đạo tâm vững vàng vừa lĩnh hội giúp ngươi bình thản bước qua mọi ảo ảnh mà không chút dao động.",
+      "sai": "Những bóng dáng mập mờ liên tục lướt qua trước mắt, thử thách sự tỉnh táo của người tìm đạo."
+    },
+    "vuot_tam_ma_em": {
+      "loi_ke": "Tâm cảnh trong sáng như gương giúp ngươi nhanh chóng chạm tới đỉnh cầu thang, phía trước là một sân đá rộng có vài bóng giáp đồng.",
+      "nhan": {
+        "tien_toi_san_khoi_loi": "Bước ra sân khôi lỗi cổ"
+      }
+    },
+    "chon_vuot_tam_ma": {
+      "loi_ke": "Ảo thanh xung quanh càng lúc càng dày đặc, buộc ngươi phải tìm cách giữ vững thần trí để đi tiếp.",
+      "nhan": {
+        "co_giu_tinh_tao_di_qua": "Cắn đầu lưỡi giữ tỉnh táo rồi bước nhanh lên đỉnh",
+        "soi_guong_dong_pha_ao": "Giơ tấm kính đồng chiếu tan màn ảo ảnh phía trước"
+      }
+    },
+    "qua_cau_thang_lanh": {
+      "loi_ke": "Ngươi dồn hết ý chí lướt qua những bậc đá cuối cùng mà không để tâm trí bị kéo lệch.",
+      "nhan": {
+        "toi_san_khoi_loi": "Tiến tới sân khôi lỗi cổ"
+      }
+    },
+    "bi_ao_giac_phan_phe": {
+      "loi_ke": "Trong thoáng chốc mất cảnh giác, ngươi bước hụt chân đập mạnh vào lan can đá khiến thần thức rung động và vai đau nhói.",
+      "nhan": {
+        "dinh_than_buoc_toi": "Hít sâu định thần rồi bước lên sân khôi lỗi"
+      }
+    },
+    "san_khoi_loi_co": {
+      "loi_ke": "Sân đá tròn được bao quanh bởi những cột đồng khắc chữ cổ. Ở giữa sân đứng im một cỗ khôi lỗi bằng đồng xanh canh gác, bên hông sân có cánh cửa dẫn vào mật thất đá đen.",
+      "nhan": {
+        "dau_voi_dong_khoi": "Chính diện thách thức cỗ khôi lỗi đồng xanh",
+        "re_vao_mat_that": "Lách sang cánh cửa bên hông vào mật thất đá đen",
+        "dung_ngoc_thanh_tam": "Đưa viên ngọc thanh tâm lên cảm ứng các cột đồng"
+      }
+    },
+    "cam_nhan_dai_dien": {
+      "loi_ke": "Ánh sáng xanh dịu từ viên ngọc hòa cùng phù văn trên cột đồng, giúp ngươi sớm nhận ra yếu điểm trong thần thông của chủ nhân động phủ.",
+      "nhan": {
+        "vao_mat_that_nghi": "Ghé mật thất đá đen nghỉ ngơi điều tức",
+        "thang_toi_cong_hac_ngoc": "Đi thẳng tới cổng hắc ngọc"
+      }
+    },
+    "dau_khoi_loi_dong": {
+      "loi_ke": "Khôi lỗi đồng xanh đột ngột chuyển động, hai nắm đấm nặng nề kéo theo tiếng gió rít lao thẳng vào mặt ngươi.",
+      "thang": "Ngươi né gọn những đòn nặng nề rồi đánh gãy khớp nối sau lưng nó, thu được một tấm lệnh bài vô danh cùng túi linh thạch.",
+      "thua": "Sức mạnh cơ bắp của khôi lỗi quá khủng khiếp, đánh bật ngươi trượt thẳng về phía cửa mật thất."
+    },
+    "thang_khoi_loi": {
+      "loi_ke": "Tấm lệnh bài bằng đồng đen lạnh ngắt khắc một nét chữ cổ duy nhất, dường như mang quyền hạn đặc biệt trong động phủ này.",
+      "nhan": {
+        "den_cong_hac_ngoc": "Tiến tới cổng hắc ngọc"
+      }
+    },
+    "thua_khoi_loi": {
+      "loi_ke": "Không dám dây dưa với cỗ máy chiến đấu nặng nề này, ngươi lăn nhanh vào mật thất đá đen lánh nạn.",
+      "nhan": {
+        "lui_vao_mat_that": "Tạm trú trong mật thất đá đen"
+      }
+    },
+    "mat_that_da_den": {
+      "loi_ke": "Trong mật thất yên tĩnh chỉ có một bồ đoàn đá phủ vải cũ và những dòng chữ tâm đắc khắc kín trên vách tường.",
+      "nhan": {
+        "tinh_toa_dieu_tuc": "Ngồi lên bồ đoàn đá tĩnh tọa chữa lành bớt thương thế",
+        "doc_tam_dac_tren_vach": "Đọc kỹ những dòng tâm đắc khắc trên vách đá",
+        "bo_qua_di_thang": "Rời mật thất đi thẳng tới cổng hắc ngọc"
+      }
+    },
+    "ngo_cach_doi_than_niem": {
+      "loi_ke": "Những dòng chữ này do chính chủ nhân động phủ lưu lại, chỉ dẫn cách giữ tâm bất động để làm giảm uy áp từ phân thân thần niệm của ngài.",
+      "nhan": {
+        "toi_cong_hac_ngoc": "Ghi nhớ kỹ rồi hướng tới cổng hắc ngọc"
+      }
+    },
+    "bi_than_thuc_chan": {
+      "loi_ke": "Đọc quá sâu vào hàng chữ cuối chứa tàn dư thần thức, đầu óc ngươi bỗng nhói lên một cơn đau buốt khiến máu mũi rỉ ra.",
+      "nhan": {
+        "thoat_khoi_mat_that": "Lắc đầu tỉnh táo rồi rời sang cổng hắc ngọc"
+      }
+    },
+    "cong_hac_ngoc": {
+      "loi_ke": "Trước mắt ngươi là cánh cổng tạc từ hắc ngọc nguyên khối tỏa ra khí tức thâm trầm. Một bóng mờ hộ vệ đang lơ lửng ngay trước ngưỡng cửa đại điện.",
+      "dung": "Tấm kính đồng soi tâm niệm phát sáng rực rỡ, làm bóng mờ hộ vệ tan biến và để lại một luồng cảm ứng truyền thừa trong thức hải ngươi.",
+      "sai": "Bóng mờ thức ảnh lạnh lùng rút ra thanh quang nhận, chắn kín lối bước vào đại điện."
+    },
+    "vuot_cong_hac_ngoc_em": {
+      "loi_ke": "Cảm giác đồng điệu lạ kỳ với động phủ khiến linh lực trong người ngươi lưu chuyển trôi chảy hơn bao giờ hết.",
+      "nhan": {
+        "den_truoc_dai_dien": "Bước tới trước cửa đại điện chính"
+      }
+    },
+    "lua_chon_cong_hac_ngoc": {
+      "loi_ke": "Hộ vệ thức ảnh tỏa sát ý sắc bén, nhưng phía bên trái cánh cổng có một kẽ trận âm đủ để lách nhanh qua.",
+      "nhan": {
+        "phang_chinh_dien_ho_ve": "Giao chiến trực diện đánh tan hộ vệ thức ảnh",
+        "luot_qua_khe_tran_am": "Lén lách nhanh qua kẽ trận âm bên trái"
+      }
+    },
+    "dau_tinh_anh_thuc_anh": {
+      "loi_ke": "Thức ảnh hóa thành nhiều bóng mờ tấn công thẳng vào cả thân thể lẫn thần hồn ngươi.",
+      "thang": "Ngươi bình tĩnh phân biệt thật giả, đánh vỡ bản thể của thức ảnh và thu được tia đồng điệu truyền thừa cùng túi linh thạch.",
+      "thua": "Một đòn chém vào thần thức khiến ngươi choáng váng ngã vào ngưỡng cửa đại điện."
+    },
+    "thang_thuc_anh": {
+      "loi_ke": "Tia sáng đồng điệu từ thức ảnh tan vào mi tâm ngươi, mở ra sự cộng hưởng rõ rệt với đại điện phía trong.",
+      "nhan": {
+        "buoc_vao_dai_dien_1": "Tiến tới cửa đại điện chính"
+      }
+    },
+    "thua_thuc_anh": {
+      "loi_ke": "Đau đầu âm ỉ như kim châm, ngươi gắng giữ tỉnh táo rồi chậm rãi bước tới ngưỡng cửa cuối cùng.",
+      "nhan": {
+        "buoc_vao_dai_dien_2": "Nén đau tiến tới cửa đại điện chính"
+      }
+    },
+    "luot_qua_cong_an_toan": {
+      "loi_ke": "Ngươi thu liễm hơi thở lướt gọn qua kẽ trận âm, vượt qua hộ vệ thức ảnh mà không đánh động tới nó.",
+      "nhan": {
+        "den_cua_dai_dien": "Đi tới cửa đại điện chính"
+      }
+    },
+    "dinh_song_am_tran": {
+      "loi_ke": "Vừa lách qua được nửa thân người, một đợt sóng âm trận bất ngờ dội mạnh vào ngực khiến ngươi suýt ngã quỵ.",
+      "nhan": {
+        "chay_toi_cua_dai_dien": "Cố gượng bước tới cửa đại điện chính"
+      }
+    },
+    "cua_dai_dien": {
+      "loi_ke": "Giữa đại điện rộng lớn đặt một cỗ quan tài bằng hắc ngọc lạnh lẽo. Bên cạnh quan tài, một phân thân thần niệm của chủ nhân động phủ đứng chắp tay, ánh mắt thấu suốt lòng người.",
+      "nhan": {
+        "giai_niem_bang_tam_dac": "Vận dụng bí quyết tâm bất động hóa giải bớt uy áp thần niệm",
+        "dua_lenh_bai_vo_danh": "Giơ tấm lệnh bài vô danh ra chứng minh tư cách người tìm đạo",
+        "tien_thang_truoc_quan_tai": "Hiên ngang chắp tay bước vào đại điện nghênh nhận khảo nghiệm"
+      }
+    },
+    "doi_mat_quan_tai": {
+      "loi_ke": "Phân thân thần niệm khẽ gật đầu rồi chậm rãi nâng tay. Không gian đại điện lập tức đông cứng lại, khảo nghiệm cuối cùng chính thức bắt đầu.",
+      "dung": "Nhờ chuẩn bị đúng đạo lý và tín vật, phân thân thần niệm chủ động thu liễm vài phần uy lực để kiểm tra công bằng hơn.",
+      "sai": "Phân thân thần niệm bộc phát uy áp đáng sợ của bậc đại năng thượng cổ, từng cử chỉ đều ẩn chứa thiên cơ."
+    },
+    "dau_boss_yeu": {
+      "loi_ke": "Những thần thông cổ xưa được phân thân thần niệm thi triển sắc sảo nhưng không quá áp đảo, cho phép ngươi tìm thấy nhịp ứng đối.",
+      "thang": "Ngươi phá giải chiêu cuối cùng bằng ý chí kiên định. Phân thân thần niệm mỉm cười tán thưởng rồi hóa thành từng đốm sáng tan biến.",
+      "thua": "Thần thông sâu khó lường đánh tan hộ thể linh khí, đẩy lùi ngươi khỏi khu vực quan tài hắc ngọc."
+    },
+    "dau_boss_manh": {
+      "loi_ke": "Phân thân thần niệm thi triển toàn lực, áp lực như núi đè xuống khiến không khí trong đại điện gần như ngưng đọng.",
+      "thang": "Ngươi dốc cạn tâm lực và đạo tâm kiên cường mới chống đỡ qua được loạt khảo nghiệm hung hiểm, khiến phân thân thần niệm khẽ gật đầu tan biến.",
+      "thua": "Thực lực quá chênh lệch khiến mọi chiêu thức của ngươi đều bị phá giải hoàn toàn, rơi vào trọng thương."
+    },
+    "thang_than_niem": {
+      "loi_ke": "Nắp quan tài hắc ngọc từ từ trượt mở, bên trong không hề có thi thể mà chỉ đặt một viên truyền thừa ngọc tâm sáng rực cùng bộ công pháp hoàn chỉnh.",
+      "nhan": {
+        "cong_huong_ngoc_tam": "Dùng sự đồng điệu truyền thừa hấp thu trọn vẹn ngọc tâm và công pháp",
+        "dung_dao_tam_tiep_nhan": "Mượn đạo tâm vững vàng lĩnh hội toàn bộ tâm đắc trong truyền thừa",
+        "nhan_truyen_thua_roi_di": "Cung kính thu nhận truyền thừa ngọc tâm rồi rời khỏi động phủ"
+      }
+    },
+    "dai_truyen_thua_vo_danh": {
+      "loi_ke": "Toàn bộ tâm đắc và công pháp của vị đại năng vô danh rót trọn vào thức hải ngươi, khai thông biết bao huyền bí tu đạo. Khi ngươi vừa rút khỏi cánh cửa đồng, cấm chế liền giải trừ khiến cả động phủ chìm sâu vào lòng đất."
+    },
+    "truyen_thua_co_ban": {
+      "loi_ke": "Ngươi thu lấy viên truyền thừa ngọc tâm, bộ công pháp cổ cùng lượng lớn linh thạch tùy táng. Cánh cửa đồng ầm ầm khép lại sau lưng khi động phủ bắt đầu sụp đổ."
+    },
+    "guc_nga": {
+      "loi_ke": "Uy áp thần thông trong động phủ bỗng dâng trào không thể chống đỡ, một luồng lực vô hình hất văng ngươi ngược ra khỏi cánh cửa đồng trong trạng thái trọng thương nặng nề."
+    }
+  }
+}

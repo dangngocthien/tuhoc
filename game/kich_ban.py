@@ -8,6 +8,8 @@ Kịch bản: {"nut_dau": id, "nut": {id: nút}}. Mỗi nút có đúng MỘT tr
 Mọi nút có thể có thêm "hieu_ung" (áp dụng khi vào nút). `den` là id nút, hoặc [{"ti_le", "den"}] cộng lại 100.
 Điều kiện (mọi mục phải đúng): co, khong_co (danh sách cờ), level_min, linh_thach_min, thuong_max.
 Hiệu ứng: engine tự xử lý "co" và "thuong"; loại khác (HIEU_UNG_NGOAI) trả về để nơi gọi áp dụng.
+Kịch bản có "nut_that_bai" (địa điểm cơ duyên): thua một nút `dau` có "boss": true, hoặc thua lần thứ hai,
+thì về thẳng nút đó, bỏ qua `thua` của nút.
 Thêm nhánh, thêm vòng chỉ cần sửa JSON. Chỉ loại hiệu ứng mới mới phải sửa code.
 """
 import copy
@@ -100,6 +102,10 @@ def chay(kb, state, chon, nc, dau, rng):
             thang = so_thang == len(d["tran"])
             nhat_ky.append({"nut": nxt, "thang": thang, "so_thang": so_thang})
             nxt = _den(d["thang"] if thang else d["thua"], rng)
+            if not thang and "nut_that_bai" in kb:
+                st["so_thua"] = st.get("so_thua", 0) + 1
+                if d.get("boss") or st["so_thua"] >= 2:
+                    nxt = kb["nut_that_bai"]
         else:
             k = nut["kiem_tra"]
             dung = dat(k["dieu_kien"], st, nc)
@@ -228,7 +234,7 @@ def kiem_tra(kb):
     if loi:
         return loi
     # Mồ côi: không tới được từ nut_dau
-    thay, cho = set(), [kb["nut_dau"]]
+    thay, cho = set(), [kb["nut_dau"]] + [kb[k] for k in ("nut_that_bai",) if kb.get(k) in nut]
     while cho:
         i = cho.pop()
         if i not in thay:

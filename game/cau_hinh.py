@@ -404,6 +404,10 @@ def _loi_the_gioi(d):
         else:
             for ma, level in dd["moc"].items():
                 _so(loi, f"dia_diem.moc.{ma}", level, 1, nguyen=True)
+        if "hoi_sau" in dd:
+            _doan(loi, "dia_diem.hoi_sau", dd["hoi_sau"], True)
+            if isinstance(dd["hoi_sau"], list) and dd["hoi_sau"][:1] == [0]:
+                loi.append("dia_diem.hoi_sau: số tháng phải từ 1 trở lên")
         if dd["thuong_phap_bao"] not in (None, "Phàm", "Hoàng", "Huyền", "Địa"):
             loi.append("dia_diem.thuong_phap_bao: phải là null, Phàm, Hoàng, Huyền hoặc Địa")
     return loi

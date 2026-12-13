@@ -10,17 +10,18 @@ from game import combat, cultivation as cv, kich_ban as kb, vat_pham as vp
 from models import ChienDau, Character, HoSo, KichBanDangChay, TongMon, db
 
 
-def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats, khi_xong):
+def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats, khi_xong, tang_goc=lambda ma: None):
     """Gắn route vào app. `ds` = {ma: {"kb", "nd"}} từ game/kich_ban_nap.py.
+    `tang_goc(ma)`: tầng cố định làm gốc cho địch của kịch bản; None thì tính theo tầng người chơi.
     `khi_xong(ma, ket_qua)` chạy khi kịch bản kết thúc (trước commit), trả về dòng báo. Trả về hàm `mo(ma)` -> id lượt chạy."""
 
     def nang_luc():
         char, ho_so = db.session.get(Character, 1), db.session.get(HoSo, 1)
         return {"level": char.level, "linh_thach": ho_so.linh_thach}
 
-    def dau(chenh):
+    def dau(chenh, goc=None):
         char, r = db.session.get(Character, 1), app.rng
-        level = max(1, min(cv.max_level(realms), char.level + chenh))
+        level = max(1, min(cv.max_level(realms), (goc or char.level) + chenh))
         return combat.dau_tap(nhan_vat()[0], stats, level, cv.vi_tri(level, realms)[0],
                               [x["ti_le"] for x in roots["bac"]], "Đối thủ",
                               r.choice(("Kim", "Mộc", "Thủy", "Hỏa", "Thổ")), r)[0]
@@ -77,7 +78,8 @@ def dang_ky(app, ds, nhan_vat, them_vat_pham, realms, roots, stats, khi_xong):
     def chay_buoc(row, chon):
         """Chạy một bước, lưu trạng thái. Trả về dict hiển thị, hoặc None nếu lựa chọn không hợp lệ."""
         k = ds[row.ma]
-        kq = kb.chay(k["kb"], row.state, chon, nang_luc(), dau, app.rng)
+        goc = tang_goc(row.ma)
+        kq = kb.chay(k["kb"], row.state, chon, nang_luc(), lambda chenh: dau(chenh, goc), app.rng)
         if kq is None:
             return None
         thay_doi = ap_dung(kq["hieu_ung"])

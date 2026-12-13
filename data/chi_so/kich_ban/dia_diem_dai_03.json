@@ -1,0 +1,380 @@
+{
+  "nut_dau": "cua_ngoc_duoc_vien",
+  "nut_that_bai": "guc_nga",
+  "nut": {
+    "cua_ngoc_duoc_vien": {
+      "lua_chon": [
+        {
+          "ma": "theo_ruong_thao_duoc",
+          "den": "ruong_thao_duoc_co"
+        },
+        {
+          "ma": "di_vao_rung_suong_doc",
+          "den": "rung_suong_doc"
+        },
+        {
+          "ma": "re_nha_luyen_dan",
+          "den": "nha_luyen_dan_cu"
+        }
+      ]
+    },
+    "ruong_thao_duoc_co": {
+      "lua_chon": [
+        {
+          "ma": "hai_la_huong_dan_du",
+          "hieu_ung": [{"loai": "co", "ten": "co_la_dan_du"}],
+          "den": "luoi_day_leo"
+        },
+        {
+          "ma": "thu_gom_linh_thach_dat",
+          "hieu_ung": [{"loai": "linh_thach", "so": 90}],
+          "den": "luoi_day_leo"
+        }
+      ]
+    },
+    "rung_suong_doc": {
+      "dau": {
+        "tran": [-1],
+        "thang": "thang_doc_trung",
+        "thua": "thua_doc_trung"
+      }
+    },
+    "thang_doc_trung": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_tui_doc_thao"},
+        {"loai": "linh_thach", "so": 80}
+      ],
+      "lua_chon": [
+        {
+          "ma": "toi_luoi_day_leo",
+          "den": "luoi_day_leo"
+        }
+      ]
+    },
+    "thua_doc_trung": {
+      "hieu_ung": [{"loai": "thuong", "so": 1}],
+      "lua_chon": [
+        {
+          "ma": "thoat_toi_day_leo",
+          "den": "luoi_day_leo"
+        }
+      ]
+    },
+    "nha_luyen_dan_cu": {
+      "lua_chon": [
+        {
+          "ma": "lay_dan_phuong_hoa_khac",
+          "hieu_ung": [{"loai": "co", "ten": "co_hoa_duoc_bot"}],
+          "den": "luoi_day_leo"
+        },
+        {
+          "ma": "nhat_binh_hoi_xuan",
+          "hieu_ung": [{"loai": "vat_pham", "ma": "dan_boi_nguyen_hoang"}],
+          "den": "luoi_day_leo"
+        }
+      ]
+    },
+    "luoi_day_leo": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_la_dan_du"]},
+        "dung": "qua_day_leo_em",
+        "sai": "chon_vuot_day_leo"
+      }
+    },
+    "qua_day_leo_em": {
+      "lua_chon": [
+        {
+          "ma": "tien_toi_suoi_ngoc",
+          "den": "suoi_ngoc_linh_hoa"
+        }
+      ]
+    },
+    "chon_vuot_day_leo": {
+      "lua_chon": [
+        {
+          "ma": "len_cat_qua_day_leo",
+          "den": [
+            {"ti_le": 55, "den": "luot_qua_day_leo"},
+            {"ti_le": 45, "den": "bi_day_leo_quet"}
+          ]
+        },
+        {
+          "ma": "rac_bot_hoa_duoc",
+          "dieu_kien": {"co": ["co_hoa_duoc_bot"]},
+          "den": "qua_day_leo_em"
+        }
+      ]
+    },
+    "luot_qua_day_leo": {
+      "lua_chon": [
+        {
+          "ma": "di_toi_suoi_ngoc",
+          "den": "suoi_ngoc_linh_hoa"
+        }
+      ]
+    },
+    "bi_day_leo_quet": {
+      "hieu_ung": [{"loai": "thuong", "so": 1}],
+      "lua_chon": [
+        {
+          "ma": "chay_toi_suoi_ngoc",
+          "den": "suoi_ngoc_linh_hoa"
+        }
+      ]
+    },
+    "suoi_ngoc_linh_hoa": {
+      "lua_chon": [
+        {
+          "ma": "giao_phong_hoa_yeu",
+          "den": "dau_linh_hoa_yeu"
+        },
+        {
+          "ma": "re_vao_nha_tre_nghi",
+          "den": "nha_tre_nguoi_xua"
+        },
+        {
+          "ma": "dieu_che_thuoc_doc",
+          "dieu_kien": {"co": ["co_tui_doc_thao"]},
+          "hieu_ung": [{"loai": "co", "ten": "co_huyet_moc_tieu"}],
+          "den": "phat_hien_khac_tinh"
+        }
+      ]
+    },
+    "phat_hien_khac_tinh": {
+      "lua_chon": [
+        {
+          "ma": "vao_nha_tre_dieu_tuc",
+          "den": "nha_tre_nguoi_xua"
+        },
+        {
+          "ma": "tien_thang_khu_moc_hoa",
+          "den": "dam_lay_co_re"
+        }
+      ]
+    },
+    "dau_linh_hoa_yeu": {
+      "dau": {
+        "tran": [0, 1],
+        "thang": "thang_hoa_yeu",
+        "thua": "thua_hoa_yeu"
+      }
+    },
+    "thang_hoa_yeu": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_hoa_tam_tinh"},
+        {"loai": "linh_thach", "so": 120}
+      ],
+      "lua_chon": [
+        {
+          "ma": "den_dam_lay_co_re",
+          "den": "dam_lay_co_re"
+        }
+      ]
+    },
+    "thua_hoa_yeu": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "lui_ve_nha_tre",
+          "den": "nha_tre_nguoi_xua"
+        }
+      ]
+    },
+    "nha_tre_nguoi_xua": {
+      "lua_chon": [
+        {
+          "ma": "uong_suong_duong_thuong",
+          "hieu_ung": [{"loai": "thuong", "so": -1}],
+          "den": "dam_lay_co_re"
+        },
+        {
+          "ma": "xem_sach_thuoc_co",
+          "den": [
+            {"ti_le": 60, "den": "hieu_nhuoc_diem_co_moc"},
+            {"ti_le": 40, "den": "hit_phai_phan_hoa"}
+          ]
+        },
+        {
+          "ma": "di_thang_dam_lay",
+          "den": "dam_lay_co_re"
+        }
+      ]
+    },
+    "hieu_nhuoc_diem_co_moc": {
+      "hieu_ung": [{"loai": "co", "ten": "co_huyet_moc_tieu"}],
+      "lua_chon": [
+        {
+          "ma": "roi_den_dam_lay",
+          "den": "dam_lay_co_re"
+        }
+      ]
+    },
+    "hit_phai_phan_hoa": {
+      "hieu_ung": [{"loai": "thuong", "so": 1}],
+      "lua_chon": [
+        {
+          "ma": "vuot_qua_dam_lay",
+          "den": "dam_lay_co_re"
+        }
+      ]
+    },
+    "dam_lay_co_re": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_hoa_duoc_bot"]},
+        "dung": "vuot_dam_re_em",
+        "sai": "lua_chon_dam_re"
+      }
+    },
+    "vuot_dam_re_em": {
+      "hieu_ung": [{"loai": "co", "ten": "co_tinh_hoa_linh_duoc"}],
+      "lua_chon": [
+        {
+          "ma": "den_linh_tuyen_trung_tam",
+          "den": "bo_linh_tuyen"
+        }
+      ]
+    },
+    "lua_chon_dam_re": {
+      "lua_chon": [
+        {
+          "ma": "danh_pha_moc_linh",
+          "den": "dau_tinh_anh_moc_linh"
+        },
+        {
+          "ma": "ne_tranh_theo_cau_go",
+          "den": [
+            {"ti_le": 50, "den": "qua_cau_go_lanh"},
+            {"ti_le": 50, "den": "bi_re_troi_chan"}
+          ]
+        }
+      ]
+    },
+    "dau_tinh_anh_moc_linh": {
+      "dau": {
+        "tran": [1],
+        "thang": "thang_moc_linh",
+        "thua": "thua_moc_linh"
+      }
+    },
+    "thang_moc_linh": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_tinh_hoa_linh_duoc"},
+        {"loai": "linh_thach", "so": 100}
+      ],
+      "lua_chon": [
+        {
+          "ma": "den_bo_linh_tuyen_1",
+          "den": "bo_linh_tuyen"
+        }
+      ]
+    },
+    "thua_moc_linh": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "den_bo_linh_tuyen_2",
+          "den": "bo_linh_tuyen"
+        }
+      ]
+    },
+    "qua_cau_go_lanh": {
+      "lua_chon": [
+        {
+          "ma": "toi_bo_linh_tuyen",
+          "den": "bo_linh_tuyen"
+        }
+      ]
+    },
+    "bi_re_troi_chan": {
+      "hieu_ung": [{"loai": "thuong", "so": 1}],
+      "lua_chon": [
+        {
+          "ma": "cat_re_chay_toi",
+          "den": "bo_linh_tuyen"
+        }
+      ]
+    },
+    "bo_linh_tuyen": {
+      "lua_chon": [
+        {
+          "ma": "dung_khac_tinh_moc",
+          "dieu_kien": {"co": ["co_huyet_moc_tieu"]},
+          "hieu_ung": [{"loai": "co", "ten": "co_lam_suy_yeu_co_moc"}],
+          "den": "doi_dien_co_moc"
+        },
+        {
+          "ma": "dung_hoa_tam_tinh",
+          "dieu_kien": {"co": ["co_hoa_tam_tinh"]},
+          "hieu_ung": [{"loai": "co", "ten": "co_lam_suy_yeu_co_moc"}],
+          "den": "doi_dien_co_moc"
+        },
+        {
+          "ma": "tiep_can_truc_dien",
+          "den": "doi_dien_co_moc"
+        }
+      ]
+    },
+    "doi_dien_co_moc": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_lam_suy_yeu_co_moc"]},
+        "dung": "dau_boss_yeu",
+        "sai": "dau_boss_manh"
+      }
+    },
+    "dau_boss_yeu": {
+      "dau": {
+        "tran": [2],
+        "thang": "thang_co_moc",
+        "thua": "guc_nga",
+        "boss": true
+      }
+    },
+    "dau_boss_manh": {
+      "dau": {
+        "tran": [3],
+        "thang": "thang_co_moc",
+        "thua": "guc_nga",
+        "boss": true
+      }
+    },
+    "thang_co_moc": {
+      "lua_chon": [
+        {
+          "ma": "hai_tron_bo_linh_thao",
+          "dieu_kien": {"co": ["co_tinh_hoa_linh_duoc"]},
+          "den": "dai_thu_linh_duoc"
+        },
+        {
+          "ma": "nho_mui_huong_dan_du",
+          "dieu_kien": {"co": ["co_la_dan_du"]},
+          "den": "dai_thu_linh_duoc"
+        },
+        {
+          "ma": "thu_bat_tu_linh_thao",
+          "den": "thu_linh_duoc_thuong"
+        }
+      ]
+    },
+    "dai_thu_linh_duoc": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 2400},
+        {"loai": "linh_thach", "so": 1100}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "thu_linh_duoc_thuong": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 1550},
+        {"loai": "linh_thach", "so": 700}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "guc_nga": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 6},
+        {"loai": "tu_vi", "so": -220}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

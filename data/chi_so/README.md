@@ -83,3 +83,4 @@ Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp the
 `bi_canh.json` (cổng bí cảnh) và khảo hạch chạy bằng `kich_ban` trong `tong_mon.json`: xem `PROMPT_5C_SO.md`.
 
 `the_gioi.json` (nhiệm vụ, đấu tập, đổi cống hiến, địa điểm cấp Đại): xem `PROMPT_5C2.md`.
+`dia_diem.hoi_sau` (không bắt buộc, mặc định `[1, 24]`): địa điểm thất bại thì ẩn ngẫu nhiên từng ấy tháng tu luyện.

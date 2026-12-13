@@ -1,0 +1,213 @@
+{
+  "ten": "Vạn Niên Dược Viên",
+  "nut": {
+    "cua_ngoc_duoc_vien": {
+      "loi_ke": "Qua khỏi cánh cổng ngọc mát lạnh sau màn thác nước, hương linh dược nồng đậm lập tức ùa tới khiến tâm thần ngươi khoan khoái vô cùng. Trước mặt là một thung lũng xanh thẳm trải dài với ba lối đi dẫn sâu vào vườn thuốc thượng cổ.",
+      "nhan": {
+        "theo_ruong_thao_duoc": "Đi men theo những luống linh thảo tỏa mùi thơm dịu nhẹ",
+        "di_vao_rung_suong_doc": "Xuyên qua dải rừng mây mờ có mùi hăng lạ",
+        "re_nha_luyen_dan": "Ghé vào ngôi nhà gỗ luyện đan cũ nát bên sườn đồi"
+      }
+    },
+    "ruong_thao_duoc_co": {
+      "loi_ke": "Những luống thuốc cổ năm xưa vẫn xanh tốt dù chẳng có ai chăm sóc. Giữa đám cỏ mềm mọc lác đác vài nhánh lá thơm ngát có công dụng dẫn dụ thảo mộc và ít linh thạch rơi vãi quanh bờ đá.",
+      "nhan": {
+        "hai_la_huong_dan_du": "Hái vài nhánh lá thơm dẫn dụ mang theo",
+        "thu_gom_linh_thach_dat": "Thu gom linh thạch nằm rải rác trên bờ ruộng"
+      }
+    },
+    "rung_suong_doc": {
+      "loi_ke": "Trong lớp sương dày đặc bỗng vang lên tiếng rít ken két, một con độc trùng mang vỏ giáp xanh lè từ tán cây bổ nhào xuống tấn công ngươi.",
+      "thang": "Ngươi nhanh tay chém hạ độc trùng, lấy được túi dịch thảo mộc cay nồng cùng vài mảnh linh thạch sáng loáng.",
+      "thua": "Độc trùng quệt nọc qua cổ tay rồi lẩn mất vào sương mù, khiến vết thương rát bỏng khó chịu."
+    },
+    "thang_doc_trung": {
+      "loi_ke": "Túi dịch thảo mộc có mùi nồng gắt đặc trưng, dường như là khắc tinh của thực vật yêu linh trong dược viên này.",
+      "nhan": {
+        "toi_luoi_day_leo": "Đi tiếp tới khu vực lưới dây leo"
+      }
+    },
+    "thua_doc_trung": {
+      "loi_ke": "Ngươi vội vận linh lực ép chút nọc độc ngoài da ra ngoài rồi rảo bước rời khỏi khu rừng ẩm ướt.",
+      "nhan": {
+        "thoat_toi_day_leo": "Gấp rút tiến tới khu vực lưới dây leo"
+      }
+    },
+    "nha_luyen_dan_cu": {
+      "loi_ke": "Trong ngôi nhà gỗ cũ còn một chiếc lò đan phủ đầy tro bụi. Trên kệ gỗ bên góc phòng có một gói bột hỏa dược màu đỏ sẫm và một bình đan dược còn niêm phong kín.",
+      "nhan": {
+        "lay_dan_phuong_hoa_khac": "Cất gói bột hỏa dược khắc chế mộc khí",
+        "nhat_binh_hoi_xuan": "Lấy bình đan dược bổ nguyên phòng thân"
+      }
+    },
+    "luoi_day_leo": {
+      "loi_ke": "Chặn ngang con đường giữa dược viên là hàng trăm dây leo xanh đậm đan kín như lưới thép, từng nhánh nhỏ khẽ run rẩy dò xét hơi thở linh lực xung quanh.",
+      "dung": "Mùi hương dịu từ nhánh lá ngươi mang theo khiến đám dây leo ngoan ngoãn dạt sang hai bên mở đường.",
+      "sai": "Đám dây leo lập tức xiết chặt lại như cảnh giác, sẵn sàng quật mạnh về phía bất kỳ kẻ xâm nhập nào."
+    },
+    "qua_day_leo_em": {
+      "loi_ke": "Ngươi bình an đi qua bức tường dây leo mà không bị quấy rầy. Phía trước đã vang lên tiếng nước róc rách từ dòng suối ngọc.",
+      "nhan": {
+        "tien_toi_suoi_ngoc": "Bước tới dòng suối ngọc linh hoa"
+      }
+    },
+    "chon_vuot_day_leo": {
+      "loi_ke": "Dây leo đung đưa khắp lối đi, chờ đợi kẻ nôn nóng bước vào bẫy rập.",
+      "nhan": {
+        "len_cat_qua_day_leo": "Dùng thân pháp lướt nhanh qua kẽ hở dây leo",
+        "rac_bot_hoa_duoc": "Rắc gói bột hỏa dược lên để đám dây leo co rút lại"
+      }
+    },
+    "luot_qua_day_leo": {
+      "loi_ke": "Thân pháp linh hoạt giúp ngươi tránh khỏi từng cú quất bất ngờ, đáp xuống an toàn bên kia con đường.",
+      "nhan": {
+        "di_toi_suoi_ngoc": "Tiến tới dòng suối ngọc linh hoa"
+      }
+    },
+    "bi_day_leo_quet": {
+      "loi_ke": "Một nhánh dây leo đầy gai quất mạnh ngang lưng khiến áo rách toạc và da thịt rớm máu. Ngươi gắng gượng lăn nhanh thoát sang bên kia.",
+      "nhan": {
+        "chay_toi_suoi_ngoc": "Vừa điều tức vừa bước tới suối ngọc"
+      }
+    },
+    "suoi_ngoc_linh_hoa": {
+      "loi_ke": "Dòng suối trong vắt uốn lượn quanh một gò đá rực rỡ hoa linh. Giữa dòng nước có một đóa hoa yêu đang rung cánh canh giữ lối qua, còn ven bờ có căn nhà tre cổ xưa.",
+      "nhan": {
+        "giao_phong_hoa_yeu": "Chính diện tấn công đóa hoa yêu giữa dòng suối",
+        "re_vao_nha_tre_nghi": "Men bờ suối rẽ vào căn nhà tre tĩnh lặng",
+        "dieu_che_thuoc_doc": "Dùng túi dịch độc thảo pha vào nước suối dò xét phản ứng mộc khí"
+      }
+    },
+    "phat_hien_khac_tinh": {
+      "loi_ke": "Vừa nhỏ vài giọt dịch độc xuống mép nước, đám rễ cỏ quanh bờ lập tức héo rũ co rút. Ngươi mừng thầm vì đã nắm được thứ có thể làm suy yếu gốc cổ mộc canh giữ.",
+      "nhan": {
+        "vao_nha_tre_dieu_tuc": "Ghé căn nhà tre nghỉ ngơi chút lát",
+        "tien_thang_khu_moc_hoa": "Đi thẳng tới đầm lầy cổ rễ phía trước"
+      }
+    },
+    "dau_linh_hoa_yeu": {
+      "loi_ke": "Đóa hoa yêu bung rộng cánh hoa sắc lẹm, phun ra làn sương phấn màu tím óng ánh lao thẳng về phía ngươi.",
+      "thang": "Ngươi chém tan lõi hoa của nó, thu được một giọt tinh hoa hỏa tâm ấm nóng cùng túi linh thạch giấu dưới phiến đá.",
+      "thua": "Phấn hoa làm choáng váng đầu óc, một cú quất của thân hoa đẩy ngươi dạt về phía bờ có căn nhà tre."
+    },
+    "thang_hoa_yeu": {
+      "loi_ke": "Giọt tinh hoa hỏa tâm nóng rực mang theo khí tức khắc chế loài cỏ cây hóa linh.",
+      "nhan": {
+        "den_dam_lay_co_re": "Đi tới vùng đầm lầy cổ rễ"
+      }
+    },
+    "thua_hoa_yeu": {
+      "loi_ke": "Ngươi nén cơn choáng vội lùi vào căn nhà tre tránh khỏi luồng phấn hoa dày đặc.",
+      "nhan": {
+        "lui_ve_nha_tre": "Tạm lánh trong căn nhà tre"
+      }
+    },
+    "nha_tre_nguoi_xua": {
+      "loi_ke": "Căn nhà tre của dược sư thượng cổ vẫn còn gọn gàng ngăn nắp, trên bàn gỗ có chén sương sớm thanh khiết và vài cuốn sách thuốc mục nát.",
+      "nhan": {
+        "uong_suong_duong_thuong": "Uống chén sương thanh khiết để điều dưỡng vết thương",
+        "xem_sach_thuoc_co": "Lật xem sách thuốc tìm cách đối phó cổ mộc hóa linh",
+        "di_thang_dam_lay": "Rời nhà tre đi thẳng tới đầm lầy cổ rễ"
+      }
+    },
+    "hieu_nhuoc_diem_co_moc": {
+      "loi_ke": "Trang sách ghi rõ gốc cổ mộc ở trung tâm tuy uy lực vô song nhưng lại không thể rời khỏi linh tuyền và rất kỵ nhiệt lực cùng dịch độc thảo.",
+      "nhan": {
+        "roi_den_dam_lay": "Ghi nhớ kỹ rồi tiến tới đầm lầy cổ rễ"
+      }
+    },
+    "hit_phai_phan_hoa": {
+      "loi_ke": "Lớp bụi phấn thuốc cũ bay lên khi ngươi lật trang sách khiến cổ họng nóng rát và kinh mạch khẽ đau nhói.",
+      "nhan": {
+        "vuot_qua_dam_lay": "Ngậm hơi rời sang đầm lầy cổ rễ"
+      }
+    },
+    "dam_lay_co_re": {
+      "loi_ke": "Vùng đất trước mặt ẩm ướt và chằng chịt những rễ cây to như thân người trồi lên từ lòng đất. Linh khí nồng đậm nơi đây khiến thực vật sinh trưởng vô cùng hung hãn.",
+      "dung": "Hơi ấm từ gói bột hỏa dược khiến đám rễ cây vội rụt sâu xuống bùn, mở ra lối đi phẳng phiu thẳng tới trung tâm.",
+      "sai": "Một khối mộc linh tinh anh tạo từ rễ cây đan xoắn bất ngờ đứng dậy chắn ngay giữa lối đi."
+    },
+    "vuot_dam_re_em": {
+      "loi_ke": "Đi qua vùng đất yên ắng này, ngươi còn nhặt được vài giọt linh lộ quý hiếm giúp tinh thông dược lý nơi đây.",
+      "nhan": {
+        "den_linh_tuyen_trung_tam": "Tiến tới bờ linh tuyền trung tâm"
+      }
+    },
+    "lua_chon_dam_re": {
+      "loi_ke": "Khối mộc linh vung những cánh tay rễ cây đầy gai nhọn, nhưng bên cạnh lại có cây cầu gỗ mục bắc vòng qua rìa đầm.",
+      "nhan": {
+        "danh_pha_moc_linh": "Chính diện giao chiến với khối mộc linh tinh anh",
+        "ne_tranh_theo_cau_go": "Lách nhanh theo cây cầu gỗ mục bên rìa đầm"
+      }
+    },
+    "dau_tinh_anh_moc_linh": {
+      "loi_ke": "Khối mộc linh gầm lên trầm đục, vô số nhánh rễ từ dưới chân ngươi bất ngờ đâm trồi lên như mũi giáo.",
+      "thang": "Ngươi chém đứt mạch nguồn nuôi dưỡng khối mộc linh, thu được linh lộ dược tính thuần khiết cùng một ít linh thạch.",
+      "thua": "Một cú quất mạnh từ nhánh rễ lớn hất văng ngươi sang bờ đất bên kia, khiến lồng ngực đau nhói."
+    },
+    "thang_moc_linh": {
+      "loi_ke": "Giọt linh lộ tỏa hương thơm ngát thấm nhẹ vào lòng bàn tay, giúp tâm thần ngươi tỉnh táo hẳn lên.",
+      "nhan": {
+        "den_bo_linh_tuyen_1": "Tiến tới bờ linh tuyền trung tâm"
+      }
+    },
+    "thua_moc_linh": {
+      "loi_ke": "Ngươi gắng sức đứng dậy phủi bùn đất trên áo, thận trọng bước về phía gốc đại thụ khổng lồ phía trước.",
+      "nhan": {
+        "den_bo_linh_tuyen_2": "Nén đau tiến tới bờ linh tuyền"
+      }
+    },
+    "qua_cau_go_lanh": {
+      "loi_ke": "Dù ván cầu khẽ kẽo kẹt nhưng bước chân nhẹ nhàng giúp ngươi lách qua tầm quét của mộc linh bình an.",
+      "nhan": {
+        "toi_bo_linh_tuyen": "Bước tới bờ linh tuyền trung tâm"
+      }
+    },
+    "bi_re_troi_chan": {
+      "loi_ke": "Sắp qua hết cầu thì một nhánh rễ bất ngờ quấn chặt cổ chân kéo mạnh xuống, phải vung đòn cắt đứt mới thoát ra trong trạng thái trầy xước.",
+      "nhan": {
+        "cat_re_chay_toi": "Gượng dậy bước tới bờ linh tuyền"
+      }
+    },
+    "bo_linh_tuyen": {
+      "loi_ke": "Chính giữa dược viên là một hồ linh tuyền tỏa sáng ngọc bích. Ngay bên cạnh hồ vươn cao gốc cổ mộc hóa linh ngàn năm, tán cây che rợp cả một góc trời. Dưới gốc cây rực sáng cây bất tử linh thảo quý giá.",
+      "nhan": {
+        "dung_khac_tinh_moc": "Dùng phương pháp khắc chế mộc khí làm suy yếu rễ cây cổ mộc",
+        "dung_hoa_tam_tinh": "Tế giọt tinh hoa hỏa tâm ép cổ mộc thu bớt dây leo hộ thân",
+        "tiep_can_truc_dien": "Vận chân nguyên bước thẳng tới đối mặt cổ mộc hóa linh"
+      }
+    },
+    "doi_dien_co_moc": {
+      "loi_ke": "Cảm nhận hơi thở người lạ đến gần bất tử linh thảo, gốc cổ mộc lập tức rúng động, hàng chục dây leo lớn nhỏ vươn lên rít gió.",
+      "dung": "Nhờ chuẩn bị đúng khắc tinh, lớp vỏ bảo hộ quanh thân cổ mộc khô héo đi một mảng lớn, thế công giảm sút rõ rệt.",
+      "sai": "Gốc cổ mộc tỏa ra sinh khí dồi dào, mạng lưới dây leo bao phủ dày đặc khắp mặt hồ linh tuyền."
+    },
+    "dau_boss_yeu": {
+      "loi_ke": "Những dây leo khổng lồ lao tới tấn công nhưng tốc độ đã chậm lại rõ rệt, lộ ra sơ hở ngay gần gốc cây.",
+      "thang": "Ngươi len lỏi qua màn dây leo, tung đòn quyết định chặt đứt linh mạch trên thân cổ mộc khiến nó dần chìm vào giấc ngủ sâu.",
+      "thua": "Dây leo quấn chặt lấy vòng phòng ngự rồi quật mạnh ngươi khỏi bờ linh tuyền."
+    },
+    "dau_boss_manh": {
+      "loi_ke": "Cổ mộc hóa linh bộc phát sức mạnh thượng cổ, cả thung lũng như rung chuyển dưới từng đợt quật của cành lá.",
+      "thang": "Trải qua trận chiến cam go tưởng chừng kiệt lực, ngươi cũng đánh trúng tâm mộc của nó khiến vô số dây leo buông thõng xuống mặt nước.",
+      "thua": "Mạng lưới rễ cây dày đặc bủa vây kín mít, đánh gục mọi nỗ lực chống cự của ngươi."
+    },
+    "thang_co_moc": {
+      "loi_ke": "Cổ mộc yên lặng chìm vào giấc ngủ dài. Ánh sáng ngọc bích trên hồ dịu xuống, để lộ cây bất tử linh thảo tỏa hào quang ấm áp cùng quyển đan phương thượng cổ.",
+      "nhan": {
+        "hai_tron_bo_linh_thao": "Dùng linh lộ giữ trọn vẹn dược tính của toàn bộ tiên dược nơi đây",
+        "nho_mui_huong_dan_du": "Nhờ nhánh lá thơm tìm thêm những gốc thuốc quý ẩn dưới rễ cây",
+        "thu_bat_tu_linh_thao": "Cẩn thận thu hái bất tử linh thảo và đan phương cổ rồi rời đi"
+      }
+    },
+    "dai_thu_linh_duoc": {
+      "loi_ke": "Không chỉ thu được bất tử linh thảo và đan phương cổ, ngươi còn gom trọn tinh hoa nhiều loại linh dược ngàn năm chưa hề suy giảm dược lực. Khi bước qua cánh cổng ngọc, lối vào sau thác nước từ từ khép lại vĩnh viễn."
+    },
+    "thu_linh_duoc_thuong": {
+      "loi_ke": "Ngươi hái trọn cây bất tử linh thảo cùng quyển đan phương quý giá và lượng lớn linh thạch cạnh gốc cây. Cánh cổng ngọc khép lại ngay sau lưng khi ngươi trở ra giữa làn mây mù núi rừng."
+    },
+    "guc_nga": {
+      "loi_ke": "Sinh khí cuồng bạo trong dược viên đột nhiên dâng cao khiến rễ cây từ khắp nơi trồi lên vây kín. Ngươi đành dốc sức phá mở một lối nhỏ lùi về sau thác nước trong tình trạng bị thương nặng."
+    }
+  }
+}

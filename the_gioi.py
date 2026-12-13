@@ -2,8 +2,8 @@
 from flask import abort, request
 
 from game import combat, cong_phap as cph, cultivation as cv, su_kien as sk, the_gioi as tg, tong_mon as tm
-from models import (ChienDau, Character, CongPhapSoHuu, HoSo, TienTrinhTheGioi, TongMon, VatPhamSoHuu, db,
-                    ghi_thang)
+from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBanDangChay, TienTrinhTheGioi,
+                    TongMon, VatPhamSoHuu, db, ghi_thang)
 
 # Chỗ đặt địa điểm cấp Đại trên bản đồ (x%, y%), theo thứ tự mốc.
 CHO_DIA_DIEM = ((10, 17), (90, 33), (48, 52), (9, 64), (38, 76), (91, 61))
@@ -14,8 +14,9 @@ TEN_DONG_MON = ("Sư huynh", "Sư tỷ", "Sư đệ", "Sư muội")
 
 
 def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats, thu_muc_cong_phap,
-            thu_muc_su_kien, viet_loi_ke):
-    """Gắn route vào app. Trả về hàm bo_sung(ban_do) thêm dữ liệu 5c-2 vào context bản đồ."""
+            thu_muc_su_kien, kich_ban_ds):
+    """Gắn route vào app. Trả về (bo_sung, khi_xong, tang_goc):
+    bo_sung(ban_do) thêm dữ liệu 5c-2 vào context bản đồ, hai hàm sau dùng cho kịch bản địa điểm."""
 
     def cap_bac():
         """Thứ hạng chức vị, -1 nếu tông môn chưa mở."""
@@ -62,14 +63,17 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     # ---------- Địa điểm cấp Đại ----------
 
     def dia_diem_mo(cfg):
-        """{mã: (mục nội dung, x, y)} các địa điểm đã đạt mốc và chưa lấy."""
+        """{mã: (mục nội dung, x, y)} địa điểm đã đạt mốc, chưa lấy, có kịch bản và không đang chờ hiện lại."""
         char = db.session.get(Character, 1)
         da_lay = db.session.get(TienTrinhTheGioi, 1).da_lay
         noi_dung = {m["ma"]: m for m in sk.load_su_kien(thu_muc_su_kien)[0].get("dai", [])}
         moc = sorted(cfg["dia_diem"]["moc"].items(), key=lambda x: (x[1], x[0]))
+        thang = db.session.get(HoSo, 1).thang_tu_luyen
+        cho = {c.ma for c in ChoDiaDiem.query.filter(ChoDiaDiem.thang_hien_lai > thang)}
         return {ma: (noi_dung[ma], *CHO_DIA_DIEM[i % len(CHO_DIA_DIEM)])
                 for i, (ma, level) in enumerate(moc)
-                if ma in noi_dung and ma not in da_lay and char.level >= level}
+                if ma in noi_dung and f"dia_diem_{ma}" in kich_ban_ds and ma not in cho
+                and ma not in da_lay and char.level >= level}
 
     def su_kien_cua(muc):
         thang = db.session.get(HoSo, 1).thang_tu_luyen  # đổi biến thể theo thời gian
@@ -211,43 +215,43 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     @app.post("/ban-do/dia-diem/<dia_diem>")
     def tham_hiem(dia_diem):
         cfg = tg.load()
-        mo = dia_diem_mo(cfg) if cfg else {}
-        if dia_diem not in mo:
+        if not cfg or dia_diem not in dia_diem_mo(cfg):
             return bao("ban_do", "Nơi này không còn gì để tìm.")
-        muc, chon = mo[dia_diem][0], request.form.get("chon", "")
-        if chon not in ("xong", "can_than"):
-            abort(400)
-        cd, char, ho_so = db.session.get(ChienDau, 1), db.session.get(Character, 1), db.session.get(HoSo, 1)
+        if KichBanDangChay.query.filter_by(xong=False).first():
+            return bao("ban_do", "Hãy hoàn thành sự kiện đang dở trước.")
+        cd = db.session.get(ChienDau, 1)
         if cd.duong_thuong:
             return bao("ban_do", "Đang dưỡng thương, không thể thám hiểm.")
         if not cd.luot:
             return bao("ban_do", "Chưa có lượt lịch luyện, hãy tu luyện thêm.")
         cd.luot -= 1
-        cho, data = su_kien_cua(muc), {"dai": [muc]}
-        kq = sk.giai_quyet(data, cho, chon, char.level, char.tu_vi, ho_so.linh_thach, realms, app.rng)
-        mo_ta = sk.mo_ta(data, cho)
-        kq["text"] = viet_loi_ke(
-            "co_duyen", kq["text"], cap="dai", su_kien=f"{mo_ta['ten']}. {mo_ta['noi_dung']}",
-            lua_chon="xông thẳng vào" if chon == "xong" else "cẩn thận dò đường",
-            ket_qua="lấy được cơ duyên, được thưởng" if kq["thanh_cong"] else "thất bại, chịu tổn thất")
-        if kq["d_tu_vi"] > 0:
-            char.level, char.tu_vi, _ = cv.cong_tu_vi(char.level, char.tu_vi, kq["d_tu_vi"], realms)
-        else:
-            char.tu_vi = max(0, char.tu_vi + kq["d_tu_vi"])
-        ho_so.linh_thach = max(0, ho_so.linh_thach + kq["d_linh_thach"])
-        dong = [f"{kq[k]:+d} {ten}" for k, ten in (("d_tu_vi", "tu vi"), ("d_linh_thach", "linh thạch")) if kq[k]]
-        if kq["thanh_cong"]:
-            tien = db.session.get(TienTrinhTheGioi, 1)
-            tien.da_lay = tien.da_lay + [dia_diem]
-            pham = cfg["dia_diem"]["thuong_phap_bao"]
-            co = {x.ma for x in VatPhamSoHuu.query.all()}
-            kha = [m for m in kho()[0].values() if m["kieu"] == "phap_bao" and m["pham"] == pham and m["ma"] not in co]
-            if kha:
-                mon = app.rng.choice(kha)
-                them_vat_pham(mon["ma"])
-                dong.append(f"Nhận pháp bảo: {mon['ten']} ({mon['pham']} phẩm)")
-        db.session.commit()
-        kt = {"tieu_de": "Đại cơ duyên" if kq["thanh_cong"] else "Thất bại", "text": kq["text"], "dong": dong}
-        return render("ban_do", ket_tran=kt, hieu_ung="co_duyen" if kq["thanh_cong"] else "")
+        app.mo_kich_ban(f"dia_diem_{dia_diem}")  # commit cả việc trừ lượt
+        return bao("ban_do", "Ngươi đã bước vào, không còn đường lui.")
 
-    return bo_sung
+    def tang_goc(ma_kb):
+        """Địch ở địa điểm mạnh theo mốc của nơi đó, không theo tầng người chơi."""
+        cfg = tg.load()
+        return cfg["dia_diem"]["moc"].get(ma_kb.removeprefix("dia_diem_")) if cfg and ma_kb.startswith("dia_diem_") else None
+
+    def khi_xong(ma_kb, ket_qua):
+        """Kịch bản địa điểm kết thúc: thắng thì mất hẳn và thưởng pháp bảo, thua thì ẩn một thời gian."""
+        cfg = tg.load()
+        if not cfg or not ma_kb.startswith("dia_diem_"):
+            return []
+        ma = ma_kb.removeprefix("dia_diem_")
+        if ket_qua == "that_bai":
+            den = db.session.get(HoSo, 1).thang_tu_luyen + app.rng.randint(*cfg["dia_diem"].get("hoi_sau", (1, 24)))
+            db.session.merge(ChoDiaDiem(ma=ma, thang_hien_lai=den))
+            return ["Nơi này đã ẩn đi. Một ngày nào đó nó sẽ hiện ra lần nữa."]
+        tien = db.session.get(TienTrinhTheGioi, 1)
+        tien.da_lay = tien.da_lay + [ma]
+        pham = cfg["dia_diem"]["thuong_phap_bao"]
+        co = {x.ma for x in VatPhamSoHuu.query.all()}
+        kha = [m for m in kho()[0].values() if m["kieu"] == "phap_bao" and m["pham"] == pham and m["ma"] not in co]
+        if not kha:
+            return []
+        mon = app.rng.choice(kha)
+        them_vat_pham(mon["ma"])
+        return [f"Nhận pháp bảo: {mon['ten']} ({mon['pham']} phẩm)"]
+
+    return bo_sung, khi_xong, tang_goc

@@ -1,0 +1,213 @@
+{
+  "ten": "Huyền Thiên Bí Cảnh",
+  "nut": {
+    "manh_dat_vo_vun": {
+      "loi_ke": "Vừa xuyên qua vòng xoáy cát bụi, trước mắt ngươi mở ra một thế giới vỡ vụn lơ lửng giữa hư không xám xịt. Những mảnh đảo đá nối với nhau bằng cầu ánh sáng mờ ảo, phía xa còn vẳng lại tiếng chuông đồng trầm đục.",
+      "nhan": {
+        "theo_tieng_chuong": "Lần theo âm thanh tiếng chuông cổ vọng tới",
+        "di_con_duong_sang": "Bước lên con đường ánh sáng chập chờn phía trước",
+        "nhay_sang_dao_da": "Nhảy qua hòn đảo đá nhỏ lơ lửng bên phải"
+      }
+    },
+    "dinh_chuong_cat": {
+      "loi_ke": "Trên đỉnh đồi cát bay lơ lửng có một chiếc chuông đồng sứt mẻ đang tự động đung đưa. Xung quanh chân chuông khắc những vòng tròn đồng tâm kỳ lạ, bên cạnh còn rơi vài mảnh linh thạch sáng rực.",
+      "nhan": {
+        "go_chuong_nghe_vang": "Khẽ gõ vào thành chuông cảm nhận quy luật không gian",
+        "nhin_quanh_tim_linh_thach": "Nhặt hết linh thạch quanh chân chuông rồi rời đi"
+      }
+    },
+    "khe_nut_ao_anh": {
+      "loi_ke": "Mặt đường ánh sáng chợt rạn nứt, một đạo hư ảnh không gian hình bóng người ngưng tụ từ làn sương xám, lao tới vồ lấy thần hồn ngươi.",
+      "thang": "Ngươi phá vỡ ảo ảnh, thu được một mảnh tinh thể không gian trong suốt cùng ít linh thạch trôi nổi quanh đó.",
+      "thua": "Đạo hư ảnh lướt xuyên qua hộ thể linh khí, để lại cảm giác choáng váng và vết cắt rát bỏng trên cánh tay."
+    },
+    "thang_hu_anh": {
+      "loi_ke": "Mảnh tinh thể mát lạnh trong lòng bàn tay khẽ rung theo nhịp thở của bí cảnh. Ngươi men theo lối đá tiến tới khu mê cung phản chiếu phía trước.",
+      "nhan": {
+        "toi_me_cung_guong": "Bước vào mê cung gương cổ"
+      }
+    },
+    "thua_hu_anh": {
+      "loi_ke": "Ngươi vội lùi thoát khỏi khe nứt đang khép lại, ôm cánh tay đau rát hướng về phía mê cung phía trước.",
+      "nhan": {
+        "chay_vao_me_cung": "Gấp rút tiến vào mê cung gương cổ"
+      }
+    },
+    "dao_da_lo_lung": {
+      "loi_ke": "Trên hòn đảo nhỏ chỉ có một bộ xương khô ngồi xếp bằng đã mục nát theo năm tháng. Trước mặt hài cốt đặt một chiếc la bàn tinh tú và một bình đan dược còn nguyên phong ấn.",
+      "nhan": {
+        "lay_la_ban_co": "Cất chiếc la bàn tinh tú mang theo",
+        "lay_binh_dan_hoi_phuc": "Lấy bình đan dược dưỡng thương phòng thân"
+      }
+    },
+    "me_cung_guong": {
+      "loi_ke": "Hàng chục vách đá bóng loáng như gương dựng lên khắp nơi, phản chiếu bóng ngươi thành vô số hình ảnh chồng chéo. Mỗi bước đi sai lệch đều có thể cuốn người vào luồng gió không gian cắt da xẻ thịt.",
+      "dung": "Âm vang của tiếng chuông cổ giúp ngươi nhận rõ đâu là hư ảnh, đâu là lối đi thật xuyên qua mê cung.",
+      "sai": "Các vách gương liên tục đổi chỗ khiến phương hướng đảo lộn, ngươi phải cẩn thận dò đường."
+    },
+    "qua_me_cung_de": {
+      "loi_ke": "Ngươi bước qua vùng mê cung nhẹ nhàng như dạo chơi, phía trước đã hiện ra một đại trận xoay tròn bằng ánh bạc.",
+      "nhan": {
+        "buoc_sang_cau_sao": "Tiến tới trận pháp xoay chiều"
+      }
+    },
+    "chon_duong_me_cung": {
+      "loi_ke": "Những lối rẽ giống hệt nhau hiện ra trước mặt, luồng gió lạnh thi thoảng lại quét ngang qua kẽ gương.",
+      "nhan": {
+        "bam_vao_guong_dong": "Men theo dãy gương hướng Đông tìm cửa thoát",
+        "dung_la_ban_do_duong": "Mở la bàn tinh tú định vị đường ra"
+      }
+    },
+    "thoat_me_cung_lanh": {
+      "loi_ke": "May mắn dãy gương phía Đông dẫn thẳng ra khỏi vùng ảo ảnh mà không chạm phải luồng gió sát khí nào.",
+      "nhan": {
+        "tien_toi_tran_xoay": "Đi tới trận pháp xoay chiều"
+      }
+    },
+    "bi_phong_luu_cat": {
+      "loi_ke": "Một luồng phong lưu không gian bất ngờ ập tới từ kẽ gương, chém rách vạt áo và làm xước vai ngươi trước khi ngươi kịp lăn ra ngoài.",
+      "nhan": {
+        "co_nen_dau_buoc_ra": "Vừa điều tức vừa bước tới trận pháp xoay chiều"
+      }
+    },
+    "tran_phap_xoay_chieu": {
+      "loi_ke": "Một vòng tròn đá khổng lồ đang chậm rãi xoay ngược chiều trên khoảng không. Ở tâm trận đứng sừng sững một khối giáp đồng canh giữ mắt trận, còn bên cạnh có một gian đá khuất bóng.",
+      "nhan": {
+        "pha_mat_tran_truc_dien": "Chính diện tấn công khối giáp đồng phá vỡ mắt trận",
+        "tim_kho_phu_co": "Lách sang gian đá khuất bóng tìm đường vòng",
+        "dung_tinh_the_co": "Đặt mảnh tinh thể không gian vào rãnh đá bên mép trận"
+      }
+    },
+    "kich_hoat_co_ban": {
+      "loi_ke": "Mảnh tinh thể tỏa ánh sáng xanh dịu, lập tức khắc ghi trận văn phá giải hộ thuẫn của kẻ canh giữ trung tâm bí cảnh.",
+      "nhan": {
+        "vao_gian_da_nghi": "Ghé gian đá nghỉ chân lấy sức",
+        "thang_toi_vuc_xoay": "Đi thẳng tới vực xoáy hộ tinh"
+      }
+    },
+    "dau_tran_ve": {
+      "loi_ke": "Khối giáp đồng bừng sáng phù văn, tung ra những cú đấm kéo theo lực nén không gian nặng nề.",
+      "thang": "Ngươi tìm đúng nhịp xoay của mắt trận đánh vỡ khối giáp đồng, thu được một lá trận tâm phù cùng túi linh thạch cổ.",
+      "thua": "Sức ép không gian hất văng ngươi sang bên rìa trận, ngực đau âm ỉ vì chấn động."
+    },
+    "thang_tran_ve": {
+      "loi_ke": "Lá trận tâm phù lấp lánh hào quang bạc, mang theo uy lực trấn áp rối loạn không gian rất đáng kể.",
+      "nhan": {
+        "tien_toi_vuc_xoay": "Hướng tới vực xoáy hộ tinh"
+      }
+    },
+    "thua_tran_ve": {
+      "loi_ke": "Không dám giao tranh kéo dài, ngươi mượn lực gió trượt thẳng vào gian đá khuất bóng để lánh nạn.",
+      "nhan": {
+        "luot_sang_gian_da": "Tạm trú trong gian đá khuất bóng"
+      }
+    },
+    "gian_da_an_sau": {
+      "loi_ke": "Bên trong gian đá nhỏ có một giếng linh khí cạn khô và vài cuộn cổ thư rách nát phủ bụi dày.",
+      "nhan": {
+        "dieu_tuc_ben_gieng": "Ngồi bên giếng linh khí vận công chữa thương",
+        "giai_ma_co_thu_nat": "Cố đọc giải mã những trang cổ thư rách nát",
+        "bo_qua_tien_thang": "Không nấn ná lâu, đi tiếp tới vực xoáy"
+      }
+    },
+    "ngo_duoc_pha_tran": {
+      "loi_ke": "Mấy dòng chữ cuối cùng trên trang sách ghi lại cách làm tan rã lớp giáp không gian của thủ vệ nơi trung tâm.",
+      "nhan": {
+        "toi_vuc_xoay_ho_tinh": "Cất kỹ ghi chép rồi bước tới vực xoáy hộ tinh"
+      }
+    },
+    "bi_phan_phe_tran": {
+      "loi_ke": "Chạm vào trang sách chưa giải cấm chế, một tia lôi quang bất ngờ bật ra làm tê rần cả cánh tay ngươi.",
+      "nhan": {
+        "roi_gian_da": "Rời khỏi gian đá tiến tới vực xoáy hộ tinh"
+      }
+    },
+    "vuc_xoay_ho_tinh": {
+      "loi_ke": "Trước mắt ngươi là một vực xoáy rực rỡ ánh sao, từng mảnh đá vụn bị cuốn bay không ngừng quanh miệng vực. Đây là rào cản cuối cùng trước khi tới trung tâm bí cảnh.",
+      "dung": "Chiếc la bàn tinh tú tự động xoay nhanh chỉ đúng một khe sáng an toàn, giúp ngươi vượt qua vực xoáy mà chẳng gặp trở ngại.",
+      "sai": "Một con linh thú không gian hình dạng như báo bạc bất ngờ xuất hiện giữa dòng sao, gầm nhẹ ngăn cản kẻ lạ mặt."
+    },
+    "vuot_vuc_binh_an": {
+      "loi_ke": "Bước ra khỏi dòng ánh sao, cơ thể ngươi bỗng cảm ứng rõ rệt với khí tức hỗn nguyên tỏa ra từ trung tâm bí cảnh.",
+      "nhan": {
+        "den_vien_da_trung_tam": "Tiến tới cổng đá trung tâm"
+      }
+    },
+    "lua_chon_vuc_xoay": {
+      "loi_ke": "Con linh thú lượn vòng giữa không trung, ánh mắt sắc lạnh dõi theo từng cử động của ngươi. Quanh rìa vực lại có chuỗi mảnh đá bay nối thành hàng dài.",
+      "nhan": {
+        "danh_linh_thu_khong_gian": "Giao chiến trực diện với linh thú không gian",
+        "nhay_theo_manh_vo": "Mượn những mảnh đá bay nhảy nhanh qua bờ kia"
+      }
+    },
+    "dau_tinh_anh_thu_linh": {
+      "loi_ke": "Linh thú thoắt ẩn thoắt hiện giữa những khe nứt nhỏ, liên tục tập kích từ bốn phía.",
+      "thang": "Ngươi nắm bắt được quy luật xuất hiện của nó, tung đòn quyết định đánh tan linh thú và hấp thu được một tia cảm ứng hỗn nguyên cùng linh thạch.",
+      "thua": "Móng vuốt xé rách không gian cứa mạnh vào sườn ngươi, buộc ngươi mượn lực bật văng sang bờ bên kia."
+    },
+    "thang_thu_linh": {
+      "loi_ke": "Luồng khí hỗn nguyên trong sáng lan tỏa khắp kinh mạch, tinh thần ngươi phấn chấn hơn hẳn.",
+      "nhan": {
+        "buoc_toi_cua_trung_tam": "Bước tới cổng trung tâm bí cảnh"
+      }
+    },
+    "thua_thu_linh": {
+      "loi_ke": "Ngươi ôm vết thương hít sâu giữ tỉnh táo, lê bước về phía cánh cổng lớn tỏa ánh sáng rực rỡ.",
+      "nhan": {
+        "giong_nguoi_toi_cua": "Tiến tới cổng trung tâm bí cảnh"
+      }
+    },
+    "nhay_qua_vuc_an_toan": {
+      "loi_ke": "Thân pháp linh hoạt giúp ngươi đạp trúng từng phiến đá trôi nổi, nhẹ nhàng vượt qua tầm săn đuổi của linh thú.",
+      "nhan": {
+        "toi_cua_trung_tam": "Đi tới cổng trung tâm bí cảnh"
+      }
+    },
+    "roi_vao_khe_nut": {
+      "loi_ke": "Một phiến đá bất chợt lật nghiêng khiến ngươi trượt chân quẹt qua khe nứt không gian, để lại vết thương rát bỏng bên hông.",
+      "nhan": {
+        "leo_len_cua_trung_tam": "Gắng sức trèo lên bờ rồi tới cổng trung tâm"
+      }
+    },
+    "cua_trung_tam": {
+      "loi_ke": "Tại trung tâm bí cảnh là một tế đàn bạch ngọc lơ lửng, bên trên tỏa sáng rực rỡ viên hỗn nguyên bảo châu cùng một quyển cổ thư cổ xưa. Ngay trước tế đàn đứng sừng sững một chiến khôi bằng tinh thạch hư không.",
+      "nhan": {
+        "dung_an_pha_giap": "Vận dụng bí quyết phá giáp không gian nhắm vào chiến khôi",
+        "dung_tran_tam_phu": "Tế lá trận tâm phù lên áp chế lực trường nơi tế đàn",
+        "xong_thang_vao_tam": "Chính diện bước lên tế đàn nghênh chiến"
+      }
+    },
+    "trung_tam_bi_canh": {
+      "loi_ke": "Chiến khôi hư không chậm rãi mở mắt, toàn bộ mảnh đất vỡ xung quanh rung lên dữ dội theo nhịp thở của nó.",
+      "dung": "Lớp giáp không gian quanh thân chiến khôi nứt vỡ mất một mảng lớn, uy lực chiêu thức suy giảm rõ rệt.",
+      "sai": "Chiến khôi đứng ở trạng thái toàn thịnh, hư không quanh người nó vặn xoắn đầy hung hiểm."
+    },
+    "dau_boss_yeu": {
+      "loi_ke": "Chiến khôi vung trường thương ánh bạc lao tới, nhưng mỗi đường đâm đều lộ rõ dấu vết suy yếu do cấm chế bị phá.",
+      "thang": "Ngươi chớp lấy khoảnh khắc sơ hở đâm vỡ tinh thạch trên trán chiến khôi. Thân hình khổng lồ của nó tan thành vô số hạt bụi sáng.",
+      "thua": "Trường thương ánh bạc đánh tan vòng phòng ngự, hất ngươi ngã nhào khỏi tế đàn."
+    },
+    "dau_boss_manh": {
+      "loi_ke": "Chiến khôi vận toàn bộ lực lượng không gian, từng đòn công kích khiến trời đất đảo điên.",
+      "thang": "Trải qua màn khổ chiến ngạt thở, ngươi dồn hết chân nguyên phá vỡ lõi trung tâm của chiến khôi ngay trước khoảnh khắc kiệt sức.",
+      "thua": "Luồng lực không gian cuồng bạo đánh gục mọi sức chống đỡ, khiến ngươi trọng thương."
+    },
+    "thang_ho_ve_khong_gian": {
+      "loi_ke": "Tế đàn yên lặng trở lại, viên hỗn nguyên bảo châu lơ lửng ngay trước tầm tay, cạnh bên là quyển cổ thư lật mở trang đầu tỏa ánh vàng ấm áp.",
+      "nhan": {
+        "dung_cam_ung_hon_nguyen": "Dùng khí tức hỗn nguyên thu nhận trọn vẹn bảo châu và cổ thư",
+        "theo_quy_luat_chuong": "Mượn quy luật không gian vừa lĩnh hội hấp thu toàn bộ tinh hoa",
+        "lay_bao_chau_roi_di": "Cẩn thận thu lấy bảo châu và cổ thư rồi rời khỏi bí cảnh"
+      }
+    },
+    "dai_thu_hoach": {
+      "loi_ke": "Hỗn nguyên bảo châu hòa tan thành luồng tinh hoa thuần khiết thấm sâu vào đan điền ngươi, quyển cổ thư cũng khắc sâu vào ký ức. Đúng lúc ấy toàn bộ bí cảnh bắt đầu sụp đổ, một đạo quang mang đẩy ngươi trở lại giữa sa mạc mênh mông."
+    },
+    "thu_hoach_co_ban": {
+      "loi_ke": "Ngươi thu lấy viên bảo châu quý giá cùng quyển cổ thư cổ đại và lượng lớn linh thạch quanh tế đàn. Vừa rời khỏi cửa không gian, vòng xoáy sau lưng liền khép kín vĩnh viễn."
+    },
+    "guc_nga": {
+      "loi_ke": "Không gian xung quanh đột nhiên hỗn loạn dữ dội, mọi nỗ lực chống đỡ của ngươi đều bị cuốn phăng. May mắn một khe nứt chợt mở ra giúp ngươi thoát về sa mạc nhưng toàn thân đã bị trọng thương."
+    }
+  }
+}

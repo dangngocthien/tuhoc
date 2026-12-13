@@ -676,10 +676,12 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
     ban_do_context, linh_khi, tong_mon_hap_thu, khi_xong_kich_ban = ban_do.dang_ky(
         app, thu_muc_tong_mon, nhan_vat, kho, render_tu_tien, bao, realms, roots, stats, kich_ban_ds)
 
-    app.mo_kich_ban = kich_ban_chay.dang_ky(app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats,
-                                          khi_xong_kich_ban)
-    bo_sung_ban_do = the_gioi.dang_ky(app, nhan_vat, kho, them_vat_pham, render_tu_tien, bao, realms, roots, stats,
-                                      thu_muc_cong_phap, thu_muc_su_kien, viet_loi_ke)
+    bo_sung_ban_do, khi_xong_dia_diem, tang_goc = the_gioi.dang_ky(
+        app, nhan_vat, kho, them_vat_pham, render_tu_tien, bao, realms, roots, stats,
+        thu_muc_cong_phap, thu_muc_su_kien, kich_ban_ds)
+    app.mo_kich_ban = kich_ban_chay.dang_ky(
+        app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats,
+        lambda ma, kq: khi_xong_kich_ban(ma, kq) + khi_xong_dia_diem(ma, kq), tang_goc)
 
     return app
 

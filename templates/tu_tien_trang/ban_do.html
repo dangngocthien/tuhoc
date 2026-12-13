@@ -53,10 +53,8 @@
   <p><span class="chip">{{ bd.dai.cap }}</span></p>
   <h2>{{ bd.dai.ten }}</h2>
   <p>{{ bd.dai.noi_dung }}</p>
-  <p class="hint">Mỗi lần thử tốn một lượt lịch luyện. Lấy được thì nơi này biến mất, trượt thì quay lại sau được.</p>
-  {% for c in bd.dai.lua_chon if c.gia_tri != "roi_di" %}
-  <button type="button" class="{{ 'primary' if c.gia_tri == 'xong' else 'ghost' }}" hx-post="/ban-do/dia-diem/{{ bd.dai.ma }}" hx-vals='{"chon": "{{ c.gia_tri }}"}' hx-target="#main">{{ c.nhan }} <small>({{ c.ghi_chu }})</small></button>
-  {% endfor %}
+  <p class="hint">Thám hiểm nhiều vòng, tốn một lượt lịch luyện, đã vào thì không rút lui được. Thua boss hoặc thua hai trận là thất bại: bị thương, nơi này ẩn đi một thời gian.</p>
+  <button type="button" class="primary" hx-post="/ban-do/dia-diem/{{ bd.dai.ma }}" hx-target="#main" hx-confirm="Tiến vào {{ bd.dai.ten }}?">Tiến vào</button>
 </section>
 {% endif %}
 

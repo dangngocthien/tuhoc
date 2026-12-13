@@ -1,0 +1,213 @@
+{
+  "ten": "Thiên Ngoại Tinh Đài",
+  "nut": {
+    "cua_tinh_dai": {
+      "loi_ke": "Đặt chân lên nền bạch ngọc lơ lửng giữa biển mây, bầu trời đêm như sà xuống ngay trên đỉnh đầu ngươi. Ánh sao dày đặc đan thành vô số trận văn xoay tròn, mở ra ba con đường ánh sáng tiến sâu vào trung tâm tinh đài.",
+      "nhan": {
+        "theo_dai_bach_ngoc": "Đi lên đài quan tinh bằng bạch ngọc bên trái",
+        "buoc_vao_vong_sao_bac": "Bước thẳng vào vòng sao bạc tỏa ánh sáng lạnh",
+        "tim_khe_may_ngoc": "Men theo dải mây ngọc xuống gian đỉnh tinh la"
+      }
+    },
+    "dai_quan_tinh": {
+      "loi_ke": "Trên đài cao bằng bạch ngọc khắc đầy quỹ tích di chuyển của vạn vì sao. Ánh ngân hà chiếu rọi khiến từng đường trận văn như sống dậy, bên chân đài còn vương vãi ít tinh thạch lấp lánh.",
+      "nhan": {
+        "ngo_ngam_tinh_do": "Dừng lại quan sát và ghi nhớ quy luật vận hành của tinh đồ",
+        "nhat_tinh_thach_roi": "Thu gom hết linh thạch quanh đài rồi đi tiếp"
+      }
+    },
+    "vong_sao_bac": {
+      "loi_ke": "Ánh sao bạc tụ lại tạo thành một đạo tinh linh mang hình bóng chim hạc, sải cánh bắn ra hàng loạt tia sáng sắc như băng lao về phía ngươi.",
+      "thang": "Ngươi đánh tan đạo tinh linh, thu được một mảnh tinh thạch nguyên chất cùng vài khối linh thạch trôi nổi.",
+      "thua": "Tia sáng sao bạc sượt qua bả vai khiến áo cháy xém và da thịt tê buốt trước khi ngươi kịp nhảy thoát."
+    },
+    "thang_tinh_linh": {
+      "loi_ke": "Mảnh tinh thạch mát lạnh tỏa sáng dịu nhẹ, giúp ngươi cảm ứng được mạch chuyển động của đại trận trên tinh đài.",
+      "nhan": {
+        "toi_cau_ngan_ha": "Bước tới cây cầu ánh sáng ngân hà"
+      }
+    },
+    "thua_tinh_linh": {
+      "loi_ke": "Ngươi vội lăn thoát khỏi vòng sao bạc, nén cơn đau buốt rồi hướng về cây cầu ánh sáng phía trước.",
+      "nhan": {
+        "chay_toi_cau_ngan_ha": "Gấp rút tiến tới cầu ngân hà"
+      }
+    },
+    "dinh_tinh_la": {
+      "loi_ke": "Gian đỉnh nhỏ treo lơ lửng giữa tầng mây chỉ có một chiếc bàn ngọc. Trên bàn đặt một chiếc tinh bàn cổ dùng để định hướng giữa biển sao và một bình linh tủy dưỡng thương quý giá.",
+      "nhan": {
+        "lay_tinh_ban_co": "Cất chiếc tinh bàn dẫn đường mang theo",
+        "lay_binh_linh_tuy": "Lấy bình linh tủy dưỡng thương phòng thân"
+      }
+    },
+    "cau_ngan_ha": {
+      "loi_ke": "Cây cầu ánh sáng dệt từ muôn vàn điểm sao nhỏ bắc qua khoảng không vô tận. Mỗi bước đi lệch khỏi nhịp chuyển của chòm sao đều có thể khiến tinh lực đảo chiều hất tung kẻ xâm nhập.",
+      "dung": "Quy luật tinh đồ vừa ghi nhớ giúp ngươi đặt chân chính xác lên từng điểm sao an toàn, nhẹ nhàng sang tới bờ bên kia.",
+      "sai": "Những điểm sáng liên tục tráo đổi vị trí khiến ngươi khó lòng phân biệt thật giả."
+    },
+    "qua_cau_sao_em": {
+      "loi_ke": "Ngươi bước qua cây cầu ngân hà một cách khoan thai giữa muôn trùng ánh sáng rực rỡ, tiến tới khu thất tinh trận.",
+      "nhan": {
+        "tien_toi_that_tinh_tran": "Bước vào khu vực thất tinh trận"
+      }
+    },
+    "chon_vuot_cau_sao": {
+      "loi_ke": "Hàng ngàn tia sáng lấp lánh dưới chân không ngừng xoay chuyển, chờ đợi bước chân quyết đoán của ngươi.",
+      "nhan": {
+        "buoc_theo_sao_sang": "Dựa vào trực giác bước nhanh theo dãy sao sáng nhất",
+        "dung_tinh_ban_dinh_vi": "Mở chiếc tinh bàn cổ soi rõ quỹ đạo an toàn"
+      }
+    },
+    "qua_cau_sao_lanh": {
+      "loi_ke": "Nhờ trực giác nhạy bén, ngươi đạp đúng mạch sáng và sang bờ bên kia mà không bị tinh lực phản kích.",
+      "nhan": {
+        "buoc_toi_that_tinh": "Tiến vào thất tinh trận"
+      }
+    },
+    "bi_tinh_luc_day": {
+      "loi_ke": "Bước hụt một điểm sao lệch, luồng tinh lực đảo chiều quật mạnh vào ngực khiến ngươi suýt rơi khỏi cầu, gắng gượng mới bám được sang bờ kia.",
+      "nhan": {
+        "giong_nguoi_qua_tran": "Vừa điều tức vừa bước vào thất tinh trận"
+      }
+    },
+    "that_tinh_tran": {
+      "loi_ke": "Bảy cột đá cao vút xếp thành hình chòm sao bắc đẩu tỏa ánh sáng huyền bí. Ngay giữa trận có một hộ vệ áo giáp ánh sao đứng im lìm, bên cạnh mở ra lối vào điện tinh vân tĩnh lặng.",
+      "nhan": {
+        "dau_voi_tinh_ve": "Chính diện giao phong với hộ vệ áo giáp ánh sao",
+        "re_vao_dien_tinh_van": "Lách sang lối bên vào điện tinh vân",
+        "kham_manh_tinh_thach": "Đặt mảnh tinh thạch vào hốc đá dưới chân cột sao chủ"
+      }
+    },
+    "phat_hien_mat_sao": {
+      "loi_ke": "Mảnh tinh thạch bừng sáng chiếu ra một đồ hình tinh văn hoàn chỉnh, ghi rõ cách đảo ngược trận lực để làm suy yếu thủ vệ trung tâm.",
+      "nhan": {
+        "vao_dien_tinh_van_nghi": "Ghé điện tinh vân điều tức lấy lại sức lực",
+        "thang_toi_van_hai": "Đi thẳng tới vân hải tinh tháp"
+      }
+    },
+    "dau_tinh_ve_giap": {
+      "loi_ke": "Hộ vệ giáp sao bừng tỉnh, nâng cây kích ánh sáng chém xuống kéo theo dư âm rền vang giữa tầng mây.",
+      "thang": "Ngươi phá giải được thế công tinh lực của nó, thu được một tấm tinh ấn trung tâm cùng túi linh thạch sáng loáng.",
+      "thua": "Một đòn quét nặng như sao băng đánh văng ngươi trượt về phía cửa điện tinh vân."
+    },
+    "thang_tinh_ve": {
+      "loi_ke": "Tấm tinh ấn bằng ngọc xanh chứa đựng dấu ấn của tinh đài, giúp áp chế đáng kể uy lực hộ trận nơi trung tâm.",
+      "nhan": {
+        "toi_van_hai_tinh_thap": "Tiến tới vân hải tinh tháp"
+      }
+    },
+    "thua_tinh_ve": {
+      "loi_ke": "Ngươi vội mượn lực trượt nhanh vào điện tinh vân để tạm tránh đòn truy kích sắc bén.",
+      "nhan": {
+        "lui_vao_dien_tinh_van": "Tạm trú trong điện tinh vân"
+      }
+    },
+    "dien_tinh_van": {
+      "loi_ke": "Bên trong điện tinh vân rất yên tĩnh, trên trần vòm trôi nổi những đám mây ánh sao dịu mát. Ở giữa điện đặt một sa bàn tinh tú tinh xảo.",
+      "nhan": {
+        "hap_thu_anh_sao_duong_thuong": "Ngồi dưới ánh sao dịu mát điều dưỡng thương thế",
+        "quan_sat_sa_ban_tinh_tu": "Nghiên cứu sa bàn tinh tú tìm cách nghịch chuyển trận pháp",
+        "bo_qua_tien_thang": "Rời điện tinh vân đi thẳng tới vân hải tinh tháp"
+      }
+    },
+    "hieu_cach_nghich_tran": {
+      "loi_ke": "Sa bàn giúp ngươi thấu hiểu bí mật vận chuyển của trận tâm tinh đài, từ đó có thể rút bớt tinh lực đang bảo hộ thủ vệ tối cao.",
+      "nhan": {
+        "den_van_hai_tinh_thap": "Ghi nhớ kỹ rồi hướng tới vân hải tinh tháp"
+      }
+    },
+    "bi_tinh_mang_giat": {
+      "loi_ke": "Vừa chạm tay vào mô hình ngôi sao trung tâm, một tia tinh mang phóng ra làm tê rần cả cánh tay và ngực đau âm ỉ.",
+      "nhan": {
+        "roi_dien_tinh_van": "Thu tay lại rồi bước sang vân hải tinh tháp"
+      }
+    },
+    "van_hai_tinh_thap": {
+      "loi_ke": "Trước mắt ngươi là một tòa tháp ánh sáng vươn thẳng giữa biển mây, xung quanh cuộn trào vô số tia sao rơi. Đây là cửa ải áp chót dẫn thẳng tới trung tâm tinh đài.",
+      "dung": "Chiếc tinh bàn dẫn đường tự phát sáng chỉ lối thẳng xuyên qua biển mây, giúp ngươi tiếp nhận luồng cảm ứng tinh thần vô cùng thuần khiết.",
+      "sai": "Một tinh hộ hóa thân từ ánh sao bắc đẩu bất ngờ giáng xuống chặn đứng bậc thềm lên tháp."
+    },
+    "vuot_van_hai_em": {
+      "loi_ke": "Tinh lực trong người ngươi chợt cộng hưởng nhịp nhàng với dòng ngân hà rực rỡ phía trên đỉnh tháp.",
+      "nhan": {
+        "den_trung_tam_tinh_dai": "Tiến tới cổng trung tâm tinh đài"
+      }
+    },
+    "lua_chon_van_hai": {
+      "loi_ke": "Tinh hộ bắc đẩu tỏa sát khí lạnh lùng giữa màn mây dày đặc, bên hông tháp lại có dải mây sao mỏng manh đủ để lách qua.",
+      "nhan": {
+        "danh_tinh_ho_bac_dau": "Chính diện nghênh chiến tinh hộ bắc đẩu",
+        "luot_qua_dam_may_sao": "Lách qua dải mây sao bên hông tháp"
+      }
+    },
+    "dau_tinh_anh_bac_dau": {
+      "loi_ke": "Tinh hộ vung trường kiếm kéo cả dải tinh quang lạnh giá đổ ập xuống đầu ngươi.",
+      "thang": "Ngươi chém vỡ lõi ánh sáng của tinh hộ, hấp thu được cảm ứng tinh thần quý giá cùng túi linh thạch.",
+      "thua": "Dải tinh quang quật mạnh vào vai đẩy ngươi ngã trượt sang thềm đá bên kia."
+    },
+    "thang_bac_dau": {
+      "loi_ke": "Luồng cảm ứng tinh thần lan tỏa trong thức hải giúp ngươi càng thêm tự tin khi đối mặt vị thủ vệ tối cao.",
+      "nhan": {
+        "vao_cong_tinh_quan_1": "Tiến tới cổng trung tâm tinh đài"
+      }
+    },
+    "thua_bac_dau": {
+      "loi_ke": "Cố gượng nén cơn đau ở vai, ngươi bước chậm rãi tới bậc thềm cuối cùng của tòa tinh đài.",
+      "nhan": {
+        "vao_cong_tinh_quan_2": "Nén đau tiến tới cổng trung tâm tinh đài"
+      }
+    },
+    "luot_may_an_toan": {
+      "loi_ke": "Ngươi khéo léo đạp lên từng đám mây sao mỏng manh, lặng lẽ vòng qua tầm canh giữ của tinh hộ.",
+      "nhan": {
+        "toi_cong_tinh_quan": "Đi tới cổng trung tâm tinh đài"
+      }
+    },
+    "trung_tia_sao_roi": {
+      "loi_ke": "Đang lách qua biển mây thì một tia sao rơi quẹt trúng lưng khiến áo rách và máu tươi rỉ ra, ngươi vội lao nhanh về phía trước.",
+      "nhan": {
+        "co_len_cong_tinh_quan": "Gượng dậy bước tới cổng trung tâm tinh đài"
+      }
+    },
+    "cong_tinh_quan": {
+      "loi_ke": "Chính giữa tinh đài là bệ ngọc sáng rực đặt viên tinh thần nguyên thạch và bộ tinh tượng đạo thư thượng cổ. Trước bệ ngọc đứng uy nghi một hóa thân tinh quang của tinh quân cổ đại canh giữ đạo thống.",
+      "nhan": {
+        "nghich_chuyen_tinh_tran": "Vận dụng bí quyết nghịch chuyển trận pháp rút bớt tinh lực của hóa thân",
+        "dua_tinh_an_trung_tam": "Tế tấm tinh ấn trung tâm áp chế uy thế của tinh đài",
+        "buoc_thang_len_tinh_an": "Hiên ngang bước lên bệ ngọc nghênh nhận trận chiến cuối cùng"
+      }
+    },
+    "doi_dien_tinh_quan": {
+      "loi_ke": "Hóa thân tinh quang chậm rãi mở mắt, muôn ngàn vì sao trên bầu trời đồng loạt đổ ánh sáng xuống quanh thân ngài.",
+      "dung": "Chuẩn bị trước đó phát huy hiệu quả rõ rệt, ánh sao bảo hộ quanh hóa thân mờ đi trông thấy, khí thế giảm hẳn vài phần.",
+      "sai": "Hóa thân tinh quân đứng ở đỉnh cao uy lực, từng hơi thở đều kéo theo sự rung chuyển của cả ngân hà."
+    },
+    "dau_boss_yeu": {
+      "loi_ke": "Hóa thân tinh quân vung tay triệu hồi mưa sao ánh bạc nhưng uy lực đã bị trận pháp nghịch chuyển làm suy yếu.",
+      "thang": "Ngươi né gọn loạt mưa sao rồi phá tan lõi tinh quang giữa ngực hóa thân. Toàn thân ngài từ từ hóa thành vô số hạt sáng bay lên trời.",
+      "thua": "Mưa sao dày đặc xuyên phá phòng ngự khiến ngươi ngã văng khỏi trung tâm bệ ngọc."
+    },
+    "dau_boss_manh": {
+      "loi_ke": "Hóa thân tinh quân dốc toàn bộ tinh uy thượng cổ, cả biển mây xung quanh như sôi trào theo từng chiêu thức.",
+      "thang": "Trải qua màn khổ chiến kinh thiên động địa, ngươi nắm đúng khoảnh khắc sao đổi ngôi đánh vỡ lõi tinh quang của hóa thân.",
+      "thua": "Sức mạnh vĩ đại của tinh hà đè nát mọi thế phòng thủ, khiến ngươi trọng thương ngã xuống."
+    },
+    "thang_tinh_quan": {
+      "loi_ke": "Ánh sao dịu lại trên bệ ngọc, để lộ viên tinh thần nguyên thạch lấp lánh như cả một dải ngân hà thu nhỏ cùng bộ tinh tượng đạo thư quý giá.",
+      "nhan": {
+        "dung_cam_ung_tinh_than": "Dùng cảm ứng tinh thần thu nhận trọn vẹn nguyên thạch và đạo thư",
+        "doi_chieu_tinh_do": "Mượn quy luật tinh đồ vừa ngộ lĩnh hội sâu sắc toàn bộ đạo thống",
+        "thu_nguyen_thach_roi_di": "Cẩn thận thu nhận nguyên thạch và đạo thư rồi rời khỏi tinh đài"
+      }
+    },
+    "dai_thu_tinh_dao": {
+      "loi_ke": "Viên tinh thần nguyên thạch hòa tan thành nguồn linh khí tinh tú bao bọc quanh thân, bộ tinh tượng đạo thư cũng khắc trọn vào tâm trí ngươi. Tòa tinh đài ngân lên một tiếng dài thanh thoát rồi hóa thành vô số đốm sáng tan vào bầu trời đêm, để lại ngươi trên đỉnh núi cao lộng gió."
+    },
+    "thu_tinh_dao_co_ban": {
+      "loi_ke": "Ngươi thu lấy viên tinh thần nguyên thạch, bộ tinh tượng đạo thư cùng lượng lớn linh thạch trên bệ ngọc. Ngay khi ngươi rời khỏi nền bạch ngọc, cả tòa tinh đài dần ẩn mình tan biến vào tầng mây."
+    },
+    "guc_nga": {
+      "loi_ke": "Trận pháp tinh đồ đột nhiên vận chuyển ngược chiều, luồng tinh lực cuồng bạo đánh bật ngươi khỏi tinh đài. May mắn ngươi vẫn kịp bám vào vách núi thoát nạn nhưng toàn thân đã bị trọng thương nặng nề."
+    }
+  }
+}
