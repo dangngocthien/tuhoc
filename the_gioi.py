@@ -1,14 +1,16 @@
 """Route của 5c-2: Nhiệm Vụ Đường, Diễn Võ Trường, Tàng Kinh Các, Bảo Khố, địa điểm cấp Đại."""
 from flask import abort, request
 
-from game import combat, cong_phap as cph, cultivation as cv, su_kien as sk, the_gioi as tg, tong_mon as tm
-from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBanDangChay, TienTrinhTheGioi,
+from game import chan_truyen as ct, combat, cong_phap as cph, cultivation as cv, su_kien as sk, the_gioi as tg, tong_mon as tm
+from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBanDangChay, TienTrinhChanTruyen, TienTrinhTheGioi,
                     TongMon, VatPhamSoHuu, db, ghi_thang)
 
 # Chỗ đặt địa điểm cấp Đại trên bản đồ (x%, y%), theo thứ tự mốc.
 CHO_DIA_DIEM = ((10, 17), (90, 33), (48, 52), (9, 64), (38, 76), (91, 61))
 MUC = {"ngoai_mon": (("nhiem_vu", "Nhiệm Vụ Đường"), ("dien_vo", "Diễn Võ Trường"), ("tang_kinh", "Tàng Kinh Các")),
-       "noi_mon": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các"))}
+       "noi_mon": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các")),
+       "chan_truyen": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các"), ("ban_menh", "Bản Mệnh"),
+                       ("tran_tong", "Trấn Tông Điện"))}
 TEN_DICH = ("Yêu thú", "Tán tu chặn đường", "Đạo tặc", "Yêu lang", "Tà tu")
 TEN_DONG_MON = ("Sư huynh", "Sư tỷ", "Sư đệ", "Sư muội")
 
@@ -45,10 +47,15 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         t.cong_hien_tich_luy += so
         t.cong_hien_kha_dung += so
 
+    def cau_hinh_ct(cfg):
+        """Cấu hình đồ Chân truyền nếu đã đạt chức vị và có số liệu, không thì None."""
+        return cfg.get("chan_truyen") if cfg and mo_muc("chan_truyen") else None
+
     def cong_phap_doi(cfg):
         """Công pháp đổi được ở Tàng Kinh Các theo chức vị, hợp linh căn và đủ cảnh giới."""
         t, ho_so, char = db.session.get(TongMon, 1), db.session.get(HoSo, 1), db.session.get(Character, 1)
-        pham = cfg["tang_kinh"]["pham"]["ngoai_mon" if t.chuc_vi == "ngoai_mon" else "noi_mon"]
+        ctc = cau_hinh_ct(cfg)
+        pham = ctc["tang_kinh_pham"] if ctc else cfg["tang_kinh"]["pham"]["ngoai_mon" if t.chuc_vi == "ngoai_mon" else "noi_mon"]
         da_co = {x.ma for x in CongPhapSoHuu.query.all()}
         i = cv.vi_tri(char.level, realms)[0]
         return {ma: {**m, "gia_ch": tg.gia_doi(m["gia"], cfg["tang_kinh"]["he_so_gia"])}
@@ -57,8 +64,26 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
                 and cph.du_canh_gioi(m, i, realms)}
 
     def do_bao_kho(cfg):
+        ctc = cau_hinh_ct(cfg)
+        pham = ctc["bao_kho_pham"] if ctc else cfg["bao_kho"]["pham"]
+        rieng = set(ctc["tran_tong"]["ma"]) if ctc else set()  # Trấn Tông Chi Bảo chỉ mượn, không đổi
         return {ma: {**m, "gia_ch": tg.gia_doi(m["gia"], cfg["bao_kho"]["he_so_gia"])}
-                for ma, m in kho()[0].items() if m["pham"] in cfg["bao_kho"]["pham"]}
+                for ma, m in kho()[0].items() if m["pham"] in pham and ma not in rieng}
+
+    def ban_menh_ds(ctc):
+        tien, ds = db.session.get(TienTrinhChanTruyen, 1), kho()[0]
+        canh = cv.vi_tri(db.session.get(Character, 1).level, realms)[0]
+        return {"da_chon": ds.get(tien.ban_menh), "he_so": round(ct.he_so_ban_menh(ctc, canh), 2),
+                "ung_vien": [ds[x.ma] for x in VatPhamSoHuu.query.all() if x.ma in ds and ds[x.ma]["kieu"] == "phap_bao"],
+                "cong_hien": ctc["ban_menh"]["cong_hien"]}
+
+    def tran_tong_ds(ctc):
+        tien, ds = db.session.get(TienTrinhChanTruyen, 1), kho()[0]
+        con = ct.thang_con(tien.thang_het_muon, db.session.get(HoSo, 1).thang_tu_luyen)
+        co = {x.ma for x in VatPhamSoHuu.query.all()}
+        return {"dang_muon": ds.get(tien.muon) if con else None, "con": con,
+                "ds": [ds[m] for m in ctc["tran_tong"]["ma"] if m in ds and ds[m]["kieu"] == "phap_bao" and m not in co],
+                "han_thang": ctc["tran_tong"]["han_thang"], "cong_hien": ctc["tran_tong"]["cong_hien"]}
 
     # ---------- Địa điểm cấp Đại ----------
 
@@ -95,7 +120,7 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         noi = bd["chon"]["ma"] if bd["chon"] else None
         if noi not in MUC or not mo_muc(noi):
             return bd
-        cac = MUC[noi]
+        cac = MUC[noi] if cfg.get("chan_truyen") or noi != "chan_truyen" else MUC[noi][:2]
         muc = request.args.get("muc")
         muc = muc if muc in dict(cac) else cac[0][0]
         bd.update(cac_muc=cac, muc=muc, noi_muc=noi,
@@ -106,6 +131,10 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
             bd["dien_vo"] = cfg["dien_vo"]
         elif muc == "tang_kinh":
             bd["tang_kinh"] = cong_phap_doi(cfg)
+        elif muc == "ban_menh":
+            bd["ban_menh"] = ban_menh_ds(cfg["chan_truyen"])
+        elif muc == "tran_tong":
+            bd["tran_tong"] = tran_tong_ds(cfg["chan_truyen"])
         else:
             bd["bao_kho"] = do_bao_kho(cfg)
         return bd
@@ -210,6 +239,41 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         db.session.commit()
         return bao("ban_do", f"Đã đổi {m['ten']}.", hieu_ung="mua")
 
+    @app.post("/ban-do/ban-menh/<ma>")
+    def ban_menh(ma):
+        ctc = cau_hinh_ct(tg.load())
+        if not ctc:
+            abort(404)
+        tien, ds = db.session.get(TienTrinhChanTruyen, 1), kho()[0]
+        x = db.session.get(VatPhamSoHuu, ma)
+        if tien.ban_menh:
+            return bao("ban_do", "Ngươi đã có bản mệnh, không thể đổi.")
+        if x is None or ds.get(ma, {}).get("kieu") != "phap_bao":
+            return bao("ban_do", "Hãy chọn một pháp bảo đang có.")
+        if not tru_cong_hien(ctc["ban_menh"]["cong_hien"]):
+            return bao("ban_do", "Không đủ cống hiến khả dụng.")
+        tien.ban_menh, x.deo = ma, False
+        db.session.commit()
+        return bao("ban_do", f"{ds[ma]['ten']} đã nhận chủ làm bản mệnh.", hieu_ung="mua")
+
+    @app.post("/ban-do/tran-tong/<ma>")
+    def tran_tong(ma):
+        ctc = cau_hinh_ct(tg.load())
+        if not ctc or ma not in ctc["tran_tong"]["ma"]:
+            abort(404)
+        tien, ds, ho_so = db.session.get(TienTrinhChanTruyen, 1), kho()[0], db.session.get(HoSo, 1)
+        if ds.get(ma, {}).get("kieu") != "phap_bao":
+            abort(404)
+        if ct.thang_con(tien.thang_het_muon, ho_so.thang_tu_luyen):
+            return bao("ban_do", "Ngươi đang mượn một món, hãy đợi hết hạn.")
+        if db.session.get(VatPhamSoHuu, ma):
+            return bao("ban_do", "Ngươi đã có pháp bảo này.")
+        if not tru_cong_hien(ctc["tran_tong"]["cong_hien"]):
+            return bao("ban_do", "Không đủ cống hiến khả dụng.")
+        tien.muon, tien.thang_het_muon = ma, ho_so.thang_tu_luyen + ctc["tran_tong"]["han_thang"]
+        db.session.commit()
+        return bao("ban_do", f"Đã mượn {ds[ma]['ten']} trong {ctc['tran_tong']['han_thang']} tháng tu luyện.", hieu_ung="mua")
+
     app.add_url_rule("/ban-do/dia-diem/<dia_diem>", "ban_do_dia_diem", lambda dia_diem: app.view_functions["ban_do_noi"](dia_diem))
 
     @app.post("/ban-do/dia-diem/<dia_diem>")
@@ -247,7 +311,9 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         tien.da_lay = tien.da_lay + [ma]
         pham = cfg["dia_diem"]["thuong_phap_bao"]
         co = {x.ma for x in VatPhamSoHuu.query.all()}
-        kha = [m for m in kho()[0].values() if m["kieu"] == "phap_bao" and m["pham"] == pham and m["ma"] not in co]
+        rieng = set((cfg.get("chan_truyen") or {}).get("tran_tong", {}).get("ma", []))  # Trấn Tông Chi Bảo chỉ mượn
+        kha = [m for m in kho()[0].values()
+               if m["kieu"] == "phap_bao" and m["pham"] == pham and m["ma"] not in co and m["ma"] not in rieng]
         if not kha:
             return []
         mon = app.rng.choice(kha)

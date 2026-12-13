@@ -403,5 +403,27 @@
     "loai": "tu_bao",
     "pham": "Địa",
     "mo_ta": "Địa phẩm thần phù ngưng tụ tài vận thiên địa, giúp chủ nhân đoạt lấy lượng lớn linh thạch từ chiến thắng và hội tụ phúc duyên tài bảo."
+  },
+
+  {
+    "ma": "phu_ho_menh_bat_diet_dia",
+    "ten": "Bất Diệt Hộ Mệnh Thần Phù",
+    "pham": "Địa",
+    "loai": "ho_menh",
+    "mo_ta": "Thần phù do trưởng lão Chân truyền đích thân luyện chế, khi bại trận Lịch Luyện sẽ tự động thiêu cháy để che chở chủ nhân bình an rút lui, không bị thương cũng không kết thù oán."
+  },
+  {
+    "ma": "phu_ho_menh_luu_ly_dia",
+    "ten": "Lưu Ly Thế Thân Bảo Phù",
+    "pham": "Địa",
+    "loai": "ho_menh",
+    "mo_ta": "Lá phù ngọc lưu ly ẩn chứa thế thân bí thuật thượng cổ, gặp nguy khi thất bại trong Lịch Luyện liền thay chủ nhân gánh trọn kiếp nạn rồi tiêu tan, chẳng lưu thương tích hay thù hận."
+  },
+  {
+    "ma": "phu_ho_menh_thai_at_dia",
+    "ten": "Thái Ất Độ Kiếp Hộ Phù",
+    "pham": "Địa",
+    "loai": "ho_menh",
+    "mo_ta": "Bảo phù hiếm có chỉ đổi được nơi Bảo Khố Chân truyền, một khi thua trận Lịch Luyện sẽ hóa thành vòng sáng hộ mệnh đưa chủ nhân rời đi nguyên vẹn mà không sinh oán thù."
   }
 ]

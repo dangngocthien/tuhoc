@@ -31,7 +31,9 @@ MO_TA_HIEU_UNG = {
     "pha_khac": "Giảm {}% bất lợi khi bị đối thủ khắc hệ",
     "don_than": "Thua trận thì giảm {}% thời gian dưỡng thương",
     "tu_bao": "Thắng trận thì thêm {}% linh thạch",
+    "ho_menh": "Thua trận thì không bị thương và không kết thù",
 }
+LOAI_KHONG_SO = {"ho_menh": 100}  # phù không có sức theo phẩm, chỉ có hoặc không
 CONG_THANG = {"tang_ne", "tang_chi_mang", "tang_st_chi_mang"}  # cộng thẳng điểm %, không nhân (chỉ số gốc nhỏ nên nhân gần như vô nghĩa)
 
 
@@ -40,7 +42,7 @@ def _hop_le(m, kieu):
         if not (0 < len(m["ma"]) <= 60 and m["ten"] and m["pham"] in BAC):
             return False
         if kieu == "phu":
-            return m["loai"] in TANG or m["loai"] in PHAN_TRAM
+            return m["loai"] in TANG or m["loai"] in PHAN_TRAM or m["loai"] in LOAI_KHONG_SO
         if kieu == "dan_duoc":
             return True
         if kieu == "tran_phap":
@@ -100,6 +102,8 @@ def he_so_tran(tran, linh_can, diem, thang_con):
 
 
 def phan_tram(phu):
+    if phu["loai"] in LOAI_KHONG_SO:
+        return LOAI_KHONG_SO[phu["loai"]]
     loai = "tang" if phu["loai"] in TANG else phu["loai"]
     return PHAN_TRAM[loai][BAC.index(phu["pham"])]
 

@@ -100,6 +100,14 @@ class TienTrinhTheGioi(db.Model):
     da_lay = db.Column(db.JSON, nullable=False, default=list)    # mã Đại/Thiên đã lấy
 
 
+class TienTrinhChanTruyen(db.Model):
+    """Một dòng duy nhất (id=1): pháp bảo bản mệnh và Trấn Tông Chi Bảo đang mượn."""
+    id = db.Column(db.Integer, primary_key=True)
+    ban_menh = db.Column(db.String(60), nullable=True)           # mã pháp bảo đã nhận chủ, chọn một lần
+    muon = db.Column(db.String(60), nullable=True)               # mã Trấn Tông Chi Bảo đang mượn
+    thang_het_muon = db.Column(db.Integer, nullable=False, default=0)  # hết hạn khi tháng tu luyện đạt số này
+
+
 def ghi_thang(ten):
     """Ghi thêm một lần thắng địch `ten` (chưa commit)."""
     tg = db.session.get(TienTrinhTheGioi, 1)

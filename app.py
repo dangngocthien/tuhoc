@@ -13,8 +13,8 @@ import config
 import kich_ban_chay
 import the_gioi
 from game import chi_so, cultivation as cv, linh_can as lc
-from game import combat, cong_phap as cph, kich_ban_nap as knap, loi_ke_api, su_kien as sk, tong_mon as tm, vat_pham as vp
-from models import (ghi_thang, ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, Task, TienTrinhSuKien, TienTrinhTheGioi, TongMon,
+from game import chan_truyen as ct, combat, cong_phap as cph, kich_ban_nap as knap, loi_ke_api, su_kien as sk, the_gioi as tg, tong_mon as tm, vat_pham as vp
+from models import (ghi_thang, ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, Task, TienTrinhChanTruyen, TienTrinhSuKien, TienTrinhTheGioi, TongMon,
                     TranPhap, VatPhamSoHuu, db)
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
@@ -49,6 +49,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             db.session.add(TongMon(id=1))
         if db.session.get(TienTrinhTheGioi, 1) is None:  # chuyển da_lay cũ sang tiến trình thế giới
             db.session.add(TienTrinhTheGioi(id=1, da_lay=db.session.get(TienTrinhSuKien, 1).da_lay or []))
+        if db.session.get(TienTrinhChanTruyen, 1) is None:
+            db.session.add(TienTrinhChanTruyen(id=1))
         db.session.commit()
 
     # ---------- Trang học ----------
@@ -176,7 +178,19 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
     def buff_deo(linh_can):
         ds, so, _ = kho()
-        return vp.buff_phap_bao(dang_deo(ds, so, "phap_bao"), linh_can)
+        buff = vp.buff_phap_bao(dang_deo(ds, so, "phap_bao"), linh_can)
+        cfg = tg.load()
+        cfg = cfg.get("chan_truyen") if cfg else None
+        if not cfg:
+            return buff
+        tien, canh = db.session.get(TienTrinhChanTruyen, 1), cv.vi_tri(db.session.get(Character, 1).level, realms)[0]
+        thang = db.session.get(HoSo, 1).thang_tu_luyen
+        them = []
+        if tien.ban_menh in ds:
+            them.append(ct.buff_ban_menh(ds[tien.ban_menh], cfg, canh))
+        if tien.muon in ds and ct.thang_con(tien.thang_het_muon, thang):
+            them.append(vp.buff_phap_bao([ds[tien.muon]], linh_can))
+        return ct.gop(buff, *them)
 
     def nhan_vat():
         char, ho_so = db.session.get(Character, 1), db.session.get(HoSo, 1)
@@ -513,6 +527,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             if ke_thu:
                 db.session.delete(ke_thu)
                 dong.append("Ân oán đã dứt.")
+        elif ta.get("ho_menh"):
+            dong.append("Phù hộ mệnh phát sáng, ngươi thoát thân, không bị thương và không kết thù.")
         else:
             chenh = d["level"] - db.session.get(Character, 1).level
             cd.duong_thuong = round(combat.thang_duong_thuong(chenh) * (1 - ta.get("don_than", 0) / 100))
@@ -634,6 +650,8 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             return bao(trang, f"Đã mua {m['ten']}.", hieu_ung="mua")
         if x is None:
             return bao(trang, "Bạn chưa có món này.")
+        if viec == "deo" and ma == db.session.get(TienTrinhChanTruyen, 1).ban_menh:
+            return bao(trang, "Món này đã nhận chủ làm bản mệnh, luôn có tác dụng, không cần đeo.")
         if viec == "deo" and not x.deo:
             cung = [so[k["ma"]] for k in dang_deo(ds, so, m["kieu"])]
             if len(cung) >= vp.SO_O[m["kieu"]]:

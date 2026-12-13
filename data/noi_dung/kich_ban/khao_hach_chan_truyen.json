@@ -1,0 +1,160 @@
+{
+  "ten": "Khảo Hạch Chân Truyền",
+  "nut": {
+    "cua_thap_van_tam": {
+      "loi_ke": "Giữa quảng trường mây trắng sừng sững tòa Tháp Vấn Tâm cao vút xuyên tận tầng trời. Đông đảo đệ tử nội môn đứng im lặng chờ đến lượt bước qua cửa tháp tranh suất chân truyền quý giá.",
+      "nhan": {
+        "buoc_len_bia_kiem_dinh": "Chậm rãi bước lên đặt tay vào bia đá kiểm định tu vi",
+        "thinh_giao_tieu_su_huynh": "Kéo một vị sư huynh quen mặt sang bên hỏi dò tình hình khảo hạch"
+      }
+    },
+    "nghe_dan_do": {
+      "loi_ke": "Vị sư huynh khẽ hạ giọng dặn ngươi cẩn thận với một vị trưởng lão phe đối lập đang ngấm ngầm gây khó dễ cho thí sinh năm nay. Ghi nhớ lời nhắc ấy, ngươi chỉnh y phục rồi bước lên bia đá.",
+      "nhan": {
+        "tien_len_bia_kiem_dinh": "Đặt tay lên bia đá kiểm định tu vi"
+      }
+    },
+    "kiem_tra_tu_vi": {
+      "loi_ke": "Tấm bia ngọc cổ phát ra từng luồng sáng xanh nhạt chạy dọc kinh mạch để đo xem nền tảng Kim Đan của ngươi đã đủ vững chắc chưa.",
+      "dung": "Ánh sáng bừng lên rực rỡ, xác nhận tu vi của ngươi hoàn toàn đủ tư cách bước vào Tháp Vấn Tâm.",
+      "sai": "Quang mang lóe lên yếu ớt rồi vụt tắt, trưởng lão chấp sự khẽ lắc đầu báo hiệu tu vi ngươi chưa đủ."
+    },
+    "truot_tu_vi": {
+      "loi_ke": "Trưởng lão chấp sự tuyên bố ngươi chưa đạt chuẩn để dự thi chân truyền lần này, nhắc ngươi quay về khổ luyện thêm chờ kỳ khảo hạch sau."
+    },
+    "tang_mot": {
+      "loi_ke": "Cửa tầng thứ nhất mở ra một tòa công đường lạnh lẽo. Trên cao hiện lên câu hỏi về chữ công bằng khi một đồng môn thân thiết phạm phải đại kỵ của tông môn.",
+      "nhan": {
+        "tuan_dao_giu_cong_tam": "Giữ trọn công tâm phân xử minh bạch không thiên vị",
+        "cuu_nguoi_quen_bo_luat": "Tìm cách bao che giải thoát cho người quen vượt luật",
+        "tranh_ne_khong_dinh_dang": "Từ chối phán xét rồi lặng lẽ bước qua tầng trên"
+      }
+    },
+    "tang_hai": {
+      "loi_ke": "Tầng thứ hai chìm trong sương mù lạnh giá, hiện ra cảnh con đường tu hành quanh co chông gai kéo dài vô tận đối lập với một lối tắt phát ánh vàng mê hoặc.",
+      "nhan": {
+        "chap_nhan_gian_kho_tinh_tam": "Kiên định bước đi từng bước vững chắc trên con đường gian khổ",
+        "tim_duong_tat_gian_doi": "Chọn ngay lối tắt rực sáng dù biết tiềm ẩn gian dối",
+        "ngo_nghi_cho_ao_anh_tan": "Ngồi xuống chờ màn sương ảo ảnh tự động tan biến"
+      }
+    },
+    "tang_ba": {
+      "loi_ke": "Tại tầng thứ ba, vô vàn vàng ngọc, quyền thế và danh vọng tuyệt đỉnh bày ra ngay trước tầm tay, hứa hẹn ban cho ngươi uy quyền tối thượng chỉ cần cúi đầu quy phục.",
+      "nhan": {
+        "giu_chu_tinh_truoc_danh_loi": "Gạt bỏ cám dỗ danh lợi giữ vững bản tâm cầu đạo thanh tịnh",
+        "chieu_mo_quyen_uy_cuong_thinh": "Ôm trọn quyền uy vào lòng khao khát khống chế muôn người",
+        "thu_nhan_mot_phan_thoi": "Chỉ lấy vừa đủ chút tài vật rồi rời khỏi đại sảnh"
+      }
+    },
+    "tang_bon": {
+      "loi_ke": "Bước vào tầng thứ tư, cảnh tượng những kẻ từng hãm hại ngươi năm xưa hiện lên sống động như thật, tay không tấc sắt quỳ gối ngay trước mặt.",
+      "nhan": {
+        "buong_bo_oan_thu_xua": "Buông bỏ oán niệm cũ kỹ không để hận thù che mờ đạo tâm",
+        "truy_sat_den_cung_de_ha_gian": "Vung tay ra đòn tàn độc trút sạch cơn hận tích tụ bấy lâu",
+        "mac_ke_qua_khu_buoc_di": "Quay lưng làm ngơ không nhìn tới nữa mà đi tiếp"
+      }
+    },
+    "tang_nam": {
+      "loi_ke": "Tầng cao nhất mở ra khoảng không đầy sao lấp lánh. Một giọng nói cổ xưa vang vọng khắp thiên địa hỏi ngươi mục đích cuối cùng của kiếp người tu tiên là gì.",
+      "nhan": {
+        "khiem_nhuong_cau_dao_vo_cuc": "Khiêm nhường hướng về đại đạo vô cực cầu trường sinh tỉnh thức",
+        "tu_xung_ba_chu_thien_ha": "Kiêu ngạo tuyên bố muốn áp đảo thiên hạ làm bậc chí tôn",
+        "lang_im_khong_dap_loi": "Chắp tay lặng im không nói một lời nào"
+      }
+    },
+    "kiem_tra_tron_ven": {
+      "loi_ke": "Đỉnh tháp chợt rung nhẹ khi cả năm khảo nghiệm tâm cảnh khép lại. Khí tức từ tâm hồ ngươi phản chiếu rõ ràng lên mặt gương cổ phía trước.",
+      "dung": "Ngọc gương tỏa sáng rực rỡ vạn trượng, đạo tâm ngươi hoàn mỹ không một vết gợn.",
+      "sai": "Ánh sáng trên mặt gương khẽ dao động rồi dịu xuống."
+    },
+    "qua_thap_tron_ven": {
+      "loi_ke": "Chư vị chấp sự phía dưới đồng loạt kinh ngạc khi tiếng chuông vinh danh vang vọng khắp núi. Ngươi được ban thưởng thêm điểm cống hiến vì vượt trọn vẹn năm tầng vấn tâm.",
+      "nhan": {
+        "buoc_ra_cua_thap": "Hiên ngang bước ra khỏi Tháp Vấn Tâm"
+      }
+    },
+    "kiem_tra_lech_tam": {
+      "loi_ke": "Tấm gương cổ tiếp tục kiểm chứng xem tâm cảnh ngươi có từng rơi vào chấp niệm lệch lạc hay không.",
+      "dung": "Tâm cảnh ngươi nhìn chung vẫn ổn định, chưa từng lệch khỏi chính đạo.",
+      "sai": "Từng tia chấp niệm mờ đục lướt qua mặt gương khiến sắc mặt vị giám khảo khẽ trầm xuống."
+    },
+    "qua_thap_on_dinh": {
+      "loi_ke": "Tuy chưa đạt mức hoàn mỹ tuyệt đối nhưng tâm tính vững vàng cũng đủ giúp ngươi bình an qua cửa ải vấn tâm.",
+      "nhan": {
+        "di_tiep_san_khao_hach": "Tiến ra sân khảo hạch tiếp theo"
+      }
+    },
+    "qua_thap_dong_tam": {
+      "loi_ke": "Vết gợn nhỏ trong tâm cảnh khiến không ít trưởng lão khẽ cau mày, tạo điều kiện cho kẻ thù ghét nhân cơ hội soi mói.",
+      "nhan": {
+        "gan_suc_buoc_ra_san": "Hít sâu giữ bình tĩnh bước ra sân khảo hạch"
+      }
+    },
+    "bay_truong_lao": {
+      "loi_ke": "Ngay tại hành lang dẫn tới đài tỷ thí cuối cùng, một vị trưởng lão phe địch bất ngờ chặn đường, mỉm cười lạnh lùng tung ra lời buộc tội vô căn cứ nhằm gài bẫy làm suy yếu tinh thần ngươi trước trận đấu.",
+      "nhan": {
+        "mua_thong_tin_pha_bay": "Bỏ linh thạch nhờ đệ tử chấp sự đưa bằng chứng minh oan ngay lập tức",
+        "dung_tin_tuc_giai_bay": "Dựa vào lời dặn từ trước vạch rõ sơ hở trong lời buộc tội của lão",
+        "binh_tinh_doi_chat_tranh_ne": "Bình tĩnh nhún nhường lách qua đối chất để không sa vào bẫy",
+        "lieu_linh_xong_thang_pha_bay": "Nổi giận liều lĩnh xông thẳng phá tan cấm chế chặn đường của lão"
+      }
+    },
+    "sau_bien_co_bay": {
+      "loi_ke": "Biến cố nơi hành lang khép lại, cửa đài tỷ thí chính thức mở ra trước mắt ngươi.",
+      "dung": "Hành động liều lĩnh vừa rồi chọc giận phe địch khiến chúng ngầm thay đối thủ mạnh hơn lên đài thử thách ngươi.",
+      "sai": "Ngươi bước lên đài tỷ thí với tâm thế tương đối vững vàng."
+    },
+    "vao_tran_lieu": {
+      "loi_ke": "Sát khí từ vị đại diện trên đài nặng nề hơn hẳn dự tính, rõ ràng là muốn trừng phạt sự nóng nảy vừa rồi của ngươi.",
+      "nhan": {
+        "nghinh_chien_du_bi_bat_loi": "Gồng mình nghênh chiến trước đối thủ đầy áp lực"
+      }
+    },
+    "kiem_tra_an_toan": {
+      "loi_ke": "Giám khảo kiểm tra lại danh sách ứng chiến trên đài cao.",
+      "dung": "Nhờ hóa giải sạch sẽ cạm bẫy hành lang, đối thủ bước ra chỉ là đệ tử đại diện bình thường đúng chuẩn mực khảo hạch.",
+      "sai": "Dư âm từ biến cố vừa qua vẫn khiến phe địch điều một cao thủ có thực lực nhỉnh hơn bước lên đài."
+    },
+    "vao_tran_chuan": {
+      "loi_ke": "Vị đại diện của trưởng lão nhận đồ đệ chắp tay thi lễ đầy tôn trọng, mời ngươi xuất chiêu phân định tài nghệ.",
+      "nhan": {
+        "chap_tay_hanh_le_khoi_dau": "Đáp lễ nghiêm trang rồi bắt đầu trận khảo hạch cuối cùng"
+      }
+    },
+    "vao_tran_kho": {
+      "loi_ke": "Đối thủ trên đài ánh mắt sắc lạnh, linh lực hùng hậu tỏa ra khiến không khí xung quanh đông đặc lại.",
+      "nhan": {
+        "tap_trung_ung_chien": "Tập trung toàn bộ tinh thần bước vào trận đấu cuối cùng"
+      }
+    },
+    "dau_dai_dien_chuan": {
+      "loi_ke": "Trận đấu khảo hạch cuối cùng nổ ra giữa quảng trường, từng đạo linh quang đan xen rực rỡ khắp không trung.",
+      "thang": "Ngươi giữ vững nhịp thở tung ra chiêu thức tinh diệu khuất phục hoàn toàn đại diện trưởng lão trong tiếng reo hò tán thưởng.",
+      "thua": "Chiêu cuối cùng sơ hở khiến ngươi bị đẩy lùi khỏi đài đấu trong tiếc nuối."
+    },
+    "dau_dai_dien_kho": {
+      "loi_ke": "Cao thủ đại diện thi triển công pháp mạnh mẽ áp sát dồn dập khiến trận đấu vô cùng căng thẳng.",
+      "thang": "Vượt qua áp lực cực lớn, ngươi vẫn chớp đúng khoảnh khắc phản kích ngoạn mục giành chiến thắng thuyết phục.",
+      "thua": "Đối thủ quá lão luyện khiến ngươi không kịp xoay chuyển, ngã xuống ngoài ranh giới đài đấu."
+    },
+    "dau_dai_dien_lieu": {
+      "loi_ke": "Cường giả phe địch dốc toàn lực trấn áp với khí thế cuồng bạo như muốn đè bẹp đạo tâm của ngươi ngay tại chỗ.",
+      "thang": "Trong nghịch cảnh hiểm nghèo nhất, ngươi lại bộc phát ý chí kiên cường lật ngược thế cờ đánh bại cường địch khiến cả tông môn chấn động.",
+      "thua": "Chênh lệch thực lực quá lớn khiến hộ thể linh khí tan vỡ hoàn toàn, ngươi bị đánh bật khỏi đài đấu."
+    },
+    "kiem_tra_ket_qua_cuoi": {
+      "loi_ke": "Vị trưởng lão cao quý từ từ đứng dậy trên khán đài chính, ánh mắt ấm áp nhìn xuống tổng kết thành tích của ngươi.",
+      "dung": "Vừa vượt trọn vẹn năm tầng vấn tâm vừa đánh bại đại diện xuất sắc nhất, ngươi lập tức trở thành thủ khoa kỳ khảo hạch này.",
+      "sai": "Chiến thắng vẻ vang trên đài tỷ thí đủ chứng minh ngươi xứng đáng khoác áo chân truyền của tông môn."
+    },
+    "ket_dat_top": {
+      "loi_ke": "Trưởng lão mỉm cười mãn nguyện đích thân thu nhận ngươi làm chân truyền thủ tọa, ban tặng trọng thưởng cống hiến cùng lượng lớn tu vi tinh thuần trước sự ngưỡng mộ của toàn thể đệ tử."
+    },
+    "ket_dat": {
+      "loi_ke": "Tiếng chuông tông môn ngân dài chúc mừng ngươi chính thức thăng bậc chân truyền đệ tử, mở ra chương tu luyện huy hoàng phía trước cùng phần thưởng khích lệ từ sư môn."
+    },
+    "ket_truot": {
+      "loi_ke": "Tuy lần này chưa vượt qua được cửa ải cuối cùng và phải chịu chút thương tích nhẹ, trưởng lão vẫn khuyên ngươi an tâm dưỡng thương chờ kỳ khảo hạch kế tiếp."
+    }
+  }
+}

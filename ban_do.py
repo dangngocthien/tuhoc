@@ -4,7 +4,7 @@ import random
 from flask import abort, request
 
 from game import bi_canh as bc, combat, cultivation as cv, khao_hach as kh, tong_mon as tm
-from models import ChienDau, Character, CongBiCanh, HoSo, KichBanDangChay, TongMon, VatPhamSoHuu, db
+from models import ChienDau, Character, CongBiCanh, HoSo, KichBanDangChay, TienTrinhChanTruyen, TongMon, VatPhamSoHuu, db
 
 # Địa điểm: (mã, tên, x%, y%, bậc cần có). Bậc None = ai cũng tới được.
 NOI = (
@@ -221,6 +221,8 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
         x = db.session.get(VatPhamSoHuu, ma)
         if not cfg or ma not in ds or x is None:
             abort(404)
+        if ma == db.session.get(TienTrinhChanTruyen, 1).ban_menh:
+            return bao("ban_do", "Pháp bảo bản mệnh không thể bán.")
         if x.deo:
             return bao("ban_do", "Hãy tháo món này ở Kho Đồ trước khi bán.")
         gia = ds[ma]["gia"] * cfg["thu_mua_phan_tram"] // 100

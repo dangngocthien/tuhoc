@@ -84,3 +84,11 @@ Pháp bảo, phù lục, trận pháp, đan dược. Danh sách 4 số xếp the
 
 `the_gioi.json` (nhiệm vụ, đấu tập, đổi cống hiến, địa điểm cấp Đại): xem `PROMPT_5C2.md`.
 `dia_diem.hoi_sau` (không bắt buộc, mặc định `[1, 24]`): địa điểm thất bại thì ẩn ngẫu nhiên từng ấy tháng tu luyện.
+
+## the_gioi.json, khóa "chan_truyen" (giai đoạn 5d, tùy chọn)
+Không có khóa này thì Chân truyền chưa có đồ riêng (xem `PROMPT_5D.md`).
+- `bao_kho_pham`, `tang_kinh_pham`: các phẩm Bảo Khố và Tàng Kinh Các của Chân truyền (được có Địa).
+- `ban_menh.he_so_moi_canh_gioi`: chỉ số pháp bảo bản mệnh nhân (1 + số này × thứ tự cảnh giới từ 0). `ban_menh.cong_hien`: giá nhận chủ, chọn một lần.
+- `tran_tong.ma`: mã pháp bảo Địa chỉ mượn (không đổi ở Bảo Khố, không rơi từ địa điểm Đại). `han_thang`: số tháng tu luyện được mượn. `cong_hien`: giá một lần mượn.
+- Phù loại `ho_menh` (không có số trong `vat_pham.json`): thua trận thì không bị thương, không kết thù.
+

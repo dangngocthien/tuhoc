@@ -30,6 +30,47 @@
   </article>
   {% endfor %}
 </div>
+{% elif bd.muc == "ban_menh" %}
+{% set bm = bd.ban_menh %}
+{% if bm.da_chon %}
+<article class="card pham-{{ ma_pham[bm.da_chon.pham] }}">
+  <h3>{{ bm.da_chon.ten }}</h3>
+  <p><small>Bản mệnh · {{ bm.da_chon.pham }} phẩm · chỉ số ×{{ bm.he_so }}</small></p>
+  <p>{{ bm.da_chon.mo_ta }}</p>
+</article>
+<p class="hint">Bản mệnh luôn có tác dụng, không cần đeo, không bán được, mạnh lên theo cảnh giới.</p>
+{% else %}
+<p class="hint">Chọn một pháp bảo để nhận chủ, chỉ chọn một lần ({{ bm.cong_hien }} cống hiến). Bản mệnh luôn hợp hệ, không cần đeo và mạnh lên theo cảnh giới.</p>
+<div class="grid">
+  {% for m in bm.ung_vien %}
+  <article class="card pham-{{ ma_pham[m.pham] }}">
+    <h3>{{ m.ten }}</h3>
+    <p><small>{{ m.pham }} phẩm</small></p>
+    <p>{{ m.mo_ta }}</p>
+    <button type="button" class="ghost" hx-post="/ban-do/ban-menh/{{ m.ma }}{{ q }}" hx-target="#main" {% if bd.tm.cong_hien_kha_dung < bm.cong_hien %}disabled{% endif %}>Nhận chủ</button>
+  </article>
+  {% else %}
+  <p class="hint">Ngươi chưa có pháp bảo nào.</p>
+  {% endfor %}
+</div>
+{% endif %}
+{% elif bd.muc == "tran_tong" %}
+{% set tt = bd.tran_tong %}
+{% if tt.dang_muon %}
+<p class="hint">Đang mượn {{ tt.dang_muon.ten }}, còn {{ tt.con }} tháng tu luyện.</p>
+{% else %}
+<p class="hint">Mượn một Trấn Tông Chi Bảo trong {{ tt.han_thang }} tháng tu luyện ({{ tt.cong_hien }} cống hiến), hết hạn thì trả. Không chiếm ô trang bị.</p>
+{% endif %}
+<div class="grid">
+  {% for m in tt.ds %}
+  <article class="card pham-{{ ma_pham[m.pham] }}">
+    <h3>{{ m.ten }}</h3>
+    <p><small>{{ m.pham }} phẩm</small></p>
+    <p>{{ m.mo_ta }}</p>
+    <button type="button" class="ghost" hx-post="/ban-do/tran-tong/{{ m.ma }}{{ q }}" hx-target="#main" {% if tt.con or bd.tm.cong_hien_kha_dung < tt.cong_hien %}disabled{% endif %}>Mượn</button>
+  </article>
+  {% endfor %}
+</div>
 {% else %}
 {% set ds, duong = (bd.tang_kinh, "tang-kinh") if bd.muc == "tang_kinh" else (bd.bao_kho, "bao-kho") %}
 <div class="grid">

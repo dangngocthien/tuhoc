@@ -14,5 +14,11 @@
   "dia_diem": {
     "moc": {"dai_01": 10, "dai_02": 12, "dai_03": 14, "dai_04": 16, "dai_05": 18},
     "thuong_phap_bao": "Địa"
+  },
+  "chan_truyen": {
+    "bao_kho_pham": ["Hoàng", "Huyền", "Địa"],
+    "tang_kinh_pham": ["Huyền", "Địa"],
+    "ban_menh": {"he_so_moi_canh_gioi": 0.2, "cong_hien": 600},
+    "tran_tong": {"ma": ["pb_kim_dia", "pb_hoa_dia", "pb_tho_dia", "pb_loi_dia", "pb_vo_dia"], "han_thang": 24, "cong_hien": 500}
   }
 }

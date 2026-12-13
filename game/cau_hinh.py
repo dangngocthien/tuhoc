@@ -397,6 +397,18 @@ def _loi_the_gioi(d):
             for bac, ds in d["tang_kinh"]["pham"].items():
                 if not isinstance(ds, list) or not set(map(str, ds)) <= set(pham):
                     loi.append(f"tang_kinh.pham.{bac}: danh sách chỉ gồm Phàm, Hoàng, Huyền")
+    ct = d.get("chan_truyen")  # tùy chọn: không có = Chân truyền chưa có đồ
+    if ct is not None and _dt(loi, "chan_truyen", ct, ("bao_kho_pham", "tang_kinh_pham", "ban_menh", "tran_tong")):
+        for k in ("bao_kho_pham", "tang_kinh_pham"):
+            if _ds(loi, f"chan_truyen.{k}", ct[k]) and not set(map(str, ct[k])) <= set(pham + ("Địa",)):
+                loi.append(f"chan_truyen.{k}: danh sách chỉ gồm Phàm, Hoàng, Huyền, Địa")
+        if _dt(loi, "chan_truyen.ban_menh", ct["ban_menh"], ("he_so_moi_canh_gioi", "cong_hien")):
+            _so(loi, "chan_truyen.ban_menh.he_so_moi_canh_gioi", ct["ban_menh"]["he_so_moi_canh_gioi"], 0)
+            _so(loi, "chan_truyen.ban_menh.cong_hien", ct["ban_menh"]["cong_hien"], 0, nguyen=True)
+        if _dt(loi, "chan_truyen.tran_tong", ct["tran_tong"], ("ma", "han_thang", "cong_hien")):
+            _ds(loi, "chan_truyen.tran_tong.ma", ct["tran_tong"]["ma"])
+            _so(loi, "chan_truyen.tran_tong.han_thang", ct["tran_tong"]["han_thang"], 1, nguyen=True)
+            _so(loi, "chan_truyen.tran_tong.cong_hien", ct["tran_tong"]["cong_hien"], 0, nguyen=True)
     dd = d["dia_diem"]
     if _dt(loi, "dia_diem", dd, ("moc", "thuong_phap_bao")):
         if not isinstance(dd["moc"], dict):
