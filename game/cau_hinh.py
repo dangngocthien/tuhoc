@@ -192,10 +192,11 @@ def _loi_dot_pha(d):
 
 def _loi_loi_ke_api(d):
     loi = []
-    khoa = ("bat", "model", "thoi_gian_cho_giay", "so_tu_toi_da", "token_toi_da", "muc_suy_nghi", "dot_pha", "co_duyen")
+    khoa = ("bat", "model", "thoi_gian_cho_giay", "so_tu_toi_da", "token_toi_da", "muc_suy_nghi", "dot_pha", "co_duyen",
+            "loi_thoai", "loi_thoai_tran_ngay", "loi_thoai_so_cau_nho")
     if not _dt(loi, "loi_ke_api", d, khoa):
         return loi
-    for k in ("bat", "dot_pha"):
+    for k in ("bat", "dot_pha", "loi_thoai"):
         if not isinstance(d[k], bool):
             loi.append(f"{k}: phải là true hoặc false")
     if not isinstance(d["model"], str) or not re.fullmatch(r"[A-Za-z0-9._-]+", d["model"]):
@@ -203,6 +204,8 @@ def _loi_loi_ke_api(d):
     _so(loi, "thoi_gian_cho_giay", d["thoi_gian_cho_giay"], 1, 60)
     _so(loi, "so_tu_toi_da", d["so_tu_toi_da"], 10, nguyen=True)
     _so(loi, "token_toi_da", d["token_toi_da"], 64, nguyen=True)
+    _so(loi, "loi_thoai_tran_ngay", d["loi_thoai_tran_ngay"], 0, nguyen=True)
+    _so(loi, "loi_thoai_so_cau_nho", d["loi_thoai_so_cau_nho"], 0, 10, nguyen=True)
     if not isinstance(d["muc_suy_nghi"], str):
         loi.append("muc_suy_nghi: phải là chữ (để rỗng nếu model không nhận)")
     if not isinstance(d["co_duyen"], list) or not set(d["co_duyen"]) <= set(THU_TU_CAP):

@@ -1,11 +1,13 @@
 """Bản đồ thế giới và các route tông môn. Logic ở game/tong_mon.py, game/khao_hach.py."""
 import random
+from datetime import date
 
 from flask import abort, request
 
-from game import bi_canh as bc, combat, cultivation as cv, khao_hach as kh, the_gioi as tg, tong_mon as tm
-from models import (ChienDau, Character, CongBiCanh, HoSo, KeThu, KichBanDangChay, TienTrinhChanTruyen, TongMon, VatPhamSoHuu,
-                    db)
+import config
+from game import (bi_canh as bc, combat, cultivation as cv, khao_hach as kh, loi_ke_api, the_gioi as tg, tong_mon as tm)
+from models import (ChienDau, Character, CongBiCanh, HoSo, KeThu, KichBanDangChay, LoiThoaiNpc, TienTrinhChanTruyen, TongMon,
+                    VatPhamSoHuu, db)
 
 # Địa điểm: (mã, tên, x%, y%, bậc cần có). Bậc None = ai cũng tới được.
 NOI = (
@@ -123,6 +125,32 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
                 tin.append(("up", f"Kỳ khảo hạch {tm.TEN_BAC[ma]} đã mở, hãy tới Khảo Hạch Đài."))
         return tin
 
+    def chot_loi_thoai(ds, t, char, cr):
+        """Chọn lời thoại từng NPC: lời API đã lưu cho mốc này, hoặc gọi API một lần (còn trần lượt mỗi ngày), hoặc lời viết sẵn."""
+        khoa_api = config.gemini_api_key()
+        for n in ds:
+            khoa = {"gap_lan_dau": 0, "sau_thang_chuc": tm.BAC.index(t.chuc_vi), "sau_dot_pha": cr}[n["moc"]]
+            hang = LoiThoaiNpc.query.filter_by(ma_npc=n["ma"], moc=n["moc"], khoa=khoa).first()
+            hom_nay = date.today().isoformat()
+            if (hang is None and n["loi"] and khoa_api and loi_ke_api.dung_loi_thoai()
+                    and LoiThoaiNpc.query.filter_by(ngay=hom_nay).count() < loi_ke_api.TRAN_LOI_THOAI):
+                gan = [] if not loi_ke_api.SO_CAU_NHO else [r.cau for r in LoiThoaiNpc.query.filter(
+                    LoiThoaiNpc.ma_npc == n["ma"], LoiThoaiNpc.cau != "").order_by(LoiThoaiNpc.id.desc()).limit(loi_ke_api.SO_CAU_NHO)]
+                cau = loi_ke_api.viet_npc(
+                    khoa_api, the={**n["the"], "ten": n["ten"], "chuc_danh": n["chuc_danh"]}, moc=n["moc"], mau=n["loi"],
+                    canh_gioi="%s tầng %s" % cv.ten_canh_gioi(char.level, realms), chuc_vi=tm.TEN_BAC[t.chuc_vi], da_noi=gan)
+                hang = LoiThoaiNpc(ma_npc=n["ma"], moc=n["moc"], khoa=khoa, cau=cau or "", ngay=hom_nay)  # lỗi cũng lưu: gọi một lần, không thử lại
+            if hang is None and n["moc"] == "sau_dot_pha":
+                hang = LoiThoaiNpc(ma_npc=n["ma"], moc=n["moc"], khoa=khoa, cau="")
+            if hang is not None:
+                if n["moc"] == "sau_dot_pha":
+                    hang.da_xem = True  # nói một lần rồi trở lại lời thường
+                db.session.add(hang)
+                if hang.cau:
+                    n["loi"] = hang.cau
+        db.session.commit()
+        return ds
+
     def context(ket_qua=None):
         cfg, t, nd = tm.load(), dong(), tm.load_noi_dung(thu_muc)
         ho_so, char = db.session.get(HoSo, 1), db.session.get(Character, 1)
@@ -143,8 +171,12 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
             return ra
         ma = chon["ma"]
         ra["mo_ta"] = tm.chu(nd, "dia_diem", ma, mac_dinh=MO_TA.get(ma, ""))
-        ra["npc"] = tm.npc_hien(ma, t.chuc_vi, nd.get("npc") if isinstance(nd.get("npc"), list) else [], NPC_O,
-                                tm.load_npc(thu_muc))
+        cr = cv.vi_tri(char.level, realms)[0]
+        vua_dot_pha = LoiThoaiNpc.query.filter_by(ma_npc="*", moc="dot_pha", khoa=cr).first() is not None
+        da_noi = {r.ma_npc for r in LoiThoaiNpc.query.filter_by(moc="sau_dot_pha", khoa=cr, da_xem=True)}
+        ra["npc"] = chot_loi_thoai(
+            tm.npc_hien(ma, t.chuc_vi, nd.get("npc") if isinstance(nd.get("npc"), list) else [], NPC_O,
+                        tm.load_npc(thu_muc), dot_pha=da_noi if vua_dot_pha else None), t, char, cr)
         if cfg and ma == "phuong_thi":
             ds, so, _ = kho()
             cac_pham = list(cfg_pham(cfg))

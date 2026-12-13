@@ -6,5 +6,8 @@
   "token_toi_da": 1024,
   "muc_suy_nghi": "minimal",
   "dot_pha": true,
-  "co_duyen": ["dai", "thien"]
+  "co_duyen": ["dai", "thien"],
+  "loi_thoai": true,
+  "loi_thoai_tran_ngay": 300,
+  "loi_thoai_so_cau_nho": 3
 }

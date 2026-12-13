@@ -397,7 +397,7 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 - [x] 5e-1: thêm 9 NPC chương 2 đến 4 (cùng 3 NPC chương 1 là 12), thẻ nhân vật, lời thoại dự phòng (gặp lần đầu, sau thăng chức). **Không có độ thân thiết** (xem mục 15). Nội dung: `npc.json`, `PROMPT_5E.md`
 - [x] 5e-2: sự kiện thế giới loại **cốt truyện** (đánh bại người cụ thể, đánh bại N người, gặp nhân vật cốt lõi): khóa `cot_truyen` trong `the_gioi.json`, kịch bản `cot_truyen_01..06`
 - [x] 5e-3: phản diện thành kẻ thù cũ tái xuất sau khảo hạch (khóa `tai_xuat`)
-- [ ] 5e-4: cắm API cho lời thoại nhân vật cốt lõi (bảng lưu câu gần nhất, trần lượt gọi mỗi ngày), chỉ sau khi bản không API ổn
+- [x] 5e-4: cắm API cho lời thoại nhân vật cốt lõi (bảng `LoiThoaiNpc`, trần 300 lần gọi mỗi ngày); 3 mốc: gặp lần đầu, sau thăng chức, sau đột phá. Đại Bỉ để sau
 - **Kiểm tra:** tắt API thì mọi thứ vẫn chạy bằng lời dự phòng
 
 ### Giai đoạn 5f: Tông Môn Đại Bỉ
@@ -478,7 +478,7 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 ## 13. Tiến độ hiện tại
 
 - **Đang ở:** 5d và 5e-1 đến 5e-3 đã code xong (2026-12-13), chờ người dùng dán nội dung (`PROMPT_5D2.md`, `PROMPT_5E.md`) và chạy thử.
-- **Việc kế tiếp:** 5e-4 (API cho lời thoại nhân vật cốt lõi), rồi 5f; chỉ làm khi người dùng bảo.
+- **Việc kế tiếp:** 5e-4 đã code xong (2026-12-13), chờ chạy thử với key thật; rồi 5f, chỉ làm khi người dùng bảo.
 - Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---

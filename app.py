@@ -14,7 +14,7 @@ import kich_ban_chay
 import the_gioi
 from game import chi_so, cultivation as cv, linh_can as lc
 from game import chan_truyen as ct, combat, cong_phap as cph, kich_ban_nap as knap, loi_ke_api, su_kien as sk, the_gioi as tg, tong_mon as tm, vat_pham as vp
-from models import (ghi_thang, ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, Task, TienTrinhChanTruyen, TienTrinhSuKien, TienTrinhTheGioi, TongMon,
+from models import (ghi_thang, ChienDau, Character, KeThu, KichBanDangChay, CongPhapSoHuu, HoSo, LoiThoaiNpc, Task, TienTrinhChanTruyen, TienTrinhSuKien, TienTrinhTheGioi, TongMon,
                     TranPhap, VatPhamSoHuu, db)
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
@@ -427,6 +427,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         if thanh_cong:
             char.level, char.tu_vi = cv.dot_pha(char.level, char.tu_vi, realms)
             tien.bao_hiem = 0
+            db.session.add(LoiThoaiNpc(ma_npc="*", moc="dot_pha", khoa=cv.vi_tri(char.level, realms)[0], da_xem=True))  # NPC sẽ nói lời sau đột phá khi gặp
             db.session.commit()
             ten, _ = cv.ten_canh_gioi(char.level, realms)
             kq = {"tieu_de": f"Đột phá {dich} thành công", "text": text, "thay_doi": []}

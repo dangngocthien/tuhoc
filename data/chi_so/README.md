@@ -55,6 +55,7 @@ Nhờ Gemini viết lại lời kể **kết quả** (code đã tính xong thàn
 - `muc_suy_nghi`: `minimal` cho nhanh và rẻ; nếu model báo lỗi 400 vì không nhận thì để `""`.
 - `dot_pha`: dùng cho đột phá đại cảnh giới. `co_duyen`: các cấp cơ duyên dùng API (`tieu`, `trung`, `dai`, `thien`; để `[]` là không cấp nào).
 - Lời kể có chữ số hoặc ký hiệu định dạng sẽ bị bỏ (tránh con số lệch kết quả thật).
+- `loi_thoai`: bật/tắt API viết lời thoại NPC cốt lõi (mốc gặp lần đầu, sau thăng chức, sau đột phá; mỗi mốc gọi một lần rồi lưu). `loi_thoai_tran_ngay`: tối đa bao nhiêu lần gọi mỗi ngày (kể cả lần lỗi); hết thì dùng lời viết sẵn. `loi_thoai_so_cau_nho`: số câu gần nhất của NPC đó đưa vào lời nhắc để khỏi lặp (0 là không đưa).
 
 ## chien_dau.json
 Lượt đánh, dưỡng thương (`duong_thuong`: thua thì `co_ban` tháng, mỗi tầng địch hơn ta cộng `moi_tang_manh_hon` tháng, mỗi tầng địch yếu hơn trừ `moi_tang_yeu_hon` tháng, kẹp trong `toi_thieu` đến `toi_da`), sát thương, dao động từng trận (`phong_do_phan_tram`), khắc hệ. Sức địch = gốc theo tu vi × `linh_can_dich.he_so` × `phong_do_dich` (× át chủ bài), không quá `suc_manh_toi_da`. Kẻ thù cũ lên 1 tầng mỗi `thang_moi_tang_ke_thu` tháng, tối đa `tang_toi_da`. Thưởng = (2 + `linh_thach_moi_tang` × tầng) × bậc cảnh giới × hệ số linh căn.

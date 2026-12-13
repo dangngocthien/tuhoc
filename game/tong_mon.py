@@ -51,12 +51,23 @@ def _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi):
     return ra + [(x.get("chuong"), CHUONG_O.get(x.get("chuong")), x) for x in ds_moi]
 
 
-def npc_hien(ma_noi, chuc_vi, ds_ch1, noi_ch1, ds_moi):
-    """NPC đứng ở `ma_noi` mà người chơi đã gặp. Chương k hiện từ bậc thứ k; lời `gap_lan_dau` khi còn ở bậc đó, sau đó `sau_thang_chuc`."""
+def npc_hien(ma_noi, chuc_vi, ds_ch1, noi_ch1, ds_moi, dot_pha=None):
+    """NPC đứng ở `ma_noi` mà người chơi đã gặp. Chương k hiện từ bậc thứ k; lời `gap_lan_dau` khi còn ở bậc đó, sau đó `sau_thang_chuc`.
+
+    `dot_pha`: None nếu không vừa đột phá; nếu vừa đột phá thì là tập mã NPC đã nói lời đó rồi. NPC nào chưa nói (và có lời `sau_dot_pha`) thì nói lời ấy.
+    Mỗi mục trả thêm `moc` và `the` (thẻ nhân vật, để API viết lời thoại).
+    """
     cap = BAC.index(chuc_vi)
-    return [{"ma": chu(x, "ma"), "ten": x["ten"], "chuc_danh": chu(x, "chuc_danh"),
-             "loi": chu(x, "loi", "gap_lan_dau" if cap == ch - 1 else "sau_thang_chuc")}
-            for ch, noi, x in _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi) if noi == ma_noi and cap >= ch - 1]
+    ra = []
+    for ch, noi, x in _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi):
+        if noi != ma_noi or cap < ch - 1:
+            continue
+        ma = chu(x, "ma")
+        moc = "gap_lan_dau" if cap == ch - 1 else (
+            "sau_dot_pha" if dot_pha is not None and ma not in dot_pha and chu(x, "loi", "sau_dot_pha") else "sau_thang_chuc")
+        ra.append({"ma": ma, "ten": x["ten"], "chuc_danh": chu(x, "chuc_danh"), "loi": chu(x, "loi", moc), "moc": moc,
+                   "the": {k: chu(x, k) for k in ("tinh_cach", "xung_ho", "cau_cua_mieng", "dieu_khong_noi")}})
+    return ra
 
 
 def npc_da_gap(chuc_vi, ds_ch1, noi_ch1, ds_moi):

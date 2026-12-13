@@ -24,6 +24,9 @@ TOKEN_TOI_DA = _CFG["token_toi_da"]
 MUC_SUY_NGHI = _CFG["muc_suy_nghi"]
 DOT_PHA = _CFG["dot_pha"]
 CO_DUYEN = tuple(_CFG["co_duyen"])
+LOI_THOAI = _CFG["loi_thoai"]
+TRAN_LOI_THOAI = _CFG["loi_thoai_tran_ngay"]
+SO_CAU_NHO = _CFG["loi_thoai_so_cau_nho"]
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
@@ -33,6 +36,41 @@ def dung_cho(loai, cap=None):
     if not BAT:
         return False
     return DOT_PHA if loai == "dot_pha" else loai == "co_duyen" and cap in CO_DUYEN
+
+
+def dung_loi_thoai():
+    """Lời thoại NPC cốt lõi có dùng API không (công tắc chung `bat` và `loi_thoai`)."""
+    return BAT and LOI_THOAI
+
+
+MOC_NPC = {"gap_lan_dau": "người chơi vừa gặp ngươi lần đầu", "sau_thang_chuc": "người chơi vừa thăng chức trong tông môn",
+           "sau_dot_pha": "người chơi vừa đột phá lên cảnh giới mới"}
+
+
+def dung_prompt_npc(*, the, moc, mau, canh_gioi, chuc_vi, da_noi=()):
+    """Trả về (chỉ dẫn hệ thống, nội dung hỏi) cho lời thoại một nhân vật cốt lõi. `the` là thẻ nhân vật."""
+    gioi_han = int(SO_TU_TOI_DA * 0.8)
+    he_thong = (
+        "Ngươi đóng vai một nhân vật trong game tu tiên dạng chữ và nói với người chơi (gọi là \"ngươi\" hoặc theo cách xưng hô của nhân vật). "
+        "Viết lại lời thoại mẫu bên dưới đúng tính cách và cách xưng hô của nhân vật, giữ nguyên ý chính và thái độ của lời mẫu, "
+        "không thêm sự kiện, phần thưởng hay hình phạt mới. Tuyệt đối không nhắc đến hay bóc trần điều nhân vật giấu kín. "
+        "Không viết chữ số, không tiêu đề, không danh sách, không ký hiệu định dạng, không mô tả hành động trong ngoặc. "
+        f"Chỉ viết lời nhân vật nói, một đoạn liền, tối đa {gioi_han} từ, không giải thích gì thêm."
+    )
+    hoi = (
+        f"Nhân vật: {the.get('ten', '')}, {the.get('chuc_danh', '')}\n"
+        f"Tính cách: {the.get('tinh_cach', '')}\n"
+        f"Cách xưng hô: {the.get('xung_ho', '')}\n"
+        f"Câu cửa miệng: {the.get('cau_cua_mieng', '')}\n"
+        f"Điều giấu kín (không được nói ra): {the.get('dieu_khong_noi', '')}\n"
+        f"Hoàn cảnh: {MOC_NPC.get(moc, moc)}\n"
+        f"Cảnh giới người chơi: {canh_gioi}\n"
+        f"Chức vị người chơi: {chuc_vi}\n"
+        f"Lời thoại mẫu (giữ ý, viết khác đi): {mau}"
+    )
+    if da_noi:
+        hoi += "\nNhững câu ngươi đã nói gần đây (đừng lặp lại): " + " / ".join(da_noi)
+    return he_thong, hoi
 
 
 def dung_prompt(*, su_kien, lua_chon, ket_qua, mau, canh_gioi, linh_can, cong_phap):
@@ -79,11 +117,8 @@ def _lay_chu(phan_hoi):
     return "".join(p.get("text", "") for p in ung_vien["content"]["parts"] if not p.get("thought")).strip()
 
 
-def viet(khoa, **ngu_canh):
-    """Lời kể do API viết, hoặc None (khi đó dùng lời kể viết sẵn). Các tham số xem `dung_prompt`."""
-    if not khoa:
-        return None
-    he_thong, hoi = dung_prompt(**ngu_canh)
+def _sinh(khoa, he_thong, hoi):
+    """Gọi API một lần, trả về chữ hợp lệ hoặc None (lỗi, bị cắt, có chữ số hay ký hiệu)."""
     cau_hinh_sinh = {"maxOutputTokens": TOKEN_TOI_DA}
     if MUC_SUY_NGHI:
         cau_hinh_sinh["thinkingConfig"] = {"thinkingLevel": MUC_SUY_NGHI}
@@ -102,3 +137,17 @@ def viet(khoa, **ngu_canh):
         log.warning("loi_ke_api: bỏ kết quả (bị cắt, bị chặn hoặc không hợp lệ)")
         return None
     return chu
+
+
+def viet(khoa, **ngu_canh):
+    """Lời kể do API viết, hoặc None (khi đó dùng lời kể viết sẵn). Các tham số xem `dung_prompt`."""
+    if not khoa:
+        return None
+    return _sinh(khoa, *dung_prompt(**ngu_canh))
+
+
+def viet_npc(khoa, **ngu_canh):
+    """Lời thoại NPC do API viết, hoặc None (dùng lời viết sẵn). Các tham số xem `dung_prompt_npc`."""
+    if not khoa:
+        return None
+    return _sinh(khoa, *dung_prompt_npc(**ngu_canh))
