@@ -84,7 +84,7 @@ class LoiThoaiNpc(db.Model):
     """Lời thoại NPC cốt lõi đã chốt cho một mốc (kể cả khi API lỗi, cau rỗng). Dòng ma_npc="*", moc="dot_pha" đánh dấu vừa đột phá đại cảnh giới."""
     id = db.Column(db.Integer, primary_key=True)
     ma_npc = db.Column(db.String(60), nullable=False)
-    moc = db.Column(db.String(20), nullable=False)   # gap_lan_dau, sau_thang_chuc, sau_dot_pha
+    moc = db.Column(db.String(20), nullable=False)   # gap_lan_dau, sau_thang_chuc, sau_dot_pha, dai_bi_truoc, dai_bi_ta_thang, dai_bi_ta_thua (khoa = số kỳ)
     khoa = db.Column(db.Integer, nullable=False, default=0)  # bậc chức vị (sau_thang_chuc) hoặc cảnh giới (sau_dot_pha)
     cau = db.Column(db.Text, nullable=False, default="")     # lời do API viết; rỗng thì dùng lời viết sẵn
     ngay = db.Column(db.String(10))                  # ngày đã gọi API (YYYY-MM-DD); rỗng nếu chưa gọi

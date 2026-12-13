@@ -44,7 +44,10 @@ def dung_loi_thoai():
 
 
 MOC_NPC = {"gap_lan_dau": "người chơi vừa gặp ngươi lần đầu", "sau_thang_chuc": "người chơi vừa thăng chức trong tông môn",
-           "sau_dot_pha": "người chơi vừa đột phá lên cảnh giới mới"}
+           "sau_dot_pha": "người chơi vừa đột phá lên cảnh giới mới",
+           "dai_bi_truoc": "ngươi sắp đối đầu người chơi trên lôi đài Tông Môn Đại Bỉ",
+           "dai_bi_ta_thang": "ngươi vừa bị người chơi đánh bại trên lôi đài Tông Môn Đại Bỉ",
+           "dai_bi_ta_thua": "ngươi vừa đánh bại người chơi trên lôi đài Tông Môn Đại Bỉ"}
 
 
 def dung_prompt_npc(*, the, moc, mau, canh_gioi, chuc_vi, da_noi=()):

@@ -129,7 +129,7 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
         """Chọn lời thoại từng NPC: lời API đã lưu cho mốc này, hoặc gọi API một lần (còn trần lượt mỗi ngày), hoặc lời viết sẵn."""
         khoa_api = config.gemini_api_key()
         for n in ds:
-            khoa = {"gap_lan_dau": 0, "sau_thang_chuc": tm.BAC.index(t.chuc_vi), "sau_dot_pha": cr}[n["moc"]]
+            khoa = n["khoa"] if "khoa" in n else {"gap_lan_dau": 0, "sau_thang_chuc": tm.BAC.index(t.chuc_vi), "sau_dot_pha": cr}[n["moc"]]
             hang = LoiThoaiNpc.query.filter_by(ma_npc=n["ma"], moc=n["moc"], khoa=khoa).first()
             hom_nay = date.today().isoformat()
             if (hang is None and n["loi"] and khoa_api and loi_ke_api.dung_loi_thoai()
@@ -150,6 +150,8 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
                     n["loi"] = hang.cau
         db.session.commit()
         return ds
+
+    app.chot_loi_thoai = chot_loi_thoai  # Đại Bỉ dùng chung (mỗi mục có thể kèm "khoa")
 
     def context(ket_qua=None):
         cfg, t, nd = tm.load(), dong(), tm.load_noi_dung(thu_muc)

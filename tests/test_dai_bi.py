@@ -178,3 +178,46 @@ def test_dang_do_vao_lai_van_dung_vong(client):
     d1 = client.post("/kich-ban/1/chon", data={"chon": "tiep"}).get_json()
     assert client.get("/kich-ban/1").get_json()["loi_ke"] == d1["loi_ke"]
     assert client.post("/kich-ban/1/chon", data={"chon": "sai"}).status_code == 400
+
+
+LOI_A = {"dai_bi_truoc": "A nói trước.", "dai_bi_ta_thang": "A thua rồi.", "dai_bi_ta_thua": "A thắng rồi."}
+
+
+def vao_tran_npc(client, monkeypatch, loi=LOI_A):
+    """Người chơi tầng 40 chắc chắn gặp NPC `a` (tầng 50) ở vòng đấu đầu."""
+    cfg = copy.deepcopy(CFG)
+    cfg["npc"] = {"a": {"level": 50, "tu_chat": "tot"}, "b": {"level": 51, "tu_chat": "tot"}}
+    cfg["vo_danh"]["lech"] = [-5, -5]
+    monkeypatch.setattr(dbi, "load", lambda: copy.deepcopy(cfg))
+    monkeypatch.setattr(tm, "load_npc", lambda thu_muc=None: [{**NPC["a"], "loi": loi}, NPC["b"]])
+    dat_bac(client, "ngoai_mon", level=40)
+    hap_thu(client, 10)
+    client.post("/kich-ban/1/chon", data={"chon": "tiep"})  # vòng đo bia
+    return client.post("/kich-ban/1/chon", data={"chon": "tiep"}).get_json()
+
+
+def test_npc_loi_noi_truoc_va_sau_tran_bang_loi_viet_san(client, monkeypatch):
+    d = vao_tran_npc(client, monkeypatch)
+    assert d["loi_ke"][0] == "A nói trước."
+    assert d["loi_ke"][2] in ("A thua rồi.", "A thắng rồi.")
+
+
+def test_npc_khong_co_loi_thi_chi_con_loi_ke_chung(client, monkeypatch):
+    d = vao_tran_npc(client, monkeypatch, loi={})
+    assert "A nói trước." not in d["loi_ke"] and len(d["loi_ke"]) >= 2
+
+
+def test_npc_loi_do_api_viet_mot_lan_moi_ky_va_luu(client, monkeypatch):
+    from game import loi_ke_api
+    import config
+    goi = []
+    monkeypatch.setattr(config, "gemini_api_key", lambda: "k")
+    monkeypatch.setattr(loi_ke_api, "dung_loi_thoai", lambda: True)
+    monkeypatch.setattr(loi_ke_api, "viet_npc", lambda khoa, **kw: goi.append(kw["moc"]) or f"API {kw['moc']}")
+    d = vao_tran_npc(client, monkeypatch)
+    assert d["loi_ke"][0] == "API dai_bi_truoc" and d["loi_ke"][2].startswith("API dai_bi_ta_")
+    assert goi[0] == "dai_bi_truoc" and len(goi) == 2
+    from models import LoiThoaiNpc
+    with client.app.app_context():
+        hang = {(x.ma_npc, x.moc, x.khoa) for x in LoiThoaiNpc.query.all()}
+        assert ("a", "dai_bi_truoc", 1) in hang

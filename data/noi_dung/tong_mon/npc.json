@@ -13,7 +13,10 @@
     "loi": {
       "gap_lan_dau": "Ngoại môn không yên bình như ngươi tưởng đâu. Muốn tranh suất Nội môn thì lo giữ mạng trước khi mơ đến ngôi đầu lôi đài.",
       "sau_thang_chuc": "Hừ, không ngờ ngươi thoát khỏi được mấy nước cờ đó mà bước vào Nội môn. Nợ này ta ghi lại trong lòng, ngày gặp lại ở ngoài sơn môn sẽ tính cả vốn lẫn lời.",
-      "sau_dot_pha": "Cảnh giới tăng thêm một bậc thì đã sao, trên con đường này kẻ đứng vững sau cùng mới là người thắng. Ngươi cứ cố mà giữ lấy tu vi đó cho tới lần gặp lại tiếp theo."
+      "sau_dot_pha": "Cảnh giới tăng thêm một bậc thì đã sao, trên con đường này kẻ đứng vững sau cùng mới là người thắng. Ngươi cứ cố mà giữ lấy tu vi đó cho tới lần gặp lại tiếp theo.",
+      "dai_bi_truoc": "Lại gặp ngươi ở đây sao, xem ra vận khí của ngươi cũng không tệ. Đáng tiếc hôm nay trên lôi đài sẽ không có chỗ cho ngươi đứng đâu.",
+      "dai_bi_ta_thang": "Hừ, thắng được một trận trước mặt mọi người thì đã sao. Món nợ hôm nay ta khắc cốt ghi tâm, lần sau gặp lại ngươi sẽ không còn may mắn thế này nữa.",
+      "dai_bi_ta_thua": "Trên lôi đài chỉ cần kết quả, kẻ thắng mới có quyền nói đạo lý. Tự biết thân biết phận mà bước xuống đi."
     }
   },
   {
@@ -29,7 +32,10 @@
     "loi": {
       "gap_lan_dau": "Gặp được người chịu khổ luyện đàng hoàng giữa chốn phe phái hỗn tạp này thật hiếm. Trước kỳ khảo hạch Nội môn nhớ cẩn thận chén trà và lối vắng sau khán đài.",
       "sau_thang_chuc": "Hay lắm, không hổ là người ta từng chọn kết minh! Lên Nội môn rồi nhớ đừng quên lời hẹn so kiếm trên đỉnh núi nhé.",
-      "sau_dot_pha": "Hay lắm, khí thế của ngươi sau khi đột phá mạnh hơn trước rõ rệt! Đợi ngươi ổn định cảnh giới xong, chúng ta lại so kiếm một phen cho đã tay."
+      "sau_dot_pha": "Hay lắm, khí thế của ngươi sau khi đột phá mạnh hơn trước rõ rệt! Đợi ngươi ổn định cảnh giới xong, chúng ta lại so kiếm một phen cho đã tay.",
+      "dai_bi_truoc": "Đợi mãi cuối cùng cũng được so tài với ngươi ngay trên lôi đài Đại Bỉ! Hãy dốc hết toàn lực ra đi, đừng giữ tay với ta.",
+      "dai_bi_ta_thang": "Tuyệt vời, đường chiêu vừa rồi của ngươi thật sự khiến ta mở mang tầm mắt! Trận này ta thua rất sảng khoái, hẹn ngày tái đấu.",
+      "dai_bi_ta_thua": "Hôm nay kiếm thế của ta thuận lợi hơn một chút nên mới thắng được ngươi. Thực lực của ngươi rất vững, lần sau ta chưa chắc đã chiếm được thượng phong đâu."
     }
   },
   {
@@ -45,7 +51,10 @@
     "loi": {
       "gap_lan_dau": "Nơi Ngoại môn linh khí đậm nhưng lòng người cũng sâu. Nhận lễ vật của ai thì dễ, giữ được sự tự do khi đứng trên lôi đài mới khó.",
       "sau_thang_chuc": "Bước chân vào Nội môn đồng nghĩa với phong ba lớn hơn trước nhiều. Mong ngươi giữ được cái đầu lạnh và đôi mắt sáng như ngày hôm nay.",
-      "sau_dot_pha": "Đột phá cảnh giới mới là bước ngoặt lớn, nhưng linh lực vừa tăng thường dễ bất ổn. Ngươi nên dành chút thời gian điều tức tĩnh tâm, chớ nóng vội tiến xa quá sớm."
+      "sau_dot_pha": "Đột phá cảnh giới mới là bước ngoặt lớn, nhưng linh lực vừa tăng thường dễ bất ổn. Ngươi nên dành chút thời gian điều tức tĩnh tâm, chớ nóng vội tiến xa quá sớm.",
+      "dai_bi_truoc": "Trên đài tỷ thí là nơi kiểm nghiệm tu hành, ta sẽ không vì quen biết mà nương tay. Ngươi hãy tập trung tinh thần, chuẩn bị tiếp chiêu đi.",
+      "dai_bi_ta_thang": "Linh lực điều phối rất khéo, tiến thoái đều có phép tắc. Ngươi đã trưởng thành hơn rất nhiều so với những ngày đầu bước chân lên núi.",
+      "dai_bi_ta_thua": "Ngươi ra tay còn hơi nôn nóng, dễ bị đối phương nhìn thấu ý đồ. Về sau hãy chú ý điều hòa hơi thở, chớ để nhịp đấu cuốn đi."
     }
   },
   {
@@ -62,7 +71,10 @@
     "loi": {
       "gap_lan_dau": "Đừng tưởng tiến được vào Nội môn là có thể tự tung tự tác. Trước khi bước vào Tháp Vấn Tâm, hãy học cho thuộc quy củ dưới tay lão phu đi.",
       "sau_thang_chuc": "Ngươi leo lên được ghế Chân truyền đúng là ngoài dự liệu của lão phu. Nhưng sơn hà rộng lớn, bên ngoài tông môn không có ai che chở cho ngươi mãi đâu.",
-      "sau_dot_pha": "Đừng tưởng bước sang cảnh giới mới là đã đứng trên đỉnh núi. Môn quy vẫn ở đó, tu vi ngươi càng cao thì lão phu càng để mắt tới từng cử chỉ của ngươi."
+      "sau_dot_pha": "Đừng tưởng bước sang cảnh giới mới là đã đứng trên đỉnh núi. Môn quy vẫn ở đó, tu vi ngươi càng cao thì lão phu càng để mắt tới từng cử chỉ của ngươi.",
+      "dai_bi_truoc": "Hôm nay lão phu đích thân lên đài kiểm tra xem bản lĩnh của ngươi có xứng với danh tiếng hay không. Đừng mong dùng mấy trò vặt vãnh qua mắt được lão phu.",
+      "dai_bi_ta_thang": "Hừ, chẳng qua lão phu sơ ý một nhịp nên mới để ngươi lấn lướt. Chớ vội tự mãn, chuyện hôm nay tuyệt đối chưa dừng lại ở đây đâu.",
+      "dai_bi_ta_thua": "Môn quy như núi, kẻ nào không biết cúi đầu sớm muộn cũng phải trả giá. Ngươi hãy xuống đài mà ngẫm lại sự nông cạn của mình đi."
     }
   },
   {
@@ -78,7 +90,10 @@
     "loi": {
       "gap_lan_dau": "Sư đệ tới tra điển tịch phải không? Năm nay phe đối lập trong Chấp Luật đường rục rịch nhiều lắm, bước qua hành lang tới đài tỷ thí nhớ giữ kín kẽ.",
       "sau_thang_chuc": "Chúc mừng ngươi nhận ấn Chân truyền! Từ nay tiếng nói của ngươi đã có trọng lượng, hy vọng có thể cùng nhau giữ tông môn yên ổn.",
-      "sau_dot_pha": "Chúc mừng ngươi tiến thêm một bước trên đường tu hành, khí tức trầm ổn hơn trước hẳn. Ta sẽ tìm thêm vài quyển điển tịch thích hợp với cảnh giới mới để ngươi tham khảo."
+      "sau_dot_pha": "Chúc mừng ngươi tiến thêm một bước trên đường tu hành, khí tức trầm ổn hơn trước hẳn. Ta sẽ tìm thêm vài quyển điển tịch thích hợp với cảnh giới mới để ngươi tham khảo.",
+      "dai_bi_truoc": "Thật khéo khi lại gặp ngươi ở vòng đấu này. Ta cũng muốn tận mắt kiểm chứng xem công phu gần đây của ngươi tinh tiến tới mức nào.",
+      "dai_bi_ta_thang": "Ngươi quan sát rất bén nhạy, bắt trúng sơ hở của ta chỉ trong nháy mắt. Trận này ta chịu thua hoàn toàn, thật đáng khâm phục.",
+      "dai_bi_ta_thua": "Ta chỉ mượn chút kinh nghiệm đọc được từ điển tịch cổ mà hóa giải thế công của ngươi thôi. Bản thân ngươi đã có nền tảng rất tốt rồi, cứ tiếp tục mài giũa nhé."
     }
   },
   {
@@ -94,7 +109,10 @@
     "loi": {
       "gap_lan_dau": "Đệ tử Nội môn ai cũng muốn bái sư nhận chức Chân truyền, nhưng mấy ai thật sự nghe được tiếng lòng mình khi bước vào Tháp Vấn Tâm.",
       "sau_thang_chuc": "Đạo tâm của ngươi đã đứng vững qua một kiếp thử. Lên tới Chân Truyền Phong rồi, chớ để vinh hoa làm mờ đi bản nguyện ban đầu.",
-      "sau_dot_pha": "Cảnh giới có thể tăng nhanh nhờ linh khí, nhưng đạo tâm vẫn phải tự mình từng bước mài giũa. Đừng quên lắng nghe tiếng lòng mình sau mỗi lần vượt ải."
+      "sau_dot_pha": "Cảnh giới có thể tăng nhanh nhờ linh khí, nhưng đạo tâm vẫn phải tự mình từng bước mài giũa. Đừng quên lắng nghe tiếng lòng mình sau mỗi lần vượt ải.",
+      "dai_bi_truoc": "Lão đạo đã lâu không lên đài giao thủ với hậu bối. Hôm nay ta và ngươi cứ lấy chiêu thức làm lời đối đáp, xem đạo tâm của ngươi vững tới đâu.",
+      "dai_bi_ta_thang": "Thật hiếm có, giữa lúc giao phong quyết liệt mà ánh mắt ngươi vẫn tĩnh lặng như nước. Thắng được lão đạo không quan trọng bằng việc ngươi giữ được bản tâm của mình.",
+      "dai_bi_ta_thua": "Chiêu thức của ngươi còn vương chút nóng vội muốn phân thắng bại. Thắng kẻ khác dễ, thắng được chấp niệm trong chính lòng mình mới khó."
     }
   },
   {
@@ -111,7 +129,10 @@
     "loi": {
       "gap_lan_dau": "Chân truyền mới lên phong mà khí thế cũng không tệ. Đáng tiếc, trong cuộc tranh đoạt Thánh khí sắp tới, kẻ ngây thơ sẽ bị nuốt chửng đầu tiên.",
       "sau_thang_chuc": "Đừng vội đắc ý với cái ấn tín Thánh tử trên tay. Ngọn lửa này chưa tắt đâu, ngày chúng ta gặp lại sẽ là lúc trời đất đổi màu.",
-      "sau_dot_pha": "Tiến bộ cũng không tệ đâu, nhưng chút tu vi đó trong mắt bổn tọa vẫn chưa đáng để tự đắc. Thế giới này chỉ tôn trọng kẻ mạnh nhất mà thôi."
+      "sau_dot_pha": "Tiến bộ cũng không tệ đâu, nhưng chút tu vi đó trong mắt bổn tọa vẫn chưa đáng để tự đắc. Thế giới này chỉ tôn trọng kẻ mạnh nhất mà thôi.",
+      "dai_bi_truoc": "Ngươi cũng dám đứng trước mặt bổn tọa trên đài Đại Bỉ sao. Để xem chút tu vi non nớt của ngươi chống đỡ được mấy hơi thở.",
+      "dai_bi_ta_thang": "Khá lắm, không ngờ ngươi lại giấu nghề sâu đến vậy. Nhưng đừng tưởng thắng một trận tỷ thí là có thể cản bước bổn tọa, mối hận này ta sẽ đòi lại gấp bội.",
+      "dai_bi_ta_thua": "Kẻ yếu thì mãi mãi chỉ biết ngước nhìn mà thôi. Xuống đài đi, trước mặt bổn tọa ngươi chẳng có tư cách gì để đứng vững cả."
     }
   },
   {
@@ -127,7 +148,10 @@
     "loi": {
       "gap_lan_dau": "Trên Chân Truyền Phong tưởng yên tĩnh mà thực ra sóng ngầm cuộn chảy từng ngày. Nếu phát hiện điều gì khác thường quanh Chấp Pháp đường, hãy báo cho ta ngay.",
       "sau_thang_chuc": "Tông môn may mắn vì có một vị Thánh tử như ngươi đứng ra gánh vác. Dược Phong lúc nào cũng sẵn sàng tiếp ứng cho ngươi.",
-      "sau_dot_pha": "Ngươi đột phá thuận lợi thế này thật tốt quá, mọi người đều nhẹ lòng thêm một phần. Sau này có chuyện gì cần hỗ trợ, ta nhất định sát cánh cùng ngươi."
+      "sau_dot_pha": "Ngươi đột phá thuận lợi thế này thật tốt quá, mọi người đều nhẹ lòng thêm một phần. Sau này có chuyện gì cần hỗ trợ, ta nhất định sát cánh cùng ngươi.",
+      "dai_bi_truoc": "Gặp ngươi trên đài tỷ thí thật khiến ta yên tâm, ít nhất đây là một trận đấu quang minh chính đại. Nào, hãy cùng nhau dốc hết sức mình đi.",
+      "dai_bi_ta_thang": "Thế công của ngươi vừa mạnh mẽ lại vừa chặt chẽ, ta hoàn toàn tâm phục khẩu phục. Có đồng môn như ngươi bên cạnh, ta càng thêm vững tin vào chặng đường phía trước.",
+      "dai_bi_ta_thua": "Hôm nay ta may mắn nắm bắt được sơ hở nhỏ của ngươi nên mới thắng được. Ngươi đánh rất kiên cường, đừng vì một trận thua này mà nản lòng nhé."
     }
   },
   {
@@ -143,7 +167,10 @@
     "loi": {
       "gap_lan_dau": "Bao năm qua Thánh khí vẫn lặng im trên bệ ngọc chờ người hữu duyên. Muốn tiến vào Thánh Điện, trước tiên hãy tĩnh tâm đọc kỹ lời răn của tổ sư.",
       "sau_thang_chuc": "Ngươi đã vượt qua cả quyết chiến lẫn chính biến để giữ lấy sơn môn. Con đường phía trước còn dài, hãy để lòng mình sáng như gương cổ.",
-      "sau_dot_pha": "Mỗi lần đột phá là một lần gánh thêm phần trách nhiệm trên vai. Mong ngươi giữ được tâm sáng trước mọi biến động sắp tới của tông môn."
+      "sau_dot_pha": "Mỗi lần đột phá là một lần gánh thêm phần trách nhiệm trên vai. Mong ngươi giữ được tâm sáng trước mọi biến động sắp tới của tông môn.",
+      "dai_bi_truoc": "Được giao thủ cùng hậu bối xuất chúng ngay tại Đại Bỉ cũng là một duyên phận. Ngươi hãy thả lỏng tâm trí, đem hết sở học cả đời ra thi triển cho lão phu xem.",
+      "dai_bi_ta_thang": "Khí độ bất phàm, ngay cả dưới áp lực lớn cũng không hề dao động. Hậu sinh khả úy, tông môn sau này có người như ngươi thật là phúc phần.",
+      "dai_bi_ta_thua": "Căn cơ của ngươi rất khá, chỉ là kinh nghiệm đối địch với bậc cao thủ vẫn cần tôi luyện thêm. Thua một trận trên đài không đáng ngại, điều quan trọng là ngươi nhìn ra được thiếu sót của chính mình."
     }
   }
 ]

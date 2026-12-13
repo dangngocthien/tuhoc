@@ -93,6 +93,17 @@ def dang_ky(app, nhan_vat, realms, roots, stats):
                 "dang": dang_mo() is not None,
                 "cuoi": {"ky": cuoi.ky, "tham_gia": cuoi.tham_gia, "xep_hang": cuoi.xep_hang} if cuoi else None}
 
+    def loi_npc(ma, moc, ky):
+        """Lời NPC lõi `ma` ở mốc Đại Bỉ `moc` (API viết một lần mỗi kỳ, hoặc lời viết sẵn); None nếu không có lời."""
+        x = tham_chieu().get(ma)
+        mau = tm.chu(x, "loi", moc) if x else ""
+        if not mau:
+            return None
+        char = db.session.get(Character, 1)
+        n = {"ma": ma, "ten": x["ten"], "chuc_danh": tm.chu(x, "chuc_danh"), "loi": mau, "moc": moc, "khoa": ky,
+             "the": {k: tm.chu(x, k) for k in ("tinh_cach", "xung_ho", "cau_cua_mieng", "dieu_khong_noi")}}
+        return app.chot_loi_thoai([n], db.session.get(TongMon, 1), char, cv.vi_tri(char.level, realms)[0])[0]["loi"]
+
     def hien(row, thay_doi=()):
         st = row.state
         return {"id": row.id, "ten": TEN, "xong": row.xong, "ket_qua": None, "loi_ke": st["loi_ke"],
@@ -128,7 +139,10 @@ def dang_ky(app, nhan_vat, realms, roots, stats):
         if r["loai"] == "bia":
             ra = [lay(nd, "bia_qua" if r["thang"] else "bia_rot")]
         else:
-            ra = [lay(nd, "thang" if r["thang"] else "thua", doi_thu=bang[r["doi_thu"]]["ten"])]
+            doi = bang[r["doi_thu"]]
+            truoc = loi_npc(doi["ma"], "dai_bi_truoc", st["ky"]) if doi["ma"] else None
+            sau = loi_npc(doi["ma"], "dai_bi_ta_thang" if r["thang"] else "dai_bi_ta_thua", st["ky"]) if doi["ma"] else None
+            ra = [x for x in (truoc, lay(nd, "thang" if r["thang"] else "thua", doi_thu=doi["ten"]), sau) if x]
         nhan = dbi.nhan_cua(st, st["ta"])
         thay_doi = []
         if r["xong"]:

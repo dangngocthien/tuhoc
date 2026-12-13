@@ -110,7 +110,10 @@
       "loi": {
         "gap_lan_dau": "Thẻ việc vặt nằm ở góc bàn kia, làm xong thì nộp cho đúng hạn. Cống hiến ít ỏi thế kia mà cũng mơ tưởng tới Ngoại môn sao?",
         "sau_thang_chuc": "Hừ, không ngờ kẻ chân lấm tay bùn như ngươi lại trèo lên được tới đó. Gặp mặt ở Ngoại môn nhớ giữ lễ nghĩa với tiền bối.",
-        "sau_dot_pha": "Ồ, không ngờ ngươi cũng có ngày đột phá lên cảnh giới mới cơ đấy. Dù tu vi có tăng thì khi qua Vụ Công Đường vẫn phải giữ lễ nghĩa với bổn quản sự."
+        "sau_dot_pha": "Ồ, không ngờ ngươi cũng có ngày đột phá lên cảnh giới mới cơ đấy. Dù tu vi có tăng thì khi qua Vụ Công Đường vẫn phải giữ lễ nghĩa với bổn quản sự.",
+        "dai_bi_truoc": "Không ngờ trên lôi đài Đại Bỉ lại đụng trúng ngươi. Hôm nay bổn quản sự sẽ dạy cho ngươi biết thế nào là tôn ti trật tự.",
+        "dai_bi_ta_thang": "Hừ, chẳng qua ngươi gặp may chút thôi chứ bản lĩnh có đáng là bao. Mối này bổn quản sự ghi nhớ, xuống đài rồi đừng mong yên thân.",
+        "dai_bi_ta_thua": "Làm tạp dịch mà không biết điều thì đừng mong ngóc đầu lên. Mau bước xuống đài đi, đừng ở đây làm chướng mắt bổn quản sự nữa."
       }
     },
     {
@@ -125,7 +128,10 @@
       "loi": {
         "gap_lan_dau": "Ngươi mới nhận việc về à, uống ngụm nước rồi nghỉ tay một chút đi. Dạo này lão Triệu ở Vụ Công Đường lại tìm cách bớt xén điểm của anh em đấy.",
         "sau_thang_chuc": "Thật mừng cho ngươi, cuối cùng cũng thoát khỏi dãy nhà ẩm thấp này rồi! Lên Ngoại môn bảo trọng, kỳ sau ta nhất định sẽ theo kịp ngươi.",
-        "sau_dot_pha": "Ngươi đột phá rồi sao, thật quá đáng mừng! Cứ giữ đà chậm mà chắc như thế này, nhất định sẽ còn tiến xa hơn nữa."
+        "sau_dot_pha": "Ngươi đột phá rồi sao, thật quá đáng mừng! Cứ giữ đà chậm mà chắc như thế này, nhất định sẽ còn tiến xa hơn nữa.",
+        "dai_bi_truoc": "Không ngờ vòng này ta lại gặp đúng ngươi trên đài tỷ thí. Ta sẽ không nhường đâu, chúng ta cứ đánh một trận sòng phẳng nhé.",
+        "dai_bi_ta_thang": "Ngươi ra chiêu dứt khoát quá, ta thua tâm phục khẩu phục. Cứ giữ vững phong độ này mà tiến xa hơn nữa nhé.",
+        "dai_bi_ta_thua": "Lần này ta nhỉnh hơn một chút thôi, chứ thực lực của ngươi cũng rất đáng gờm rồi. Chậm mà chắc, lần sau gặp lại chắc chắn sẽ còn gay cấn hơn."
       }
     },
     {
@@ -140,7 +146,10 @@
       "loi": {
         "gap_lan_dau": "Khảo Hạch Đài không chỉ đo linh lực mà còn thử lòng người. Khi nào tích đủ cống hiến và tu vi vững vàng, cứ tự tin bước tới đây.",
         "sau_thang_chuc": "Vượt qua cửa ải này mới chỉ là khởi đầu của con đường dài phía trước. Hãy giữ lấy cái tâm ngay thẳng ngày hôm nay khi bước vào động phủ mới.",
-        "sau_dot_pha": "Đột phá thuận lợi là chuyện đáng mừng, nhưng chớ vì thế mà sinh lòng tự mãn. Tâm không loạn thì khí mới vững, ngươi hãy củng cố căn cơ cho thật kỹ."
+        "sau_dot_pha": "Đột phá thuận lợi là chuyện đáng mừng, nhưng chớ vì thế mà sinh lòng tự mãn. Tâm không loạn thì khí mới vững, ngươi hãy củng cố căn cơ cho thật kỹ.",
+        "dai_bi_truoc": "Đã bước lên đài Đại Bỉ thì không phân thân sơ, lão phu sẽ dùng ba phần thực lực để thử căn cơ của ngươi. Hãy giữ vững hơi thở và xuất chiêu đi.",
+        "dai_bi_ta_thang": "Thế công vững vàng, ứng biến cũng rất có chừng mực. Lão phu đã thấy được sự tiến bộ rõ rệt của ngươi qua trận đấu này.",
+        "dai_bi_ta_thua": "Linh lực của ngươi vẫn còn đôi chỗ vội vã nên dễ lộ sơ hở. Tâm không loạn thì khí mới vững, đường tu tiên chớ vội vàng."
       }
     }
   ]

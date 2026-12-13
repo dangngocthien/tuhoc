@@ -403,7 +403,7 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 ### Giai đoạn 5f: Tông Môn Đại Bỉ
 
 - [x] 5f-1, 5f-2: NPC tu luyện (tầng tính theo tháng, cố định theo kỳ), bảng 16 người, 3 vòng mỗi 60 tháng, thưởng theo hạng, bảng xếp hạng ở Khảo Hạch Đài. Chỉ đệ tử Ngoại môn trở lên được dự, người khác chỉ xem
-- [ ] 5f-3: mốc `dai_bi` cho lời thoại NPC cốt lõi (API)
+- [x] 5f-3: ba mốc `dai_bi_truoc`, `dai_bi_ta_thang`, `dai_bi_ta_thua` cho lời thoại NPC lõi (API, lưu theo kỳ), theo `PROMPT_5F3.md`
 
 ### Giai đoạn 5g: Bên ngoài (làm sau cùng)
 
@@ -479,7 +479,7 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 ## 13. Tiến độ hiện tại
 
 - **Đang ở:** 5d và 5e-1 đến 5e-3 đã code xong (2026-12-13), chờ người dùng dán nội dung (`PROMPT_5D2.md`, `PROMPT_5E.md`) và chạy thử.
-- **Việc kế tiếp:** 5f-1 và 5f-2 đã code xong (2026-12-13); còn 5f-3 (API), chỉ làm khi người dùng bảo.
+- **Việc kế tiếp:** 5f (1, 2, 3) đã code xong (2026-12-13); chương trình tiếp theo là 5g, chỉ làm khi người dùng bảo.
 - Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---
