@@ -73,18 +73,7 @@
     } else if (hu === "mua") {
       phat("mua");
     } else if (hu.startsWith("ra")) {
-      const sao = Number(hu.slice(2));
-      const hien = () => {
-        phat(sao >= 4 ? "ra_hiem" : "ra_thuong");
-        if (sao >= 4) no(sao === 5 ? 250 : 120, sao === 5 ? ["#f0c04a", "#fff3c4"] : ["#b887f0", "#e9d8ff"]);
-      };
-      const the = document.querySelector(".gacha-card");
-      if (the && dong) {
-        phat("quay");
-        gsap.from(the, { rotationY: 360, scale: 0.2, opacity: 0, duration: 1.1, ease: "steps(10)", onComplete: hien });
-      } else {
-        hien();
-      }
+      window.GACHA?.chay({ phat, no });
     }
   });
 })();

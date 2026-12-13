@@ -1,13 +1,41 @@
 {% from "macros.html" import icon_he %}
 {% set cho = ho_so.linh_can_cho %}
-{% if cho %}
+{% set nhieu = cho is not none and cho is not mapping %}
+{% set ds = cho if nhieu else ([cho or ho_so.linh_can] if (cho or ho_so.linh_can) else []) %}
+{% if ds %}<span id="gacha-kq" data-ds="{{ ds | tojson | forceescape }}" data-anh="{{ url_for('static', filename='hinh/he/') }}" hidden></span>{% endif %}
+{% set dang_co %}{% if ho_so.linh_can %}Đang có: {{ ho_so.linh_can.ten }} ({{ ho_so.linh_can.he | join(", ") }}) ×{{ ho_so.linh_can.he_so }}{% endif %}{% endset %}
+{% if nhieu %}
+<div class="gacha" role="dialog" aria-modal="true" aria-labelledby="gacha-ten">
+  <form class="gacha-muoi" hx-post="/tu-tien/linh-can/chon" hx-vals='{"nhan": "1"}' hx-target="#main">
+    <h2 id="gacha-ten">Chọn một linh căn</h2>
+    <p class="hint">{{ dang_co }}</p>
+    <div class="luoi">
+      {% for k in cho %}
+      <label class="o sao{{ k.sao }}">
+        <input type="radio" name="vi_tri" value="{{ loop.index0 }}" required>
+        <span class="o-than">
+          <span class="o-sao">{{ "★" * k.sao }}</span>
+          <span class="icons-he">{% for h in k.he %}{{ icon_he(h) }}{% endfor %}</span>
+          <span class="o-he">{{ k.he | join(" · ") }}</span>
+          <span class="o-ten">{{ k.ten }} ×{{ k.he_so }}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+    <div class="row">
+      <button class="primary" type="submit">Dùng linh căn đã chọn</button>
+      <button class="ghost" type="button" hx-post="/tu-tien/linh-can/chon" hx-vals='{"nhan": "0"}' hx-target="#main" hx-confirm="Bỏ cả 10 linh căn?">Bỏ hết</button>
+    </div>
+  </form>
+</div>
+{% elif cho %}
 <div class="gacha" role="dialog" aria-modal="true" aria-labelledby="gacha-ten">
   <div class="gacha-card sao{{ cho.sao }}">
-    <p class="stars"><i class="sao-px" style="--n: {{ cho.sao }}" role="img" aria-label="{{ cho.sao }} sao"></i></p>
+    <p class="stars"><span class="o-sao">{{ "★" * cho.sao }}</span></p>
     <h2 id="gacha-ten">{{ cho.ten }}</h2>
     <p class="he">{% for h in cho.he %}{{ icon_he(h) }}{% endfor %}<br>{{ cho.he | join(" · ") }}</p>
     <p>Hệ số linh lực ×{{ cho.he_so }}</p>
-    {% if ho_so.linh_can %}<p class="hint">Đang có: {{ ho_so.linh_can.ten }} ({{ ho_so.linh_can.he | join(", ") }}) ×{{ ho_so.linh_can.he_so }}</p>{% endif %}
+    <p class="hint">{{ dang_co }}</p>
     <div class="row">
       <button class="primary" hx-post="/tu-tien/linh-can/chon" hx-vals='{"nhan": "1"}' hx-target="#main">Nhận</button>
       <button class="ghost" hx-post="/tu-tien/linh-can/chon" hx-vals='{"nhan": "0"}' hx-target="#main">Bỏ</button>
@@ -28,10 +56,16 @@
   {% else %}
   <div class="orb"><strong>?</strong><span>Chưa thức tỉnh</span></div>
   {% endif %}
-  <button class="primary" hx-post="/tu-tien/linh-can/quay" hx-target="#main"
-    {% if cho or (ho_so.so_lan_quay and ho_so.linh_thach < gia_quay) %}disabled{% endif %}>
-    {% if ho_so.so_lan_quay %}Quay lại ({{ gia_quay }} linh thạch){% else %}Thức tỉnh linh căn (miễn phí){% endif %}
-  </button>
+  <div class="row quay-nut">
+    <button class="primary" hx-post="/tu-tien/linh-can/quay" hx-target="#main" hx-disabled-elt="this"
+      {% if cho or (ho_so.so_lan_quay and ho_so.linh_thach < gia_quay) %}disabled{% endif %}>
+      {% if ho_so.so_lan_quay %}Quay x1 ({{ gia_quay }} linh thạch){% else %}Thức tỉnh linh căn (miễn phí){% endif %}
+    </button>
+    {% if ho_so.so_lan_quay %}
+    <button class="primary" hx-post="/tu-tien/linh-can/quay" hx-vals='{"so": "10"}' hx-target="#main" hx-disabled-elt="this"
+      {% if cho or ho_so.linh_thach < gia_quay * 10 %}disabled{% endif %}>Quay x10 ({{ gia_quay * 10 }} linh thạch)</button>
+    {% endif %}
+  </div>
   <ul class="rates">
     {% for b in bac %}<li class="sao{{ b.sao }}"><span class="stars"><i class="sao-px" style="--n: {{ b.sao }}" role="img" aria-label="{{ b.sao }} sao"></i></span><span>{{ b.ten }}</span><span>×{{ b.he_so }}</span><strong>{{ b.ti_le }}%</strong></li>{% endfor %}
   </ul>

@@ -246,3 +246,45 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .kb-lc .primary { text-align: left; }
 .kb-lc .primary:disabled { opacity: 0.5; cursor: wait; }
 @media (prefers-reduced-motion: reduce) { .kb-hop .dong-ke { animation: none; } }
+/* Hoạt cảnh quay linh căn (gacha.js). */
+.quay-canh { --mau: #f5f7f2; position: fixed; inset: 0; z-index: 15; overflow: hidden; cursor: pointer; font-family: VT323, monospace; text-align: center; color: #f5f7f2; outline: none; user-select: none; }
+.quay-canh canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.quay-the { position: absolute; left: 50%; top: 50%; width: min(86vw, 22rem); translate: -50% -50%; padding: 1.4rem 1rem 1.2rem; background: linear-gradient(#1d3036, #101c21); border: 4px solid var(--mau); box-shadow: 0 0 0 4px #000, 0 0 0 8px var(--mau), 0 0 60px 10px var(--mau); }
+.quay-the[hidden] { display: none; }
+.quay-the.vao { animation: quay-vao 0.35s steps(6); }
+.quay-the.rung { animation: quay-rung 0.12s steps(2) infinite; }
+.quay-sao { display: flex; justify-content: center; gap: 4px; height: 36px; }
+.quay-sao img { width: 36px; height: 36px; image-rendering: pixelated; animation: quay-dap 0.25s steps(4); }
+.quay-he { display: flex; justify-content: center; gap: 0.6rem; margin: 1.2rem 0 0.6rem; }
+.quay-he img { width: 72px; height: 72px; image-rendering: pixelated; animation: quay-noi 1.6s steps(4) infinite; }
+.quay-the strong { display: block; font-size: 2.4rem; line-height: 1.1; color: var(--mau); text-shadow: 3px 3px 0 #000; }
+.quay-the span { display: block; font-size: 1.5rem; }
+.quay-dem { position: absolute; left: 1rem; top: 1rem; font-size: 1.6rem; }
+.quay-bo { position: absolute; right: 1rem; top: 1rem; font: 1.4rem VT323, monospace; color: #f5f7f2; background: #000a; border: 3px solid #f5f7f2; padding: 0.2rem 0.9rem; cursor: pointer; }
+.quay-nhac { position: absolute; left: 0; right: 0; bottom: 1.2rem; margin: 0; font-size: 1.3rem; color: #d5e4de; text-shadow: 2px 2px 0 #000; }
+@keyframes quay-vao { from { scale: 0.2; opacity: 0; } 70% { scale: 1.08; } }
+@keyframes quay-dap { from { scale: 2.6; opacity: 0; } }
+@keyframes quay-noi { 50% { translate: 0 -6px; } }
+@keyframes quay-rung { 0% { margin-left: -5px; } 100% { margin-left: 5px; } }
+
+/* Thẻ kết quả và bảng chọn 1 trong 10. */
+.o-sao { color: var(--mau); letter-spacing: 2px; text-shadow: 2px 2px 0 #000; }
+.gacha-muoi { width: min(100%, 52rem); max-height: 100%; overflow: auto; padding: 1rem; text-align: center; color: #f5f7f2; background: #14232a; border: 3px solid #f0c04a; box-shadow: 0 0 0 3px #000; }
+.gacha-muoi h2 { margin: 0.2rem 0; }
+.gacha-muoi .hint { color: #b9ccc4; }
+.luoi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin: 0.8rem 0; padding: 0.4rem; }
+.o { --mau: #7fa89a; position: relative; cursor: pointer; }
+.o.sao3 { --mau: #5aa8e6; }
+.o.sao4 { --mau: #b887f0; }
+.o.sao5 { --mau: #f0c04a; }
+.o input { position: absolute; opacity: 0; bottom: 0; left: 50%; }
+.o-than { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.3rem; height: 100%; padding: 0.6rem 0.3rem; border: 3px solid var(--mau); background: linear-gradient(#18282b 45%, color-mix(in srgb, var(--mau) 40%, #18282b)); transition: translate 0.1s steps(2); }
+.o.sao5 .o-than { box-shadow: 0 0 16px var(--mau); }
+.o .icon-he { width: 2rem; height: 2rem; margin: 0 1px; }
+.o-he { font-size: 1.1rem; }
+.o-ten { font-size: 0.85rem; color: #b9ccc4; }
+.o:hover .o-than { translate: 0 -3px; }
+.o input:checked + .o-than { translate: 0 -6px; box-shadow: 0 0 0 3px #fff, 0 0 22px 4px var(--mau); }
+.o input:focus-visible + .o-than { outline: 3px dashed #fff; outline-offset: 4px; }
+.quay-nut { justify-content: center; flex-wrap: wrap; }
+@media (max-width: 760px) { .luoi { grid-template-columns: repeat(2, 1fr); } }

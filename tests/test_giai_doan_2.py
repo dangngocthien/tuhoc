@@ -144,3 +144,24 @@ def test_phuong_thi_loc_theo_pham_va_he(client):
     html = client.post("/tu-tien/cong-phap/kim_a/mua?pham=Phàm&he=tat_ca").get_data(as_text=True)
     assert "Đã lĩnh ngộ" in html and "Công hoa_a" in html
     assert "Công kim_a" in client.get("/tu-tien/cong-phap").get_data(as_text=True)
+
+
+def test_quay_muoi_chon_mot_hoac_bo_het(client):
+    client.post("/tu-tien/linh-can/quay", data={"so": "10"})
+    assert ho_so(client, "so_lan_quay") == 0
+    client.post("/tu-tien/linh-can/quay")
+    cu = ho_so(client, "linh_can")
+    dat(client, linh_thach=99)
+    client.post("/tu-tien/linh-can/quay", data={"so": "10"})
+    assert ho_so(client, "linh_can_cho") is None and ho_so(client, "linh_thach") == 99
+    dat(client, linh_thach=250)
+    client.post("/tu-tien/linh-can/quay", data={"so": "10"})
+    ds = ho_so(client, "linh_can_cho")
+    assert len(ds) == 10 and ho_so(client, "linh_thach") == 150
+    client.post("/tu-tien/linh-can/chon", data={"nhan": "1", "vi_tri": "10"})
+    assert ho_so(client, "linh_can") == cu and ho_so(client, "linh_can_cho")
+    client.post("/tu-tien/linh-can/chon", data={"nhan": "1", "vi_tri": "3"})
+    assert ho_so(client, "linh_can") == ds[3] and ho_so(client, "linh_can_cho") is None
+    client.post("/tu-tien/linh-can/quay", data={"so": "10"})
+    client.post("/tu-tien/linh-can/chon", data={"nhan": "0"})
+    assert ho_so(client, "linh_can") == ds[3] and ho_so(client, "linh_can_cho") is None

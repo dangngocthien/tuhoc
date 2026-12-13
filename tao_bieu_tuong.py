@@ -143,6 +143,11 @@ if __name__ == "__main__":
     luu("la", tu_chu(LA))
     luu("linh_thach", tu_chu(GEM, True))
     luu("sao", tu_chu([h + "." for h in STAR], False) if False else tu_chu([h + h[::-1] + "." for h in STAR]))
+    # sao 2, 3, 4 (xanh lá, xanh nước, tím); 5 sao dùng sao.png màu vàng
+    for n, mau in ((2, (95, 174, 90)), (3, (77, 155, 209)), (4, (154, 123, 224))):
+        sao = tu_chu([h + h[::-1] + "." for h in STAR])
+        sao.putdata([mau + (255,) if p[:3] == M["y"] and p[3] else p for p in sao.getdata()])
+        luu(f"sao{n}", sao)
     luu("dong_ho", tu_chu(GLASS, True))
     luu("tick", tu_chu(TICK))
     luu("kiem", kiem())

@@ -44,6 +44,10 @@ h1, h2, h3, strong, th, b { font-weight: 400; }
 canvas, .tab-icon img, .check img, .tick img { image-rendering: pixelated; }
 .px-ico { height: 1.1em; width: auto; vertical-align: -0.2em; image-rendering: pixelated; }
 .sao-px { display: inline-block; height: 22px; width: calc(var(--n) * 24px); vertical-align: -0.3em; background: url("hinh/bt/sao.png") 0 0 / 24px 22px repeat-x; image-rendering: pixelated; }
+.sao2 { --mau: #5fae5a; }
+.sao2 .sao-px { background-image: url("hinh/bt/sao2.png"); }
+.sao3 .sao-px { background-image: url("hinh/bt/sao3.png"); }
+.sao4 .sao-px { background-image: url("hinh/bt/sao4.png"); }
 
 /* Khung: viền dày, bóng cứng */
 .panel, .list, .add, .card, .hud, .hop, .toast, .ban-do, .tabs, .gacha-card, .nut-menu, .nut-la {

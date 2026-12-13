@@ -132,3 +132,5 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 2. Bảng `TranPhap` là bảng mới nên `db.create_all()` tự tạo, không cần xóa bảng cũ.
 
 Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).
+
+- Hiệu ứng quay linh căn kiểu gacha: `static/gacha.js` (sao băng, chớp sáng, sao hiện dần, quay x1 / x10 (100 linh thạch, chọn 1 hoặc bỏ hết), 5 sao lật kèo 60%). Thử: console `GACHA.thu(10)`.

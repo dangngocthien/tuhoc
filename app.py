@@ -560,21 +560,28 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         ho_so = db.session.get(HoSo, 1)
         if ho_so.linh_can_cho:
             return bao("linh_can", "Hãy chọn nhận hoặc bỏ linh căn vừa quay trước.")
+        so = request.form.get("so", "1")
+        if so not in ("1", "10"):
+            return bao("linh_can", "Số lượt quay không hợp lệ.")
+        so = int(so)
         lan_dau = ho_so.so_lan_quay == 0
+        if lan_dau and so > 1:
+            return bao("linh_can", "Hãy thức tỉnh linh căn lần đầu trước.")
         if not lan_dau:
-            if ho_so.linh_thach < roots["gia_quay"]:
+            if ho_so.linh_thach < roots["gia_quay"] * so:
                 return bao("linh_can", "Không đủ linh thạch để quay.")
-            ho_so.linh_thach -= roots["gia_quay"]
-        ket_qua = lc.quay(roots)
-        ho_so.so_lan_quay += 1
-        # Lần đầu chưa có gì để giữ nên nhận luôn.
+            ho_so.linh_thach -= roots["gia_quay"] * so
+        ds_quay = [lc.quay(roots) for _ in range(so)]
+        ket_qua = ds_quay[0]
+        ho_so.so_lan_quay += so
+        # Lần đầu chưa có gì để giữ nên nhận luôn. Quay 10 thì lưu cả danh sách để chọn 1.
         if lan_dau:
             ho_so.linh_can = ket_qua
         else:
-            ho_so.linh_can_cho = ket_qua
+            ho_so.linh_can_cho = ds_quay if so > 1 else ket_qua
         db.session.commit()
         flash = [("gain", f"Thức tỉnh {ket_qua['ten']}: {', '.join(ket_qua['he'])}")] if lan_dau else []
-        return render_tu_tien("linh_can", flash=flash, hieu_ung=f"ra{ket_qua['sao']}")
+        return render_tu_tien("linh_can", flash=flash, hieu_ung=f"ra{max(k['sao'] for k in ds_quay)}")
 
     @app.post("/tu-tien/linh-can/chon")
     def chon_linh_can():
@@ -585,7 +592,13 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         if nhan not in ("0", "1"):
             return bao("linh_can", "Lựa chọn không hợp lệ.")
         if nhan == "1":
-            ho_so.linh_can = ho_so.linh_can_cho
+            chon = ho_so.linh_can_cho
+            if isinstance(chon, list):
+                vi_tri = request.form.get("vi_tri", type=int)
+                if vi_tri is None or not 0 <= vi_tri < len(chon):
+                    return bao("linh_can", "Hãy chọn một linh căn.")
+                chon = chon[vi_tri]
+            ho_so.linh_can = chon
         ho_so.linh_can_cho = None
         db.session.commit()
         return bao("linh_can", "Đã đổi linh căn." if nhan == "1" else "Đã giữ linh căn cũ.")
