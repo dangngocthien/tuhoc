@@ -1,6 +1,7 @@
 """Route của 5c-2: Nhiệm Vụ Đường, Diễn Võ Trường, Tàng Kinh Các, Bảo Khố, địa điểm cấp Đại."""
 from flask import abort, request
 
+from ban_do import NPC_O
 from game import chan_truyen as ct, combat, cong_phap as cph, cultivation as cv, su_kien as sk, the_gioi as tg, tong_mon as tm
 from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBanDangChay, TienTrinhChanTruyen, TienTrinhTheGioi,
                     TongMon, VatPhamSoHuu, db, ghi_thang)
@@ -20,7 +21,7 @@ TEN_DONG_MON = ("Sư huynh", "Sư tỷ", "Sư đệ", "Sư muội")
 
 
 def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats, thu_muc_cong_phap,
-            thu_muc_su_kien, kich_ban_ds):
+            thu_muc_su_kien, kich_ban_ds, thu_muc_tong_mon=tm.THU_MUC):
     """Gắn route vào app. Trả về (bo_sung, khi_xong, tang_goc):
     bo_sung(ban_do) thêm dữ liệu 5c-2 vào context bản đồ, hai hàm sau dùng cho kịch bản địa điểm."""
 
@@ -114,13 +115,26 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
                 if ma in noi_dung and f"dia_diem_{ma}" in kich_ban_ds and ma not in cho
                 and ma not in da_lay and char.level >= level}
 
+    def cot_truyen_o(cfg, ma_noi):
+        """Cốt truyện đã mở, đặt ở `ma_noi`, có kịch bản: [{ma, ten}]."""
+        ds = cfg.get("cot_truyen")
+        if not ds:
+            return []
+        t = db.session.get(TongMon, 1)
+        ch1 = tm.load_noi_dung(thu_muc_tong_mon).get("npc")
+        gap = tm.npc_da_gap(t.chuc_vi, ch1 if isinstance(ch1, list) else [], NPC_O, tm.load_npc(thu_muc_tong_mon))
+        tien = db.session.get(TienTrinhTheGioi, 1)
+        mo = tg.cot_truyen_mo(ds, tien.da_thang, tien.da_lay, gap)
+        return [{"ma": ma, "ten": kich_ban_ds[ma]["nd"]["ten"]} for ma in mo
+                if ma in kich_ban_ds and ds[ma]["noi"] == ma_noi]
+
     def su_kien_cua(muc):
         thang = db.session.get(HoSo, 1).thang_tu_luyen  # đổi biến thể theo thời gian
         return {"loai": "co_duyen", "cap": "thien" if muc["ma"].startswith("thien") else "dai", "ma": muc["ma"], "bv": thang % len(muc["bien_the"])}
 
     def bo_sung(bd):
         cfg = tg.load()
-        bd.update(dia_diem=[], dai=None, muc=None, cac_muc=())
+        bd.update(dia_diem=[], dai=None, muc=None, cac_muc=(), cot_truyen=[])
         if not cfg:
             return bd
         mo = dia_diem_mo(cfg)
@@ -132,6 +146,8 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
             return bd
         bd["dia_diem"] = [{"ma": ma, "ten": m["ten"], "x": x, "y": y} for ma, (m, x, y) in mo.items()]
         noi = bd["chon"]["ma"] if bd["chon"] else None
+        if noi:
+            bd["cot_truyen"] = cot_truyen_o(cfg, noi)
         if noi not in MUC or not mo_muc(noi):
             return bd
         cac = tuple(m for m in MUC[noi] if MUC_CAN_KHOA.get(m[0], "dia_diem") in cfg
@@ -300,6 +316,20 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
             return bao("ban_do", "Nơi này không còn gì để tìm.")
         return vao_dia_diem(dia_diem)
 
+    @app.post("/ban-do/cot-truyen/<ma>")
+    def cot_truyen(ma):
+        cfg = tg.load()
+        if not cfg or ma not in (cfg.get("cot_truyen") or {}):
+            abort(404)
+        if ma not in {c["ma"] for c in cot_truyen_o(cfg, cfg["cot_truyen"][ma]["noi"])}:
+            return bao("ban_do", "Câu chuyện này chưa tới lúc.")
+        if KichBanDangChay.query.filter_by(xong=False).first():
+            return bao("ban_do", "Hãy hoàn thành sự kiện đang dở trước.")
+        if db.session.get(ChienDau, 1).duong_thuong:
+            return bao("ban_do", "Đang dưỡng thương, chưa thể nghe chuyện này.")
+        app.mo_kich_ban(ma)
+        return bao("ban_do", "Câu chuyện bắt đầu.")
+
     @app.post("/ban-do/cam-dia")
     def cam_dia():
         cfg = tg.load()
@@ -330,6 +360,10 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     def khi_xong(ma_kb, ket_qua):
         """Kịch bản địa điểm kết thúc: thắng thì mất hẳn và thưởng pháp bảo, thua thì ẩn một thời gian."""
         cfg = tg.load()
+        if cfg and ma_kb in (cfg.get("cot_truyen") or {}):  # xem xong thì thôi, kết quả nào cũng vậy
+            tien = db.session.get(TienTrinhTheGioi, 1)
+            tien.da_lay = tien.da_lay + [ma_kb]
+            return []
         if not cfg or not ma_kb.startswith("dia_diem_"):
             return []
         ma = ma_kb.removeprefix("dia_diem_")

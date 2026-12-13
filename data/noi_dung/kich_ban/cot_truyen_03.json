@@ -1,0 +1,29 @@
+{
+  "ten": "Tấm Bia Môn Quy Cũ",
+  "nut": {
+    "khoi_dau": {
+      "loi_ke": "Trong sân vắng trước Chấp Luật đường ở Nội môn, trưởng lão Hàn Thiết Sơn đứng lặng nhìn tấm bia môn quy đã phủ đầy vết nứt. Sau trận thua ngoài sơn môn, lão trầm giọng nhắc đến chuyện năm xưa từng bị gạt khỏi ghế đại trưởng lão vì một đệ tử xuất chúng không theo phe mình.",
+      "nhan": {
+        "doi_chat_quy_cu": "Thẳng thắn nói rằng môn quy đặt ra để bảo vệ chính đạo chứ không phải công cụ trù dập",
+        "giu_le_nhuong_bo": "Chắp tay giữ lễ hậu bối, để yên cho lão tự chiêm nghiệm quá khứ"
+      }
+    },
+    "dau_truong_lao": {
+      "loi_ke": "Lời nói của ngươi chạm đúng nỗi đau cũ khiến Hàn Thiết Sơn biến sắc. Lão vung tay áo phát ra áp lực hệ Thổ nặng nề, muốn thử xem đạo tâm của ngươi có cứng cáp như lời nói hay không.",
+      "thang": "Ngươi đứng vững giữa luồng linh áp như núi đè, khiến Hàn Thiết Sơn phải thu tay thở dài, ánh mắt lộ vẻ nể phục hiếm hoi.",
+      "thua": "Luồng áp lực dồn dập khiến ngươi lùi mấy bước trên nền đá. Hàn Thiết Sơn lạnh mặt hừ một tiếng rồi dừng tay."
+    },
+    "ket_tron": {
+      "loi_ke": "Hàn Thiết Sơn cúi nhìn tấm bia môn quy cũ kỹ hồi lâu rồi gật đầu thừa nhận mình đã quá cố chấp suốt bao năm qua. Ngươi cảm nhận rõ tâm cảnh mình thêm phần sáng tỏ và vững vàng.",
+      "nhan": {}
+    },
+    "ket_hoa": {
+      "loi_ke": "Tuy chưa hoàn toàn chịu khuất phục, Hàn Thiết Sơn vẫn ghi nhận dũng khí dám nói thẳng của ngươi. Lão khoát tay cho ngươi lui về nghỉ ngơi.",
+      "nhan": {}
+    },
+    "ket_nhuong": {
+      "loi_ke": "Sự điềm đạm biết giữ lễ của ngươi khiến sắc mặt Hàn Thiết Sơn dịu lại. Lão khẽ gật đầu, sai chấp sự gửi tới ngươi một phần linh thạch và cống hiến khích lệ.",
+      "nhan": {}
+    }
+  }
+}

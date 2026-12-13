@@ -1,0 +1,43 @@
+{
+  "nut_dau": "khoi_dau",
+  "nut": {
+    "khoi_dau": {
+      "lua_chon": [
+        {
+          "ma": "hoi_ve_ganh_nang",
+          "den": "ket_su_menh"
+        },
+        {
+          "ma": "tan_thanh_dai_cuc",
+          "den": "ket_tron"
+        }
+      ]
+    },
+    "ket_su_menh": {
+      "lua_chon": [
+        {
+          "ma": "chap_nhan_trong_trach",
+          "den": "ket_tron"
+        },
+        {
+          "ma": "cau_binh_an",
+          "den": "ket_hoa"
+        }
+      ]
+    },
+    "ket_tron": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 300},
+        {"loai": "cong_hien", "so": 80}
+      ],
+      "ket_thuc": "tron_ven"
+    },
+    "ket_hoa": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 180},
+        {"loai": "linh_thach", "so": 100}
+      ],
+      "ket_thuc": "hoa"
+    }
+  }
+}

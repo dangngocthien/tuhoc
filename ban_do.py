@@ -3,8 +3,9 @@ import random
 
 from flask import abort, request
 
-from game import bi_canh as bc, combat, cultivation as cv, khao_hach as kh, tong_mon as tm
-from models import ChienDau, Character, CongBiCanh, HoSo, KichBanDangChay, TienTrinhChanTruyen, TongMon, VatPhamSoHuu, db
+from game import bi_canh as bc, combat, cultivation as cv, khao_hach as kh, the_gioi as tg, tong_mon as tm
+from models import (ChienDau, Character, CongBiCanh, HoSo, KeThu, KichBanDangChay, TienTrinhChanTruyen, TongMon, VatPhamSoHuu,
+                    db)
 
 # Địa điểm: (mã, tên, x%, y%, bậc cần có). Bậc None = ai cũng tới được.
 NOI = (
@@ -31,6 +32,7 @@ MO_TA = {
 }
 # Chỗ đặt cổng bí cảnh trên bản đồ (x%, y%).
 CHO_CONG = ((20, 33), (79, 22), (70, 62), (20, 58), (79, 91))
+HE = ("Kim", "Mộc", "Thủy", "Hỏa", "Thổ")
 NPC_O = {"phan_dien": "vu_cong_duong", "dong_minh": "khu_tap_dich", "dan_duong": "khao_hach_dai"}
 
 
@@ -64,15 +66,31 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
             tin.append(("up", f"Một cổng {loai} vừa mở: {kich_ban_ds[ma]['nd']['ten']}. Xem trên bản đồ."))
         return tin
 
+    def ke_thu_tai_xuat(dich):
+        """Phản diện của chương vừa khảo hạch nuốt hận thành kẻ thù cũ (chỉ khi the_gioi.json có khóa tai_xuat)."""
+        cfg = tg.load()
+        npc = tm.phan_dien_chuong(tm.load_npc(thu_muc), tm.BAC.index(dich))
+        if (not cfg or not cfg.get("tai_xuat") or not npc or KeThu.query.count() >= combat.CD["ke_thu_toi_da"]
+                or KeThu.query.filter_by(ten=npc["ten"]).first()):
+            return []
+        he = npc["he"] if npc.get("he") in HE else app.rng.choice(HE)
+        level = min(cv.max_level(realms), db.session.get(Character, 1).level + cfg["tai_xuat"]["them_tang"])
+        db.session.add(KeThu(ten=npc["ten"], he=he, level=level, thang=db.session.get(HoSo, 1).thang_tu_luyen,
+                             bac=combat.quay_linh_can([x["ti_le"] for x in roots["bac"]], app.rng)))
+        return [f"{npc['ten']} nuốt hận, trở thành kẻ thù cũ của ngươi."]
+
     def khi_xong(ma, ket_qua):
-        """Kịch bản khảo hạch kết thúc: đạt thì thăng chức."""
+        """Kịch bản khảo hạch kết thúc: đạt thì thăng chức; phản diện của chương thành kẻ thù cũ."""
         t, cfg = dong(), tm.load()
         dich = tm.bac_ke(t.chuc_vi)
         k = cfg["khao_hach"].get(dich) if cfg else None
-        if not k or k.get("kich_ban") != ma or ket_qua not in ("dat", "dat_top"):
+        if not k or k.get("kich_ban") != ma:
             return []
+        tin = ke_thu_tai_xuat(dich)
+        if ket_qua not in ("dat", "dat_top"):
+            return tin
         t.chuc_vi, t.dan_du = dich, 0
-        return [f"Thăng chức {tm.TEN_BAC[dich]}"]
+        return [f"Thăng chức {tm.TEN_BAC[dich]}"] + tin
 
     def hap_thu(diem, thang_truoc, ho_so, them_vat_pham):
         """Cổng bí cảnh, lương, đan, lượt tông môn và mở kỳ khảo hạch sau khi tu luyện `diem` tháng. Trả về thông báo."""
@@ -125,10 +143,8 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
             return ra
         ma = chon["ma"]
         ra["mo_ta"] = tm.chu(nd, "dia_diem", ma, mac_dinh=MO_TA.get(ma, ""))
-        moc = "gap_lan_dau" if t.chuc_vi == "tap_dich" else "sau_thang_chuc"
-        ds_npc = nd.get("npc") if isinstance(nd.get("npc"), list) else []
-        ra["npc"] = [{"ten": x["ten"], "chuc_danh": tm.chu(x, "chuc_danh"), "loi": tm.chu(x, "loi", moc)}
-                     for x in ds_npc if isinstance(x, dict) and x.get("ten") and NPC_O.get(x.get("vai")) == ma]
+        ra["npc"] = tm.npc_hien(ma, t.chuc_vi, nd.get("npc") if isinstance(nd.get("npc"), list) else [], NPC_O,
+                                tm.load_npc(thu_muc))
         if cfg and ma == "phuong_thi":
             ds, so, _ = kho()
             cac_pham = list(cfg_pham(cfg))

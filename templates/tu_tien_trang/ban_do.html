@@ -66,6 +66,9 @@
   {% for p in bd.npc %}
   <p><strong>{{ p.ten }}</strong>{% if p.chuc_danh %} <small>({{ p.chuc_danh }})</small>{% endif %}{% if p.loi %}: “{{ p.loi }}”{% endif %}</p>
   {% endfor %}
+  {% for c in bd.cot_truyen %}
+  <button type="button" class="primary" hx-post="/ban-do/cot-truyen/{{ c.ma }}" hx-target="#main">{{ c.ten }}</button>
+  {% endfor %}
 
   {% if bd.muc %}{% include "tu_tien_trang/_hoat_dong.html" %}{% endif %}
 

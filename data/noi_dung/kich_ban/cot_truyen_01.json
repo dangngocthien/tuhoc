@@ -1,0 +1,29 @@
+{
+  "ten": "Bóng Cũ Bên Khe Đá",
+  "nut": {
+    "khoi_dau": {
+      "loi_ke": "Chiều muộn bên khe đá phía sau Ngoại môn, ngươi bắt gặp Liễu Vô Ảnh đang lau sạch vết nước trên cổ tay áo. Sau lần bại trận tái xuất ngoài sơn môn, sát khí quanh hắn dịu đi đôi chút, thay vào đó là nét u uất khó giấu. Hắn khẽ kể lại năm xưa từng chỉ thua một chiêu mà bị tước mất suất Nội môn, từ đó mới bước chân vào con đường thủ đoạn ngầm.",
+      "nhan": {
+        "ep_hoi_so_tai": "Đòi phân cao thấp một trận công bằng để giải dứt oán cũ",
+        "lang_nghe_chuyen_cu": "Im lặng lắng nghe rồi khuyên hắn buông bỏ chấp niệm xưa"
+      }
+    },
+    "dau_quan": {
+      "loi_ke": "Ánh mắt Liễu Vô Ảnh chợt lóe sáng, hắn khẽ cười lạnh rồi tung chưởng mang theo hàn khí hệ Thủy thử xem thực lực của ngươi tiến bộ đến đâu.",
+      "thang": "Chiêu thức của ngươi phá tan màn thủy vụ, ép Liễu Vô Ảnh lùi liền mấy bước. Hắn nhìn lòng bàn tay mình hồi lâu rồi khẽ thở dài nhận thua.",
+      "thua": "Dù đã cố sức chống đỡ, một đòn phản kích hiểm hóc của hắn vẫn khiến ngươi loạng choạng. Liễu Vô Ảnh thu tay lại, chẳng buồn nói thêm lời nào."
+    },
+    "ket_che_phuc": {
+      "loi_ke": "Liễu Vô Ảnh chắp tay trước ngực, lần đầu tiên nói chuyện với ngươi không còn vẻ cay độc thường ngày. Hắn thừa nhận thua không oan rồi xoay người bước vào màn sương chiều.",
+      "nhan": {}
+    },
+    "ket_bo_di": {
+      "loi_ke": "Liễu Vô Ảnh chỉ buông lại một câu rằng đường tu còn dài rồi lặng lẽ khuất bóng sau rặng trúc. Ngươi thu hồi linh lực, tự nhủ vẫn phải dè chừng người này.",
+      "nhan": {}
+    },
+    "ket_thau_hieu": {
+      "loi_ke": "Lần đầu tiên có người chịu nghe hết câu chuyện cũ không buông lời mỉa mai, vai Liễu Vô Ảnh khẽ chùng xuống. Trước khi rời đi, hắn ném lại cho ngươi một túi linh thạch nhỏ xem như lời cảm tạ.",
+      "nhan": {}
+    }
+  }
+}

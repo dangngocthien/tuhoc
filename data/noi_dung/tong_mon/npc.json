@@ -1,0 +1,140 @@
+[
+  {
+    "ma": "lieu_vo_anh",
+    "ten": "Liễu Vô Ảnh",
+    "vai": "phan_dien",
+    "chuong": 2,
+    "chuc_danh": "Đệ tử đứng đầu ngoại viện Ám Đường",
+    "tinh_cach": "Lạnh lùng, thâm hiểm, chuộng thủ đoạn ngầm và ghi thù sâu sắc",
+    "xung_ho": "Ta - ngươi",
+    "cau_cua_mieng": "Trên lôi đài chỉ cần kết quả, kẻ thắng mới có quyền nói đạo lý.",
+    "dieu_khong_noi": "Hắn từng thua một chiêu trước sư huynh đồng môn rồi bị tước mất danh ngạch Nội môn năm xưa nên thề sẽ dùng mọi thủ đoạn đoạt lại.",
+    "he": "Thủy",
+    "loi": {
+      "gap_lan_dau": "Ngoại môn không yên bình như ngươi tưởng đâu. Muốn tranh suất Nội môn thì lo giữ mạng trước khi mơ đến ngôi đầu lôi đài.",
+      "sau_thang_chuc": "Hừ, không ngờ ngươi thoát khỏi được mấy nước cờ đó mà bước vào Nội môn. Nợ này ta ghi lại trong lòng, ngày gặp lại ở ngoài sơn môn sẽ tính cả vốn lẫn lời."
+    }
+  },
+  {
+    "ma": "co_thanh_phong",
+    "ten": "Cố Thanh Phong",
+    "vai": "dong_minh",
+    "chuong": 2,
+    "chuc_danh": "Tinh anh Kiếm Phong Ngoại môn",
+    "tinh_cach": "Hào sảng, thẳng thắn, trọng chữ tín và sẵn sàng ra tay giúp đỡ bằng hữu",
+    "xung_ho": "Ta - ngươi",
+    "cau_cua_mieng": "Kiếm ngay người thẳng, có chuyện gì cứ gọi một tiếng là ta tới.",
+    "dieu_khong_noi": "Hắn từng bị kẻ giấu mặt ám toán suýt gãy kinh mạch trước kỳ khảo hạch năm ngoái nên cực kỳ căm ghét lũ dùng độc và đánh lén.",
+    "loi": {
+      "gap_lan_dau": "Gặp được người chịu khổ luyện đàng hoàng giữa chốn phe phái hỗn tạp này thật hiếm. Trước kỳ khảo hạch Nội môn nhớ cẩn thận chén trà và lối vắng sau khán đài.",
+      "sau_thang_chuc": "Hay lắm, không hổ là người ta từng chọn kết minh! Lên Nội môn rồi nhớ đừng quên lời hẹn so kiếm trên đỉnh núi nhé."
+    }
+  },
+  {
+    "ma": "to_minh_nguyet",
+    "ten": "Tô Minh Nguyệt",
+    "vai": "dan_duong",
+    "chuong": 2,
+    "chuc_danh": "Chấp sự Đan Các Ngoại môn",
+    "tinh_cach": "Ôn hòa, tinh tế, nhìn xa trông rộng và không thiên vị phe phái",
+    "xung_ho": "Ta - ngươi",
+    "cau_cua_mieng": "Thuốc tốt đắng miệng, lời ngay khó nghe nhưng cứu được người giữa lúc nguy nan.",
+    "dieu_khong_noi": "Bà âm thầm theo dõi nguồn độc dược tuồn vào Ngoại môn để chờ thời điểm nhổ tận gốc thay vì đánh động rắn trong cỏ.",
+    "loi": {
+      "gap_lan_dau": "Nơi Ngoại môn linh khí đậm nhưng lòng người cũng sâu. Nhận lễ vật của ai thì dễ, giữ được sự tự do khi đứng trên lôi đài mới khó.",
+      "sau_thang_chuc": "Bước chân vào Nội môn đồng nghĩa với phong ba lớn hơn trước nhiều. Mong ngươi giữ được cái đầu lạnh và đôi mắt sáng như ngày hôm nay."
+    }
+  },
+  {
+    "ma": "han_thiet_son",
+    "ten": "Hàn Thiết Sơn",
+    "vai": "phan_dien",
+    "chuong": 3,
+    "chuc_danh": "Trưởng lão Chấp Luật đường phe đối lập",
+    "tinh_cach": "Nghiêm khắc giả tạo, cố chấp, hiếu thắng và không chịu khuất phục",
+    "xung_ho": "Lão phu - ngươi",
+    "cau_cua_mieng": "Môn quy như núi, kẻ nào không biết cúi đầu sớm muộn cũng phải trả giá.",
+    "dieu_khong_noi": "Ông từng bị gạt khỏi ghế đại trưởng lão vì một đệ tử xuất chúng năm xưa nên luôn tìm cách gài bẫy những mầm non không thuộc phe mình.",
+    "he": "Thổ",
+    "loi": {
+      "gap_lan_dau": "Đừng tưởng tiến được vào Nội môn là có thể tự tung tự tác. Trước khi bước vào Tháp Vấn Tâm, hãy học cho thuộc quy củ dưới tay lão phu đi.",
+      "sau_thang_chuc": "Ngươi leo lên được ghế Chân truyền đúng là ngoài dự liệu của lão phu. Nhưng sơn hà rộng lớn, bên ngoài tông môn không có ai che chở cho ngươi mãi đâu."
+    }
+  },
+  {
+    "ma": "diep_lang_van",
+    "ten": "Diệp Lăng Vân",
+    "vai": "dong_minh",
+    "chuong": 3,
+    "chuc_danh": "Sư huynh Nội môn coi giữ tàng thư",
+    "tinh_cach": "Điềm đạm, lanh lợi, khéo quan sát và trung thành với sư môn",
+    "xung_ho": "Ta - ngươi",
+    "cau_cua_mieng": "Sách cũ ghi chuyện người xưa, nhưng đọc kỹ lại thấy bóng dáng chuyện hôm nay.",
+    "dieu_khong_noi": "Hắn đã âm thầm ghi chép mọi lần Hàn Thiết Sơn lạm dụng môn quy ép người, chỉ chờ dịp có bằng chứng vững chắc để đưa ra ánh sáng.",
+    "loi": {
+      "gap_lan_dau": "Sư đệ tới tra điển tịch phải không? Năm nay phe đối lập trong Chấp Luật đường rục rịch nhiều lắm, bước qua hành lang tới đài tỷ thí nhớ giữ kín kẽ.",
+      "sau_thang_chuc": "Chúc mừng ngươi nhận ấn Chân truyền! Từ nay tiếng nói của ngươi đã có trọng lượng, hy vọng có thể cùng nhau giữ tông môn yên ổn."
+    }
+  },
+  {
+    "ma": "thanh_hu_dao_nhan",
+    "ten": "Thanh Hư Đạo Nhân",
+    "vai": "dan_duong",
+    "chuong": 3,
+    "chuc_danh": "Trưởng lão tọa trấn Tháp Vấn Tâm",
+    "tinh_cach": "Khoan dung, sâu sắc, xem trọng đạo tâm hơn tài nghệ nhất thời",
+    "xung_ho": "Lão đạo - ngươi",
+    "cau_cua_mieng": "Thắng kẻ khác dễ, thắng được chấp niệm trong chính lòng mình mới khó.",
+    "dieu_khong_noi": "Năm xưa ông từng gục ngã ở tầng cuối Tháp Vấn Tâm vì một mối hận riêng, từ đó nguyện ở lại giữ tháp để soi đường cho hậu bối.",
+    "loi": {
+      "gap_lan_dau": "Đệ tử Nội môn ai cũng muốn bái sư nhận chức Chân truyền, nhưng mấy ai thật sự nghe được tiếng lòng mình khi bước vào Tháp Vấn Tâm.",
+      "sau_thang_chuc": "Đạo tâm của ngươi đã đứng vững qua một kiếp thử. Lên tới Chân Truyền Phong rồi, chớ để vinh hoa làm mờ đi bản nguyện ban đầu."
+    }
+  },
+  {
+    "ma": "mac_thien_ta",
+    "ten": "Mạc Thiên Tà",
+    "vai": "phan_dien",
+    "chuong": 4,
+    "chuc_danh": "Phó đường chủ Chấp Pháp phản loạn",
+    "tinh_cach": "Tham vọng, kiêu ngạo, tàn nhẫn và sẵn sàng phản bội vì quyền lực",
+    "xung_ho": "Bổn tọa - ngươi",
+    "cau_cua_mieng": "Thánh vị vốn thuộc về kẻ mạnh nhất, lễ nghi cũ nát chỉ trói chân người tài.",
+    "dieu_khong_noi": "Hắn đã bí mật liên lạc với thế lực ngoài sơn môn từ nhiều năm trước, nuôi mộng chiếm lấy Thánh khí để lập lại trật tự theo ý mình.",
+    "he": "Hỏa",
+    "loi": {
+      "gap_lan_dau": "Chân truyền mới lên phong mà khí thế cũng không tệ. Đáng tiếc, trong cuộc tranh đoạt Thánh khí sắp tới, kẻ ngây thơ sẽ bị nuốt chửng đầu tiên.",
+      "sau_thang_chuc": "Đừng vội đắc ý với cái ấn tín Thánh tử trên tay. Ngọn lửa này chưa tắt đâu, ngày chúng ta gặp lại sẽ là lúc trời đất đổi màu."
+    }
+  },
+  {
+    "ma": "moc_tieu_vu",
+    "ten": "Mộc Tiểu Vũ",
+    "vai": "dong_minh",
+    "chuong": 4,
+    "chuc_danh": "Chân truyền đệ tử Dược Phong",
+    "tinh_cach": "Kiên định, trung nghĩa, giàu lòng trắc ẩn nhưng quyết đoán khi lâm nguy",
+    "xung_ho": "Ta - ngươi",
+    "cau_cua_mieng": "Còn một hơi thở còn giữ lấy chính đạo, tuyệt không cúi đầu trước kẻ phản nghịch.",
+    "dieu_khong_noi": "Nàng sớm phát hiện người của Phó đường chủ lén thu gom độc thảo hiếm nhưng chưa đủ chứng cứ để trình lên chưởng môn trước lễ sắc phong.",
+    "loi": {
+      "gap_lan_dau": "Trên Chân Truyền Phong tưởng yên tĩnh mà thực ra sóng ngầm cuộn chảy từng ngày. Nếu phát hiện điều gì khác thường quanh Chấp Pháp đường, hãy báo cho ta ngay.",
+      "sau_thang_chuc": "Tông môn may mắn vì có một vị Thánh tử như ngươi đứng ra gánh vác. Dược Phong lúc nào cũng sẵn sàng tiếp ứng cho ngươi."
+    }
+  },
+  {
+    "ma": "huyen_co_ton_gia",
+    "ten": "Huyền Cơ Tôn Giả",
+    "vai": "dan_duong",
+    "chuong": 4,
+    "chuc_danh": "Thái thượng trưởng lão thủ hộ Thánh Điện",
+    "tinh_cach": "Uy nghiêm, điềm tĩnh, thấu hiểu hưng suy của tông môn qua nhiều đời",
+    "xung_ho": "Lão phu - ngươi",
+    "cau_cua_mieng": "Thánh khí chọn người không chọn sức mạnh nhất thời, mà chọn người dám gánh lấy trời sập.",
+    "dieu_khong_noi": "Ông đã biết trước trong hàng ngũ cao tầng có kẻ phản trắc, nhưng cố ý để đại lễ diễn ra để một lần dọn sạch nội loạn.",
+    "loi": {
+      "gap_lan_dau": "Bao năm qua Thánh khí vẫn lặng im trên bệ ngọc chờ người hữu duyên. Muốn tiến vào Thánh Điện, trước tiên hãy tĩnh tâm đọc kỹ lời răn của tổ sư.",
+      "sau_thang_chuc": "Ngươi đã vượt qua cả quyết chiến lẫn chính biến để giữ lấy sơn môn. Con đường phía trước còn dài, hãy để lòng mình sáng như gương cổ."
+    }
+  }
+]

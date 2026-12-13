@@ -80,7 +80,6 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 - Hệ biến dị (Lôi, Băng...) sẽ tăng linh lực nhận được và sát thương. Khắc chế ngũ hành: khắc ×1.2, bị khắc ×0.8.
 - Sự kiện: bắt đầu bằng dữ liệu viết sẵn; nếu dùng API thì chỉ để viết lời kể, code vẫn quyết định kết quả số liệu.
 - Không phụ thuộc API (Gemini): hết token hoặc lỗi gọi thì vẫn dùng bình thường bằng dữ liệu viết sẵn; không gọi API cho việc vô bổ.
-- Bỏ đạo lữ.
 - Trang bị tối đa 2 pháp bảo và 1 phù. Pháp bảo khác hệ linh căn còn một nửa chỉ số, hệ Vô luôn đủ. Phù mất sau mỗi trận.
 - Địa phẩm (pháp bảo, phù, trận pháp, đan dược) không bán và **không còn rơi ở Lịch Luyện** (`pham_roi_toi_da` = Huyền); sau này chỉ đến từ sự kiện thế giới, khảo hạch, Bảo Khố (Phần 2). Đồ Địa đã có trong Kho Đồ giữ nguyên. Pháp bảo rơi trùng thì đổi thành nửa giá linh thạch.
 - Sự kiện hằng ngày (Động Phủ): cứ **5** tháng tu luyện (tính khi hấp thụ) có một sự kiện, chỉ một sự kiện chờ cùng lúc, chưa chọn thì vẫn nằm đó. 70% thường, 30% cơ duyên. Thưởng và phạt chỉ là tu vi và linh thạch, phạt không xuống dưới 0, không tụt tầng. Giữ nguyên mức thưởng dù chu kỳ ngắn lại (người dùng chốt).
@@ -104,6 +103,8 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 - Không ghi mật khẩu hay thông tin kết nối vào code; chỉ để trong `.env` (đã nằm trong `.gitignore`).
 
 ## Việc kế tiếp
+
+**5e-1, 5e-2, 5e-3 code xong (2026-12-13), chờ người dùng dán nội dung theo `PROMPT_5E.md` và chạy thử.** 12 NPC cốt lõi không có độ thân thiết (chỉ nhân vật nữ ở cuối dự án, `KE_HOACH.md` mục 15). NPC chương 2 đến 4: `data/noi_dung/tong_mon/npc.json` (danh sách, có `chuong`, `vai`, `loi.gap_lan_dau`, `loi.sau_thang_chuc`); đứng ở Ngoại Môn, Nội Môn, Chân Truyền Phong, hiện từ bậc thứ chương; kiểm tra bằng `python kiem_tra_tong_mon.py`. Cốt truyện nhân vật: khóa tùy chọn `cot_truyen` trong `the_gioi.json` (loại `thang_nguoi`, `thang_so`, `gap_npc`), kịch bản `cot_truyen_01..06`, nút hiện ở địa điểm `noi`, không tốn lượt, xem xong thì ghi vào `da_lay`. Kẻ thù tái xuất: khóa tùy chọn `tai_xuat` (`them_tang`); khảo hạch Nội môn, Chân truyền, Thánh tử kết thúc (đạt hay không) thì phản diện của chương thành `KeThu`. Code ở `game/tong_mon.py` (`npc_hien`, `load_npc`), `game/the_gioi.py` (`cot_truyen_mo`), `the_gioi.py` (`/ban-do/cot-truyen/<ma>`), `ban_do.py` (`ke_thu_tai_xuat`). Chưa làm: 5e-4 (API cho lời thoại), lời thoại "sau đột phá", chương 1 chưa tái xuất Triệu Hắc (chương 1 chạy engine cũ). 249 test qua trên máy Claude.
 
 **5d-3 và 5d-4 code xong (2026-12-13), chờ người dùng dán số liệu theo `PROMPT_5D2.md`.** Khảo hạch Thánh tử chạy bằng engine kịch bản (không code mới; cần `bac.thanh_tu`, `khao_hach.thanh_tu`, kịch bản `khao_hach_thanh_tu`). Địa điểm Thiên dùng chung cơ chế Đại: mã `thien_01..04` trong `dia_diem.moc`, kịch bản `dia_diem_thien_XX`, thưởng pháp bảo Địa. Cấm Địa Tổ Sư: mục riêng ở Thánh Tử Điện, mã `cam_dia` trong `dia_diem.moc`, kịch bản `dia_diem_cam_dia`, tốn 1 lượt Lịch Luyện, thắng thì mất hẳn, thua thì ẩn 1 đến 24 tháng. Thêm kiểm tra: `khao_hach.X` phải có `bac.X`. 233 test qua trên máy Claude. Thánh tử chưa có quyền khác (điều động trưởng lão, ngoại giao, kế vị để sau cùng). 5d đã xong về code.
 

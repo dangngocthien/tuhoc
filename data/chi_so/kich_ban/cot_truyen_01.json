@@ -1,0 +1,44 @@
+{
+  "nut_dau": "khoi_dau",
+  "nut": {
+    "khoi_dau": {
+      "lua_chon": [
+        {
+          "ma": "ep_hoi_so_tai",
+          "den": "dau_quan"
+        },
+        {
+          "ma": "lang_nghe_chuyen_cu",
+          "den": "ket_thau_hieu"
+        }
+      ]
+    },
+    "dau_quan": {
+      "dau": {
+        "tran": [0],
+        "thang": "ket_che_phuc",
+        "thua": "ket_bo_di"
+      }
+    },
+    "ket_che_phuc": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 120},
+        {"loai": "cong_hien", "so": 30}
+      ],
+      "ket_thuc": "tron_ven"
+    },
+    "ket_bo_di": {
+      "hieu_ung": [
+        {"loai": "cong_hien", "so": 10}
+      ],
+      "ket_thuc": "tiec_nuoi"
+    },
+    "ket_thau_hieu": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 100},
+        {"loai": "linh_thach", "so": 40}
+      ],
+      "ket_thuc": "hoa"
+    }
+  }
+}

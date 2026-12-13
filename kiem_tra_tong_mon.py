@@ -48,6 +48,34 @@ def kiem(d):
     return loi
 
 
+def kiem_npc(ds):
+    """Kiểm tra npc.json: 9 NPC chương 2 đến 4, mỗi chương đủ ba vai, mã không trùng."""
+    loi = []
+    if not isinstance(ds, list):
+        return ["npc.json: file phải là một danh sách [...]"]
+    ds = [x for x in ds if isinstance(x, dict)]
+    for chuong in (2, 3, 4):
+        vai = sorted(tm.chu(x, "vai") for x in ds if x.get("chuong") == chuong)
+        if vai != ["dan_duong", "dong_minh", "phan_dien"]:
+            loi.append(f"chương {chuong}: cần đúng 3 người với vai phan_dien, dong_minh, dan_duong (đang có {vai})")
+    ma = [tm.chu(x, "ma") for x in ds]
+    if len(set(ma)) != len(ma):
+        loi.append("npc: mã (ma) bị trùng")
+    for x in ds:
+        ten = tm.chu(x, "ten", mac_dinh="?")
+        if x.get("chuong") not in (2, 3, 4):
+            loi.append(f"npc {ten}: chuong phải là 2, 3 hoặc 4")
+        for k in ("ma",) + NPC:
+            if not tm.chu(x, k):
+                loi.append(f"npc {ten}: thiếu {k}")
+        for k in ("gap_lan_dau", "sau_thang_chuc"):
+            if not tm.chu(x, "loi", k):
+                loi.append(f"npc {ten}: thiếu loi.{k}")
+        if x.get("he") not in (None, "Kim", "Mộc", "Thủy", "Hỏa", "Thổ"):
+            loi.append(f"npc {ten}: he chỉ được là Kim, Mộc, Thủy, Hỏa, Thổ (hoặc bỏ trống)")
+    return loi
+
+
 if __name__ == "__main__":
     duong_dan = tm.THU_MUC / "chuong_1.json"
     tho = duong_dan.read_text(encoding="utf-8-sig") if duong_dan.exists() else ""
@@ -60,6 +88,16 @@ if __name__ == "__main__":
         except ValueError as e:
             loi = [f"JSON hỏng: {e}"]
         print("\n".join(loi) or "Nội dung tông môn ổn.")
+    tep_npc = tm.THU_MUC / "npc.json"
+    tho = tep_npc.read_text(encoding="utf-8-sig") if tep_npc.exists() else ""
+    if not tho.strip():
+        print("npc.json còn trống: chưa có NPC chương 2 đến 4.")
+    else:
+        try:
+            loi = kiem_npc(json.loads(tho))
+        except ValueError as e:
+            loi = [f"npc.json hỏng: {e}"]
+        print("\n".join(loi) or "NPC chương 2 đến 4 ổn.")
     cfg = tm.load()
     if not cfg:
         print("data/chi_so/tong_mon.json còn trống: tông môn chưa mở.")

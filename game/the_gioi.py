@@ -39,3 +39,18 @@ def chon_mau(ds_mau, khoa, so):
 def gia_doi(gia, he_so):
     """Giá cống hiến quy từ giá linh thạch."""
     return max(1, round(gia * he_so))
+
+
+def cot_truyen_mo(ds, da_thang, da_xong, npc_da_gap):
+    """Mã kịch bản cốt truyện đủ điều kiện và chưa xem. `ds` = the_gioi.json["cot_truyen"];
+    `da_thang` = {tên địch: số lần thắng}; `npc_da_gap` = tập mã NPC đã xuất hiện."""
+    tong = sum(da_thang.values())
+    ra = []
+    for ma, m in (ds or {}).items():
+        if ma in da_xong:
+            continue
+        loai, gia_tri = m["loai"], m["gia_tri"]
+        if (loai == "thang_nguoi" and da_thang.get(gia_tri, 0) > 0) or (loai == "thang_so" and tong >= gia_tri) \
+                or (loai == "gap_npc" and gia_tri in npc_da_gap):
+            ra.append(ma)
+    return ra

@@ -24,5 +24,14 @@
     "tang_kinh_pham": ["Huyền", "Địa"],
     "ban_menh": {"he_so_moi_canh_gioi": 0.2, "cong_hien": 600},
     "tran_tong": {"ma": ["pb_kim_dia", "pb_hoa_dia", "pb_tho_dia", "pb_loi_dia", "pb_vo_dia"], "han_thang": 24, "cong_hien": 500}
+  },
+  "tai_xuat": {"them_tang": 2},
+  "cot_truyen": {
+    "cot_truyen_01": {"loai": "thang_nguoi", "gia_tri": "Liễu Vô Ảnh", "noi": "ngoai_mon"},
+    "cot_truyen_02": {"loai": "thang_so", "gia_tri": 15, "noi": "ngoai_mon"},
+    "cot_truyen_03": {"loai": "thang_nguoi", "gia_tri": "Hàn Thiết Sơn", "noi": "noi_mon"},
+    "cot_truyen_04": {"loai": "gap_npc", "gia_tri": "thanh_hu_dao_nhan", "noi": "noi_mon"},
+    "cot_truyen_05": {"loai": "thang_so", "gia_tri": 40, "noi": "chan_truyen"},
+    "cot_truyen_06": {"loai": "gap_npc", "gia_tri": "huyen_co_ton_gia", "noi": "chan_truyen"}
   }
 }

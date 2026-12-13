@@ -95,3 +95,10 @@ Không có khóa này thì Chân truyền chưa có đồ riêng (xem `PROMPT_5D
 ## Giai đoạn 5d-3, 5d-4 (Thánh tử, địa điểm Thiên)
 Theo `PROMPT_5D2.md`. `the_gioi.json` > `dia_diem.moc` nhận thêm mã `thien_01..04` (địa điểm Thiên, cùng cơ chế Đại) và `cam_dia` (Cấm Địa Tổ Sư, chỉ Thánh tử, mốc là tầng địch gốc, kịch bản `dia_diem_cam_dia`). `tong_mon.json` > `khao_hach.<bậc>` bắt buộc có `bac.<bậc>` tương ứng.
 
+
+## Giai đoạn 5e: cốt truyện nhân vật và kẻ thù tái xuất (`the_gioi.json`, hai khóa tùy chọn)
+
+Theo `PROMPT_5E.md`. Không có khóa thì tính năng chưa mở.
+- `cot_truyen`: `{"cot_truyen_01": {"loai", "gia_tri", "noi"}, ...}`. Mã là mã kịch bản (tệp cùng tên ở `kich_ban/`, cả `data/chi_so` và `data/noi_dung`). `loai` = `thang_nguoi` (`gia_tri` là tên địch đã thắng ít nhất một lần, như hiện ở Kẻ Thù Cũ), `thang_so` (`gia_tri` là tổng số trận đã thắng, số nguyên từ 1), `gap_npc` (`gia_tri` là mã NPC trong `npc.json` hoặc `chuong_1.json`, mở khi NPC đã xuất hiện, tức đạt bậc của chương). `noi` là mã địa điểm trên bản đồ nơi hiện nút (ví dụ `ngoai_mon`). Xem xong (kịch bản kết thúc, kết quả nào cũng vậy) thì không hiện lại; không tốn lượt; đang dưỡng thương thì chưa vào được.
+- `tai_xuat`: `{"them_tang": số nguyên từ 0}`. Có khóa này thì sau khi kịch bản khảo hạch Nội môn, Chân truyền, Thánh tử kết thúc (đạt hay không), phản diện của chương đó (NPC `vai` = `phan_dien` trong `npc.json`) thành kẻ thù cũ ở Lịch Luyện, tầng = tầng người chơi + `them_tang`. Kẻ thù cũ đã đầy hoặc trùng tên thì bỏ qua.
+- NPC chương 2 đến 4 nằm ở `data/noi_dung/tong_mon/npc.json` (chữ, không phải số liệu); kiểm tra bằng `python kiem_tra_tong_mon.py`.

@@ -207,13 +207,12 @@ Mỗi chương chỉ thêm 1 đến 2 loại bước mới, nên làm tăng dầ
 ### 6.6 NPC cốt lõi
 
 - [Đề xuất] **12 nhân vật cốt lõi = 4 chương × 3 vai**: một **phản diện** (nút thắt), một **đồng minh**, một **người dẫn đường**. Mỗi nhân vật có lý do tồn tại rõ ràng. Hạng của "đối thủ tranh Top" lấy từ nhóm này.
-- Mỗi người có **thẻ nhân vật**: tên, tính cách, cách xưng hô, câu cửa miệng, điều không nói; và **lời thoại dự phòng viết sẵn** theo mốc (gặp lần đầu, thân thiết tăng, sau đột phá).
-- **Độ thân thiết** 0 đến 100, tăng khi tặng quà, cùng làm nhiệm vụ, hoặc chọn đúng ở sự kiện. Chọn bằng **nút**, không gõ tự do.
+- Mỗi người có **thẻ nhân vật**: tên, tính cách, cách xưng hô, câu cửa miệng, điều không nói; và **lời thoại dự phòng viết sẵn** theo mốc (gặp lần đầu, sau khi thăng chức).
+- [Đã chốt] 12 NPC cốt lõi **không có độ thân thiết**; chỉ nhân vật nữ ở mục 15 có hảo cảm. Chọn bằng **nút**, không gõ tự do.
 - Người thường chỉ có chức danh, không lưu trạng thái, **không dùng API**.
 - [Đề xuất] NPC **không chết hay rời tông**: chỉ "đi lịch luyện xa", vắng một thời gian (tránh phải viết thêm nội dung xử lý).
-- **API (Gemini) chỉ viết lời thoại nhân vật cốt lõi ở mốc quan trọng** (gặp lần đầu, thân thiết tăng, sau đột phá, Đại Bỉ) và đoạn nối chuyện nhiều hồi; code quyết định kết quả. Cần bảng lưu vài câu gần nhất và trần số lượt gọi mỗi ngày. **Làm bản không API trước**, ổn rồi mới cắm API.
+- **API (Gemini) chỉ viết lời thoại nhân vật cốt lõi ở mốc quan trọng** (gặp lần đầu, sau đột phá, Đại Bỉ) và đoạn nối chuyện nhiều hồi; code quyết định kết quả. Cần bảng lưu vài câu gần nhất và trần số lượt gọi mỗi ngày. **Làm bản không API trước**, ổn rồi mới cắm API.
 - Không hết nội dung: nhiệm vụ ghép ngẫu nhiên, NPC cũng tu luyện, chuyện nhiều hồi, sự kiện theo chu kỳ.
-- [Đã chốt từ trước] Bỏ đạo lữ.
 
 ### 6.7 Phường Thị
 
@@ -388,17 +387,17 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ### Giai đoạn 5d: Chương 3 và 4 (Chân truyền, Thánh tử)
 
-- [ ] Loại bước mới: tháp Vấn Tâm, quyết chiến, nhận chủ Thánh khí, lễ sắc phong
-- [ ] Pháp bảo bản mệnh, phù hộ mệnh, Địa phẩm ở Bảo Khố, mượn Trấn Tông Chi Bảo
-- [ ] Sự kiện địa điểm cấp Thiên (thưởng pháp bảo Địa)
+- [x] Loại bước mới: tháp Vấn Tâm, quyết chiến, nhận chủ Thánh khí, lễ sắc phong (chạy bằng engine kịch bản)
+- [x] Pháp bảo bản mệnh, phù hộ mệnh, Địa phẩm ở Bảo Khố, mượn Trấn Tông Chi Bảo
+- [x] Sự kiện địa điểm cấp Thiên (thưởng pháp bảo Địa)
 - **Kiểm tra:** đi hết 4 chương; Địa phẩm chỉ có từ các nguồn đã định
 
 ### Giai đoạn 5e: NPC cốt lõi đầy đủ và cốt truyện nhân vật
 
-- [ ] Đủ 12 NPC, độ thân thiết, lời thoại dự phòng theo mốc
-- [ ] Sự kiện thế giới loại **cốt truyện** (đánh bại người cụ thể, đánh bại N người, gặp nhân vật cốt lõi)
-- [ ] Phản diện thành kẻ thù cũ tái xuất
-- [ ] Cắm API cho lời thoại nhân vật cốt lõi (bảng lưu câu gần nhất, trần lượt gọi mỗi ngày), chỉ sau khi bản không API ổn
+- [x] 5e-1: thêm 9 NPC chương 2 đến 4 (cùng 3 NPC chương 1 là 12), thẻ nhân vật, lời thoại dự phòng (gặp lần đầu, sau thăng chức). **Không có độ thân thiết** (xem mục 15). Nội dung: `npc.json`, `PROMPT_5E.md`
+- [x] 5e-2: sự kiện thế giới loại **cốt truyện** (đánh bại người cụ thể, đánh bại N người, gặp nhân vật cốt lõi): khóa `cot_truyen` trong `the_gioi.json`, kịch bản `cot_truyen_01..06`
+- [x] 5e-3: phản diện thành kẻ thù cũ tái xuất sau khảo hạch (khóa `tai_xuat`)
+- [ ] 5e-4: cắm API cho lời thoại nhân vật cốt lõi (bảng lưu câu gần nhất, trần lượt gọi mỗi ngày), chỉ sau khi bản không API ổn
 - **Kiểm tra:** tắt API thì mọi thứ vẫn chạy bằng lời dự phòng
 
 ### Giai đoạn 5f: Tông Môn Đại Bỉ
@@ -474,11 +473,12 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 | 2026-12-12 | **Giai đoạn 5a**: sự kiện 5 tháng, bỏ Đại/Thiên khỏi sự kiện hằng ngày, bỏ Địa phẩm khỏi Lịch Luyện (140 test qua) | Người dùng chạy thử; 5b khi bảo "bắt đầu làm" |
 | 2026-12-12 | **Giai đoạn 5b**: tông môn, bản đồ, Vụ Công Đường, khảo hạch chương 1, 3 NPC (chờ nội dung), thu mua (151 test qua) | Dán 2 file JSON theo `PROMPT_5B.md`, chơi thử; 5c khi bảo "bắt đầu làm" |
 | 2026-12-12 | **5c-1 (đang làm)**: chốt thiết kế bí cảnh kiểu cổng + engine kịch bản chung; xong `game/kich_ban.py` (171 test qua) | Nối DB, popup, nội dung; xem mục 5c |
+| 2026-12-13 | **5e-1 đến 5e-3**: NPC chương 2 đến 4 (`npc.json`, bỏ độ thân thiết), cốt truyện nhân vật (3 loại kích hoạt), phản diện thành kẻ thù cũ (249 test qua); tick 5d; bỏ dòng "bỏ đạo lữ", thêm mục 15 | Dán nội dung theo `PROMPT_5E.md`, chơi thử; 5e-4 khi bảo "bắt đầu làm" |
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** 5c-1 và 5c-2 đã code xong, chờ người dùng dán số liệu (`PROMPT_5C_SO.md`, `PROMPT_5C2.md`) và chạy thử.
-- **Việc kế tiếp:** 5d, chỉ làm khi người dùng bảo.
+- **Đang ở:** 5d và 5e-1 đến 5e-3 đã code xong (2026-12-13), chờ người dùng dán nội dung (`PROMPT_5D2.md`, `PROMPT_5E.md`) và chạy thử.
+- **Việc kế tiếp:** 5e-4 (API cho lời thoại nhân vật cốt lõi), rồi 5f; chỉ làm khi người dùng bảo.
 - Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
 
 ---
@@ -486,3 +486,12 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 ## 14. Ý tưởng để dành (chưa làm)
 
 - (ghi vào đây những ý tưởng mới nảy ra, để không làm lệch giai đoạn đang làm)
+
+---
+
+## 15. Nhân vật nữ duy nhất, cơ chế hảo cảm [Còn mở]
+
+- **Làm cuối cùng của dự án**, sau mọi giai đoạn khác.
+- 12 NPC cốt lõi (6.6) **không có** độ thân thiết. Chỉ nhân vật nữ này có cơ chế hảo cảm.
+- Có thể là nữ chính tương lai, có thể trở thành đạo lữ (không còn "bỏ đạo lữ").
+- [Còn mở] Thuộc chương nào, phe nào, hảo cảm tăng bằng cách nào, có tác dụng số liệu (buff) hay chỉ cốt truyện, có nhiều kết thúc không, có dùng API cho lời thoại không. Hỏi người dùng trước khi làm.

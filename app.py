@@ -696,7 +696,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
 
     bo_sung_ban_do, khi_xong_dia_diem, tang_goc = the_gioi.dang_ky(
         app, nhan_vat, kho, them_vat_pham, render_tu_tien, bao, realms, roots, stats,
-        thu_muc_cong_phap, thu_muc_su_kien, kich_ban_ds)
+        thu_muc_cong_phap, thu_muc_su_kien, kich_ban_ds, thu_muc_tong_mon)
     app.mo_kich_ban = kich_ban_chay.dang_ky(
         app, kich_ban_ds, nhan_vat, them_vat_pham, realms, roots, stats,
         lambda ma, kq: khi_xong_kich_ban(ma, kq) + khi_xong_dia_diem(ma, kq), tang_goc)

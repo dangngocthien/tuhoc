@@ -26,11 +26,49 @@ def load_noi_dung(thu_muc=THU_MUC):
     return d if isinstance(d, dict) else {}
 
 
+CHUONG_O = {2: "ngoai_mon", 3: "noi_mon", 4: "chan_truyen"}  # nơi NPC mỗi chương đứng (chương 1 theo vai, ở ban_do.py)
+
+
 def chu(d, *khoa, mac_dinh=""):
     """Lấy chữ lồng nhiều cấp trong nội dung; thiếu hay sai kiểu thì trả về mặc định."""
     for k in khoa:
         d = d.get(k) if isinstance(d, dict) else None
     return d if isinstance(d, str) and d.strip() else mac_dinh
+
+
+def load_npc(thu_muc=THU_MUC):
+    """NPC chương 2 đến 4 (data/noi_dung/tong_mon/npc.json, danh sách); thiếu hay hỏng thì rỗng."""
+    try:
+        d = json.loads((thu_muc / "npc.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return []
+    return [x for x in d if isinstance(x, dict) and x.get("ten")] if isinstance(d, list) else []
+
+
+def _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi):
+    """[(chương, nơi đứng, NPC)] gộp NPC chương 1 (nơi theo vai) và NPC chương 2 đến 4 (nơi theo chương)."""
+    ra = [(1, noi_ch1.get(x.get("vai")), x) for x in ds_ch1 if isinstance(x, dict) and x.get("ten")]
+    return ra + [(x.get("chuong"), CHUONG_O.get(x.get("chuong")), x) for x in ds_moi]
+
+
+def npc_hien(ma_noi, chuc_vi, ds_ch1, noi_ch1, ds_moi):
+    """NPC đứng ở `ma_noi` mà người chơi đã gặp. Chương k hiện từ bậc thứ k; lời `gap_lan_dau` khi còn ở bậc đó, sau đó `sau_thang_chuc`."""
+    cap = BAC.index(chuc_vi)
+    return [{"ma": chu(x, "ma"), "ten": x["ten"], "chuc_danh": chu(x, "chuc_danh"),
+             "loi": chu(x, "loi", "gap_lan_dau" if cap == ch - 1 else "sau_thang_chuc")}
+            for ch, noi, x in _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi) if noi == ma_noi and cap >= ch - 1]
+
+
+def npc_da_gap(chuc_vi, ds_ch1, noi_ch1, ds_moi):
+    """Tập mã NPC đã xuất hiện với bậc hiện tại."""
+    cap = BAC.index(chuc_vi)
+    return {chu(x, "ma") for ch, noi, x in _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi)
+            if noi and isinstance(ch, int) and cap >= ch - 1 and chu(x, "ma")}
+
+
+def phan_dien_chuong(ds_moi, chuong):
+    """NPC phản diện của chương 2 đến 4, None nếu chưa có."""
+    return next((x for x in ds_moi if x.get("chuong") == chuong and x.get("vai") == "phan_dien"), None)
 
 
 def cong_luot(cfg, luot, thang_du, diem):

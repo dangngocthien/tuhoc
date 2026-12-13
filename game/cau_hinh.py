@@ -370,6 +370,29 @@ def _loi_bi_canh(d):
     return loi
 
 
+LOAI_COT_TRUYEN = ("thang_nguoi", "thang_so", "gap_npc")
+
+
+def _loi_cot_truyen(loi, ct):
+    if not isinstance(ct, dict):
+        loi.append("cot_truyen: phải là đối tượng {mã kịch bản: {loai, gia_tri, noi}}")
+        return
+    for ma, m in ct.items():
+        duong = f"cot_truyen.{ma}"
+        if not ma.startswith("cot_truyen_"):
+            loi.append(f"{duong}: mã kịch bản phải bắt đầu bằng cot_truyen_")
+        if not _dt(loi, duong, m, ("loai", "gia_tri", "noi")):
+            continue
+        if m["loai"] not in LOAI_COT_TRUYEN:
+            loi.append(f"{duong}.loai: phải là một trong {', '.join(LOAI_COT_TRUYEN)}")
+        elif m["loai"] == "thang_so":
+            _so(loi, f"{duong}.gia_tri", m["gia_tri"], 1, nguyen=True)
+        elif not (isinstance(m["gia_tri"], str) and m["gia_tri"].strip()):
+            loi.append(f"{duong}.gia_tri: cần chữ (tên địch hoặc mã NPC)")
+        if not (isinstance(m["noi"], str) and m["noi"].strip()):
+            loi.append(f"{duong}.noi: cần mã địa điểm trên bản đồ")
+
+
 def _loi_the_gioi(d):
     loi = []
     if not _dt(loi, "the_gioi", d, ("nhiem_vu", "dien_vo", "bao_kho", "tang_kinh", "dia_diem")):
@@ -425,6 +448,11 @@ def _loi_the_gioi(d):
                 loi.append("dia_diem.hoi_sau: số tháng phải từ 1 trở lên")
         if dd["thuong_phap_bao"] not in (None, "Phàm", "Hoàng", "Huyền", "Địa"):
             loi.append("dia_diem.thuong_phap_bao: phải là null, Phàm, Hoàng, Huyền hoặc Địa")
+    if "cot_truyen" in d:
+        _loi_cot_truyen(loi, d["cot_truyen"])
+    if "tai_xuat" in d:
+        if _dt(loi, "tai_xuat", d["tai_xuat"], ("them_tang",)):
+            _so(loi, "tai_xuat.them_tang", d["tai_xuat"]["them_tang"], 0, nguyen=True)
     return loi
 
 
