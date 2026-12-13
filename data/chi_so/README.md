@@ -92,3 +92,6 @@ Không có khóa này thì Chân truyền chưa có đồ riêng (xem `PROMPT_5D
 - `tran_tong.ma`: mã pháp bảo Địa chỉ mượn (không đổi ở Bảo Khố, không rơi từ địa điểm Đại). `han_thang`: số tháng tu luyện được mượn. `cong_hien`: giá một lần mượn.
 - Phù loại `ho_menh` (không có số trong `vat_pham.json`): thua trận thì không bị thương, không kết thù.
 
+## Giai đoạn 5d-3, 5d-4 (Thánh tử, địa điểm Thiên)
+Theo `PROMPT_5D2.md`. `the_gioi.json` > `dia_diem.moc` nhận thêm mã `thien_01..04` (địa điểm Thiên, cùng cơ chế Đại) và `cam_dia` (Cấm Địa Tổ Sư, chỉ Thánh tử, mốc là tầng địch gốc, kịch bản `dia_diem_cam_dia`). `tong_mon.json` > `khao_hach.<bậc>` bắt buộc có `bac.<bậc>` tương ứng.
+

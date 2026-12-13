@@ -38,6 +38,15 @@
         "moi_thang": 6
       },
       "pham_ban": "Huyền"
+    },
+    "thanh_tu": {
+      "linh_khi": 2.4,
+      "luong": 50,
+      "dan": {
+        "ma": "dan_cuu_chuyen_huyen",
+        "moi_thang": 6
+      },
+      "pham_ban": "Huyền"
     }
   },
   "khao_hach": {
@@ -84,6 +93,12 @@
       "level": 19,
       "cong_hien": 500,
       "kich_ban": "khao_hach_chan_truyen"
+    },
+    "thanh_tu": {
+      "chu_ky": 120,
+      "level": 28,
+      "cong_hien": 1000,
+      "kich_ban": "khao_hach_thanh_tu"
     }
   }
 }

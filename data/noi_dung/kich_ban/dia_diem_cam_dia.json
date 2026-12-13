@@ -1,0 +1,99 @@
+{
+  "ten": "Cấm Địa Tổ Sư",
+  "nut": {
+    "cua_cam_dia": {
+      "loi_ke": "Ấn tín Thánh tử phát sáng chói lòa, xé mở lớp sương mù phong tỏa ngàn năm trước cánh cổng đá Cấm Địa Tổ Sư. Khí tức trang nghiêm cổ xưa ập tới khiến linh lực trong kinh mạch ngươi khẽ rung động.",
+      "nhan": {
+        "hanh_le_biet_danh": "Cúi đầu hành đại lễ trước cổng đá tỏ lòng tôn kính bậc khai sơn tổ sư",
+        "kham_pha_vach_co": "Rẽ sang bên quan sát vách đá khắc đầy pháp văn thượng cổ",
+        "di_thang_vao_noi_cung": "Hiên ngang đẩy cửa bước thẳng vào hành lang cổ"
+      }
+    },
+    "vach_da_phap_van": {
+      "loi_ke": "Trên vách đá rêu phong hiện rõ những đường pháp văn ẩn hiện như dòng sông sao chảy ngược về cội nguồn.",
+      "nhan": {
+        "giai_ma_co_van": "Vận dụng thần thức dò theo mạch pháp văn để giải mã di huấn",
+        "rut_lui_ham_da": "Cẩn trọng rời khỏi vách đá tiến vào hành lang chính"
+      }
+    },
+    "ngo_duoc_dau_an": {
+      "loi_ke": "Một đạo kim quang từ vách đá bay thẳng vào mi tâm ngươi, để lại dấu ấn truyền thừa cổ xưa cùng sự công nhận của tông môn.",
+      "nhan": {
+        "tien_xuong_ham_da_1": "Ghi khắc dấu ấn rồi bước xuống hành lang cổ"
+      }
+    },
+    "bi_cam_che_phan_chan": {
+      "loi_ke": "Một đường pháp văn bất ngờ bùng sáng phản chấn ngược lại khiến thần thức ngươi đau nhói và huyết khí xao động.",
+      "nhan": {
+        "tien_xuong_ham_da_2": "Nén lại cơn đau rồi bước xuống hành lang cổ"
+      }
+    },
+    "ham_da_co": {
+      "loi_ke": "Sâu trong lòng núi là hành lang đá đen kéo dài hun hút, hai bên bày những ngọn đèn trường minh cháy âm ỉ không tắt.",
+      "dung": "Lễ kính tổ sư vừa rồi khiến từng ngọn đèn lần lượt bừng sáng, trải ra con đường linh quang yên bình dẫn thẳng lên linh đài.",
+      "sai": "Những bóng khôi lỗi hộ pháp trong bóng tối đồng loạt bừng tỉnh, chắn ngang lối đi phía trước."
+    },
+    "con_duong_linh_quang": {
+      "loi_ke": "Hơi ấm thuần hòa từ ngọn đèn cổ bao bọc thân thể ngươi, lặng lẽ làm dịu đi uy áp nặng nề sâu trong đại điện.",
+      "nhan": {
+        "len_linh_dai_1": "Thuận theo ánh đèn tiến lên linh đài truyền thừa"
+      }
+    },
+    "hanh_lang_thu_ve": {
+      "loi_ke": "Các hộ pháp khôi lỗi vung binh khí bằng cổ đồng lao tới như cuồng phong, buộc ngươi phải giao chiến mở đường.",
+      "thang": "Ngươi phá vỡ lõi trận trên ngực hộ pháp khôi lỗi, thu được ít linh thạch cổ và làm suy yếu cấm chế trong đại điện.",
+      "thua": "Sức nặng của các đòn công kích khiến ngươi bị chấn thương phải gượng sức rút lui lên linh đài."
+    },
+    "thang_thu_ve": {
+      "loi_ke": "Chiến thắng khiến sát khí dọc hành lang tan biến hoàn toàn, cánh cửa dẫn lên linh đài từ từ rộng mở.",
+      "nhan": {
+        "len_linh_dai_2": "Bước lên linh đài truyền thừa"
+      }
+    },
+    "thua_thu_ve": {
+      "loi_ke": "Khí huyết rối loạn khiến ngươi phải tạm vận công trấn áp trước khi tiến tiếp về phía trước.",
+      "nhan": {
+        "gan_suc_len_linh_dai": "Cố nén thương thế tiến lên linh đài"
+      }
+    },
+    "duoc_truyen_linh_dai": {
+      "loi_ke": "Trên linh đài có một gốc cổ mộc xanh thẫm tỏa hương thanh tĩnh dịu nhẹ, phía xa là cánh cửa lớn dẫn vào Tổ Sư Điện.",
+      "nhan": {
+        "dieu_tuc_duoi_co_moc": "Ngồi xuống dưới tán cổ mộc điều tức khôi phục thương thế",
+        "hieng_sinh_huyet_linh_tam": "Dùng dấu ấn tổ sư vừa ngộ cộng hưởng với cội nguồn cổ mộc",
+        "mo_cua_dien_ngay": "Không nấn ná lâu, đẩy cửa bước thẳng vào Tổ Sư Điện"
+      }
+    },
+    "cua_to_su_dien": {
+      "loi_ke": "Giữa Tổ Sư Điện uy nghi, một đạo tàn hồn mờ ảo khoác đạo bào cổ xưa chậm rãi mở mắt nhìn thấu vào tận đáy lòng ngươi.",
+      "dung": "Uy áp từ tàn hồn tổ sư dịu đi đôi phần, rõ ràng ngươi đã qua được những thử thách lễ nghĩa và bản lĩnh ban đầu.",
+      "sai": "Tàn hồn tổ sư tỏa ra khí thế áp đảo như núi Thái Sơn, muốn khảo nghiệm tận cùng giới hạn của bậc Thánh tử."
+    },
+    "dau_tan_hon_yeu": {
+      "loi_ke": "Tàn hồn tổ sư khẽ phất tay tạo ra vô số kiếm ảnh đại đạo nhưng vẫn chừa lại cơ hội để hậu bối lĩnh ngộ và phá giải.",
+      "thang": "Ngươi dốc hết sở học tung ra chiêu thức tâm đắc nhất, được tàn hồn tổ sư mỉm cười gật đầu công nhận.",
+      "thua": "Dù uy áp đã giảm nhưng đạo pháp của tổ sư vẫn quá thâm sâu, đánh bật ngươi khỏi chính điện."
+    },
+    "dau_tan_hon_manh": {
+      "loi_ke": "Đạo ý thượng cổ tuôn trào như biển gầm, tàn hồn tổ sư thi triển toàn bộ khảo nghiệm khắc nghiệt nhất.",
+      "thang": "Trong muôn vàn hung hiểm, ngươi kiên cường đứng vững rồi phá giải trọn vẹn thần thông của bậc khai sơn tổ sư.",
+      "thua": "Khí thế chí tôn nghiền nát hộ thể linh lực khiến ngươi trọng thương bị đẩy ngược khỏi đại điện."
+    },
+    "chon_truyen_thua": {
+      "loi_ke": "Tàn hồn tổ sư hóa thành một quả cầu linh quang rực rỡ lơ lửng trước mặt ngươi, bên trong ẩn chứa trọn vẹn truyền thừa ngàn đời của tông môn.",
+      "nhan": {
+        "ke_thua_tron_ven_ban_nguyen": "Dùng đạo tâm cộng hưởng với cổ mộc tiếp nhận trọn vẹn bản nguyên truyền thừa",
+        "tiep_nhan_tinh_hoa_to_su": "Cẩn trọng tiếp nhận phần tinh hoa căn bản của truyền thừa tổ sư"
+      }
+    },
+    "truyen_thua_dai_vien_man": {
+      "loi_ke": "Truyền thừa bản nguyên đổ dồn vào thức hải khiến cảnh giới và đạo tâm ngươi thăng hoa vượt bậc. Khi ngươi bước ra khỏi sơn môn, toàn bộ Cấm Địa Tổ Sư hóa thành muôn ngàn điểm sáng rồi vĩnh viễn tan biến vào hư không."
+    },
+    "truyen_thua_co_ban": {
+      "loi_ke": "Ngươi hấp thu phần lớn tinh hoa tu hành cùng phần thưởng cống hiến và linh thạch. Ngay khi ngươi rời bước, cánh cửa đá Cấm Địa chậm rãi khép lại và biến mất không để lại dấu vết."
+    },
+    "bi_truc_xuat": {
+      "loi_ke": "Uy áp trong Cấm Địa bùng nổ đánh bật ngươi văng ngược ra ngoài khe núi trong tình trạng thương tích nặng nề và tu vi hao tổn."
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "nut_dau": "cua_long_ngoc",
+  "nut_that_bai": "bi_long_uy_day_lui",
+  "nut": {
+    "cua_long_ngoc": {
+      "lua_chon": [
+        {
+          "ma": "quan_sat_long_cot",
+          "hieu_ung": [{"loai": "co", "ten": "co_hieu_long_van"}],
+          "den": "long_trung_hap_uy"
+        },
+        {
+          "ma": "di_vao_vuc_long_huyet",
+          "den": "vuc_long_huyet"
+        },
+        {
+          "ma": "xong_thang_long_dao",
+          "den": "long_trung_hap_uy"
+        }
+      ]
+    },
+    "vuc_long_huyet": {
+      "dau": {
+        "tran": [0, 1],
+        "thang": "thang_long_ve",
+        "thua": "thua_long_ve"
+      }
+    },
+    "thang_long_ve": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_long_huyet_tinh"},
+        {"loai": "linh_thach", "so": 260}
+      ],
+      "lua_chon": [
+        {
+          "ma": "len_long_dao_1",
+          "den": "long_trung_hap_uy"
+        }
+      ]
+    },
+    "thua_long_ve": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "len_long_dao_2",
+          "den": "long_trung_hap_uy"
+        }
+      ]
+    },
+    "long_trung_hap_uy": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_hieu_long_van"]},
+        "dung": "vuot_long_uy_em",
+        "sai": "vuot_long_uy_kho"
+      }
+    },
+    "vuot_long_uy_em": {
+      "lua_chon": [
+        {
+          "ma": "tien_toi_long_dien_1",
+          "den": "san_te_long_dien"
+        }
+      ]
+    },
+    "vuot_long_uy_kho": {
+      "lua_chon": [
+        {
+          "ma": "gang_suc_vuot_uy",
+          "den": [
+            {"ti_le": 50, "den": "san_te_long_dien"},
+            {"ti_le": 50, "den": "trung_long_ngam"}
+          ]
+        },
+        {
+          "ma": "te_linh_thach_an_tran",
+          "dieu_kien": {"linh_thach_min": 150},
+          "hieu_ung": [{"loai": "linh_thach", "so": -150}],
+          "den": "san_te_long_dien"
+        }
+      ]
+    },
+    "trung_long_ngam": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "bo_toi_long_dien",
+          "den": "san_te_long_dien"
+        }
+      ]
+    },
+    "san_te_long_dien": {
+      "lua_chon": [
+        {
+          "ma": "dieu_tuc_ben_long_chau",
+          "hieu_ung": [{"loai": "thuong", "so": -1}],
+          "den": "cua_to_long_hon"
+        },
+        {
+          "ma": "dung_long_huyet_an_tran",
+          "dieu_kien": {"co": ["co_long_huyet_tinh"]},
+          "hieu_ung": [{"loai": "co", "ten": "co_giam_uy_to_long"}],
+          "den": "cua_to_long_hon"
+        },
+        {
+          "ma": "vao_thang_long_dien",
+          "den": "cua_to_long_hon"
+        }
+      ]
+    },
+    "cua_to_long_hon": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_giam_uy_to_long"]},
+        "dung": "dau_to_long_yeu",
+        "sai": "dau_to_long_manh"
+      }
+    },
+    "dau_to_long_yeu": {
+      "dau": {
+        "tran": [2],
+        "thang": "thu_long_nguyen",
+        "thua": "bi_long_uy_day_lui",
+        "boss": true
+      }
+    },
+    "dau_to_long_manh": {
+      "dau": {
+        "tran": [3],
+        "thang": "thu_long_nguyen",
+        "thua": "bi_long_uy_day_lui",
+        "boss": true
+      }
+    },
+    "thu_long_nguyen": {
+      "lua_chon": [
+        {
+          "ma": "hop_nhat_long_to_an",
+          "dieu_kien": {"co": ["co_hieu_long_van"]},
+          "den": "dai_thanh_long_mo"
+        },
+        {
+          "ma": "thu_thai_co_long_nguyen",
+          "den": "thanh_long_mo"
+        }
+      ]
+    },
+    "dai_thanh_long_mo": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 4000},
+        {"loai": "linh_thach", "so": 1800}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "thanh_long_mo": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 2600},
+        {"loai": "linh_thach", "so": 1100}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "bi_long_uy_day_lui": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 8},
+        {"loai": "tu_vi", "so": -350}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

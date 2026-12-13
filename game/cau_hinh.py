@@ -313,6 +313,9 @@ def _loi_tong_mon(d):
                 _so(loi, f"bac.{ma}.dan.moi_thang", b["dan"]["moi_thang"], 1, nguyen=True)
     if not _dt(loi, "khao_hach", d["khao_hach"], ("ngoai_mon",)):
         return loi
+    for ma in d["khao_hach"]:
+        if ma not in d["bac"]:
+            loi.append(f"khao_hach.{ma}: thiếu bac.{ma}, thăng chức xong sẽ không có lương và nơi ở")
     for ma, k in d["khao_hach"].items():
         ten = f"khao_hach.{ma}"
         if not _dt(loi, ten, k, ("chu_ky", "level", "cong_hien")):

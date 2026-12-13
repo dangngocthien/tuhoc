@@ -30,6 +30,21 @@
   </article>
   {% endfor %}
 </div>
+{% elif bd.muc == "cam_dia" %}
+{% set cd = bd.cam_dia %}
+<article class="card">
+  <h3>{{ cd.ten or "Cấm Địa Tổ Sư" }}</h3>
+  {% if cd.da_lay %}
+  <p>Truyền thừa tổ sư ngươi đã nhận, Cấm Địa không còn gì cho ngươi.</p>
+  {% elif not cd.ten %}
+  <p>Cổng Cấm Địa còn đóng kín.</p>
+  {% elif cd.cho %}
+  <p>Cấm Địa đang ẩn trong sương, còn {{ cd.cho }} tháng tu luyện nữa mới mở lại.</p>
+  {% else %}
+  <p>Chỉ Thánh tử mới được vào. Đi nhiều vòng, vào rồi không có đường lui. Thắng thì nhận truyền thừa và biến mất; thua thì Cấm Địa ẩn đi một thời gian.</p>
+  <button type="button" class="primary" hx-post="/ban-do/cam-dia{{ q }}" hx-target="#main" hx-confirm="Tiến vào Cấm Địa? Tốn một lượt Lịch Luyện." {% if not bd.tm.luot %}disabled{% endif %}>Tiến vào (1 lượt Lịch Luyện)</button>
+  {% endif %}
+</article>
 {% elif bd.muc == "ban_menh" %}
 {% set bm = bd.ban_menh %}
 {% if bm.da_chon %}

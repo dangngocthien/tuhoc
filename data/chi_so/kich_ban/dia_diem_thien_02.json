@@ -1,0 +1,168 @@
+{
+  "nut_dau": "bo_bien_cam",
+  "nut_that_bai": "chim_vao_vong_xoay",
+  "nut": {
+    "bo_bien_cam": {
+      "lua_chon": [
+        {
+          "ma": "lang_nghe_chuong_co",
+          "hieu_ung": [{"loai": "co", "ten": "co_tham_thau_luat_chuong"}],
+          "den": "cau_hon_den"
+        },
+        {
+          "ma": "xuong_bai_hon_anh",
+          "den": "bai_hon_anh"
+        },
+        {
+          "ma": "buoc_thang_xuong_vuc",
+          "den": "cau_hon_den"
+        }
+      ]
+    },
+    "bai_hon_anh": {
+      "dau": {
+        "tran": [1],
+        "thang": "thang_hon_anh",
+        "thua": "thua_hon_anh"
+      }
+    },
+    "thang_hon_anh": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_am_duong_an"},
+        {"loai": "linh_thach", "so": 300}
+      ],
+      "lua_chon": [
+        {
+          "ma": "ra_cau_hon_1",
+          "den": "cau_hon_den"
+        }
+      ]
+    },
+    "thua_hon_anh": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "ra_cau_hon_2",
+          "den": "cau_hon_den"
+        }
+      ]
+    },
+    "cau_hon_den": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_tham_thau_luat_chuong"]},
+        "dung": "qua_cau_yen_on",
+        "sai": "qua_cau_gian_nan"
+      }
+    },
+    "qua_cau_yen_on": {
+      "lua_chon": [
+        {
+          "ma": "len_san_co_dien_1",
+          "den": "san_co_dien"
+        }
+      ]
+    },
+    "qua_cau_gian_nan": {
+      "lua_chon": [
+        {
+          "ma": "giu_than_hon_buoc_nhanh",
+          "den": [
+            {"ti_le": 50, "den": "san_co_dien"},
+            {"ti_le": 50, "den": "bi_am_khi_cuon"}
+          ]
+        },
+        {
+          "ma": "dot_linh_thach_giu_hon",
+          "dieu_kien": {"linh_thach_min": 180},
+          "hieu_ung": [{"loai": "linh_thach", "so": -180}],
+          "den": "san_co_dien"
+        }
+      ]
+    },
+    "bi_am_khi_cuon": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "giong_suc_len_dien",
+          "den": "san_co_dien"
+        }
+      ]
+    },
+    "san_co_dien": {
+      "lua_chon": [
+        {
+          "ma": "tinh_toa_dieu_tuc",
+          "hieu_ung": [{"loai": "thuong", "so": -1}],
+          "den": "cong_luan_hoi"
+        },
+        {
+          "ma": "te_am_duong_an_pha_vong",
+          "dieu_kien": {"co": ["co_am_duong_an"]},
+          "hieu_ung": [{"loai": "co", "ten": "co_pha_cuu_vong"}],
+          "den": "cong_luan_hoi"
+        },
+        {
+          "ma": "day_cua_dien_luan_hoi",
+          "den": "cong_luan_hoi"
+        }
+      ]
+    },
+    "cong_luan_hoi": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_pha_cuu_vong"]},
+        "dung": "dau_minh_chu_yeu",
+        "sai": "dau_minh_chu_manh"
+      }
+    },
+    "dau_minh_chu_yeu": {
+      "dau": {
+        "tran": [2],
+        "thang": "thu_dao_chung",
+        "thua": "chim_vao_vong_xoay",
+        "boss": true
+      }
+    },
+    "dau_minh_chu_manh": {
+      "dau": {
+        "tran": [3, 1],
+        "thang": "thu_dao_chung",
+        "thua": "chim_vao_vong_xoay",
+        "boss": true
+      }
+    },
+    "thu_dao_chung": {
+      "lua_chon": [
+        {
+          "ma": "ngo_nhan_qua_sinh_tu",
+          "dieu_kien": {"co": ["co_tham_thau_luat_chuong"]},
+          "den": "dai_thanh_luan_hoi"
+        },
+        {
+          "ma": "thu_luan_hoi_dao_chung",
+          "den": "thanh_luan_hoi"
+        }
+      ]
+    },
+    "dai_thanh_luan_hoi": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 4400},
+        {"loai": "linh_thach", "so": 2000}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "thanh_luan_hoi": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 2900},
+        {"loai": "linh_thach", "so": 1200}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "chim_vao_vong_xoay": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 8},
+        {"loai": "tu_vi", "so": -380}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

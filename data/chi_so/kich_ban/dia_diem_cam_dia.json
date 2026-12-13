@@ -1,0 +1,181 @@
+{
+  "nut_dau": "cua_cam_dia",
+  "nut_that_bai": "bi_truc_xuat",
+  "nut": {
+    "cua_cam_dia": {
+      "lua_chon": [
+        {
+          "ma": "hanh_le_biet_danh",
+          "hieu_ung": [{"loai": "co", "ten": "co_kinh_le_to_su"}],
+          "den": "ham_da_co"
+        },
+        {
+          "ma": "kham_pha_vach_co",
+          "den": "vach_da_phap_van"
+        },
+        {
+          "ma": "di_thang_vao_noi_cung",
+          "den": "ham_da_co"
+        }
+      ]
+    },
+    "vach_da_phap_van": {
+      "lua_chon": [
+        {
+          "ma": "giai_ma_co_van",
+          "den": [
+            {"ti_le": 60, "den": "ngo_duoc_dau_an"},
+            {"ti_le": 40, "den": "bi_cam_che_phan_chan"}
+          ]
+        },
+        {
+          "ma": "rut_lui_ham_da",
+          "den": "ham_da_co"
+        }
+      ]
+    },
+    "ngo_duoc_dau_an": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_an_to_su"},
+        {"loai": "cong_hien", "so": 150}
+      ],
+      "lua_chon": [
+        {
+          "ma": "tien_xuong_ham_da_1",
+          "den": "ham_da_co"
+        }
+      ]
+    },
+    "bi_cam_che_phan_chan": {
+      "hieu_ung": [{"loai": "thuong", "so": 1}],
+      "lua_chon": [
+        {
+          "ma": "tien_xuong_ham_da_2",
+          "den": "ham_da_co"
+        }
+      ]
+    },
+    "ham_da_co": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_kinh_le_to_su"]},
+        "dung": "con_duong_linh_quang",
+        "sai": "hanh_lang_thu_ve"
+      }
+    },
+    "con_duong_linh_quang": {
+      "hieu_ung": [{"loai": "co", "ten": "co_giam_uy_tan_hon"}],
+      "lua_chon": [
+        {
+          "ma": "len_linh_dai_1",
+          "den": "duoc_truyen_linh_dai"
+        }
+      ]
+    },
+    "hanh_lang_thu_ve": {
+      "dau": {
+        "tran": [0, 1],
+        "thang": "thang_thu_ve",
+        "thua": "thua_thu_ve"
+      }
+    },
+    "thang_thu_ve": {
+      "hieu_ung": [
+        {"loai": "co", "ten": "co_giam_uy_tan_hon"},
+        {"loai": "linh_thach", "so": 300}
+      ],
+      "lua_chon": [
+        {
+          "ma": "len_linh_dai_2",
+          "den": "duoc_truyen_linh_dai"
+        }
+      ]
+    },
+    "thua_thu_ve": {
+      "hieu_ung": [{"loai": "thuong", "so": 2}],
+      "lua_chon": [
+        {
+          "ma": "gan_suc_len_linh_dai",
+          "den": "duoc_truyen_linh_dai"
+        }
+      ]
+    },
+    "duoc_truyen_linh_dai": {
+      "lua_chon": [
+        {
+          "ma": "dieu_tuc_duoi_co_moc",
+          "hieu_ung": [{"loai": "thuong", "so": -1}],
+          "den": "cua_to_su_dien"
+        },
+        {
+          "ma": "hieng_sinh_huyet_linh_tam",
+          "dieu_kien": {"co": ["co_an_to_su"]},
+          "hieu_ung": [{"loai": "co", "ten": "co_dao_tam_cong_huong"}],
+          "den": "cua_to_su_dien"
+        },
+        {
+          "ma": "mo_cua_dien_ngay",
+          "den": "cua_to_su_dien"
+        }
+      ]
+    },
+    "cua_to_su_dien": {
+      "kiem_tra": {
+        "dieu_kien": {"co": ["co_giam_uy_tan_hon"]},
+        "dung": "dau_tan_hon_yeu",
+        "sai": "dau_tan_hon_manh"
+      }
+    },
+    "dau_tan_hon_yeu": {
+      "dau": {
+        "tran": [1],
+        "thang": "chon_truyen_thua",
+        "thua": "bi_truc_xuat",
+        "boss": true
+      }
+    },
+    "dau_tan_hon_manh": {
+      "dau": {
+        "tran": [2],
+        "thang": "chon_truyen_thua",
+        "thua": "bi_truc_xuat",
+        "boss": true
+      }
+    },
+    "chon_truyen_thua": {
+      "lua_chon": [
+        {
+          "ma": "ke_thua_tron_ven_ban_nguyen",
+          "dieu_kien": {"co": ["co_dao_tam_cong_huong"]},
+          "den": "truyen_thua_dai_vien_man"
+        },
+        {
+          "ma": "tiep_nhan_tinh_hoa_to_su",
+          "den": "truyen_thua_co_ban"
+        }
+      ]
+    },
+    "truyen_thua_dai_vien_man": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 6000},
+        {"loai": "cong_hien", "so": 800},
+        {"loai": "linh_thach", "so": 2000}
+      ],
+      "ket_thuc": "dai_thanh_cong"
+    },
+    "truyen_thua_co_ban": {
+      "hieu_ung": [
+        {"loai": "tu_vi", "so": 3800},
+        {"loai": "cong_hien", "so": 500},
+        {"loai": "linh_thach", "so": 1200}
+      ],
+      "ket_thuc": "thanh_cong"
+    },
+    "bi_truc_xuat": {
+      "hieu_ung": [
+        {"loai": "thuong", "so": 8},
+        {"loai": "tu_vi", "so": -400}
+      ],
+      "ket_thuc": "that_bai"
+    }
+  }
+}

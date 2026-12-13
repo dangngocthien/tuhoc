@@ -1,0 +1,93 @@
+{
+  "ten": "Thiên Đạo Thần Điện",
+  "nut": {
+    "bach_ngoc_tang_van": {
+      "loi_ke": "Những vết nứt vàng rực vắt ngang vòm trời, rọi xuống tòa thần điện khổng lồ lơ lửng trên đỉnh núi vượt tầng mây. Hàng vạn phù văn đại đạo xoay chuyển quanh điện như dải ngân hà phát ra đạo âm trầm hùng.",
+      "nhan": {
+        "quan_sat_phu_van": "Dừng bước tĩnh tâm quan sát quy luật xoay chuyển của hàng vạn phù văn đại đạo",
+        "khao_sat_than_tuong": "Rẽ sang hành lang bên khám phá pho thần tượng cổ đang tỏa thiên quang",
+        "tien_thang_len_dien": "Bước thẳng theo bậc thang bạch ngọc lên quảng trường thần điện"
+      }
+    },
+    "than_tuong_ho_ve": {
+      "loi_ke": "Đôi mắt bằng ngọc vàng của thần tượng bừng sáng, phóng ra những đạo quang ảnh hộ vệ tràn ngập quy tắc thiên địa.",
+      "thang": "Ngươi phá tan trận hộ vệ, thu được một mảnh thiên quang tinh thuần cùng số linh thạch thượng phẩm sót lại.",
+      "thua": "Đạo quang sắc bén xuyên qua phòng ngự khiến thân thể ngươi chấn thương trước khi kịp rời hành lang."
+    },
+    "thang_ho_ve": {
+      "loi_ke": "Mảnh thiên quang ấm áp xoay quanh lòng bàn tay ngươi, có thể suy yếu bớt phán quyết của người canh cổng thần điện.",
+      "nhan": {
+        "vao_quang_truong_1": "Mang theo mảnh thiên quang bước ra quảng trường phán quyết"
+      }
+    },
+    "thua_ho_ve": {
+      "loi_ke": "Ngươi cố nén cơn đau âm ỉ trong kinh mạch rồi tiến ra quảng trường phía trước.",
+      "nhan": {
+        "vao_quang_truong_2": "Bước ra quảng trường phán quyết"
+      }
+    },
+    "quang_truong_phan_quyet": {
+      "loi_ke": "Mỗi viên đá trên quảng trường đều khắc một đạo quy tắc trói buộc. Vừa đặt chân lên, thiên uy đã ập xuống dò xét sơ hở trong đạo tâm ngươi.",
+      "dung": "Những phù văn vừa quan sát giúp ngươi thuận lợi hòa nhịp với quy tắc thiên địa, nhẹ nhàng vượt qua quảng trường.",
+      "sai": "Quy tắc vô hình đan xen siết chặt khiến mọi thần thông của ngươi đều trở nên nặng nề khó thi triển."
+    },
+    "vuot_luat_thien_em": {
+      "loi_ke": "Hàng vạn phù văn tản ra nhường lối cho ngươi tiến thẳng tới trước cổng lớn của thần điện.",
+      "nhan": {
+        "tien_toi_cong_dien_1": "Bước tới trước cổng thần điện"
+      }
+    },
+    "vuot_luat_thien_kho": {
+      "loi_ke": "Từng đạo thiên quang như lưỡi kiếm lơ lửng ngay trên đỉnh đầu, sẵn sàng giáng xuống phán xét bất cứ sai sót nào.",
+      "nhan": {
+        "giu_vung_dao_tam_di_qua": "Giữ vững đạo tâm bất khuất tiến nhanh xuyên qua tầng quy tắc",
+        "te_linh_thach_giai_luat": "Tế linh thạch vào rãnh phù văn dưới chân để tạm thời xoa dịu thiên uy"
+      }
+    },
+    "bi_quy_tac_troi_buoc": {
+      "loi_ke": "Một đạo quy tắc siết mạnh ngang ngực khiến ngươi phun máu lùi lại rồi mới gượng sức bước tới cổng điện.",
+      "nhan": {
+        "gang_suc_toi_cong": "Gồng mình tiến tới trước cổng thần điện"
+      }
+    },
+    "truoc_cong_than_dien": {
+      "loi_ke": "Trước cánh cổng vàng chói là Thiên Đạo Sứ Giả khoác thần giáp cổ xưa, tay cầm thanh Thiên Đạo Thẩm Phán Kiếm lặng lẽ chờ đợi.",
+      "nhan": {
+        "dieu_tuc_duoi_thien_quang": "Dừng lại vài nhịp điều tức dưới luồng thiên quang để xoa dịu thương thế",
+        "dung_manh_thien_quang": "Dùng mảnh thiên quang vừa thu được chiếu rọi vào khe hở thần giáp",
+        "khieu_chien_ngay": "Nắm chặt đạo tâm bước lên chính diện nghênh chiến Sứ Giả"
+      }
+    },
+    "doi_mat_su_gia": {
+      "loi_ke": "Thiên Đạo Sứ Giả chậm rãi nâng kiếm, từng lời phán quyết vang lên như sấm sét giữa hư không.",
+      "dung": "Mảnh thiên quang cộng hưởng khiến uy lực phán quyết nhân quả của Sứ Giả suy giảm rõ rệt.",
+      "sai": "Khí thế chí tôn từ thần giáp tỏa ra áp đảo toàn bộ không gian quanh cổng điện."
+    },
+    "dau_su_gia_yeu": {
+      "loi_ke": "Sứ Giả xuất kiếm mang theo pháp tắc sắc bén nhưng đã lộ ra những kẽ hở nhỏ trong đường kiếm.",
+      "thang": "Ngươi chém nứt thần giáp của Sứ Giả, khiến hắn gật đầu công nhận rồi lùi sang bên mở rộng cổng thần điện.",
+      "thua": "Một đường kiếm phán quyết xuyên phá hộ thể linh lực khiến ngươi ngã xuống ngoài thềm điện."
+    },
+    "dau_su_gia_manh": {
+      "loi_ke": "Thiên Đạo Thẩm Phán Kiếm bộc phát toàn bộ quy tắc thiên địa, áp chế chặt chẽ mọi thủ đoạn của ngươi.",
+      "thang": "Bằng ý chí bất khuất vượt qua giới hạn thường tình, ngươi làm nứt vỡ thần giáp và giành được sự công nhận của thần điện.",
+      "thua": "Thiên uy vô biên đánh bật ngươi khỏi đỉnh núi, mọi phòng ngự đều tan vỡ hoàn toàn."
+    },
+    "vao_trung_tam_dien": {
+      "loi_ke": "Cánh cổng thần điện mở rộng, để lộ Thiên Đạo Bản Nguyên cùng quyển Vô Thượng Đạo Kinh rực sáng giữa tâm điện.",
+      "nhan": {
+        "hop_nhat_thien_dao_phap_tac": "Kết hợp phù văn đại đạo đã ngộ để lĩnh hội trọn vẹn mảnh pháp tắc hoàn chỉnh",
+        "thu_thien_dao_ban_nguyen": "Cẩn trọng tiếp nhận Thiên Đạo Bản Nguyên và kho tàng trong điện"
+      }
+    },
+    "dai_thanh_than_dien": {
+      "loi_ke": "Vô số đạo văn cổ đại tràn vào thức hải giúp ngươi lĩnh ngộ trọn vẹn một phần quy tắc thiên địa. Sau đó thần điện hóa thành một đạo thần quang rồi biến mất không dấu vết."
+    },
+    "thanh_than_dien": {
+      "loi_ke": "Ngươi thu nhận Thiên Đạo Bản Nguyên cùng lượng lớn linh thạch thượng cổ. Khi bước ra ngoài, tòa thần điện từ từ tan vào mây trời."
+    },
+    "bi_thien_uy_ap_che": {
+      "loi_ke": "Một luồng thiên uy đánh bật ngươi khỏi thần điện trong thương thế nặng nề và tu vi hao tổn. Cánh cổng khép lại, chỉ để lại một đạo phù văn mờ nhạt trên vách núi."
+    }
+  }
+}

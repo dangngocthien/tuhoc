@@ -1,0 +1,122 @@
+{
+  "ten": "Khảo Hạch Thánh Tử",
+  "nut": {
+    "khai_mac_dai_dien": {
+      "loi_ke": "Chuông tông môn ngân dài giữa biển mây cuộn trào, chư vị trưởng lão và đông đảo đệ tử đồng loạt tề tựu quanh quảng trường Bạch Ngọc. Chặng đầu tiên của đại điển là cuộc quyết chiến sinh tử giữa các bậc Chân truyền tinh anh để chọn ra kẻ đủ tư cách bước vào Thánh Điện.",
+      "nhan": {
+        "chien_truc_dien": "Đứng giữa tâm đài khiêu chiến trực diện những đối thủ sừng sỏ nhất",
+        "lua_chon_doi_thu_mem": "Quan sát khí tức từng người rồi tính kế chọn lối đấu vòng ngoài",
+        "giu_suc_doi_thu_cuoi": "Chọn lối đánh cân bằng vừa sức để bảo toàn linh lực cho trận cuối"
+      }
+    },
+    "dau_chuoi_chinh_dien": {
+      "loi_ke": "Khí thế ngươi dâng cao ngất trời, các đối thủ mạnh nhất lần lượt bước lên đài tỷ thí không chút khoan nhượng.",
+      "thang": "Ngươi liên tiếp đánh bại toàn bộ cường địch nơi chính đài, uy danh chấn động khắp tông môn.",
+      "thua": "Chuỗi trận quá khốc liệt khiến ngươi sẩy chân bại trận, đành lùi bước rời khỏi vòng tranh phong."
+    },
+    "dau_chuoi_vong_ngoai": {
+      "loi_ke": "Ngươi khéo léo lợi dụng thể thức chia nhánh để đối đầu với những Chân truyền vừa tầm hơn trước khi giáp mặt cao thủ.",
+      "thang": "Bằng sự tính toán chặt chẽ, ngươi toàn thắng trọn vẹn vòng quyết chiến và giữ lại phần lớn linh lực.",
+      "thua": "Dù đã chọn hướng đi khôn khéo nhưng một phút sơ hở vẫn khiến ngươi thua trận ngay trên đài."
+    },
+    "dau_chuoi_can_bang": {
+      "loi_ke": "Từng vị Chân truyền lần lượt xuất chiêu thử thách, buộc ngươi phải điều phối linh lực thật hợp lý qua từng hiệp đấu.",
+      "thang": "Ngươi giữ vững nhịp độ ổn định và lần lượt vượt qua mọi đối thủ để giành suất tiến vào Thánh Điện.",
+      "thua": "Linh lực cạn dần ở chặng cuối khiến ngươi bị đẩy khỏi ranh giới lôi đài."
+    },
+    "thang_quyet_chien_manh": {
+      "loi_ke": "Các trưởng lão trên khán đài gật đầu tán thưởng không ngớt, lập tức ghi thêm công huân vì phong thái áp đảo của ngươi giữa chính đài.",
+      "nhan": {
+        "tien_vao_thanh_dien_1": "Hiên ngang bước qua cổng Thánh Điện"
+      }
+    },
+    "thang_quyet_chien_thuong": {
+      "loi_ke": "Cánh cổng đồng cổ kính của Thánh Điện chậm rãi mở ra trong tiếng reo hò trang nghiêm của đồng môn.",
+      "nhan": {
+        "tien_vao_thanh_dien_2": "Chỉnh lại y phục rồi bước vào Thánh Điện"
+      }
+    },
+    "vao_thanh_dien": {
+      "loi_ke": "Bên trong Thánh Điện yên tĩnh đến nghẹt thở, trên bệ ngọc giữa điện lơ lửng một kiện Thánh khí tỏa ra hào quang hỗn độn. Quanh điện dựng những tấm bia cổ khắc lời răn của tổ sư.",
+      "nhan": {
+        "tham_ngam_bia_thanh": "Dừng chân tĩnh tâm tham ngộ lời răn trên bia cổ trước khi tiếp cận Thánh khí",
+        "buoc_thang_len_dai": "Không chần chừ, bước thẳng lên bệ ngọc cảm ứng Thánh khí"
+      }
+    },
+    "thu_thach_tam_canh_mot": {
+      "loi_ke": "Vừa chạm vào luồng sáng của Thánh khí, thức hải ngươi chìm vào ảo cảnh hưng suy của cả tông môn. Một giọng nói trầm hùng vang lên hỏi ngươi vì sao muốn cầm lấy Thánh khí này.",
+      "nhan": {
+        "nhan_trach_nhiem_ho_tong": "Lấy bản tâm gánh vác vận mệnh tông môn và cầu đạo trường tồn",
+        "tham_vong_thong_tri": "Thề nắm giữ quyền lực tuyệt đối bắt muôn phương cúi đầu quy phục",
+        "buong_tay_khong_cau": "Thản nhiên buông bỏ chấp niệm, không cưỡng cầu nhận chủ"
+      }
+    },
+    "kiem_tra_thanh_khi": {
+      "loi_ke": "Thánh khí khẽ rung lên dữ dội, từng vòng đạo văn xoay chuyển thăm dò sâu vào tận cội nguồn đạo tâm ngươi.",
+      "dung": "Đạo tâm ngươi thuần khiết và vững chãi như bàn thạch, lập tức cộng hưởng hoàn toàn với khí linh bên trong.",
+      "sai": "Quang mang của Thánh khí hơi chao đảo, khí linh vẫn còn đôi chút do dự trước câu trả lời vừa rồi."
+    },
+    "kiem_tra_du_phong_thanh_khi": {
+      "loi_ke": "Dư âm từ những lời răn tổ sư trên bia cổ vẫn quanh quẩn bên thức hải ngươi.",
+      "dung": "Nhờ tâm cảnh tĩnh minh sau khi tham ngộ bia cổ, Thánh khí cuối cùng cũng chịu hạ mình quy phục.",
+      "sai": "Hào quang hỗn độn thu lại, Thánh khí tạm thời khép chặt phong ấn chưa nhận chủ."
+    },
+    "nhan_chu_thanh_khi": {
+      "loi_ke": "Thánh khí hóa thành một đạo lưu quang rực rỡ rơi vào lòng bàn tay ngươi, để lại Hỗn Độn Khai Thiên Thần Ấn tỏa uy áp cổ xưa.",
+      "nhan": {
+        "ra_du_le_sac_phong_1": "Mang theo Thánh khí tiến ra quảng trường dự lễ sắc phong"
+      }
+    },
+    "thanh_khi_chua_nhan_chu": {
+      "loi_ke": "Dù chưa thể thu phục Thánh khí ngay lúc này, trưởng lão vẫn ra hiệu ngươi mau chóng trở ra dự đại lễ sắc phong.",
+      "nhan": {
+        "ra_du_le_sac_phong_2": "Giữ vững tinh thần bước ra quảng trường dự lễ sắc phong"
+      }
+    },
+    "le_sac_phong_chinh_bien": {
+      "loi_ke": "Ngay khi chưởng môn chuẩn bị trao ấn tín Thánh tử giữa đại lễ, một tiếng nổ kinh thiên vang lên. Phó đường chủ chấp pháp bất ngờ dẫn theo nhóm nội phản phong tỏa quảng trường, tuyên bố đại lễ sắc phong hôm nay phải đổi chủ.",
+      "nhan": {
+        "cung_ran_tran_ap": "Quát lớn vung tay cứng rắn nghênh chiến trực diện kẻ cầm đầu phản loạn",
+        "nhun_nhuong_keo_thoi_gian": "Tạm thời nhún nhường lời lẽ nhằm kéo dài thời gian cho chư vị trưởng lão ổn định trận thế",
+        "tinh_ke_vach_tran": "Vận dụng đầu óc tính kế vạch trần chứng cứ phản bội khiến quân phản loạn dao động",
+        "dung_thanh_khi_ap_che": "Kích hoạt uy áp của Thánh khí vừa nhận chủ để trấn áp thẳng vào trung tâm phản loạn"
+      }
+    },
+    "phan_don_chinh_bien": {
+      "loi_ke": "Lời nói khéo léo của ngươi khiến kẻ cầm đầu thoáng chững lại giữa đám đông đang xôn xao.",
+      "nhan": {
+        "cho_truong_lao_tiep_vien": "Kiên nhẫn cầm chân chờ các trưởng lão trung thành phá trận tiếp viện",
+        "tu_minh_chot_ha_noi_phan": "Nhân lúc đối phương sơ ý lập tức lao lên tự mình hạ gục kẻ cầm đầu"
+      }
+    },
+    "dau_ke_phan_boi_yeu": {
+      "loi_ke": "Mất đi sự ủng hộ và bị khí thế áp đảo, tên nội phản cuống cuồng vung binh khí liều mạng phản kích.",
+      "thang": "Ngươi nhanh gọn đánh gục kẻ phản nghịch, dẹp yên chính biến trong tiếng hô vang dậy của toàn tông môn.",
+      "thua": "Một đòn liều chết hiểm độc của tên nội phản đẩy ngươi rời khỏi đài sắc phong."
+    },
+    "dau_ke_phan_boi_manh": {
+      "loi_ke": "Kẻ phản bội dốc toàn bộ tu vi tích lũy bao năm, sát khí đen kịt bao trùm cả quảng trường lễ.",
+      "thang": "Sau hồi giao tranh dữ dội, ngươi kiên cường phá vỡ phòng ngự của hắn và bảo vệ trọn vẹn đại lễ.",
+      "thua": "Thực lực hung hãn của tên nội phản khiến ngươi thất thế, đại lễ buộc phải tạm hoãn."
+    },
+    "kiem_tra_ket_cuc": {
+      "loi_ke": "Trật tự trên quảng trường dần được lập lại, chưởng môn nghiêm trang bước xuống trước mặt ngươi để tuyên bố kết quả cuối cùng.",
+      "dung": "Vừa áp đảo quần hùng trên chính đài lại vừa được Thánh khí nhận chủ, thành tích của ngươi hoàn toàn xứng danh bậc Thánh tử kiệt xuất nhất đời.",
+      "sai": "Chưởng môn tiếp tục xem xét toàn bộ công lao của ngươi qua các chặng khảo hạch."
+    },
+    "kiem_tra_ket_cuc_phu": {
+      "loi_ke": "Chư vị thái thượng trưởng lão khẽ trao đổi ánh mắt hài lòng trước sự ứng biến bản lĩnh của ngươi.",
+      "dung": "Nhờ nhận chủ Thánh khí và mưu lược vạch trần nội phản, ngươi vượt qua đại điển với thành tích xuất sắc nhất.",
+      "sai": "Chưởng môn chính thức trao ấn tín, công nhận ngươi bước lên vị trí Thánh tử cao quý."
+    },
+    "ket_dat_top": {
+      "loi_ke": "Tiếng pháo lễ rền vang khắp chín tầng núi, ngươi được sắc phong Thánh tử với vinh quang tột đỉnh cùng trọng thưởng cống hiến và tu vi tinh thuần từ tông môn."
+    },
+    "ket_dat": {
+      "loi_ke": "Ngươi chính thức tiếp nhận ấn tín Thánh tử giữa muôn vàn ánh mắt ngưỡng mộ, mở ra chặng đường tu hành hiển hách cùng phần thưởng khích lệ từ sư môn."
+    },
+    "ket_truot": {
+      "loi_ke": "Chặng khảo hạch lần này chưa thể viên mãn. Chưởng môn ôn tồn khích lệ ngươi không nên nản lòng, hãy giữ vững đạo tâm tôi luyện thêm để chờ kỳ đại điển kế tiếp."
+    }
+  }
+}

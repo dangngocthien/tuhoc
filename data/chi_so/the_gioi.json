@@ -12,7 +12,11 @@
   "bao_kho": {"he_so_gia": 0.5, "pham": ["Hoàng", "Huyền"]},
   "tang_kinh": {"he_so_gia": 0.5, "pham": {"ngoai_mon": ["Phàm"], "noi_mon": ["Phàm", "Hoàng", "Huyền"]}},
   "dia_diem": {
-    "moc": {"dai_01": 10, "dai_02": 12, "dai_03": 14, "dai_04": 16, "dai_05": 18},
+    "moc": {
+      "dai_01": 10, "dai_02": 12, "dai_03": 14, "dai_04": 16, "dai_05": 18,
+      "thien_01": 19, "thien_02": 21, "thien_03": 23, "thien_04": 25,
+      "cam_dia": 36
+    },
     "thuong_phap_bao": "Địa"
   },
   "chan_truyen": {

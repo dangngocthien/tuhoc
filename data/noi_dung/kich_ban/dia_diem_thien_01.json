@@ -1,0 +1,93 @@
+{
+  "ten": "Thái Cổ Long Mộ",
+  "nut": {
+    "cua_long_ngoc": {
+      "loi_ke": "Cánh cửa bằng long ngọc chậm rãi mở ra giữa dãy núi cổ ngập tràn long cốt. Khí tức thái cổ cuồn cuộn ập tới khiến đất trời xung quanh như chao đảo dưới uy áp vô thượng.",
+      "nhan": {
+        "quan_sat_long_cot": "Dừng chân quan sát những đường long văn khắc sâu trên bộ xương rồng khổng lồ",
+        "di_vao_vuc_long_huyet": "Men theo bậc đá đỏ thẫm bước xuống khe vực thoảng mùi long huyết",
+        "xong_thang_long_dao": "Hít sâu một hơi rồi hiên ngang bước thẳng vào long đạo chính"
+      }
+    },
+    "vuc_long_huyet": {
+      "loi_ke": "Dưới khe vực nóng rực, những đạo long ảnh hộ vệ ngưng tụ từ huyết khí cổ đại lao vút tới chặn đứng bước chân ngươi.",
+      "thang": "Ngươi chém tan đám long ảnh, thu được một giọt long huyết tinh thuần cùng số linh thạch vương vãi trên vách đá.",
+      "thua": "Long trảo sắc bén quét qua vai khiến máu tươi nhuộm đỏ vạt áo trước khi ngươi kịp thoát lên long đạo."
+    },
+    "thang_long_ve": {
+      "loi_ke": "Giọt long huyết tỏa ra nhiệt lượng ấm áp, hòa vào huyết mạch giúp ngươi kháng cự long uy mạnh mẽ hơn.",
+      "nhan": {
+        "len_long_dao_1": "Rời khe vực tiến thẳng vào long đạo trung tâm"
+      }
+    },
+    "thua_long_ve": {
+      "loi_ke": "Ngươi gượng nén cơn đau nơi bả vai, vội vã leo ngược trở lại long đạo chính.",
+      "nhan": {
+        "len_long_dao_2": "Tiến vào long đạo trung tâm"
+      }
+    },
+    "long_trung_hap_uy": {
+      "loi_ke": "Càng vào sâu, tiếng long ngâm vọng lại từ đáy mộ càng trở nên dồn dập, ép thẳng vào thần hồn khiến từng bước chân nặng như đeo chì.",
+      "dung": "Nhờ ghi nhớ long văn từ hàng long cốt bên ngoài, ngươi thuận lợi bắt nhịp với dòng long khí và bước qua bình an.",
+      "sai": "Sóng long uy dày đặc ập tới không theo quy luật nào, buộc ngươi phải tìm cách vượt qua hiểm cảnh."
+    },
+    "vuot_long_uy_em": {
+      "loi_ke": "Luồng long khí dạt ra hai bên nhường lối, để lộ sân tế nguy nga trước cửa long điện.",
+      "nhan": {
+        "tien_toi_long_dien_1": "Bước tới sân tế trước long điện"
+      }
+    },
+    "vuot_long_uy_kho": {
+      "loi_ke": "Mỗi bước đi phía trước đều như chống chọi với cả cơn phong bạo long uy gầm thét.",
+      "nhan": {
+        "gang_suc_vuot_uy": "Cố sức vận chuyển linh lực xông thẳng qua tầng long uy dày đặc",
+        "te_linh_thach_an_tran": "Tế lượng lớn linh thạch vào vết long văn trên mặt đất để làm dịu uy áp"
+      }
+    },
+    "trung_long_ngam": {
+      "loi_ke": "Một tiếng long ngâm chói tai dội thẳng vào thức hải khiến ngươi phun máu lùi bước rồi mới gượng bò được tới sân tế.",
+      "nhan": {
+        "bo_toi_long_dien": "Ôm ngực bước tới sân tế long điện"
+      }
+    },
+    "san_te_long_dien": {
+      "loi_ke": "Trước cổng long điện rộng lớn đặt một bệ đá khắc hình rồng cuộn cùng một viên long châu mờ ánh sáng.",
+      "nhan": {
+        "dieu_tuc_ben_long_chau": "Ngồi xuống cạnh bệ long châu vận công điều tức cho thương thế dịu lại",
+        "dung_long_huyet_an_tran": "Dùng giọt long huyết tinh thuần kích hoạt trận văn trấn áp bệ tế",
+        "vao_thang_long_dien": "Bước thẳng qua cổng điện đối mặt với tồn tại trấn giữ Long Mộ"
+      }
+    },
+    "cua_to_long_hon": {
+      "loi_ke": "Trong long điện u tối, Thái Cổ Tổ Long Hồn khổng lồ chậm rãi mở đôi mắt vàng rực khiến không gian xung quanh vặn vẹo dữ dội.",
+      "dung": "Dư lực của trận văn long huyết đã phần nào kiềm chế được uy áp khủng khiếp của Tổ Long Hồn.",
+      "sai": "Thái Cổ Tổ Long Hồn toàn thịnh gầm vang, cuốn theo cả biển long khí phong bạo tràn ngập đại điện."
+    },
+    "dau_to_long_yeu": {
+      "loi_ke": "Dù uy thế đã suy giảm đôi phần, từng cú vung long trảo của Tổ Long Hồn vẫn mang theo sức mạnh nghiền nát sơn hà.",
+      "thang": "Ngươi lấy đạo tâm chống lại long uy, cuối cùng khiến Tổ Long Hồn gầm nhẹ thừa nhận bản lĩnh rồi hóa thành điểm kim quang.",
+      "thua": "Một đạo long uy bất ngờ bùng nổ đánh tan phòng ngự khiến ngươi văng khỏi long điện."
+    },
+    "dau_to_long_manh": {
+      "loi_ke": "Tổ Long Hồn bộc phát uy áp đỉnh phong thời thái cổ, thiên địa long khí hóa thành cơn lốc hủy diệt quét sạch mọi vật cản.",
+      "thang": "Qua trận tử chiến kinh thiên động địa, ngươi phá vỡ mọi đòn công kích khiến Tổ Long Hồn tâm phục khẩu phục.",
+      "thua": "Thực lực chí tôn của long tộc quá áp đảo, một đạo long trảo đánh bật ngươi ra tận ngoài cửa mộ."
+    },
+    "thu_long_nguyen": {
+      "loi_ke": "Nơi sâu nhất của long điện bừng sáng, để lộ khối Thái Cổ Long Nguyên tỏa ra khí tức đại đạo mênh mông.",
+      "nhan": {
+        "hop_nhat_long_to_an": "Lấy long văn đã ngộ cộng hưởng hoàn toàn với Long Tổ Ấn",
+        "thu_thai_co_long_nguyen": "Cẩn trọng tiếp nhận phần tinh hoa căn bản của Thái Cổ Long Nguyên"
+      }
+    },
+    "dai_thanh_long_mo": {
+      "loi_ke": "Long Tổ Ấn và toàn bộ cảm ngộ long đạo dung nhập trọn vẹn vào cơ thể ngươi. Toàn bộ Long Mộ ngân vang tiếng long ngâm rồi hóa thành long khí tan biến giữa chư thiên."
+    },
+    "thanh_long_mo": {
+      "loi_ke": "Ngươi thu nhận trọn vẹn phần tinh hoa trong long điện cùng lượng lớn linh thạch cổ. Khi ngươi bước ra ngoài, dãy núi Long Mộ từ từ khép lại rồi biến mất vĩnh viễn."
+    },
+    "bi_long_uy_day_lui": {
+      "loi_ke": "Một đạo long uy cuồng bạo đánh bật ngươi khỏi Long Mộ trong tình trạng thương tích nặng nề và tu vi hao tổn. Cánh cửa long ngọc chậm rãi khép lại, chờ đợi ngày ngươi quay lại."
+    }
+  }
+}

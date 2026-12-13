@@ -6,11 +6,15 @@ from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBa
                     TongMon, VatPhamSoHuu, db, ghi_thang)
 
 # Chỗ đặt địa điểm cấp Đại trên bản đồ (x%, y%), theo thứ tự mốc.
-CHO_DIA_DIEM = ((10, 17), (90, 33), (48, 52), (9, 64), (38, 76), (91, 61))
+CHO_DIA_DIEM = ((10, 17), (90, 33), (48, 52), (9, 64), (38, 76), (91, 61), (74, 18), (13, 41), (68, 57), (93, 88))
 MUC = {"ngoai_mon": (("nhiem_vu", "Nhiệm Vụ Đường"), ("dien_vo", "Diễn Võ Trường"), ("tang_kinh", "Tàng Kinh Các")),
        "noi_mon": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các")),
        "chan_truyen": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các"), ("ban_menh", "Bản Mệnh"),
-                       ("tran_tong", "Trấn Tông Điện"))}
+                       ("tran_tong", "Trấn Tông Điện")),
+       "thanh_tu": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các"), ("ban_menh", "Bản Mệnh"),
+                    ("tran_tong", "Trấn Tông Điện"), ("cam_dia", "Cấm Địa Tổ Sư"))}
+# Mục chỉ hiện khi the_gioi.json có khóa này (không có = chưa mở).
+MUC_CAN_KHOA = {"ban_menh": "chan_truyen", "tran_tong": "chan_truyen"}
 TEN_DICH = ("Yêu thú", "Tán tu chặn đường", "Đạo tặc", "Yêu lang", "Tà tu")
 TEN_DONG_MON = ("Sư huynh", "Sư tỷ", "Sư đệ", "Sư muội")
 
@@ -70,6 +74,15 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         return {ma: {**m, "gia_ch": tg.gia_doi(m["gia"], cfg["bao_kho"]["he_so_gia"])}
                 for ma, m in kho()[0].items() if m["pham"] in pham and ma not in rieng}
 
+    def cam_dia_ds():
+        """Trạng thái Cấm Địa Tổ Sư: đã lấy, số tháng còn ẩn, đã có kịch bản chưa."""
+        cho = db.session.get(ChoDiaDiem, "cam_dia")
+        thang = db.session.get(HoSo, 1).thang_tu_luyen
+        kb = kich_ban_ds.get("dia_diem_cam_dia")
+        return {"da_lay": "cam_dia" in db.session.get(TienTrinhTheGioi, 1).da_lay,
+                "cho": ct.thang_con(cho.thang_hien_lai, thang) if cho else 0,
+                "ten": kb["nd"]["ten"] if kb else None}
+
     def ban_menh_ds(ctc):
         tien, ds = db.session.get(TienTrinhChanTruyen, 1), kho()[0]
         canh = cv.vi_tri(db.session.get(Character, 1).level, realms)[0]
@@ -91,7 +104,8 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         """{mã: (mục nội dung, x, y)} địa điểm đã đạt mốc, chưa lấy, có kịch bản và không đang chờ hiện lại."""
         char = db.session.get(Character, 1)
         da_lay = db.session.get(TienTrinhTheGioi, 1).da_lay
-        noi_dung = {m["ma"]: m for m in sk.load_su_kien(thu_muc_su_kien)[0].get("dai", [])}
+        du_lieu = sk.load_su_kien(thu_muc_su_kien)[0]
+        noi_dung = {m["ma"]: m for cap in ("dai", "thien") for m in du_lieu.get(cap, [])}
         moc = sorted(cfg["dia_diem"]["moc"].items(), key=lambda x: (x[1], x[0]))
         thang = db.session.get(HoSo, 1).thang_tu_luyen
         cho = {c.ma for c in ChoDiaDiem.query.filter(ChoDiaDiem.thang_hien_lai > thang)}
@@ -102,7 +116,7 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
 
     def su_kien_cua(muc):
         thang = db.session.get(HoSo, 1).thang_tu_luyen  # đổi biến thể theo thời gian
-        return {"loai": "co_duyen", "cap": "dai", "ma": muc["ma"], "bv": thang % len(muc["bien_the"])}
+        return {"loai": "co_duyen", "cap": "thien" if muc["ma"].startswith("thien") else "dai", "ma": muc["ma"], "bv": thang % len(muc["bien_the"])}
 
     def bo_sung(bd):
         cfg = tg.load()
@@ -113,14 +127,15 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         chon = (request.view_args or {}).get("dia_diem") or request.args.get("dia_diem")
         if chon in mo:
             cho = su_kien_cua(mo[chon][0])
-            bd["dai"] = {**sk.mo_ta({"dai": [mo[chon][0]]}, cho), "ma": chon}
+            bd["dai"] = {**sk.mo_ta({cho["cap"]: [mo[chon][0]]}, cho), "ma": chon}
             bd["chon"] = None
             return bd
         bd["dia_diem"] = [{"ma": ma, "ten": m["ten"], "x": x, "y": y} for ma, (m, x, y) in mo.items()]
         noi = bd["chon"]["ma"] if bd["chon"] else None
         if noi not in MUC or not mo_muc(noi):
             return bd
-        cac = MUC[noi] if cfg.get("chan_truyen") or noi != "chan_truyen" else MUC[noi][:2]
+        cac = tuple(m for m in MUC[noi] if MUC_CAN_KHOA.get(m[0], "dia_diem") in cfg
+                    and (m[0] != "cam_dia" or "cam_dia" in cfg["dia_diem"]["moc"]))
         muc = request.args.get("muc")
         muc = muc if muc in dict(cac) else cac[0][0]
         bd.update(cac_muc=cac, muc=muc, noi_muc=noi,
@@ -131,6 +146,8 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
             bd["dien_vo"] = cfg["dien_vo"]
         elif muc == "tang_kinh":
             bd["tang_kinh"] = cong_phap_doi(cfg)
+        elif muc == "cam_dia":
+            bd["cam_dia"] = cam_dia_ds()
         elif muc == "ban_menh":
             bd["ban_menh"] = ban_menh_ds(cfg["chan_truyen"])
         elif muc == "tran_tong":
@@ -281,6 +298,19 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         cfg = tg.load()
         if not cfg or dia_diem not in dia_diem_mo(cfg):
             return bao("ban_do", "Nơi này không còn gì để tìm.")
+        return vao_dia_diem(dia_diem)
+
+    @app.post("/ban-do/cam-dia")
+    def cam_dia():
+        cfg = tg.load()
+        if not cfg or not mo_muc("thanh_tu") or "cam_dia" not in cfg["dia_diem"]["moc"]:
+            abort(404)
+        st = cam_dia_ds()
+        if not st["ten"] or st["da_lay"] or st["cho"]:
+            return bao("ban_do", "Cấm Địa lúc này không thể vào.")
+        return vao_dia_diem("cam_dia")
+
+    def vao_dia_diem(dia_diem):
         if KichBanDangChay.query.filter_by(xong=False).first():
             return bao("ban_do", "Hãy hoàn thành sự kiện đang dở trước.")
         cd = db.session.get(ChienDau, 1)

@@ -1,0 +1,93 @@
+{
+  "ten": "Hỗn Độn Khai Thiên Địa",
+  "nut": {
+    "cong_da_khai_thien": {
+      "loi_ke": "Giữa vùng tinh không không trời không đất, những luồng khí hỗn độn cuộn trào sinh ra vô số lôi đình khai thiên. Dưới gốc thần thụ khổng lồ với từng chiếc lá phản chiếu một thế giới là chiếc cổng đá cổ khắc tên Khai Thiên Bí Tàng.",
+      "nhan": {
+        "quan_sat_chiec_la_the_gioi": "Lắng lòng quan sát hư ảnh thế giới trên từng chiếc lá để phân biệt thực ảo",
+        "tien_vao_dong_loi_dinh": "Rẽ sang vùng lôi vân cuộn xoáy nơi lôi đình khai thiên hội tụ",
+        "buoc_thang_vao_tran": "Không do dự, bước thẳng qua cổng đá vào trung tâm hỗn độn"
+      }
+    },
+    "dong_loi_dinh_khai_thien": {
+      "loi_ke": "Những tia lôi đình khai thiên đồng loạt ngưng tụ thành lôi linh hung bạo mang theo sức mạnh phá hủy thuở sơ khai.",
+      "thang": "Ngươi chém tan lôi linh, thu được một tia tinh hoa khai thiên cùng lượng lớn linh thạch cổ vương lại giữa hư không.",
+      "thua": "Dư chấn lôi đình làm kinh mạch ngươi tê dại và trọng thương trước khi kịp rời vùng lôi vân."
+    },
+    "thang_loi_linh": {
+      "loi_ke": "Tia tinh hoa khai thiên lơ lửng nơi đầu ngón tay, ẩn chứa uy năng định trụ mắt trận hỗn độn.",
+      "nhan": {
+        "tien_vao_tran_1": "Mang theo tinh hoa khai thiên tiến vào đại trận"
+      }
+    },
+    "thua_loi_linh": {
+      "loi_ke": "Ngươi cắn răng áp chế thương thế do lôi kiếp rồi tiến vào sâu trong hỗn độn.",
+      "nhan": {
+        "tien_vao_tran_2": "Bước vào vùng đại trận hỗn độn"
+      }
+    },
+    "tang_hon_don_chuyen_hoa": {
+      "loi_ke": "Hỗn Độn Khai Thiên Trận biến hóa khôn lường, không gian và thời gian đảo lộn tạo thành vô số thiên địa giả lập bủa vây bốn phía.",
+      "dung": "Nhờ ghi nhớ ánh phản chiếu thực ảo trên tán thần thụ, ngươi lặng lẽ nhìn thấu từng tầng ảo ảnh và bước thẳng về trung tâm.",
+      "sai": "Thực tại và hư ảo đan xen hỗn loạn khiến ngươi rất khó phân định phương hướng."
+    },
+    "vuot_ao_canh_em": {
+      "loi_ke": "Vô số thế giới giả lập lần lượt tan biến như sương khói, để lộ gốc Khai Thiên Thần Thụ sừng sững ngay trước mắt.",
+      "nhan": {
+        "toi_duoi_than_thu_1": "Bước tới dưới tán thần thụ"
+      }
+    },
+    "vuot_ao_canh_kho": {
+      "loi_ke": "Từng mảng không gian xung quanh liên tục nứt vỡ rồi tái lập theo nhịp vận chuyển khó đoán của đại trận.",
+      "nhan": {
+        "pha_vo_the_gioi_gia": "Dốc toàn bộ linh lực đánh nát lớp thế giới giả trước mặt để mở lối",
+        "te_linh_thach_dinh_vi": "Dùng linh thạch tạo mốc định vị không gian giữ vững phương hướng"
+      }
+    },
+    "bi_khong_gian_sup_do": {
+      "loi_ke": "Một thế giới giả lập bất ngờ sụp đổ cuốn phăng hộ thể linh lực khiến ngươi trọng thương văng ra sát gốc thần thụ.",
+      "nhan": {
+        "thoat_toi_than_thu": "Gượng sức đứng dậy dưới gốc thần thụ"
+      }
+    },
+    "goc_than_thu": {
+      "loi_ke": "Dưới gốc Khai Thiên Thần Thụ tràn ngập sinh cơ khai thiên cổ xưa, đồng thời mắt trận trung tâm cũng đang chực chờ thức tỉnh.",
+      "nhan": {
+        "hap_thu_sinh_co_dieu_tuc": "Mượn chút sinh cơ quanh gốc cây để điều tức xoa dịu thương thế",
+        "dung_tinh_hoa_dinh_mat_tran": "Rót tinh hoa khai thiên vừa đoạt được để tạm thời khóa chặt mắt trận",
+        "cham_tay_vao_than_thu": "Vươn tay chạm thẳng vào thân thần thụ nghênh đón khảo nghiệm cuối"
+      }
+    },
+    "tam_tran_khai_thien": {
+      "loi_ke": "Từ lõi Hỗn Độn Khai Thiên Trận hiện ra một tôn Trận Linh không hình cố định, hội tụ cả ngũ hành âm dương và sức mạnh khai thiên.",
+      "dung": "Mắt trận bị khóa chặt tạm thời khiến biến hóa của Trận Linh chậm đi vài phần rõ rệt.",
+      "sai": "Trận Linh vận chuyển trọn vẹn uy lực của đại trận cổ nhất thiên địa, khí thế ngập tràn tinh không."
+    },
+    "dau_tran_linh_yeu": {
+      "loi_ke": "Dù mắt trận đã khựng lại, từng đòn công kích từ hỗn độn chi khí vẫn đủ làm tan rã mọi pháp bảo thông thường.",
+      "thang": "Ngươi nắm bắt đúng nhịp biến đổi rồi phá vỡ lõi trận, khiến Trận Linh tan thành điểm sáng rực rỡ.",
+      "thua": "Một luồng hỗn độn chi khí quét ngang đánh bật ngươi ra khỏi tâm trận."
+    },
+    "dau_tran_linh_manh": {
+      "loi_ke": "Trận Linh toàn thịnh liên tục mô phỏng thiên địa sụp đổ nhằm xóa sổ mọi dấu vết tồn tại của kẻ xâm nhập.",
+      "thang": "Qua cuộc đại chiến nghẹt thở giữa vô tận tinh không, ngươi cuối cùng cũng khuất phục được ý chí của đại trận khai thiên.",
+      "thua": "Hỗn độn chi khí áp đảo nghiền nát phòng ngự khiến ngươi trọng thương văng khỏi cổng đá."
+    },
+    "chon_ban_nguyen": {
+      "loi_ke": "Thần thụ rung lá đổ xuống một luồng bản nguyên tinh thuần cùng Hỗn Độn Đạo Chủng và bộ Khai Thiên Thần Quyết.",
+      "nhan": {
+        "luyen_hoa_hon_don_dao_chung": "Lấy cảm ngộ thực ảo đã thông suốt để dung hợp trọn vẹn mảnh thế giới bản nguyên",
+        "thu_khai_thien_than_quyet": "Cẩn trọng tiếp nhận Khai Thiên Thần Quyết và luồng bản nguyên căn bản"
+      }
+    },
+    "dai_thanh_khai_thien": {
+      "loi_ke": "Toàn bộ hỗn độn thu nhỏ lại thành một điểm sáng dung nhập vào thần hồn ngươi, mở ra huyền cơ khai thiên lập địa. Khai Thiên Bí Tàng từ đây trở thành cơ duyên độc nhất vô nhị thuộc về ngươi."
+    },
+    "thanh_khai_thien": {
+      "loi_ke": "Ngươi thu nhận được bản nguyên khai thiên cùng lượng lớn linh thạch cổ. Cổng đá và thần thụ lặng lẽ thu mình tan biến vào tinh không sâu thẳm."
+    },
+    "bi_hon_don_nuot_chung": {
+      "loi_ke": "Luồng hỗn độn chi khí đẩy ngươi văng ngược ra ngoài cổng đá trong tình trạng trọng thương và tu vi suy giảm nặng nề. Thần thụ dần ẩn vào hỗn độn, chờ đợi ngày ngươi đủ thực lực quay lại."
+    }
+  }
+}

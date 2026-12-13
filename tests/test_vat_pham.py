@@ -13,7 +13,7 @@ from tests.test_tong_mon import CFG
 
 def test_noi_dung_hop_le():
     ds, loi = vp.load()
-    assert loi == 0 and len(ds) == 132
+    assert loi == 0 and len(ds) == 135
 
 
 def test_khac_he_con_mot_nua():
@@ -70,7 +70,8 @@ def test_moi_phu_that_deu_co_hieu_ung_kem_dung_so():
     phu = [m for m in ds.values() if m["kieu"] == "phu"]
     assert phu and all(m["hieu_ung"] for m in phu)
     for m in phu:
-        assert f"{vp.phan_tram(m)}%" in m["hieu_ung"], m["ma"]
+        if m["loai"] not in vp.LOAI_KHONG_SO:  # phù hộ mệnh không có số
+            assert f"{vp.phan_tram(m)}%" in m["hieu_ung"], m["ma"]
     assert all("hieu_ung" not in m for m in ds.values() if m["kieu"] == "phap_bao")
 
 
