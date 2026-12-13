@@ -1,6 +1,7 @@
 <section class="cave">
   <div class="figure{% if ho_so.linh_can %} sao{{ ho_so.linh_can.sao }}{% endif %}" aria-hidden="true">
-    <img src="{{ url_for('static', filename='hinh/dong_phu.png') }}" alt="">
+    <img class="canh" src="{{ url_for('static', filename='hinh/dong_phu_nen.webp') }}" alt="">
+    <img class="nhan-vat" src="{{ url_for('static', filename='hinh/nhan_vat.png') }}" alt="">
   </div>
   <p class="status">{% if ho_so.linh_can %}Linh căn {{ ho_so.linh_can.he | join(", ") }}{% else %}Linh căn chưa thức tỉnh{% endif %}
     · {% if dang_tu %}{{ dang_tu.ten }}{% if not dang_hieu_luc %} (tạm ngưng){% endif %}{% else %}Chưa tu công pháp{% endif %}{% if tran_dang %}

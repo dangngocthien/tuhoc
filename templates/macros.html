@@ -2,3 +2,5 @@
 {% for n, ten in do_kho.items() %}<option value="{{ n }}"{% if n == chon %} selected{% endif %}>Độ khó: {{ ten }}</option>
 {% endfor %}
 {% endmacro %}
+
+{% macro icon_he(he) %}{% set f = {"Kim": "kim", "Mộc": "moc", "Thủy": "thuy", "Hỏa": "hoa", "Thổ": "tho", "Lôi": "loi", "Băng": "bang", "Phong": "phong", "Quang": "quang", "Ám": "am"}.get(he) %}{% if f %}<img class="icon-he" src="{{ url_for('static', filename='hinh/he/' ~ f ~ '.png') }}" alt="" title="{{ he }}">{% endif %}{% endmacro %}

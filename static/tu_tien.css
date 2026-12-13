@@ -75,9 +75,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Động Phủ */
 .cave { display: flex; flex-direction: column; align-items: center; }
-.figure { --mau: #7fa89a; width: min(15rem, 70vw); }
-.figure img { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 14px var(--mau); animation: tho 4s ease-in-out infinite alternate; }
-@keyframes tho { to { transform: scale(1.04); box-shadow: 0 0 34px var(--mau); } }
+.figure { --mau: #7fa89a; position: relative; display: flex; align-items: flex-end; justify-content: center; width: min(34rem, 100%); aspect-ratio: 16 / 9; }
+.figure .canh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; box-shadow: 0 0 14px var(--mau); animation: sang 4s ease-in-out infinite alternate; }
+.figure .nhan-vat { position: relative; height: 66%; width: auto; margin-bottom: 3%; transform-origin: bottom; animation: tho 4s ease-in-out infinite alternate; }
+@keyframes tho { to { transform: scale(1.03); } }
+@keyframes sang { to { box-shadow: 0 0 34px var(--mau); } }
 .status { margin: 0.4rem 0 1rem; text-align: center; color: var(--muc-nhat); }
 .cave .panel { width: min(100%, 28rem); }
 .amount { margin: 0; font-size: 3.4rem; line-height: 1.1; font-weight: 700; color: var(--kim-dam); }
@@ -116,6 +118,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .card p { margin: 0 0 0.5rem; font-size: 0.9rem; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .badge { padding: 0 0.5rem; font-size: 0.8rem; background: rgba(24, 40, 43, 0.07); border-radius: 4px; }
+.icon-he { width: 1.3em; height: 1.3em; margin-right: 0.2em; vertical-align: -0.25em; }
+.icons-he { display: flex; justify-content: center; gap: 0.3rem; }
+.orb .icon-he, .gacha-card .icon-he { width: 2.6rem; height: 2.6rem; margin: 0; }
 .desc { color: var(--muc-nhat); }
 .buff { color: var(--ngoc-dam); }
 .card > button, .card > .tag { margin-top: auto; align-self: stretch; text-align: center; }

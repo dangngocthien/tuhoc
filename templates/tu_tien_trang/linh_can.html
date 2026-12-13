@@ -1,10 +1,11 @@
+{% from "macros.html" import icon_he %}
 {% set cho = ho_so.linh_can_cho %}
 {% if cho %}
 <div class="gacha" role="dialog" aria-modal="true" aria-labelledby="gacha-ten">
   <div class="gacha-card sao{{ cho.sao }}">
     <p class="stars">{{ "★" * cho.sao }}</p>
     <h2 id="gacha-ten">{{ cho.ten }}</h2>
-    <p class="he">{{ cho.he | join(" · ") }}</p>
+    <p class="he">{% for h in cho.he %}{{ icon_he(h) }}{% endfor %}<br>{{ cho.he | join(" · ") }}</p>
     <p>Hệ số linh lực ×{{ cho.he_so }}</p>
     {% if ho_so.linh_can %}<p class="hint">Đang có: {{ ho_so.linh_can.ten }} ({{ ho_so.linh_can.he | join(", ") }}) ×{{ ho_so.linh_can.he_so }}</p>{% endif %}
     <div class="row">
@@ -20,6 +21,7 @@
   {% if ho_so.linh_can %}
   <div class="orb sao{{ ho_so.linh_can.sao }}">
     <span class="stars">{{ "★" * ho_so.linh_can.sao }}</span>
+    <span class="icons-he">{% for h in ho_so.linh_can.he %}{{ icon_he(h) }}{% endfor %}</span>
     <strong>{{ ho_so.linh_can.he | join(" · ") }}</strong>
     <span>{{ ho_so.linh_can.ten }} ×{{ ho_so.linh_can.he_so }}</span>
   </div>
