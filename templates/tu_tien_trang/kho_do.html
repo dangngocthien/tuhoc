@@ -2,6 +2,12 @@
 {% set pham = request.args.get("pham") if request.args.get("pham") in cac_pham else "tat_ca" %}
 <section class="panel">
   <h2>Kho Đồ</h2>
+  <link rel="stylesheet" href="{{ url_for('static', filename='kho_do.css') }}">
+  {% set deo = [] %}
+  {% for ma, x in kho_do.items() if x.deo and vat_pham[ma].kieu in ("phap_bao", "phu") %}{% set m = vat_pham[ma] %}{% set _ = deo.append({"ma": ma, "kieu": m.kieu, "ten": m.ten, "he": m.he or "", "pham": m.pham}) %}{% endfor %}
+  <div class="kd-canh" aria-hidden="true">
+    <canvas class="kd-pixel" width="200" height="140" data-he="{{ ho_so.linh_can.he[0] if ho_so.linh_can else '' }}" data-tran="{{ 1 if tran_dang else 0 }}" data-tran-he="{{ (tran_dang.he or '') if tran_dang else '' }}" data-deo='{{ deo | tojson }}'></canvas>
+  </div>
   {% if loi_vat_pham %}<p class="warn">Có {{ loi_vat_pham }} mục lỗi trong nội dung vật phẩm.</p>{% endif %}
   <div class="filters" role="group" aria-label="Loại vật phẩm">
     {% for ma, ten in [("phap_bao", "Pháp Bảo"), ("phu", "Phù Lục"), ("tran_phap", "Trận Pháp"), ("dan_duoc", "Đan Dược")] %}
@@ -45,4 +51,5 @@
     <p class="hint">Không có vật phẩm nào ở mục này. Mua ở Phường Thị hoặc đánh thắng trong Lịch Luyện.</p>
     {% endfor %}
   </div>
+  <script src="{{ url_for('static', filename='kho_do.js') }}"></script>
 </section>

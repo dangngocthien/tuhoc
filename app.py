@@ -3,6 +3,7 @@
 Trang học ("/") chỉ quản lý việc cần làm, không biết gì về trò chơi.
 Trang tu tiên ("/tu-tien") đọc các việc đã xong và đổi chúng thành linh lực.
 """
+import mimetypes
 import random
 from datetime import datetime
 
@@ -20,6 +21,9 @@ from models import (ghi_thang, ChienDau, Character, KeThu, KichBanDangChay, Cong
 
 DO_KHO = {1: "Nhẹ", 2: "Vừa", 3: "Khá", 4: "Khó", 5: "Rất khó"}
 LOI_FORM = "Hãy nhập tên việc và chọn độ khó."
+
+# Windows có thể trả .js dưới dạng text/plain, khiến trình duyệt không nạp được module (static/pixelfx).
+mimetypes.add_type("text/javascript", ".js")
 
 
 def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien=sk.THU_MUC, rng=None,

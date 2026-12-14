@@ -1,0 +1,3 @@
+/* Cảnh nhân vật ở Kho Đồ (pixel, vẽ bằng static/kho_do.js). */
+.kd-canh { display: block; width: 100%; max-width: 34rem; margin: 0 auto 0.8rem; }
+.kd-pixel { display: block; width: 100%; height: auto; image-rendering: pixelated; }
