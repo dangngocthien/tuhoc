@@ -28,7 +28,8 @@ body {
 .back { padding: 0.4rem 0.9rem; font: inherit; color: var(--ngoc-dam); text-decoration: none; background: rgba(245, 247, 242, 0.7); border: 1px solid rgba(44, 122, 104, 0.45); border-radius: 999px; cursor: pointer; }
 .back:hover { background: var(--giay); }
 
-main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 2rem; }
+main { max-width: 64rem; min-height: 100vh; margin: 0 auto; padding: 0 1.25rem 2rem; display: flex; flex-direction: column; }
+.screen { margin-block: auto; }
 h2 { margin: 0 0 0.7rem; font-size: 1.35rem; }
 .hint { color: var(--muc-nhat); font-size: 0.92rem; }
 .warn { color: #8a3b1c; }

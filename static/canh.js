@@ -22,3 +22,23 @@
     if (mo) { dongTo(p); } else { p.hidden = true; }
   });
 })();
+
+/* Diễn Võ Trường: bấm đối thủ trên lôi đài thì mở thẻ chi tiết. */
+(function () {
+  function popup() { return document.getElementById("dv-popup"); }
+  function dong(p) { p.querySelectorAll("[data-dv-ct]").forEach(function (e) { e.hidden = true; }); p.hidden = true; }
+  document.addEventListener("click", function (e) {
+    var p = popup();
+    if (!p) return;
+    if (e.target.closest("[data-dv-dong]") || e.target === p) { dong(p); return; }
+    var d = e.target.closest("[data-dv-i]");
+    if (d) {
+      var ct = p.querySelector('[data-dv-ct="' + d.getAttribute("data-dv-i") + '"]');
+      if (ct) { ct.hidden = false; p.hidden = false; }
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    var p = popup();
+    if (e.key === "Escape" && p && !p.hidden) dong(p);
+  });
+})();

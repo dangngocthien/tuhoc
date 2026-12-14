@@ -36,6 +36,39 @@ def chon_mau(ds_mau, khoa, so):
     return [ra[i % len(ra)] for i in range(so)]
 
 
+def chon_doi_thu(khoa, so, ten_ds, he_ds, so_sprite):
+    """`so` đối thủ Diễn Võ Trường (tên, hệ, số sprite); cùng `khoa` thì ra cùng kết quả."""
+    r = random.Random(khoa)
+    return [{"ten": r.choice(ten_ds), "he": r.choice(he_ds), "sprite": r.randrange(so_sprite) + 1} for _ in range(so)]
+
+
+SPRITE_VU_KHI = {"kiem": 1, "quyen": 2, "song_dao": 3, "con": 4}
+
+
+def level_dong_mon(x, thang, tu_chat, max_level):
+    """Tầng hiện tại của đồng môn: tầng gốc + tháng tu luyện / số tháng mỗi tầng của tư chất."""
+    tc = (tu_chat or {}).get(x.get("tu_chat"))
+    return min(max_level, x["level"] + (thang // tc["thang_moi_tang"] if tc else 0))
+
+
+def chon_dong_mon(ds, level_ta, chenhs, thang, tu_chat, khoa, max_level):
+    """Mỗi mức `chenh` một đồng môn khác nhau: bốc ngẫu nhiên (theo `khoa`) trong 3 người có tầng gần `level_ta + chenh` nhất.
+
+    Trả về None nếu không đủ người; mỗi mục có thêm `level_hien` và `sprite`.
+    """
+    if len(ds) < len(chenhs):
+        return None
+    r, dung, ra = random.Random(khoa), set(), []
+    for chenh in chenhs:
+        dich = max(1, min(max_level, level_ta + chenh))
+        con = sorted((x for x in ds if x["ma"] not in dung),
+                     key=lambda x: (abs(level_dong_mon(x, thang, tu_chat, max_level) - dich), r.random()))[:3]
+        x = r.choice(con)
+        dung.add(x["ma"])
+        ra.append({**x, "level_hien": level_dong_mon(x, thang, tu_chat, max_level), "sprite": SPRITE_VU_KHI[x["vu_khi"]]})
+    return ra
+
+
 def gia_doi(gia, he_so):
     """Giá cống hiến quy từ giá linh thạch."""
     return max(1, round(gia * he_so))

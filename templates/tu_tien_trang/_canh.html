@@ -14,6 +14,31 @@
   </div>
   {{ hud() }}
 </section>
+{% elif bd.muc == "dien_vo" %}
+{% set q = "?noi=" ~ bd.noi_muc ~ "&muc=dien_vo" %}
+<section class="canh" aria-label="Diễn Võ Trường">
+  <div class="canh-stage" style="background-image: url('{{ anh }}dien_vo_truong.webp')">
+    {% for n in bd.dien_vo %}
+    <button type="button" class="dv-doi dv-{{ loop.index }}" data-dv-i="{{ loop.index0 }}" aria-label="{{ n.ten }}"><img src="{{ url_for('static', filename='hinh/doi_thu/doi_thu_' ~ n.sprite ~ '.png') }}" alt=""><span class="canh-nhan">{{ n.ten }}</span></button>
+    {% endfor %}
+  </div>
+  {{ hud() }}
+  <a class="canh-lui" href="{{ goc }}" hx-get="{{ goc }}" hx-target="#main" hx-push-url="true" data-may>← Ngoại Môn</a>
+</section>
+<div class="nv-popup" id="dv-popup" hidden>
+  {% for n in bd.dien_vo %}
+  <div class="nv-to-lon" data-dv-ct="{{ loop.index0 }}" hidden>
+    <h3>{{ n.ten }}</h3>
+    <p><small>{% if n.chuc_danh %}{{ n.chuc_danh }} · {% endif %}{{ n.tang }} · hệ {{ n.he }} · {{ n.ten_muc }}</small></p>
+    {% if n.vu_khi_ten or n.phap_bao or n.cong_phap %}<p><small>{% if n.vu_khi_ten %}Vũ khí: {{ n.vu_khi_ten }}. {% endif %}{% if n.phap_bao %}Pháp bảo: {{ n.phap_bao | join(", ") }}. {% endif %}{% if n.cong_phap %}Công pháp: {{ n.cong_phap }}.{% endif %}</small></p>{% endif %}
+    {% if n.cau_cua_mieng %}<p><em>“{{ n.cau_cua_mieng }}”</em></p>{% endif %}
+    <p><small>Thắng: +{{ n.cong_hien[0] }}–{{ n.cong_hien[1] }} cống hiến, +{{ n.danh_tieng }} danh tiếng.</small></p>
+    <p class="hint">Đấu tập: thua không mất gì.</p>
+    <button type="button" class="primary" hx-post="/ban-do/dien-vo{{ q }}" hx-vals='{"chon": "{{ loop.index0 }}"}' hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Đấu (1 lượt)</button>
+    <button type="button" class="ghost" data-dv-dong>Thôi</button>
+  </div>
+  {% endfor %}
+</div>
 {% else %}
 {% set q = "?noi=" ~ bd.noi_muc ~ "&muc=nhiem_vu" %}
 {% set slot = ["s1", "s6", "s3", "s4", "s5", "s8"] %}

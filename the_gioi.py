@@ -2,7 +2,7 @@
 from flask import abort, request
 
 from ban_do import NPC_O
-from game import chan_truyen as ct, combat, cong_phap as cph, cultivation as cv, su_kien as sk, the_gioi as tg, tong_mon as tm
+from game import chan_truyen as ct, combat, cong_phap as cph, cultivation as cv, dai_bi as dbi, su_kien as sk, the_gioi as tg, tong_mon as tm
 from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBanDangChay, TienTrinhChanTruyen, TienTrinhTheGioi,
                     TongMon, VatPhamSoHuu, db, ghi_thang)
 
@@ -18,6 +18,8 @@ MUC = {"ngoai_mon": (("nhiem_vu", "Nhiệm Vụ Đường"), ("dien_vo", "Diễn
 MUC_CAN_KHOA = {"ban_menh": "chan_truyen", "tran_tong": "chan_truyen"}
 TEN_DICH = ("Yêu thú", "Tán tu chặn đường", "Đạo tặc", "Yêu lang", "Tà tu")
 TEN_DONG_MON = ("Sư huynh", "Sư tỷ", "Sư đệ", "Sư muội")
+HE_DONG_MON = ("Kim", "Mộc", "Thủy", "Hỏa", "Thổ")
+SO_SPRITE_DOI_THU = 4  # static/hinh/doi_thu/doi_thu_1..4.png
 
 
 def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats, thu_muc_cong_phap,
@@ -35,11 +37,25 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     def tang_doi_thu(chenh):
         return max(1, min(cv.max_level(realms), db.session.get(Character, 1).level + chenh))
 
-    def dau(ten, chenh):
-        level, r = tang_doi_thu(chenh), app.rng
+    def dau(ten, chenh, he=None, level=None):
+        level, r = level or tang_doi_thu(chenh), app.rng
         return combat.dau_tap(nhan_vat()[0], stats, level, cv.vi_tri(level, realms)[0],
                               [x["ti_le"] for x in roots["bac"]], ten,
-                              r.choice(("Kim", "Mộc", "Thủy", "Hỏa", "Thổ")), r)
+                              he or r.choice(HE_DONG_MON), r)
+
+    def doi_thu_dien_vo(cfg):
+        """Đối thủ từng mức, bốc trước theo trạng thái (lượt, tháng) để hiện được và đấu đúng người đó."""
+        t, ho_so = db.session.get(TongMon, 1), db.session.get(HoSo, 1)
+        khoa = f"dv-{ho_so.thang_tu_luyen}-{t.luot}"
+        ten_ds = tm.load_dong_mon(thu_muc_tong_mon)  # có đồng môn có tên thì dùng, không thì bốc tên chung
+        ra = tg.chon_dong_mon(ten_ds, db.session.get(Character, 1).level, [m["chenh_tang"] for m in cfg["dien_vo"]],
+                              ho_so.thang_tu_luyen, (dbi.load() or {}).get("tu_chat"), khoa, cv.max_level(realms))
+        if ra:
+            return [{**muc, **d, "ten_muc": muc["ten"], "level": d["level_hien"],
+                     "tang": "%s tầng %s" % cv.ten_canh_gioi(d["level_hien"], realms)} for muc, d in zip(cfg["dien_vo"], ra)]
+        ds = tg.chon_doi_thu(f"dv-{ho_so.thang_tu_luyen}-{t.luot}", len(cfg["dien_vo"]), TEN_DONG_MON, HE_DONG_MON, SO_SPRITE_DOI_THU)
+        return [{**muc, **d, "ten_muc": muc["ten"], "tang": "%s tầng %s" % cv.ten_canh_gioi(tang_doi_thu(muc["chenh_tang"]), realms)}
+                for muc, d in zip(cfg["dien_vo"], ds)]
 
     def bang_nhiem_vu(cfg):
         t, ho_so, cd = db.session.get(TongMon, 1), db.session.get(HoSo, 1), db.session.get(ChienDau, 1)
@@ -161,7 +177,7 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         if muc == "nhiem_vu":
             bd["nhiem_vu"] = bang_nhiem_vu(cfg)
         elif muc == "dien_vo":
-            bd["dien_vo"] = cfg["dien_vo"]
+            bd["dien_vo"] = doi_thu_dien_vo(cfg)
         elif muc == "tang_kinh":
             bd["tang_kinh"] = cong_phap_doi(cfg)
         elif muc == "cam_dia":
@@ -223,12 +239,15 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     def dien_vo():
         if not mo_muc("ngoai_mon"):
             abort(404)
-        muc = chon_muc(tg.load(), "dien_vo")
+        cfg = tg.load()
+        chon_muc(cfg, "dien_vo")
+        muc = doi_thu_dien_vo(cfg)[int(request.form["chon"])]  # trước khi trừ lượt: đúng người đang hiện
         loi = luot_tong_mon()
         if loi:
             return bao("ban_do", loi)
-        ten = app.rng.choice(TEN_DONG_MON)
-        if dau(ten, muc["chenh_tang"])[0]:  # thua không hậu quả
+        ten = muc["ten"]
+        thang_dv = dau(ten, muc["chenh_tang"], muc["he"], muc.get("level"))[0]
+        if thang_dv:  # thua không hậu quả
             ch = app.rng.randint(*muc["cong_hien"])
             cong_cong_hien(ch)
             db.session.get(TienTrinhTheGioi, 1).danh_tieng += muc["danh_tieng"]
@@ -237,7 +256,7 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         else:
             tin = f"Thua {ten}. Đồng môn điểm tới là dừng, ngươi không hề hấn gì."
         db.session.commit()
-        return bao("ban_do", tin)
+        return bao("ban_do", tin, hieu_ung="co_duyen" if thang_dv else "")
 
     def tru_cong_hien(gia):
         t = db.session.get(TongMon, 1)

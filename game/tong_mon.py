@@ -45,6 +45,24 @@ def load_npc(thu_muc=THU_MUC):
     return [x for x in d if isinstance(x, dict) and x.get("ten")] if isinstance(d, list) else []
 
 
+HE = ("Kim", "Mộc", "Thủy", "Hỏa", "Thổ")
+VU_KHI = ("kiem", "quyen", "song_dao", "con")
+
+
+def load_dong_mon(thu_muc=THU_MUC):
+    """Đệ tử đồng môn có tên (data/noi_dung/tong_mon/dong_mon.json, danh sách) cho Diễn Võ Trường và Đại Bỉ sau này.
+
+    Thiếu, hỏng hay mục sai (thiếu ma/ten, hệ hay vũ khí lạ, level không phải số 1 đến 81) thì bỏ mục đó.
+    """
+    try:
+        d = json.loads((thu_muc / "dong_mon.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return []
+    ok = lambda x: (isinstance(x, dict) and x.get("ma") and x.get("ten") and x.get("he") in HE and x.get("vu_khi") in VU_KHI
+                    and isinstance(x.get("level"), int) and 1 <= x["level"] <= 81)
+    return [x for x in d if ok(x)] if isinstance(d, list) else []
+
+
 def _npc_theo_chuong(ds_ch1, noi_ch1, ds_moi):
     """[(chương, nơi đứng, NPC)] gộp NPC chương 1 (nơi theo vai) và NPC chương 2 đến 4 (nơi theo chương)."""
     ra = [(1, noi_ch1.get(x.get("vai")), x) for x in ds_ch1 if isinstance(x, dict) and x.get("ten")]

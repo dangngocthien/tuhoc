@@ -178,3 +178,29 @@ def test_chuyen_da_lay_cu(tmp_path):
         db.session.commit()
     b = create_app(uri, thu_muc_cong_phap=tmp_path, thu_muc_su_kien=tmp_path)
     assert lay(b, TienTrinhTheGioi, "da_lay") == ["dai_02"]
+
+
+def test_canh_dien_vo_doi_thu_boc_truoc(app):
+    dat(app, TongMon, chuc_vi="ngoai_mon", luot=2)
+    a = app.test_client().get("/ban-do/ngoai-mon?muc=dien_vo").get_data(as_text=True)
+    b = app.test_client().get("/ban-do/ngoai-mon?muc=dien_vo").get_data(as_text=True)
+    assert "dien_vo_truong.webp" in a and "dv-popup" in a and "data-dv-ct=" in a and "doi_thu_" in a
+    assert a.count("data-dv-ct=") == b.count("data-dv-ct=") and a == b  # cùng trạng thái thì cùng đối thủ
+
+
+def test_chon_dong_mon_theo_tang():
+    from game import the_gioi as tg
+    ds = [{"ma": f"m{i}", "ten": f"Ten {i}", "level": i, "vu_khi": "kiem", "he": "Kim"} for i in range(1, 21)]
+    ra = tg.chon_dong_mon(ds, 10, [-2, 0, 2], 0, {}, "k", 81)
+    assert len({x["ma"] for x in ra}) == 3 and all(abs(x["level_hien"] - (10 + c)) <= 2 for x, c in zip(ra, [-2, 0, 2]))
+    assert ra == tg.chon_dong_mon(ds, 10, [-2, 0, 2], 0, {}, "k", 81)  # cùng khóa, cùng người
+    assert tg.chon_dong_mon(ds[:2], 10, [-2, 0, 2], 0, {}, "k", 81) is None  # thiếu người thì dùng tên chung
+    # tư chất: tháng tu luyện làm đồng môn lên tầng
+    assert tg.level_dong_mon({"level": 5, "tu_chat": "kha"}, 28, {"kha": {"thang_moi_tang": 14}}, 81) == 7
+
+
+def test_load_dong_mon_bo_muc_sai(tmp_path):
+    from game import tong_mon as tm
+    (tmp_path / "dong_mon.json").write_text('[{"ma":"a","ten":"A","he":"Kim","vu_khi":"kiem","level":3},{"ma":"b","ten":"B","he":"Xấu","vu_khi":"kiem","level":3}]', encoding="utf-8")
+    assert [x["ma"] for x in tm.load_dong_mon(tmp_path)] == ["a"]
+    assert tm.load_dong_mon(tmp_path / "khong_co") == []

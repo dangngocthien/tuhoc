@@ -32,3 +32,10 @@ body:has(.canh) { overflow: hidden; }
 .nv-to.s8 { left: 67.6%; top: 57.1%; width: 11.9%; height: 27%; }
 .nv-to-lon { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); width: min(90%, 34rem); padding: 1.2rem; color: #3b2a18; background: #e8d9b0; border: 6px solid #5a3b22; box-shadow: 0 0 0 3px #2a1c10; }
 .nv-to-lon[hidden] { display: none; }
+
+/* Diễn Võ Trường: 3 đối thủ đứng trên lôi đài, bấm để xem rồi đấu. */
+.dv-doi { position: absolute; top: 46%; height: 32%; display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding: 0; font: inherit; cursor: pointer; background: transparent; border: var(--px, 3px) solid transparent; }
+.dv-doi img { height: 100%; width: auto; image-rendering: pixelated; pointer-events: none; }
+.dv-doi .canh-nhan { top: -4px; }
+.dv-doi:hover, .dv-doi:focus-visible { outline: none; border-color: #f2d36b; background: rgba(242, 211, 107, 0.12); }
+.dv-1 { left: 26%; } .dv-2 { left: 44%; } .dv-3 { left: 62%; }

@@ -48,6 +48,35 @@ def kiem(d):
     return loi
 
 
+def kiem_dong_mon(ds):
+    """Kiểm tra dong_mon.json: danh sách đệ tử có tên, mã không trùng, hệ / vũ khí / tầng hợp lệ."""
+    if not isinstance(ds, list):
+        return ["dong_mon.json: file phải là một danh sách [...]"]
+    loi, ma = [], set()
+    for i, x in enumerate(ds):
+        ten = tm.chu(x, "ten", mac_dinh=f"#{i}") if isinstance(x, dict) else f"#{i}"
+        if not isinstance(x, dict):
+            loi.append(f"dong_mon {ten}: phải là đối tượng {{...}}")
+            continue
+        for k in ("ma", "ten", "chuc_danh", "tinh_cach", "cau_cua_mieng", "tieu_su", "cong_phap"):
+            if not tm.chu(x, k):
+                loi.append(f"dong_mon {ten}: thiếu {k}")
+        if x.get("he") not in tm.HE:
+            loi.append(f"dong_mon {ten}: he phải là một trong {tm.HE}")
+        if x.get("vu_khi") not in tm.VU_KHI:
+            loi.append(f"dong_mon {ten}: vu_khi phải là một trong {tm.VU_KHI}")
+        if not isinstance(x.get("level"), int) or not 1 <= x["level"] <= 81:
+            loi.append(f"dong_mon {ten}: level phải là số nguyên 1 đến 81")
+        if x.get("tu_chat") not in ("kem", "kha", "gioi", "thien_tai"):
+            loi.append(f"dong_mon {ten}: tu_chat phải là kem, kha, gioi hoặc thien_tai")
+        if not isinstance(x.get("phap_bao"), list):
+            loi.append(f"dong_mon {ten}: phap_bao phải là danh sách (có thể rỗng)")
+        if x.get("ma") in ma:
+            loi.append(f"dong_mon: mã {x.get('ma')} bị trùng")
+        ma.add(x.get("ma"))
+    return loi
+
+
 def kiem_npc(ds):
     """Kiểm tra npc.json: 9 NPC chương 2 đến 4, mỗi chương đủ ba vai, mã không trùng."""
     loi = []
@@ -98,6 +127,16 @@ if __name__ == "__main__":
         except ValueError as e:
             loi = [f"npc.json hỏng: {e}"]
         print("\n".join(loi) or "NPC chương 2 đến 4 ổn.")
+    tep_dm = tm.THU_MUC / "dong_mon.json"
+    tho = tep_dm.read_text(encoding="utf-8-sig") if tep_dm.exists() else ""
+    if not tho.strip():
+        print("dong_mon.json còn trống: Diễn Võ Trường dùng tên chung.")
+    else:
+        try:
+            loi = kiem_dong_mon(json.loads(tho))
+        except ValueError as e:
+            loi = [f"dong_mon.json hỏng: {e}"]
+        print("\n".join(loi) or "Đồng môn ổn.")
     cfg = tm.load()
     if not cfg:
         print("data/chi_so/tong_mon.json còn trống: tông môn chưa mở.")
