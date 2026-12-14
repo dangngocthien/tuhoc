@@ -28,8 +28,6 @@
   });
   document.addEventListener("htmx:afterSwap", veNut);
   veNut();
-  });
-  veNut();
 
   const itDong = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Pháo giấy pixel: vẽ vào canvas độ phân giải thấp rồi phóng to bằng CSS, mỗi mảnh là một ô vuông to.

@@ -258,7 +258,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
                 "toi_da": combat.CD["luot_toi_da"], "thang_moi_luot": combat.CD["thang_moi_luot"]}
 
     def tu_tien_context(trang="dong_phu", flash=None, animar=False, hieu_ung="", ket_qua=None, ket_tran=None,
-                        ban_do=None, noi_mac_dinh=None):
+                        ban_do=None, noi_mac_dinh=None, tran_dau=None):
         char = db.session.get(Character, 1)
         ho_so = db.session.get(HoSo, 1)
         ds, loi = cph.load_cong_phap(thu_muc_cong_phap)
@@ -350,6 +350,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
             "flash": flash or [],
             "animar": animar,
             "hieu_ung": hieu_ung,
+            "tran_dau": tran_dau,  # nhật ký trận để phát lại
         }
 
     def render_tu_tien(trang="dong_phu", **kwargs):

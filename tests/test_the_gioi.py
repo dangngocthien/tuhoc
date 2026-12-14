@@ -204,3 +204,20 @@ def test_load_dong_mon_bo_muc_sai(tmp_path):
     (tmp_path / "dong_mon.json").write_text('[{"ma":"a","ten":"A","he":"Kim","vu_khi":"kiem","level":3},{"ma":"b","ten":"B","he":"Xấu","vu_khi":"kiem","level":3}]', encoding="utf-8")
     assert [x["ma"] for x in tm.load_dong_mon(tmp_path)] == ["a"]
     assert tm.load_dong_mon(tmp_path / "khong_co") == []
+
+
+def test_nhat_ky_tran_khong_doi_ket_qua():
+    import random
+
+    from game import combat
+    ta = {"khi_huyet": 300, "cong": 30, "thu": 10, "toc_danh": 110, "ne": 15, "ti_le_chi_mang": 25,
+          "st_chi_mang": 150, "he": "Hỏa", "hoi_xuan": 20, "ho_thuan": 10, "loi_kich": 5}
+    for seed in range(30):
+        dich = {**ta, "he": "Kim", "hoi_xuan": 0}
+        nk = []
+        r1, r2 = random.Random(seed), random.Random(seed)
+        thang = combat.danh(ta, dich, r1, nk)
+        assert thang == combat.danh(ta, dich, r2) and r1.random() == r2.random()
+        assert nk[0]["loai"] == "bat_dau" and nk[0]["dich"] == 95
+        assert all(0 <= d["ta"] <= 100 and 0 <= d["dich"] <= 100 for d in nk)
+        assert (nk[-1]["ta"] >= nk[-1]["dich"]) if thang else (nk[-1]["ta"] <= nk[-1]["dich"])

@@ -1,5 +1,5 @@
 """Route của 5c-2: Nhiệm Vụ Đường, Diễn Võ Trường, Tàng Kinh Các, Bảo Khố, địa điểm cấp Đại."""
-from flask import abort, request
+from flask import abort, request, url_for
 
 from ban_do import NPC_O
 from game import chan_truyen as ct, combat, cong_phap as cph, cultivation as cv, dai_bi as dbi, su_kien as sk, the_gioi as tg, tong_mon as tm
@@ -37,11 +37,11 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     def tang_doi_thu(chenh):
         return max(1, min(cv.max_level(realms), db.session.get(Character, 1).level + chenh))
 
-    def dau(ten, chenh, he=None, level=None):
+    def dau(ten, chenh, he=None, level=None, nhat_ky=None):
         level, r = level or tang_doi_thu(chenh), app.rng
         return combat.dau_tap(nhan_vat()[0], stats, level, cv.vi_tri(level, realms)[0],
                               [x["ti_le"] for x in roots["bac"]], ten,
-                              he or r.choice(HE_DONG_MON), r)
+                              he or r.choice(HE_DONG_MON), r, nhat_ky)
 
     def doi_thu_dien_vo(cfg):
         """Đối thủ từng mức, bốc trước theo trạng thái (lượt, tháng) để hiện được và đấu đúng người đó."""
@@ -246,7 +246,8 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         if loi:
             return bao("ban_do", loi)
         ten = muc["ten"]
-        thang_dv = dau(ten, muc["chenh_tang"], muc["he"], muc.get("level"))[0]
+        nhat_ky = []
+        thang_dv = dau(ten, muc["chenh_tang"], muc["he"], muc.get("level"), nhat_ky)[0]
         if thang_dv:  # thua không hậu quả
             ch = app.rng.randint(*muc["cong_hien"])
             cong_cong_hien(ch)
@@ -256,7 +257,12 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         else:
             tin = f"Thua {ten}. Đồng môn điểm tới là dừng, ngươi không hề hấn gì."
         db.session.commit()
-        return bao("ban_do", tin, hieu_ung="co_duyen" if thang_dv else "")
+        # giao diện phát lại trận (static/chien_dau.js); hiệu ứng thắng do nó tự lo
+        tran = {"thang": thang_dv, "tin": tin, "nhat_ky": nhat_ky,
+                "ta": {"ten": "Ngươi", "he": nhan_vat()[0]["he"], "hinh": url_for("static", filename="hinh/khung_dau/ta.png")},
+                "dich": {"ten": ten, "he": muc["he"], "cong_phap": muc.get("cong_phap") or "",
+                         "hinh": url_for("static", filename=f"hinh/khung_dau/doi_thu_{muc['sprite']}.png")}}
+        return bao("ban_do", tin, tran_dau=tran)
 
     def tru_cong_hien(gia):
         t = db.session.get(TongMon, 1)

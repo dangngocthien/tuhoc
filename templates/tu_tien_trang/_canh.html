@@ -25,6 +25,7 @@
   {{ hud() }}
   <a class="canh-lui" href="{{ goc }}" hx-get="{{ goc }}" hx-target="#main" hx-push-url="true" data-may>← Ngoại Môn</a>
 </section>
+{% if tran_dau %}<div id="tran-dau" data-tran="{{ tran_dau | tojson | forceescape }}" hidden></div>{% endif %}
 <div class="nv-popup" id="dv-popup" hidden>
   {% for n in bd.dien_vo %}
   <div class="nv-to-lon" data-dv-ct="{{ loop.index0 }}" hidden>

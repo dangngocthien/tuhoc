@@ -18,8 +18,11 @@ def he_so_he(cong, thu):
     return CD["bien_di"] if cong in BIEN_DI else 1.0
 
 
-def danh(ta, dich, rng):
-    """ta, dich: dict chỉ số kèm 'he'. Trả về True nếu ta thắng."""
+def danh(ta, dich, rng, nhat_ky=None):
+    """ta, dich: dict chỉ số kèm 'he'. Trả về True nếu ta thắng.
+
+    nhat_ky (list, tùy chọn) nhận diễn biến để giao diện phát lại: ben 0 = ta ra đòn, 1 = địch;
+    loai = bat_dau | danh | chi_mang | ne; st = sát thương; ta, dich = % máu còn lại sau đòn."""
     p = CD["phong_do_phan_tram"] / 100
     ben = (ta, dich)
     mau = [ta["khi_huyet"], dich["khi_huyet"]]
@@ -32,27 +35,41 @@ def danh(ta, dich, rng):
     khien = ta["khi_huyet"] * ta.get("ho_thuan", 0) / 100
     hoi = ta.get("hoi_xuan", 0)
     cho = [100 / ta["toc_danh"], 100 / dich["toc_danh"]]
+
+    def ghi(ben_danh, loai, st=0):
+        if nhat_ky is None:
+            return
+        pt = [math.ceil(max(0, m) / x["khi_huyet"] * 100) for m, x in zip(mau, ben)]
+        nhat_ky.append({"ben": ben_danh, "loai": loai, "st": round(st), "ta": min(100, pt[0]), "dich": pt[1]})
+
+    ghi(0, "bat_dau")
     for _ in range(CD["don_toi_da"]):
         i = 0 if cho[0] < cho[1] or (cho[0] == cho[1] and rng.random() < 0.5) else 1
         x, y = ben[i], ben[1 - i]
         cho[i] += 100 / x["toc_danh"]
         if rng.random() * 100 < y["ne"]:
+            ghi(i, "ne")
             continue
         st = CD["he_so_sat_thuong"] * x["cong"] ** 2 / (x["cong"] + y["thu"]) * nhan[i]
+        loai = "danh"
         if rng.random() * 100 < x["ti_le_chi_mang"]:
             st *= x["st_chi_mang"] / 100
+            loai = "chi_mang"
         if i == 0:
             mau[1] -= st
+            ghi(i, loai, st)
         else:
             mau[1] -= st * ta.get("phan_chan", 0) / 100
             do = min(khien, st)
             khien -= do
             mau[0] -= st - do
             if mau[0] <= 0:
+                ghi(i, loai, st - do)
                 return False
             if hoi and mau[0] < 0.3 * ta["khi_huyet"]:
                 mau[0] += ta["khi_huyet"] * hoi / 100
                 hoi = 0
+            ghi(i, loai, st - do)
         if mau[1] <= 0:
             return True
     return mau[0] / ta["khi_huyet"] > mau[1] / dich["khi_huyet"]
@@ -105,13 +122,13 @@ def tao_dich(stats, level, cr, bac, goc, rng):
     return d
 
 
-def dau_tap(ta, stats, level, cr, ti_le_bac, ten, he, rng):
+def dau_tap(ta, stats, level, cr, ti_le_bac, ten, he, rng, nhat_ky=None):
     """Đấu tập: tạo địch ở tầng `level` (cảnh giới thứ `cr`) rồi đánh một trận. Trả về (thắng, địch).
 
     Chỉ tính toán, không đụng DB nên thua không có hậu quả: không dưỡng thương, không rơi đồ,
     không kết thù, không tốn lượt. Nơi gọi tự quyết định có áp hậu quả nào khác hay không."""
     d = tao_dich(stats, level, cr, quay_linh_can(ti_le_bac, rng), {"ten": ten, "he": he}, rng)
-    return danh(ta, d, rng), d
+    return danh(ta, d, rng, nhat_ky), d
 
 
 def level_ke_thu(level, bac, so_thang, toi_da):
