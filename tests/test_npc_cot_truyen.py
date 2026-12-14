@@ -102,6 +102,7 @@ def trang(app, duong="/ban-do/ngoai-mon"):
     return app.test_client().get(duong).get_data(as_text=True)
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_npc_chuong_2_hien_tren_ban_do(app):
     assert "Ngoại Phản" in trang(app) and "z1" in trang(app)
     dat(app, TongMon, chuc_vi="noi_mon")

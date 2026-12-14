@@ -153,9 +153,11 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         cac = tuple(m for m in MUC[noi] if MUC_CAN_KHOA.get(m[0], "dia_diem") in cfg
                     and (m[0] != "cam_dia" or "cam_dia" in cfg["dia_diem"]["moc"]))
         muc = request.args.get("muc")
-        muc = muc if muc in dict(cac) else cac[0][0]
+        muc = muc if muc in dict(cac) else (None if noi == "ngoai_mon" else cac[0][0])
         bd.update(cac_muc=cac, muc=muc, noi_muc=noi,
                   danh_tieng=db.session.get(TienTrinhTheGioi, 1).danh_tieng)
+        if muc is None:
+            return bd
         if muc == "nhiem_vu":
             bd["nhiem_vu"] = bang_nhiem_vu(cfg)
         elif muc == "dien_vo":

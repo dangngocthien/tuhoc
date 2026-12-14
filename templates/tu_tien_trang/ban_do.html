@@ -1,4 +1,5 @@
 {% set bd = ban_do %}
+{% set canh = bd.chon and bd.chon.ma == "ngoai_mon" and bd.muc in (None, "nhiem_vu") %}
 {% if not bd.chon and not bd.dai %}
 <section class="panel">
   <h2>Bản Đồ {% if bd.cfg %}<span class="chip">{{ bd.chuc_vi }}</span>{% endif %}</h2>
@@ -41,10 +42,11 @@
 {% endif %}
 
 {% if bd.ket_qua %}
-<div class="panel center">
+<div class="panel center{% if canh %} ket-qua-canh{% endif %}">
   <h2>{{ bd.ket_qua.tieu_de }}</h2>
   <p>{{ bd.ket_qua.text }}</p>
   {% for d in bd.ket_qua.dong %}<p class="hint">{{ d }}</p>{% endfor %}
+  {% if canh %}<button type="button" class="ghost" onclick="this.parentElement.remove()">Đóng</button>{% endif %}
 </div>
 {% endif %}
 
@@ -58,14 +60,12 @@
 </section>
 {% endif %}
 
-{% if bd.chon %}
+{% if canh %}{% include "tu_tien_trang/_canh.html" %}{% endif %}
+{% if bd.chon and not canh %}
 {% set ma = bd.chon.ma %}
 <section class="panel">
   <h2>{{ bd.chon.ten }}</h2>
   <p>{{ bd.mo_ta }}</p>
-  {% for p in bd.npc %}
-  <p><strong>{{ p.ten }}</strong>{% if p.chuc_danh %} <small>({{ p.chuc_danh }})</small>{% endif %}{% if p.loi %}: “{{ p.loi }}”{% endif %}</p>
-  {% endfor %}
   {% for c in bd.cot_truyen %}
   <button type="button" class="primary" hx-post="/ban-do/cot-truyen/{{ c.ma }}" hx-target="#main">{{ c.ten }}</button>
   {% endfor %}

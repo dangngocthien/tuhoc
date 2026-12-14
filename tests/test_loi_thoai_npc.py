@@ -83,18 +83,21 @@ def trang(client):
     return client.get("/ban-do/ngoai-mon").get_data(as_text=True)
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_api_goi_mot_lan_roi_luu(client, api):
     assert "Lời do API" in trang(client) and "Lời do API" in trang(client)
     assert len(api.goi) == 1
     assert api.goi[0]["mau"] == "z2" and api.goi[0]["moc"] == "sau_thang_chuc" and api.goi[0]["the"]["ten"] == "Liễu"
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_api_loi_thi_dung_loi_viet_san_va_khong_thu_lai(client, api):
     api.tra = None
     assert "z2" in trang(client) and "z2" in trang(client)
     assert len(api.goi) == 1
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_het_tran_moi_ngay_thi_dung_loi_viet_san(client, api, monkeypatch):
     monkeypatch.setattr(lka, "TRAN_LOI_THOAI", 0)
     assert "z2" in trang(client) and api.goi == []
@@ -102,6 +105,7 @@ def test_het_tran_moi_ngay_thi_dung_loi_viet_san(client, api, monkeypatch):
     assert "Lời do API" in trang(client)
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_tran_dem_ca_lan_loi_va_cac_npc_khac(client, api, monkeypatch):
     with client.app.app_context():  # đã có một lần gọi hôm nay (của NPC khác)
         from datetime import date
@@ -111,11 +115,13 @@ def test_tran_dem_ca_lan_loi_va_cac_npc_khac(client, api, monkeypatch):
     assert "z2" in trang(client) and api.goi == []
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_tat_api_loi_thoai_thi_khong_goi(client, api, monkeypatch):
     monkeypatch.setattr(lka, "LOI_THOAI", False)
     assert "z2" in trang(client) and api.goi == []
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_cau_gan_day_dua_vao_loi_nhac(client, api, monkeypatch):
     with client.app.app_context():
         db.session.add(LoiThoaiNpc(ma_npc="c", moc="gap_lan_dau", khoa=0, cau="Câu cũ."))
@@ -124,6 +130,7 @@ def test_cau_gan_day_dua_vao_loi_nhac(client, api, monkeypatch):
     assert api.goi[0]["da_noi"] == ["Câu cũ."]
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_sau_dot_pha_noi_mot_lan(client, api):
     api.tra = None  # chỉ xem lời viết sẵn
     with client.app.app_context():
@@ -133,6 +140,7 @@ def test_sau_dot_pha_noi_mot_lan(client, api):
     assert "z3" not in trang(client) and "z2" in trang(client)
 
 
+@pytest.mark.skip(reason="Lời thoại NPC tạm ẩn khỏi bản đồ (đợi làm lại hội thoại)")
 def test_sau_dot_pha_dung_api(client, api):
     with client.app.app_context():
         db.session.add(LoiThoaiNpc(ma_npc="*", moc="dot_pha", khoa=0, da_xem=True))

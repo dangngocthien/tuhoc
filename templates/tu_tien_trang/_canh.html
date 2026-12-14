@@ -1,0 +1,45 @@
+{# Cảnh toàn màn hình của Ngoại Môn: tổng quan 3 khu (bd.muc rỗng) và Nhiệm Vụ Đường (bd.muc == "nhiem_vu"). Tọa độ vùng bấm ở static/canh.css. #}
+{% set anh = url_for('static', filename='hinh/canh/') %}
+{% set goc = "/ban-do/ngoai-mon" %}
+{% macro hud() %}
+<div class="canh-hud">Cống hiến {{ bd.tm.cong_hien_kha_dung }} · Lượt {{ bd.tm.luot }}/{{ bd.luot_toi_da }}</div>
+{% if bd.cot_truyen %}<div class="canh-cot">{% for c in bd.cot_truyen %}<button type="button" class="primary" hx-post="/ban-do/cot-truyen/{{ c.ma }}" hx-target="#main">{{ c.ten }}</button>{% endfor %}</div>{% endif %}
+{% endmacro %}
+{% if not bd.muc %}
+<section class="canh" aria-label="Ngoại Môn">
+  <div class="canh-stage" style="background-image: url('{{ anh }}ngoai_mon.webp')">
+  {% for m, ten, cl in [("nhiem_vu", "Nhiệm Vụ Đường", "v-nvd"), ("dien_vo", "Diễn Võ Trường", "v-dvt"), ("tang_kinh", "Tàng Kinh Các", "v-tkc")] %}
+  <a class="canh-vung {{ cl }}" href="{{ goc }}?muc={{ m }}" hx-get="{{ goc }}?muc={{ m }}" hx-target="#main" hx-push-url="true" data-may aria-label="{{ ten }}"><span class="canh-nhan">{{ ten }}</span></a>
+  {% endfor %}
+  </div>
+  {{ hud() }}
+</section>
+{% else %}
+{% set q = "?noi=" ~ bd.noi_muc ~ "&muc=nhiem_vu" %}
+{% set slot = ["s1", "s6", "s3", "s4", "s5", "s8"] %}
+<section class="canh" aria-label="Nhiệm Vụ Đường">
+  <div class="canh-stage" style="background-image: url('{{ anh }}nhiem_vu_duong.webp')">
+    <button type="button" class="canh-vung v-bang" data-mo-bang aria-label="Bảng nhiệm vụ"><span class="canh-nhan">Bảng nhiệm vụ</span></button>
+  </div>
+  {{ hud() }}
+  <a class="canh-lui" href="{{ goc }}" hx-get="{{ goc }}" hx-target="#main" hx-push-url="true" data-may>← Ngoại Môn</a>
+</section>
+<div class="nv-popup" id="nv-popup" hidden>
+  <div class="nv-bang" style="background-image: url('{{ anh }}bang_nhiem_vu.webp')">
+    <button type="button" class="nv-dong" data-dong-bang>Đóng</button>
+    {% for n in bd.nhiem_vu %}{% if loop.index0 < slot | length %}
+    <button type="button" class="nv-to {{ slot[loop.index0] }}" data-nv-i="{{ loop.index0 }}"><b>{{ n.viec.ten }}</b><small>{{ n.ten }}</small></button>
+    {% endif %}{% endfor %}
+    {% for n in bd.nhiem_vu %}
+    <div class="nv-to-lon" data-nv-ct="{{ loop.index0 }}" hidden>
+      <h3>{{ n.viec.ten }}</h3>
+      <p><small>{{ n.ten }} · +{{ n.cong_hien[0] }}–{{ n.cong_hien[1] }} cống hiến · +{{ n.linh_thach[0] }}–{{ n.linh_thach[1] }} linh thạch</small></p>
+      {% if n.viec.mo_ta %}<p>{{ n.viec.mo_ta }}</p>{% endif %}
+      <p class="hint">Thua thì phải dưỡng thương.</p>
+      <button type="button" class="primary" hx-post="/ban-do/nhiem-vu{{ q }}" hx-vals='{"chon": "{{ loop.index0 }}"}' hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Nhận (1 lượt)</button>
+      <button type="button" class="ghost" data-nv-lui>Thôi</button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

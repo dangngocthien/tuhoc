@@ -65,6 +65,16 @@ def test_nhiem_vu_va_dien_vo(app, monkeypatch, thang):
     assert sum(lay(app, TienTrinhTheGioi, "da_thang").values()) == (2 if thang else 0)
 
 
+def test_canh_ngoai_mon_va_bang_nhiem_vu(app):
+    dat(app, TongMon, chuc_vi="ngoai_mon", luot=2)
+    tong_quan = app.test_client().get("/ban-do/ngoai-mon").get_data(as_text=True)
+    assert tong_quan.count("canh-vung") >= 3 and "ngoai_mon.webp" in tong_quan
+    assert "canh-hud" in tong_quan and "nv-popup" not in tong_quan and 'class="grid"' not in tong_quan
+    nv = app.test_client().get("/ban-do/ngoai-mon?muc=nhiem_vu").get_data(as_text=True)
+    assert "data-mo-bang" in nv and "bang_nhiem_vu.webp" in nv and nv.count("data-nv-ct=") >= 1
+    assert "canh-hud" in nv and "Nhận (1 lượt)" in nv and "<strong>" not in nv  # lời thoại NPC không hiện trên màn hình
+
+
 def test_bao_kho_tru_kha_dung_khong_tru_tich_luy(app):
     dat(app, TongMon, chuc_vi="noi_mon", cong_hien_tich_luy=500, cong_hien_kha_dung=100)
     post(app, "/ban-do/bao-kho/dan_kim_sang_hoang")  # mã không có thì 404, không trừ

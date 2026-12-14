@@ -173,12 +173,6 @@ def dang_ky(app, thu_muc, nhan_vat, kho, render, bao, realms, roots, stats, kich
             return ra
         ma = chon["ma"]
         ra["mo_ta"] = tm.chu(nd, "dia_diem", ma, mac_dinh=MO_TA.get(ma, ""))
-        cr = cv.vi_tri(char.level, realms)[0]
-        vua_dot_pha = LoiThoaiNpc.query.filter_by(ma_npc="*", moc="dot_pha", khoa=cr).first() is not None
-        da_noi = {r.ma_npc for r in LoiThoaiNpc.query.filter_by(moc="sau_dot_pha", khoa=cr, da_xem=True)}
-        ra["npc"] = chot_loi_thoai(
-            tm.npc_hien(ma, t.chuc_vi, nd.get("npc") if isinstance(nd.get("npc"), list) else [], NPC_O,
-                        tm.load_npc(thu_muc), dot_pha=da_noi if vua_dot_pha else None), t, char, cr)
         if cfg and ma == "phuong_thi":
             ds, so, _ = kho()
             cac_pham = list(cfg_pham(cfg))

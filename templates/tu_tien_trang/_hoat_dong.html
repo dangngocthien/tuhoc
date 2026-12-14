@@ -2,25 +2,14 @@
 {% set goc = "/ban-do/" ~ (bd.noi_muc | replace("_", "-")) %}
 {% set q = "?noi=" ~ bd.noi_muc ~ "&muc=" ~ bd.muc %}
 <div class="filters" role="group" aria-label="Khu vực">
+  {% if bd.noi_muc == "ngoai_mon" %}<button hx-get="{{ goc }}" hx-target="#main" hx-push-url="true" data-may>← Ngoại Môn</button>{% endif %}
   {% for m, t in bd.cac_muc %}
   <button hx-get="{{ goc }}?muc={{ m }}" hx-target="#main" aria-pressed="{{ 'true' if m == bd.muc else 'false' }}">{{ t }}</button>
   {% endfor %}
 </div>
 <p class="hint">Cống hiến khả dụng: {{ bd.tm.cong_hien_kha_dung }} · Lượt tông môn: {{ bd.tm.luot }}/{{ bd.luot_toi_da }} · Danh tiếng: {{ bd.danh_tieng }}</p>
 
-{% if bd.muc == "nhiem_vu" %}
-<div class="grid">
-  {% for n in bd.nhiem_vu %}
-  <article class="card">
-    <h3>{{ n.viec.ten }}</h3>
-    <p><small>{{ n.ten }} · +{{ n.cong_hien[0] }}–{{ n.cong_hien[1] }} cống hiến · +{{ n.linh_thach[0] }}–{{ n.linh_thach[1] }} linh thạch</small></p>
-    {% if n.viec.mo_ta %}<p>{{ n.viec.mo_ta }}</p>{% endif %}
-    <button type="button" class="ghost" hx-post="/ban-do/nhiem-vu{{ q }}" hx-vals='{"chon": "{{ loop.index0 }}"}' hx-target="#main" {% if not bd.tm.luot %}disabled{% endif %}>Nhận (1 lượt)</button>
-  </article>
-  {% endfor %}
-</div>
-<p class="hint">Thua thì phải dưỡng thương.</p>
-{% elif bd.muc == "dien_vo" %}
+{% if bd.muc == "dien_vo" %}
 <div class="grid">
   {% for n in bd.dien_vo %}
   <article class="card">
