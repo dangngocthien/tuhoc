@@ -13,16 +13,21 @@
     kho[ten].play();
   };
 
-  const nut = document.getElementById("tat-tieng");
   const veNut = () => {
+    const nut = document.getElementById("tat-tieng");
+    if (!nut) return;
     nut.textContent = "Âm thanh: " + (tat ? "tắt" : "bật");
     nut.setAttribute("aria-pressed", String(tat));
   };
-  nut.addEventListener("click", () => {
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#tat-tieng")) return;
     tat = !tat;
     nho.set(tat);
     if (window.Howler) Howler.stop();
     veNut();
+  });
+  document.addEventListener("htmx:afterSwap", veNut);
+  veNut();
   });
   veNut();
 

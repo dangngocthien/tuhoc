@@ -92,6 +92,10 @@ BOOK = [
     ".kkkkkkk", "kwwwwwwn", "kwkkkkkn", "kwwwwwwn", "kwkkkkkn", "kwwwwwwn", "kwkkkkkn",
     "kwwwwwwn", "kkkkkkkk",
 ]
+GEAR = [
+    "......kk", "..kk.kSS", ".kSSkSSS", "..kSSSSS", ".kSSSkkk", "kSSSkkww", "kSSSkwww",
+    "kSSSkkww", ".kSSSkkk", "..kSSSSS", ".kSSkSSS", "..kk.kSS", "......kk",
+]
 CHEST = [
     "..kkkkkk", ".kNNNNNN", "kNNNNNNN", "kkkkkkkk", "kNNNNNkY", "kNNNNNkY", "kNNNNNNk",
     "kNNNNNNN", "kkkkkkkk",
@@ -158,4 +162,5 @@ if __name__ == "__main__":
     luu("tab_linh_can", tu_chu(SPROUT, True))
     luu("tab_cong_phap", tu_chu(BOOK, True))
     luu("tab_kho_do", tu_chu(CHEST, True))
+    luu("tab_cai_dat", tu_chu(GEAR, True))
     print("xong:", sorted(os.listdir(RA)))

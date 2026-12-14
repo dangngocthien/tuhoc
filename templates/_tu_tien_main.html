@@ -8,16 +8,25 @@
 </div>
 {% endif %}
 
-<div class="hud">
-  <div class="hud-realm"><strong class="realm">{{ canh_gioi }}</strong> <span class="tang">Tầng {{ tang }}</span></div>
-  <div class="hud-tuvi">
+{# Số liệu chỉ hiện ở trang cần: tu vi (Động Phủ, Đạo Thân), linh thạch (trang mua bán, Kho Đồ), thời gian (Động Phủ, Lịch Luyện). #}
+{% set hien_tuvi = trang in ("dong_phu", "dao_than") %}
+{% set hien_thach = trang in ("linh_can", "cong_phap", "kho_do", "phuong_thi") or (trang == "ban_do" and ban_do.chon and ban_do.chon.ma == "phuong_thi") %}
+{% set hien_thang = trang in ("dong_phu", "lich_luyen") %}
+{% if hien_tuvi or hien_thach or hien_thang %}
+<div class="so-lieu">
+  {% if hien_tuvi %}
+  <div class="sl-tuvi">
+    <div class="hud-realm"><strong class="realm">{{ canh_gioi }}</strong> <span class="tang">Tầng {{ tang }}</span></div>
     <div class="meter-head"><span>Tu vi</span><span>{{ tu_vi }} / {{ tu_vi_can }}</span></div>
     <div class="bar" role="progressbar" aria-label="Tu vi" aria-valuemin="0" aria-valuemax="{{ tu_vi_can }}" aria-valuenow="{{ [tu_vi, tu_vi_can] | min }}">
       <div class="fill{% if animar %} grow{% endif %}" style="width: {{ phan_tram }}%"></div>
     </div>
   </div>
-  <div class="hud-so"><span class="chip"><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt=""> {{ ho_so.linh_thach }} linh thạch</span><span class="chip"><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/dong_ho.png') }}" alt=""> {{ nam }} năm {{ thang }} tháng</span></div>
+  {% endif %}
+  {% if hien_thach %}<span class="chip" title="Linh thạch"><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt="Linh thạch"> {{ ho_so.linh_thach }}</span>{% endif %}
+  {% if hien_thang %}<span class="chip" title="Thời gian tu luyện"><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/dong_ho.png') }}" alt=""> {{ nam }} năm {{ thang }} tháng</span>{% endif %}
 </div>
+{% endif %}
 
 <div class="screen">
   {% include "tu_tien_trang/" ~ trang ~ ".html" %}

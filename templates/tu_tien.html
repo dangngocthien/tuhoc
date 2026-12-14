@@ -24,18 +24,6 @@
     <script src="{{ url_for('static', filename='canh.js') }}" defer></script>
   </head>
   <body data-am-thanh="{{ url_for('static', filename='am_thanh/') }}">
-    <header class="top">
-      <div class="wrap">
-        <div>
-          <h1>Học Đạo</h1>
-        </div>
-        <div class="top-nut">
-        <button type="button" id="tat-tieng" class="back" aria-pressed="false">Âm thanh: bật</button>
-        <a class="back" data-chuyen-canh="ve" href="{{ url_for('hoc') }}">Về trang học</a>
-        </div>
-      </div>
-      <canvas class="nui" aria-hidden="true"></canvas>
-    </header>
     <button type="button" id="an-menu" class="nut-menu" aria-expanded="true">Ẩn menu</button>
     <main id="main">{% include "_tu_tien_main.html" %}</main>
   </body>

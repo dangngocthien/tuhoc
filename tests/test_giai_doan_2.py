@@ -131,7 +131,14 @@ def test_moi_trang_mo_duoc_ca_trang_va_theo_tab(client):
         ca_trang = client.get(duong_dan).get_data(as_text=True)
         ruot = client.get(duong_dan, headers={"HX-Request": "true"}).get_data(as_text=True)
         assert "<!doctype html>" in ca_trang and "<!doctype html>" not in ruot
-        assert 'aria-current="page"' in ruot and "Luyện Khí" in ruot
+        assert 'aria-current="page"' in ruot
+        assert ("Luyện Khí" in ruot) == (duong_dan in ("/tu-tien", "/tu-tien/dao-than"))  # tu vi chỉ ở Động Phủ, Đạo Thân
+
+
+def test_so_lieu_chi_hien_o_trang_can(client):
+    assert "so-lieu" in client.get("/tu-tien").get_data(as_text=True)
+    assert "so-lieu" in client.get("/tu-tien/kho-do").get_data(as_text=True)
+    assert "so-lieu" not in client.get("/tu-tien/cai-dat").get_data(as_text=True)
 
 
 def test_phuong_thi_loc_theo_pham_va_he(client):

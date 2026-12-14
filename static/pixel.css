@@ -50,24 +50,21 @@ canvas, .tab-icon img, .check img, .tick img { image-rendering: pixelated; }
 .sao4 .sao-px { background-image: url("hinh/bt/sao4.png"); }
 
 /* Khung: viền dày, bóng cứng */
-.panel, .list, .add, .card, .hud, .hop, .toast, .ban-do, .tabs, .gacha-card, .nut-menu, .nut-la {
+.panel, .list, .add, .card, .so-lieu, .hop, .toast, .ban-do, .tabs, .gacha-card, .nut-menu, .nut-la {
   border: var(--px) solid var(--muc);
   box-shadow: var(--bong) var(--bong) 0 0 rgba(27, 42, 46, 0.35);
 }
-.panel, .list, .add, .card, .hud, .hop, .toast { background: var(--giay); }
+.panel, .list, .add, .card, .so-lieu, .hop, .toast { background: var(--giay); }
 .card { border-color: var(--vien); }
 .card.on { box-shadow: var(--bong) var(--bong) 0 0 var(--vien); }
-.hud { box-shadow: var(--bong) var(--bong) 0 0 rgba(27, 42, 46, 0.35), inset 0 var(--px) 0 0 var(--kim); }
 .dai-panel { border-color: var(--kim); box-shadow: var(--bong) var(--bong) 0 0 var(--kim-dam); }
 .hop-nen, .kb-nen { background-color: rgba(10, 20, 22, 0.55); background-image: repeating-conic-gradient(rgba(10, 20, 22, 0.6) 0 25%, transparent 0 50%); background-size: 6px 6px; }
 .hop { border-color: var(--kim-dam); }
-.top h1, .head h1 { text-shadow: var(--px) var(--px) 0 var(--kim); font-size: 2.2rem; }
+.head h1 { text-shadow: var(--px) var(--px) 0 var(--kim); font-size: 2.2rem; }
 .head h1 { font-size: 2rem; }
 .hint, .meta { color: var(--muc-nhat); }
-.top .wrap { padding-bottom: 3rem; }
 
 /* Núi pixel (vẽ bằng canvas, xem pixel.js) */
-.top canvas.nui { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(var(--px) * 16); }
 
 /* Nút: 3 trạng thái (thường, rê chuột, nhấn lún xuống) */
 .primary, .ghost, .back, .nut-menu, .nut-la, .filters button, .khu, .leaf,

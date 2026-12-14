@@ -156,6 +156,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         "phuong_thi": ("Tiên Thành", "/tu-tien/phuong-thi"),
         "lich_luyen": ("Lịch Luyện", "/tu-tien/lich-luyen"),
         "kho_do": ("Kho Đồ", "/tu-tien/kho-do"),
+        "cai_dat": ("Cài Đặt", "/tu-tien/cai-dat"),
         "ban_do": ("Bản Đồ", "/ban-do"),
     }
     KY = ["sơ kỳ", "trung kỳ", "hậu kỳ"]
