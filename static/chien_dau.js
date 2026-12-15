@@ -13,10 +13,17 @@
 
   const tam = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
   const anh = (src) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => ok(i); i.src = src; });
-  const phat = (ten) => {
-    try { if (localStorage.getItem("tat_tieng") === "1") return; } catch {}
-    if (window.Howl) new Howl({ src: [document.body.dataset.amThanh + ten + ".wav"], volume: 0.5 }).play();
+  // Âm thanh trong static/am_thanh/tran/ (tạo bằng tao_am_thanh.py). Theo nút tắt tiếng ở Cài Đặt.
+  const TIENG = ["kim", "moc", "thuy", "hoa", "tho", "loi", "bang", "phong", "chuong", "van_kiem",
+    "chem", "ne", "trung", "chi_mang", "guc", "bat_dau", "thang", "thua"];
+  const kho = {};
+  const tatTieng = () => { try { return localStorage.getItem("tat_tieng") === "1"; } catch { return false; } };
+  const napTieng = () => {
+    if (!window.Howl) return;
+    for (const ten of TIENG) kho[ten] = kho[ten] || new Howl({ src: [document.body.dataset.amThanh + "tran/" + ten + ".wav"], volume: 0.55 });
   };
+  const phat = (ten) => { if (!tatTieng()) kho[ten]?.play(); };
+  const imTieng = () => Object.values(kho).forEach((h) => h.stop());
 
   // Chọn đòn nào diễn chiêu lớn, đòn nào giao thủ nhanh, để trận dài nhất khoảng 15 giây.
   function dienBien(nk) {
@@ -38,6 +45,7 @@
   }
 
   async function chay(tran) {
+    napTieng();
     const [px, mod, nen, ...hinh] = await Promise.all([
       import(goc + "pixelfx/core/index.js"), import(goc + "pixelfx/fx/dien_vo/chieu.js"),
       anh(goc + "hinh/canh/dien_vo_truong.webp"), anh(tran.ta.hinh), anh(tran.dich.hinh)]);
@@ -92,6 +100,7 @@
     const apDung = (d, lon) => {
       const thu = 1 - d.ben, moi = [d.ta, d.dich];
       if (d.loai === "ne") { soBay(thu, "Né!", "ne"); return; }
+      phat(d.loai === "chi_mang" ? "chi_mang" : "trung");
       const cm = d.loai === "chi_mang";
       nv[thu].trung = t; nv[thu].manh = cm ? 2 : lon ? 1 : 0.5;
       soBay(thu, (cm ? "Chí mạng " : "") + "-" + d.st, cm ? "chi-mang" : "");
@@ -118,14 +127,15 @@
         chu.classList.toggle("chi-mang", cm);
         nv[d.ben].ra = t; nv[d.ben].danh = meta.impact;
         tao(ten, d.ben, he);
-        if (d.loai === "ne") sau(meta.impact - 0.2, () => (nv[thu].ne = t));
+        phat(ten);
+        if (d.loai === "ne") sau(meta.impact - 0.2, () => { nv[thu].ne = t; phat("ne"); });
         sau(meta.impact, () => apDung(d, true));
         sau(meta.impact + (cm ? 0.6 : 0.45), tiep);
       } else {
         chu.textContent = "";
         nv[d.ben].lao = t;
-        if (d.loai === "ne") sau(0.02, () => (nv[thu].ne = t));
-        sau(0.14, () => { if (d.loai !== "ne") tao("chem", d.ben, he, { seed: k }); });
+        if (d.loai === "ne") sau(0.02, () => { nv[thu].ne = t; phat("ne"); });
+        sau(0.14, () => { if (d.loai !== "ne") { tao("chem", d.ben, he, { seed: k }); phat("chem"); } });
         sau(0.22, () => apDung(d, false));
         sau(0.36, tiep);
       }
@@ -142,10 +152,11 @@
       datMau(0, cuoi.ta); datMau(1, cuoi.dich);
       const thuaBen = tran.thang ? 1 : 0;
       nv[thuaBen].nga = t;
+      phat("guc");
       tao("thang", 1 - thuaBen, ben[1 - thuaBen].he, { x: X[1 - thuaBen] });
-      phat(tran.thang ? "ra_hiem" : "ra_thuong");
       setTimeout(() => {
         if (dong) return;
+        phat(tran.thang ? "thang" : "thua");
         q(".cd-kq h3").textContent = tran.thang ? "Chiến thắng" : "Bại trận";
         q(".cd-kq p").textContent = tran.tin;
         q(".cd-kq").hidden = false;
@@ -153,10 +164,11 @@
       }, 900);
     };
 
-    const thoat = () => { dong = true; lop.remove(); removeEventListener("keydown", phim); };
-    const phim = (e) => { if (e.key === "Escape") xong ? thoat() : ketThuc(); };
+    const thoat = () => { dong = true; imTieng(); lop.remove(); removeEventListener("keydown", phim); };
+    const boQua = () => { fx = []; imTieng(); ketThuc(); };
+    const phim = (e) => { if (e.key === "Escape") xong ? thoat() : boQua(); };
     addEventListener("keydown", phim);
-    q(".cd-bo").onclick = () => { fx = []; ketThuc(); };
+    q(".cd-bo").onclick = boQua;
     q(".cd-kq button").onclick = thoat;
 
     // Chọn khung hình theo việc đang làm (tính bằng giây từ lúc bắt đầu việc đó).
@@ -247,7 +259,7 @@
     if (mo.dich < 100) sau(0.3, () => soBay(1, "Phù chú!", "chi-mang"));
     sau(0.3, () => datMau(1, mo.dich));
     if (itDong) ketThuc();
-    else sau(0.6, tiep);
+    else { phat("bat_dau"); sau(0.6, tiep); }
   }
 
   const kiemTra = () => {
