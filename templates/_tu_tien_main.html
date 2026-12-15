@@ -1,5 +1,16 @@
 {# Khung chung của mọi trang tu tiên: thanh trạng thái, nội dung trang, thanh tab. #}
 <div data-hieu-ung="{{ hieu_ung }}"></div>
+{# Tiếng môi trường theo nơi đang đứng (static/am_thanh/moi_truong/, static/am_thanh.js phát). #}
+{% set nen = {"lich_luyen": "rung_truc", "phuong_thi": "phuong_thi"}.get(trang, "dong_phu") %}
+{% if trang == "ban_do" %}
+  {% if ban_do.dai %}{% set nen = "bi_canh" %}
+  {% elif not ban_do.chon %}{% set nen = "nui_gio" %}
+  {% elif ban_do.muc == "tang_kinh" %}{% set nen = "tang_kinh_cac" %}
+  {% elif ban_do.muc == "dien_vo" %}{% set nen = "dien_vo_truong" %}
+  {% elif ban_do.chon.ma == "phuong_thi" %}{% set nen = "phuong_thi" %}
+  {% else %}{% set nen = "son_mon" %}{% endif %}
+{% endif %}
+<div data-nen="{{ nen }}" hidden></div>
 {# Có kịch bản đang dở thì static/kich_ban.js mở popup toàn màn hình (bắt buộc, không đóng được cho tới khi xong). #}
 <div id="kich-ban-cho" data-id="{{ kich_ban_id }}" hidden></div>
 {% if flash %}

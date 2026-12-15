@@ -22,7 +22,8 @@
     if (!window.Howl) return;
     for (const ten of TIENG) kho[ten] = kho[ten] || new Howl({ src: [document.body.dataset.amThanh + "tran/" + ten + ".wav"], volume: 0.55 });
   };
-  const phat = (ten) => { if (!tatTieng()) kho[ten]?.play(); };
+  const mucTieng = () => { try { return +(localStorage.getItem("am_hieu_ung") ?? 80) / 100; } catch { return 0.8; } };
+  const phat = (ten) => { if (!tatTieng()) { kho[ten]?.volume(0.7 * mucTieng()); kho[ten]?.play(); } };
   const imTieng = () => Object.values(kho).forEach((h) => h.stop());
 
   // Chọn đòn nào diễn chiêu lớn, đòn nào giao thủ nhanh, để trận dài nhất khoảng 15 giây.

@@ -11,16 +11,16 @@ from models import (ChienDau, Character, CongBiCanh, HoSo, KeThu, KichBanDangCha
 
 # Địa điểm: (mã, tên, x%, y%, bậc cần có). Bậc None = ai cũng tới được.
 NOI = (
-    ("vu_cong_duong", "Vụ Công Đường", 17, 72, "tap_dich"),
-    ("khu_tap_dich", "Khu Tạp Dịch", 36, 87, "tap_dich"),
-    ("phuong_thi", "Phường Thị Chân Núi", 57, 85, "tap_dich"),
-    ("khao_hach_dai", "Khảo Hạch Đài", 48, 63, "tap_dich"),
-    ("tien_thanh", "Tiên Thành", 83, 76, None),
-    ("son_mach", "Sơn Mạch", 82, 46, None),
-    ("ngoai_mon", "Ngoại Môn", 28, 46, "ngoai_mon"),
-    ("noi_mon", "Nội Môn", 58, 34, "noi_mon"),
-    ("chan_truyen", "Chân Truyền Phong", 30, 22, "chan_truyen"),
-    ("thanh_tu", "Thánh Tử Điện", 55, 11, "thanh_tu"),
+    ("vu_cong_duong", "Vụ Công Đường", 21, 73, "tap_dich"),
+    ("khu_tap_dich", "Khu Tạp Dịch", 36, 88, "tap_dich"),
+    ("phuong_thi", "Phường Thị Chân Núi", 66, 87, "tap_dich"),
+    ("khao_hach_dai", "Khảo Hạch Đài", 47, 66, "tap_dich"),
+    ("tien_thanh", "Tiên Thành", 82, 73, None),
+    ("son_mach", "Sơn Mạch", 82, 38, None),
+    ("ngoai_mon", "Ngoại Môn", 23, 52, "ngoai_mon"),
+    ("noi_mon", "Nội Môn", 57, 43, "noi_mon"),
+    ("chan_truyen", "Chân Truyền Phong", 31, 27, "chan_truyen"),
+    ("thanh_tu", "Thánh Tử Điện", 58, 17, "thanh_tu"),
 )
 MO_TA = {
     "vu_cong_duong": "Nơi đệ tử nhận việc vặt đổi điểm cống hiến.",

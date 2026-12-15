@@ -154,7 +154,7 @@
       while (hangSao.children.length < k.sao) themSao();
       datMau(MAU[k.sao]);
       nhac.textContent = i < ds.length - 1 ? "Bấm để tiếp tục" : "Bấm để đóng";
-      window.Howler?.stop();
+      window.AmThanh?.dung();
       phat(k.sao >= 4 ? "ra_hiem" : "ra_thuong");
       if (k.sao >= 4) no(k.sao === 5 ? 260 : 100, k.sao === 5 ? ["#f0c04a", "#fff3c4"] : ["#b887f0", "#e9d8ff"]);
       noHat(w / 2, h / 2, MAU[k.sao], k.sao * 14, 0.14);
@@ -167,7 +167,7 @@
       else dong();
     };
     const nhayQua = () => {
-      window.Howler?.stop();
+      window.AmThanh?.dung();
       const n = ds.findIndex((k, j) => k.sao === 5 && !daXem.has(j));
       if (n >= 0) hienThe(n);
       else dong();

@@ -187,3 +187,4 @@ select { -webkit-appearance: none; appearance: none; padding-right: 2rem; color:
 
 @media (max-width: 760px) { .tab-icon { width: 2.3rem; height: 2.3rem; } }
 @media (prefers-reduced-motion: reduce) { .figure .canh, .figure .nhan-vat, .break, .ban-do .noi.cong, .ban-do .noi.dai { animation: none; } }
+input[type="range"][data-am-muc] { width: 12rem; padding: 0; border: 0; box-shadow: none; background: transparent; vertical-align: middle; accent-color: #2c7a68; }

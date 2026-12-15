@@ -211,7 +211,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Nút lá trúc và bản đồ thế giới */
 .nut-la { position: fixed; right: 0.8rem; bottom: 0.8rem; z-index: 6; padding: 0.55rem 1rem; color: var(--ngoc-dam); font-weight: 700; text-decoration: none; background: var(--giay); border: 1px solid var(--ngoc); border-radius: 999px 4px 999px 4px; box-shadow: 0 10px 24px -14px rgba(24, 40, 43, 0.6); }
-.ban-do { position: relative; width: 100%; aspect-ratio: 10 / 7; overflow: hidden; border-radius: 10px; border: 1px solid rgba(185, 139, 46, 0.5); background: linear-gradient(180deg, #f5f7f2, #dce7e1); }
+.ban-do { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; border: 1px solid rgba(185, 139, 46, 0.5); background: #e8ebe2 url("hinh/ban_do.webp") center / cover no-repeat; }
 .ban-do svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ban-do .noi { position: absolute; transform: translate(-50%, -50%); padding: 0.3rem 0.6rem; font: inherit; font-size: 0.82rem; line-height: 1.2; text-align: center; max-width: 7.5rem; color: var(--ngoc-dam); background: var(--giay); border: 1px solid var(--kim); border-radius: 10px; cursor: pointer; }
 .ban-do a.noi { text-decoration: none; }

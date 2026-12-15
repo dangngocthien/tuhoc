@@ -110,3 +110,5 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 **Tàng Kinh Các 4 tầng (2026-12-15), chờ xem trên trình duyệt:** `?muc=tang_kinh&tang=1..4`, mỗi tầng một phẩm (Phàm, Hoàng, Huyền, Địa), chức cao vẫn vào được tầng dưới. Ảnh `static/hinh/canh/tang_kinh_N.webp` (8 bệ cùng vị trí); `_tang_kinh.html`, `static/tang_kinh.js`, cuối `static/canh.css`; `the_gioi.tang_kinh_cac`.
 
 Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).
+
+**Ảnh bản đồ (2026-12-15), chờ xem trên trình duyệt:** bản đồ tổng quan chạy toàn màn hình như Ngoại Môn (`.canh` + `.canh-stage`, ảnh `static/hinh/ban_do.webp`, 16:9); `.ban-do` nằm trong stage, nút `.noi` đặt theo % ảnh (toạ độ trong `ban_do.py` `NOI`, đã căn theo ảnh). Cổng bí cảnh (`CHO_CONG`) giữ nguyên.

@@ -1,34 +1,5 @@
-// Hiệu ứng và âm thanh của trang tu tiên. Thiếu thư viện nào thì bỏ qua phần đó.
+// Hiệu ứng hình của trang tu tiên (âm thanh ở am_thanh.js). Thiếu thư viện nào thì bỏ qua phần đó.
 (() => {
-  const goc = document.body.dataset.amThanh;
-  const nho = {
-    get() { try { return localStorage.getItem("tat_tieng") === "1"; } catch { return false; } },
-    set(v) { try { localStorage.setItem("tat_tieng", v ? "1" : "0"); } catch {} },
-  };
-  let tat = nho.get();
-  const kho = {};
-  const phat = (ten) => {
-    if (tat || !window.Howl) return;
-    kho[ten] = kho[ten] || new Howl({ src: [goc + ten + ".wav"], volume: 0.6 });
-    kho[ten].play();
-  };
-
-  const veNut = () => {
-    const nut = document.getElementById("tat-tieng");
-    if (!nut) return;
-    nut.textContent = "Âm thanh: " + (tat ? "tắt" : "bật");
-    nut.setAttribute("aria-pressed", String(tat));
-  };
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#tat-tieng")) return;
-    tat = !tat;
-    nho.set(tat);
-    if (window.Howler) Howler.stop();
-    veNut();
-  });
-  document.addEventListener("htmx:afterSwap", veNut);
-  veNut();
-
   const itDong = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Pháo giấy pixel: vẽ vào canvas độ phân giải thấp rồi phóng to bằng CSS, mỗi mảnh là một ô vuông to.
   let lopPhao = null;
@@ -59,24 +30,18 @@
     if (!hu) return;
     const dong = window.gsap && !itDong;
     if (hu === "hap_thu" || hu === "len_tang") {
-      phat("hap_thu");
       if (dong) gsap.from(".hud-realm", { scale: 1.2, duration: 0.5, ease: "steps(4)" });
       if (hu === "len_tang") no(60, ["#d4a94d", "#2c7a68", "#f1e3b8"]);
     } else if (hu === "dot_pha") {
-      phat("dot_pha");
       no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
       if (dong) gsap.from(".figure", { scale: 0.5, duration: 1.0, ease: "steps(8)" });
     } else if (hu === "co_duyen") {
-      phat("ra_hiem");
       no(100, ["#f0c04a", "#fff3c4", "#2c7a68"]);
     } else if (hu === "thang_chuc") {
-      phat("dot_pha");
       no(220, ["#f0c04a", "#fff3c4", "#2c7a68"]);
       if (dong) gsap.from(".ban-do .noi.mo", { scale: 0, opacity: 0, duration: 0.7, stagger: 0.12, ease: "steps(6)" });
-    } else if (hu === "mua") {
-      phat("mua");
     } else if (hu.startsWith("ra")) {
-      window.GACHA?.chay({ phat, no });
+      window.GACHA?.chay({ phat: window.AmThanh?.phat, no });
     }
   });
 })();
