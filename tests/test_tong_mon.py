@@ -167,7 +167,7 @@ def test_dia_diem_co_duong_dan_rieng_va_an_tab(client):
 
 
 def test_hai_shop_ban_hang_khac_nhau(client):
-    tien_thanh = client.get("/tu-tien/phuong-thi").get_data(as_text=True)
-    assert "Công Pháp" in tien_thanh and "Trận Pháp" in tien_thanh and "Đan Dược" not in tien_thanh and "Phù Lục" not in tien_thanh
+    tien_thanh = client.get("/tu-tien/phuong-thi?loai=cong_phap").get_data(as_text=True)
+    assert "Tàng Thư Lâu" in tien_thanh and "Trận Pháp Các" in tien_thanh and "Đan Dược" not in tien_thanh and "Phù Lục" not in tien_thanh
     phuong_thi = client.get("/ban-do/phuong-thi").get_data(as_text=True)
     assert "Đan Dược" in phuong_thi and "Phù Lục" in phuong_thi and "Thu Mua" in phuong_thi and "Trận Pháp" not in phuong_thi

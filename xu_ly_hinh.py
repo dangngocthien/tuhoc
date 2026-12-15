@@ -4,6 +4,8 @@
   python xu_ly_hinh.py nhan_vat vao.png ra.png [--cao 400]     nhân vật nền magenta: xóa dấu sao, tách nền, cắt sát, đổi chiều cao
   python xu_ly_hinh.py luoi vao.png thu_muc ten1,ten2,... [--cot 5] [--canh 96]
                                                                bảng biểu tượng nền magenta: cắt từng ô thành ten1.png, ten2.png...
+  python xu_ly_hinh.py dai vao.png thu_muc ten1,ten2 --hang 8,4 [--che_do chan|tam|giu] [--cao 240]
+                                                               bảng nhiều khung (hàng 1 có 8 khung, hàng 2 có 4...): mỗi hàng ra một dải ngang ten1.png, ten2.png
   python xu_ly_hinh.py khung v1.png,v2.png,... thu_muc ten1,ten2,...
                        bảng 6 khung đấu (3 cột x 2 hàng, nền magenta): mỗi ảnh ra một dải ngang 6 khung cùng cỡ,
                        chân nằm giữa đáy ô. Khung: thủ thế, lấy đà, đánh, thu chiêu, trúng đòn, gục.
@@ -98,15 +100,95 @@ def dai_khung(anh, cao=160):
     return Image.fromarray(ra, "RGBA")
 
 
+def _cat_theo_vung_trong(v, n, lo=0.3):
+    """Chia mảng khối lượng v thành n phần; mỗi mốc cắt dời về chỗ ít ảnh nhất (trong ±lo bề rộng một phần)."""
+    d = len(v) / n
+    moc = [0]
+    for k in range(1, n):
+        c = round(k * d)
+        a, b = max(moc[-1] + 1, round(c - lo * d)), min(len(v) - 1, round(c + lo * d))
+        moc.append(a + int(np.argmin(v[a:b + 1])))
+    return moc + [len(v)]
+
+
+def _thu_nho(o, ti):
+    pm = o.astype(np.float32)
+    pm[..., :3] *= pm[..., 3:] / 255
+    pm = cv2.resize(pm, (max(1, round(o.shape[1] * ti)), max(1, round(o.shape[0] * ti))), interpolation=cv2.INTER_AREA)
+    duc = pm[..., 3] >= 128
+    rgb = np.clip(pm[..., :3] * 255 / np.maximum(pm[..., 3:], 1), 0, 255)
+    return np.dstack([rgb * duc[..., None], duc * 255]).astype(np.uint8)
+
+
+def dai_bang(anh, hang, cao, che_do):
+    """Bảng nhiều khung nền magenta; hang = số khung mỗi hàng. Trả về một dải ngang cho mỗi hàng, mọi khung cùng cỡ.
+    che_do: chan (neo chân, giữa theo khối lượng: nhân vật đi), tam (neo tâm: chim),
+    giu (giữ nguyên vị trí trong ô, cắt theo hợp mọi khung: tiểu thương đứng yên)."""
+    rgba = np.array(tach_magenta(anh))
+    rgba[..., 3] = cv2.morphologyEx(rgba[..., 3], cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))  # bỏ đường kẻ ô mảnh
+    al = rgba[..., 3]
+    so, nhan, tk, _ = cv2.connectedComponentsWithStats((al > 0).astype(np.uint8))
+    for i in range(1, so):  # bỏ đốm lẻ (hồng sót lại sau khi tách nền)
+        if tk[i, cv2.CC_STAT_AREA] < 80:
+            al[nhan == i] = 0
+    rgba[..., 3] = cv2.erode(al, cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3)))  # bào viền 1 pixel cho hết quầng tím
+    ys, xs = np.nonzero(rgba[..., 3])
+    rgba = rgba[ys.min():ys.max() + 1]
+    hang_anh = []
+    mocy = _cat_theo_vung_trong((rgba[..., 3] > 0).sum(1), len(hang), 0.2)
+    for r, n in enumerate(hang):
+        band = rgba[mocy[r]:mocy[r + 1]]
+        mocx = _cat_theo_vung_trong((band[..., 3] > 0).sum(0), max(hang))
+        khung = []
+        for k in range(n):
+            o = band[:, mocx[k]:mocx[k + 1]]
+            yy, xx = np.nonzero(o[..., 3])
+            khung.append(dict(o=o, y0=yy.min(), y1=yy.max() + 1, x0=xx.min(), x1=xx.max() + 1, mx=xx.mean(), my=yy.mean()))
+        hang_anh.append(khung)
+    tat = [f for h in hang_anh for f in h]
+    if che_do == "giu":
+        ti = cao / max(max(f["y1"] for f in h) - min(f["y0"] for f in h) for h in hang_anh)
+    else:
+        ti = cao / max(f["y1"] - f["y0"] for f in tat)
+    out = []
+    for khung in hang_anh:
+        if che_do == "giu":
+            ux0, ux1 = min(f["x0"] for f in khung), max(f["x1"] for f in khung)
+            uy0, uy1 = min(f["y0"] for f in khung), max(f["y1"] for f in khung)
+            cells = [_thu_nho(f["o"][uy0:uy1, ux0:ux1], ti) for f in khung]
+            w, h = max(c.shape[1] for c in cells), max(c.shape[0] for c in cells)
+            dai = np.zeros((h, w * len(cells), 4), np.uint8)
+            for k, c in enumerate(cells):
+                dai[:c.shape[0], k * w:k * w + c.shape[1]] = c
+        else:
+            nua = max(max(f["mx"] - f["x0"], f["x1"] - f["mx"]) for f in khung)
+            w = round(2 * nua * ti) + 2
+            if che_do == "chan":
+                h = round(max(f["y1"] - f["y0"] for f in khung) * ti) + 2
+            else:
+                h = round(2 * max(max(f["my"] - f["y0"], f["y1"] - f["my"]) for f in khung) * ti) + 2
+            dai = np.zeros((h, w * len(khung), 4), np.uint8)
+            for k, f in enumerate(khung):
+                p = _thu_nho(f["o"][f["y0"]:f["y1"], f["x0"]:f["x1"]], ti)
+                px = round(w / 2 - (f["mx"] - f["x0"]) * ti)
+                py = h - p.shape[0] if che_do == "chan" else round(h / 2 - (f["my"] - f["y0"]) * ti)
+                px, py = max(0, min(px, w - p.shape[1])), max(0, min(py, h - p.shape[0]))
+                dai[py:py + p.shape[0], k * w + px:k * w + px + p.shape[1]] = p
+        out.append(Image.fromarray(dai, "RGBA"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("lenh", choices=("nen", "nhan_vat", "luoi", "khung"))
+    ap.add_argument("lenh", choices=("nen", "nhan_vat", "luoi", "khung", "dai"))
     ap.add_argument("vao")
     ap.add_argument("ra")
     ap.add_argument("ten", nargs="?", default="")
     ap.add_argument("--cao", type=int, default=400)
     ap.add_argument("--cot", type=int, default=5)
     ap.add_argument("--canh", type=int, default=96)
+    ap.add_argument("--hang", default="8")
+    ap.add_argument("--che_do", default="chan", choices=("chan", "tam", "giu"))
     a = ap.parse_args()
     if a.lenh == "khung":
         ds = bo_sao_chong([np.array(Image.open(f).convert("RGB")) for f in a.vao.split(",")])
@@ -115,6 +197,12 @@ def main():
             dai_khung(anh).save(Path(a.ra) / f"{t}.png", optimize=True)
         return
     anh = bo_dau_sao(np.array(Image.open(a.vao).convert("RGB")))
+    if a.lenh == "dai":
+        Path(a.ra).mkdir(parents=True, exist_ok=True)
+        for im, t in zip(dai_bang(anh, [int(n) for n in a.hang.split(",")], a.cao, a.che_do), a.ten.split(",")):
+            im.save(Path(a.ra) / f"{t}.png", optimize=True)
+            print(t, im.size)
+        return
     if a.lenh == "nen":
         Image.fromarray(anh).save(a.ra, quality=85)
     elif a.lenh == "nhan_vat":

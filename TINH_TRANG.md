@@ -69,6 +69,8 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 
 **Đã làm thêm (sau giai đoạn 4):** gọi API viết lời kể kết quả cho đột phá và cơ duyên Đại, Thiên (cách B). Chưa đổi database, không lưu lời kể.
 
+**Tiên Thành toàn màn hình (2026-12-15):** `/tu-tien/phuong-thi` là cảnh phố chợ (`nen.webp`), ba gian bấm được mở popup hàng (`?loai=cong_phap|phap_bao|tran_phap`, panel cũ giữ nguyên). Dân phố, mèo, chim đi lại và 3 tiểu thương chuyển động ở `static/tien_thanh.js` (dải khung ngang ở `static/hinh/tien_thanh/dai/`, tạo bằng `python xu_ly_hinh.py dai ...`; tọa độ `.tt-*` ở `static/canh.css`). 5 test lỗi trong `tests/test_app.py` là do thay đổi thông số.
+
 **Chưa làm:** lịch sử sự kiện, tông môn từ Nội môn trở lên, NPC đầy đủ, ảnh nhân vật, Thiên phẩm. Xem `KE_HOACH.md`. **Đã bỏ hẳn:** phù tăng tỉ lệ đột phá.
 
 ## Quyết định đã chốt (đừng hỏi lại)

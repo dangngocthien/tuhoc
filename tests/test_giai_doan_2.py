@@ -143,12 +143,12 @@ def test_so_lieu_chi_hien_o_trang_can(client):
 
 def test_phuong_thi_loc_theo_pham_va_he(client):
     dat(client, linh_can=KIM, linh_thach=99)
-    hop = client.get("/tu-tien/phuong-thi").get_data(as_text=True)
+    hop = client.get("/tu-tien/phuong-thi?loai=cong_phap").get_data(as_text=True)
     assert "Công kim_a" in hop and "Công vo_a" in hop and "Công hoa_a" not in hop
-    assert "Công hoa_a" in client.get("/tu-tien/phuong-thi?he=Hỏa").get_data(as_text=True)
-    assert "Công kim_b" in client.get("/tu-tien/phuong-thi?pham=Hoàng").get_data(as_text=True)
+    assert "Công hoa_a" in client.get("/tu-tien/phuong-thi?loai=cong_phap&he=Hỏa").get_data(as_text=True)
+    assert "Công kim_b" in client.get("/tu-tien/phuong-thi?loai=cong_phap&pham=Hoàng").get_data(as_text=True)
     # mua xong vẫn giữ bộ lọc đang xem
-    html = client.post("/tu-tien/cong-phap/kim_a/mua?pham=Phàm&he=tat_ca").get_data(as_text=True)
+    html = client.post("/tu-tien/cong-phap/kim_a/mua?pham=Phàm&he=tat_ca&loai=cong_phap").get_data(as_text=True)
     assert "Đã lĩnh ngộ" in html and "Công hoa_a" in html
     assert "Công kim_a" in client.get("/tu-tien/cong-phap").get_data(as_text=True)
 
