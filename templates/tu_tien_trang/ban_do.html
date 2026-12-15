@@ -1,5 +1,5 @@
 {% set bd = ban_do %}
-{% set canh = bd.chon and bd.chon.ma == "ngoai_mon" and bd.muc in (None, "nhiem_vu", "dien_vo") %}
+{% set canh = bd.chon and (bd.muc == "tang_kinh" or bd.chon.ma == "ngoai_mon" and bd.muc in (None, "nhiem_vu", "dien_vo")) %}
 {% if not bd.chon and not bd.dai %}
 <section class="panel">
   <h2>Bản Đồ {% if bd.cfg %}<span class="chip">{{ bd.chuc_vi }}</span>{% endif %}</h2>

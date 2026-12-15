@@ -39,3 +39,31 @@ body:has(.canh) { overflow: hidden; }
 .dv-doi .canh-nhan { top: -4px; }
 .dv-doi:hover, .dv-doi:focus-visible { outline: none; border-color: #f2d36b; background: rgba(242, 211, 107, 0.12); }
 .dv-1 { left: 26%; } .dv-2 { left: 44%; } .dv-3 { left: 62%; }
+
+/* Tàng Kinh Các: 8 bệ (theo ảnh tang_kinh_*.webp), thanh tầng, biển báo. */
+.tk .canh-stage { animation: tk-vao 0.45s steps(6); }
+@keyframes tk-vao { from { filter: brightness(0); } }
+.tk-khoa .canh-stage { box-shadow: inset 0 0 0 200vmax rgba(5, 6, 12, 0.66); }
+.tk-pixel { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.tk-be { position: absolute; min-height: 0; padding: 0; font: inherit; cursor: pointer; background: transparent; border: var(--px, 3px) solid transparent; }
+.tk-be[hidden] { display: none; }
+.tk-be:hover, .tk-be:focus-visible { outline: none; border-color: #f2d36b; background: rgba(242, 211, 107, 0.12); }
+.tk-ten { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); width: max-content; max-width: 108%; padding: 0 5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: clamp(0.6rem, 1.15vw, 1.05rem); line-height: 1.05; color: #f2d36b; background: rgba(42, 28, 16, 0.92); border: 1px solid #f2d36b; }
+.tk-b1 { left: 26.49%; top: 55.56%; width: 9.23%; height: 18.78%; }
+.tk-b2 { left: 38.91%; top: 55.56%; width: 9.23%; height: 18.78%; }
+.tk-b3 { left: 51.79%; top: 55.56%; width: 9.23%; height: 18.78%; }
+.tk-b4 { left: 64.21%; top: 55.56%; width: 9.23%; height: 18.78%; }
+.tk-b5 { left: 18.38%; top: 74.87%; width: 11.61%; height: 17.72%; }
+.tk-b6 { left: 35.19%; top: 74.87%; width: 11.61%; height: 17.72%; }
+.tk-b7 { left: 53.20%; top: 74.87%; width: 11.61%; height: 17.72%; }
+.tk-b8 { left: 69.94%; top: 74.87%; width: 11.61%; height: 17.72%; }
+.tk-thang { left: 1%; top: 36%; width: 14%; height: 48%; }
+.tk-thap { position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; }
+.tk-nac { min-height: 0; padding: 4px 10px; font: inherit; font-size: clamp(0.8rem, 1.4vw, 1.1rem); line-height: 1.05; color: #e8d9b0; background: rgba(42, 28, 16, 0.92); border: 2px solid #7a5a34; cursor: pointer; }
+.tk-nac small { display: block; opacity: 0.8; }
+.tk-nac.khoa { filter: grayscale(1) brightness(0.65); }
+.tk-nac[aria-pressed="true"] { color: #f2d36b; border-color: #f2d36b; }
+.tk-bien { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); width: max-content; max-width: 80%; margin: 0; padding: 6px 14px; text-align: center; color: #f2d36b; background: rgba(42, 28, 16, 0.94); border: 3px solid #f2d36b; }
+.tk-trang { position: absolute; left: 50%; bottom: 0.5rem; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 2px 6px; color: #f2d36b; background: #2a1c10; border: 2px solid #f2d36b; }
+.tk-trang button { min-height: 0; padding: 0 10px; }
+.tk-b1 .tk-ten, .tk-b2 .tk-ten, .tk-b3 .tk-ten, .tk-b4 .tk-ten { bottom: 15%; }

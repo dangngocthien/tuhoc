@@ -40,6 +40,8 @@
   </div>
   {% endfor %}
 </div>
+{% elif bd.muc == "tang_kinh" %}
+{% include "tu_tien_trang/_tang_kinh.html" %}
 {% else %}
 {% set q = "?noi=" ~ bd.noi_muc ~ "&muc=nhiem_vu" %}
 {% set slot = ["s1", "s6", "s3", "s4", "s5", "s8"] %}

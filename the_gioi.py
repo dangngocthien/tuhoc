@@ -75,14 +75,35 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
     def cong_phap_doi(cfg):
         """Công pháp đổi được ở Tàng Kinh Các theo chức vị, hợp linh căn và đủ cảnh giới."""
         t, ho_so, char = db.session.get(TongMon, 1), db.session.get(HoSo, 1), db.session.get(Character, 1)
+        # Chức cao vẫn vào được các tầng dưới: gộp phẩm của mọi bậc đã đạt.
         ctc = cau_hinh_ct(cfg)
-        pham = ctc["tang_kinh_pham"] if ctc else cfg["tang_kinh"]["pham"]["ngoai_mon" if t.chuc_vi == "ngoai_mon" else "noi_mon"]
+        pham = set(cfg["tang_kinh"]["pham"]["ngoai_mon"])
+        if t.chuc_vi != "ngoai_mon":
+            pham |= set(cfg["tang_kinh"]["pham"]["noi_mon"])
+        if ctc:
+            pham |= set(ctc["tang_kinh_pham"])
         da_co = {x.ma for x in CongPhapSoHuu.query.all()}
         i = cv.vi_tri(char.level, realms)[0]
         return {ma: {**m, "gia_ch": tg.gia_doi(m["gia"], cfg["tang_kinh"]["he_so_gia"])}
                 for ma, m in cph.load_cong_phap(thu_muc_cong_phap)[0].items()
                 if m["pham"] in pham and ma not in da_co and cph.hop_he(m, ho_so.linh_can)
                 and cph.du_canh_gioi(m, i, realms)}
+
+    def tang_kinh_cac(cfg):
+        """4 tầng Tàng Kinh Các (mỗi tầng một phẩm): tầng nào đã mở, tầng đang xem và công pháp trên tầng đó."""
+        ctc = cfg.get("chan_truyen") or {}
+        bac = (("ngoai_mon", "Ngoại môn", cfg["tang_kinh"]["pham"]["ngoai_mon"]),
+               ("noi_mon", "Nội môn", cfg["tang_kinh"]["pham"]["noi_mon"]),
+               ("chan_truyen", "Chân truyền", ctc.get("tang_kinh_pham", [])))
+        ds = []
+        for so, pham in enumerate(("Phàm", "Hoàng", "Huyền", "Địa"), 1):
+            can = [(ma, ten) for ma, ten, cac in bac if pham in cac]
+            ds.append({"so": so, "pham": pham, "mo": any(mo_muc(ma) for ma, _ in can),
+                       "can": can[0][1] if can else None})
+        so = request.args.get("tang", type=int)
+        tang = ds[so - 1] if so in (1, 2, 3, 4) else ds[0]
+        mon = {ma: m for ma, m in cong_phap_doi(cfg).items() if m["pham"] == tang["pham"]} if tang["mo"] else {}
+        return {"ds": ds, "tang": tang, "mon": mon}
 
     def do_bao_kho(cfg):
         ctc = cau_hinh_ct(cfg)
@@ -179,7 +200,7 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         elif muc == "dien_vo":
             bd["dien_vo"] = doi_thu_dien_vo(cfg)
         elif muc == "tang_kinh":
-            bd["tang_kinh"] = cong_phap_doi(cfg)
+            bd["tang_kinh"] = tang_kinh_cac(cfg)
         elif muc == "cam_dia":
             bd["cam_dia"] = cam_dia_ds()
         elif muc == "ban_menh":

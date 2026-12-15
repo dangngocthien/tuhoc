@@ -478,9 +478,8 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** 5d và 5e-1 đến 5e-3 đã code xong (2026-12-13), chờ người dùng dán nội dung (`PROMPT_5D2.md`, `PROMPT_5E.md`) và chạy thử.
-- **Việc kế tiếp:** 5f (1, 2, 3) đã code xong (2026-12-13); chương trình tiếp theo là 5g, chỉ làm khi người dùng bảo.
-- Trận pháp, đan dược, dưỡng thương (4c): người dùng báo test ổn.
+- **Đang ở:** phần hình ảnh (2026-12-15). Vừa xong code Tàng Kinh Các 4 tầng, chờ xem trên trình duyệt.
+- Các việc trước đó người dùng đã làm xong.
 
 ---
 

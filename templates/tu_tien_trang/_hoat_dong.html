@@ -76,7 +76,7 @@
   {% endfor %}
 </div>
 {% else %}
-{% set ds, duong = (bd.tang_kinh, "tang-kinh") if bd.muc == "tang_kinh" else (bd.bao_kho, "bao-kho") %}
+{% set ds, duong = bd.bao_kho, "bao-kho" %}
 <div class="grid">
   {% for ma_mon, m in ds.items() %}
   {% set da_co = m.kieu == "phap_bao" and ma_mon in kho_do %}

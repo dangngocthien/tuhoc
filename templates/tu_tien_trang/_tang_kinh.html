@@ -1,0 +1,43 @@
+{# Tàng Kinh Các 4 tầng. Vị trí 8 bệ (% theo ảnh 1344x756) ở static/canh.css; vật trên bệ và hiệu ứng ở static/tang_kinh.js. #}
+{% set tk = bd.tang_kinh %}
+{% set t = tk.tang %}
+{% set noi = "/ban-do/" ~ (bd.noi_muc | replace("_", "-")) %}
+{% set xem = noi ~ "?muc=tang_kinh&tang=" %}
+{% set q = "?noi=" ~ bd.noi_muc ~ "&muc=tang_kinh&tang=" ~ t.so %}
+<section class="canh tk{% if not t.mo %} tk-khoa{% endif %}" aria-label="Tàng Kinh Các tầng {{ t.so }}">
+  <div class="canh-stage" style="background-image: url('{{ anh }}tang_kinh_{{ t.so }}.webp')">
+    <canvas class="tk-pixel" width="448" height="252" data-tang="{{ t.so }}" data-mo="{{ 1 if t.mo else 0 }}"
+      data-mon='{{ tk.mon.values() | map(attribute="he") | list | tojson }}'></canvas>
+    {% for ma, m in tk.mon.items() %}
+    <button type="button" class="tk-be tk-b{{ loop.index0 % 8 + 1 }}" data-tk-i="{{ loop.index0 }}" {% if loop.index0 >= 8 %}hidden{% endif %} aria-label="{{ m.ten }}"><span class="tk-ten">{{ m.ten }}</span></button>
+    {% endfor %}
+    {% if t.so < 4 %}<a class="canh-vung tk-thang" href="{{ xem }}{{ t.so + 1 }}" hx-get="{{ xem }}{{ t.so + 1 }}" hx-target="#main" aria-label="Lên tầng {{ t.so + 1 }}"><span class="canh-nhan">Lên lầu</span></a>{% endif %}
+  </div>
+  {{ hud() }}
+  <a class="canh-lui" href="{{ noi }}" hx-get="{{ noi }}" hx-target="#main" hx-push-url="true" data-may>← {{ bd.chon.ten }}</a>
+  <nav class="tk-thap" aria-label="Các tầng">
+    {% for f in tk.ds | reverse %}
+    <button type="button" class="tk-nac{% if not f.mo %} khoa{% endif %}" hx-get="{{ xem }}{{ f.so }}" hx-target="#main" aria-pressed="{{ 'true' if f.so == t.so else 'false' }}">Tầng {{ f.so }}<small>{{ f.pham }} phẩm</small></button>
+    {% endfor %}
+  </nav>
+  {% if not t.mo %}
+  <p class="tk-bien">Cấm chế phong ấn.<br>{% if t.can %}Cần chức vị {{ t.can }}.{% else %}Tầng này chưa mở.{% endif %}</p>
+  {% elif not tk.mon %}
+  <p class="tk-bien">Bệ còn trống: đã lĩnh ngộ hết, hoặc chưa hợp linh căn, chưa đủ cảnh giới.</p>
+  {% elif tk.mon | length > 8 %}
+  <div class="tk-trang"><button type="button" data-tk-trang="-1" aria-label="Trang trước">‹</button><span data-tk-so data-tong="{{ ((tk.mon | length) + 7) // 8 }}">1/{{ ((tk.mon | length) + 7) // 8 }}</span><button type="button" data-tk-trang="1" aria-label="Trang sau">›</button></div>
+  {% endif %}
+</section>
+<div class="nv-popup" id="tk-popup" hidden>
+  {% for ma, m in tk.mon.items() %}
+  <div class="nv-to-lon" data-tk-ct="{{ loop.index0 }}" hidden>
+    <h3>{{ m.ten }}</h3>
+    <p><small>{{ m.pham }} phẩm · hệ {{ m.he }}</small></p>
+    <p>{{ m.mo_ta }}</p>
+    <p><small>Giá {{ m.gia_ch }} cống hiến.</small></p>
+    <button type="button" class="primary" hx-post="/ban-do/tang-kinh/{{ ma }}{{ q }}" hx-target="#main" {% if bd.tm.cong_hien_kha_dung < m.gia_ch %}disabled{% endif %}>Lĩnh ngộ</button>
+    <button type="button" class="ghost" data-tk-dong>Thôi</button>
+  </div>
+  {% endfor %}
+</div>
+<script src="{{ url_for('static', filename='tang_kinh.js') }}"></script>
