@@ -1,11 +1,10 @@
 {% macro nut(viec, nhan, lop) %}<button type="button" class="{{ lop }}" hx-post="/tu-tien/lich-luyen/{{ viec }}" hx-target="#main" hx-disabled-elt="this">{{ nhan }}</button>{% endmacro %}
 {% set g = ll.gap %}
-<div class="ll-nen" style="background-image: url('{{ url_for('static', filename='hinh/canh/' ~ (g.vung if g else 'ngoai_vi') ~ '.webp') }}')" aria-hidden="true"></div>
-<section class="panel ll-panel">
-  <h2>{{ g.ten_vung if g else "Lịch Luyện" }}</h2>
-  <p>Lượt: <strong>{{ cd.luot }}/{{ ll.toi_da }}</strong>{% if cd.duong_thuong %} · Đang dưỡng thương, cần tu luyện thêm {{ cd.duong_thuong }} tháng (dùng đan dược ở Kho Đồ để rút ngắn){% endif %}</p>
-  <p class="hint">Phù mang theo: {{ phu_mang.ten if phu_mang else "không có" }}</p>
+<section class="canh ll" aria-label="Lịch Luyện">
   {% if g %}
+  <div class="canh-stage" style="background-image: url('{{ url_for('static', filename='hinh/canh/' ~ g.vung ~ '.webp') }}')"></div>
+  <div class="ll-hop">
+  <h2>{{ g.ten_vung }}</h2>
   <p>Có người chặn đường ngươi.</p>
   <p class="ll-dau-hieu">{{ g.dau_hieu }}</p>
   {% if g.quen %}<p class="ll-dau-hieu">Khí tức này... hình như ngươi đã từng gặp.</p>{% endif %}
@@ -16,6 +15,7 @@
     {{ nut("rut-lui", "Rút lui", "ghost") }}
   </div>
   <p class="hint">Dò xét có thể bị phát hiện và bị ra tay trước. Rút lui vẫn mất lượt, chưa chắc thoát được.</p>
+  </div>
   {% else %}
   <div class="ll-vung">
     {% for ma, v in ll.vung.items() %}
@@ -25,7 +25,8 @@
     </button>
     {% endfor %}
   </div>
-  <p class="hint">Mỗi {{ ll.thang_moi_luot }} tháng tu luyện được một lượt.</p>
   {% endif %}
+  <div class="canh-hud">Lượt {{ cd.luot }}/{{ ll.toi_da }} · Phù: {{ phu_mang.ten if phu_mang else "không có" }}{% if cd.duong_thuong %}<br>Dưỡng thương: tu luyện thêm {{ cd.duong_thuong }} tháng{% elif not cd.luot %}<br>Mỗi {{ ll.thang_moi_luot }} tháng tu luyện được một lượt{% endif %}</div>
+  <a class="canh-lui" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" data-may>← Bản đồ</a>
 </section>
 {% if tran_dau %}<div id="tran-dau" data-tran="{{ tran_dau | tojson | forceescape }}" hidden></div>{% endif %}

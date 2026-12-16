@@ -535,7 +535,7 @@ def create_app(database_uri=None, thu_muc_cong_phap=cph.THU_MUC, thu_muc_su_kien
         tin = "\n".join([combat.loi_ke(thang, rng), *dong])
         hinh = ll.sprite(d["ten"], Path(app.static_folder) / "hinh" / "khung_dau")
         tran = {"thang": thang, "tin": tin, "nhat_ky": nhat_ky,
-                "nen": url_for("static", filename=f"hinh/canh/{vung}.webp"),
+                "nen": url_for("static", filename=f"hinh/canh/{vung}.webp"), "toi": 0.15, "san": 188,
                 "ta": {"ten": "Ngươi", "he": ta["he"], "hinh": url_for("static", filename="hinh/khung_dau/ta.png")},
                 "dich": {"ten": d["ten"], "he": d["he"], "cong_phap": "",
                          "hinh": url_for("static", filename=f"hinh/khung_dau/{hinh}")}}

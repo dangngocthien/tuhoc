@@ -2,7 +2,8 @@
 // chiêu thức pixelfx (static/pixelfx/fx/dien_vo/chieu.js) vẽ ở 384x216 rồi phóng đôi, ánh sáng cộng màu.
 (() => {
   const goc = document.currentScript.src.replace(/chien_dau\.js.*$/, "");
-  const W = 384, H = 216, SAN = 168, X = [96, 288], CAO = 80;
+  let SAN = 168;  // mặt đất, đổi theo ảnh nền (tran.san)
+  const W = 384, H = 216, X = [96, 288], CAO = 80;
   const [THU, DA, DANH, THEM, TRUNG, GUC] = [0, 1, 2, 3, 4, 5];  // thứ tự khung trong static/hinh/khung_dau/*.png
   const HE = { "Kim": ["kim"], "Mộc": ["moc"], "Thủy": ["thuy"], "Hỏa": ["hoa"], "Thổ": ["tho"], "Lôi": ["loi"],
     "Băng": ["bang"], "Phong": ["phong"], "Quang": ["chuong", "holy"], "Ám": ["chuong", "shadow"] };
@@ -47,6 +48,7 @@
 
   async function chay(tran) {
     napTieng();
+    SAN = tran.san || 168;
     const [px, mod, nen, ...hinh] = await Promise.all([
       import(goc + "pixelfx/core/index.js"), import(goc + "pixelfx/fx/dien_vo/chieu.js"),
       anh(tran.nen || goc + "hinh/canh/dien_vo_truong.webp"), anh(tran.ta.hinh), anh(tran.dich.hinh)]);
@@ -245,7 +247,7 @@
       if (rung > 0 && !itDong) g.translate(Math.round((Math.random() - 0.5) * rung * 40), Math.round((Math.random() - 0.5) * rung * 30));
       g.imageSmoothingEnabled = true;
       g.drawImage(nen, -16, -9, W * 2 + 32, H * 2 + 18);
-      g.fillStyle = "rgba(6,8,22,0.5)";  // tối nền cho chiêu nổi lên
+      g.fillStyle = `rgba(6,8,22,${tran.toi ?? 0.5})`;  // tối nền cho chiêu nổi lên
       g.fillRect(-16, -9, W * 2 + 32, H * 2 + 18);
       veFx("back");
       veNguoi(0); veNguoi(1);
