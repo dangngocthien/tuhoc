@@ -1,0 +1,24 @@
+{# Cảnh toàn màn hình Nội Môn: 4 công trình, mở dần theo chức vị. Tọa độ .nm-* ở static/canh.css. #}
+{% set goc = "/ban-do/noi-mon" %}
+{% set mo = dict(bd.cac_muc) %}
+<section class="canh nm" aria-label="Nội Môn">
+  <div class="canh-stage" style="background-image: url('{{ url_for('static', filename='hinh/canh/' ~ ('bao_kho' if bd.muc == 'bao_kho' else 'noi_mon') ~ '.webp') }}')">
+  {% if not bd.muc %}
+  {% for m, ten, can in [("ban_menh", "Bản Mệnh", "Chân truyền"), ("bao_kho", "Bảo Khố", ""), ("tran_tong", "Trấn Tông Điện", "Chân truyền"), ("cam_dia", "Cấm Địa Tổ Sư", "Thánh tử")] %}
+  {% if m in mo %}
+  <a class="canh-vung nm-{{ m }}" href="{{ goc }}?muc={{ m }}" hx-get="{{ goc }}?muc={{ m }}" hx-target="#main" hx-push-url="true" data-may aria-label="{{ ten }}"><span class="canh-nhan">{{ ten }}</span></a>
+  {% else %}
+  <span class="canh-vung nm-{{ m }} nm-khoa"><span class="canh-nhan">{{ ten }} · cần {{ can }}</span></span>
+  {% endif %}
+  {% endfor %}
+  {% endif %}
+  </div>
+  <div class="canh-hud">Cống hiến {{ bd.tm.cong_hien_kha_dung }} · Lượt {{ bd.tm.luot }}/{{ bd.luot_toi_da }}</div>
+  {% if bd.muc %}
+  <a class="canh-lui" href="{{ goc }}" hx-get="{{ goc }}" hx-target="#main" hx-push-url="true" data-may>← Nội Môn</a>
+  <div class="panel nm-bang"><h2>{{ mo[bd.muc] }}</h2>{% include "tu_tien_trang/_hoat_dong.html" %}</div>
+  {% else %}
+  <a class="canh-lui" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" data-may>← Bản đồ</a>
+  {% if bd.cot_truyen %}<div class="canh-cot">{% for c in bd.cot_truyen %}<button type="button" class="primary" hx-post="/ban-do/cot-truyen/{{ c.ma }}" hx-target="#main">{{ c.ten }}</button>{% endfor %}</div>{% endif %}
+  {% endif %}
+</section>

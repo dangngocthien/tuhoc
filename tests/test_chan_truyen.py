@@ -128,7 +128,7 @@ def test_khong_muon_mon_da_co(app_ct):
 
 
 def test_bao_kho_chan_truyen_co_dia_pham_tru_tran_tong(app_ct):
-    html = app_ct.test_client().get("/ban-do/chan-truyen?muc=bao_kho").get_data(as_text=True)
+    html = app_ct.test_client().get("/ban-do/noi-mon?muc=bao_kho").get_data(as_text=True)
     ds = vp.load()[0]
     dia = next(m for m, x in ds.items() if x["kieu"] == "phap_bao" and x["pham"] == "Địa" and m != "pb_kim_dia")
     assert ds[dia]["ten"] in html and ds["pb_kim_dia"]["ten"] not in html

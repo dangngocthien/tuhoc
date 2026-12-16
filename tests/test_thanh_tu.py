@@ -66,9 +66,9 @@ def test_dia_diem_thien_hien_theo_moc_va_di_duoc(app, monkeypatch):
 
 def test_cam_dia_chi_thanh_tu_moi_thay(app):
     c = app.test_client()
-    assert "Cấm Địa Tổ Sư" in c.get("/ban-do/thanh-tu").get_data(as_text=True)
+    assert "?muc=cam_dia" in c.get("/ban-do/noi-mon").get_data(as_text=True)
     dat(app, TongMon, chuc_vi="chan_truyen")
-    assert "Cấm Địa Tổ Sư" not in c.get("/ban-do/chan-truyen").get_data(as_text=True)
+    assert "?muc=cam_dia" not in c.get("/ban-do/noi-mon").get_data(as_text=True)
     assert c.post("/ban-do/cam-dia").status_code == 404
     assert lay(app, ChienDau, "luot") == 5
 

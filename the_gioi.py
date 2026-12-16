@@ -9,11 +9,10 @@ from models import (ChienDau, Character, ChoDiaDiem, CongPhapSoHuu, HoSo, KichBa
 # Chỗ đặt địa điểm cấp Đại trên bản đồ (x%, y%), theo thứ tự mốc.
 CHO_DIA_DIEM = ((10, 17), (90, 33), (48, 52), (9, 64), (38, 76), (91, 61), (74, 18), (13, 41), (68, 57), (93, 88))
 MUC = {"ngoai_mon": (("nhiem_vu", "Nhiệm Vụ Đường"), ("dien_vo", "Diễn Võ Trường"), ("tang_kinh", "Tàng Kinh Các")),
-       "noi_mon": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các")),
-       "chan_truyen": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các"), ("ban_menh", "Bản Mệnh"),
-                       ("tran_tong", "Trấn Tông Điện")),
-       "thanh_tu": (("bao_kho", "Bảo Khố"), ("tang_kinh", "Tàng Kinh Các"), ("ban_menh", "Bản Mệnh"),
-                    ("tran_tong", "Trấn Tông Điện"), ("cam_dia", "Cấm Địa Tổ Sư"))}
+       "noi_mon": (("bao_kho", "Bảo Khố"), ("ban_menh", "Bản Mệnh"),
+                   ("tran_tong", "Trấn Tông Điện"), ("cam_dia", "Cấm Địa Tổ Sư"))}
+# Mục trong Nội Môn chỉ mở khi đạt chức vị này.
+MUC_CAN_BAC = {"ban_menh": "chan_truyen", "tran_tong": "chan_truyen", "cam_dia": "thanh_tu"}
 # Mục chỉ hiện khi the_gioi.json có khóa này (không có = chưa mở).
 MUC_CAN_KHOA = {"ban_menh": "chan_truyen", "tran_tong": "chan_truyen"}
 TEN_DICH = ("Yêu thú", "Tán tu chặn đường", "Đạo tặc", "Yêu lang", "Tà tu")
@@ -185,12 +184,17 @@ def dang_ky(app, nhan_vat, kho, them_vat_pham, render, bao, realms, roots, stats
         noi = bd["chon"]["ma"] if bd["chon"] else None
         if noi:
             bd["cot_truyen"] = cot_truyen_o(cfg, noi)
+            if noi == "noi_mon":  # Chân truyền, Thánh tử là chức vị: chuyện của họ kể ở Nội Môn
+                for bac in ("chan_truyen", "thanh_tu"):
+                    if mo_muc(bac):
+                        bd["cot_truyen"] += cot_truyen_o(cfg, bac)
         if noi not in MUC or not mo_muc(noi):
             return bd
         cac = tuple(m for m in MUC[noi] if MUC_CAN_KHOA.get(m[0], "dia_diem") in cfg
+                    and (m[0] not in MUC_CAN_BAC or mo_muc(MUC_CAN_BAC[m[0]]))
                     and (m[0] != "cam_dia" or "cam_dia" in cfg["dia_diem"]["moc"]))
         muc = request.args.get("muc")
-        muc = muc if muc in dict(cac) else (None if noi == "ngoai_mon" else cac[0][0])
+        muc = muc if muc in dict(cac) else None
         bd.update(cac_muc=cac, muc=muc, noi_muc=noi,
                   danh_tieng=db.session.get(TienTrinhTheGioi, 1).danh_tieng)
         if muc is None:

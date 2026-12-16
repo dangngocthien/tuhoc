@@ -19,8 +19,6 @@ NOI = (
     ("son_mach", "Sơn Mạch", 82, 38, None),
     ("ngoai_mon", "Ngoại Môn", 23, 52, "ngoai_mon"),
     ("noi_mon", "Nội Môn", 57, 43, "noi_mon"),
-    ("chan_truyen", "Chân Truyền Phong", 31, 27, "chan_truyen"),
-    ("thanh_tu", "Thánh Tử Điện", 58, 17, "thanh_tu"),
 )
 MO_TA = {
     "vu_cong_duong": "Nơi đệ tử nhận việc vặt đổi điểm cống hiến.",

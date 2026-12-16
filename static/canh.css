@@ -130,3 +130,13 @@ body:has(.canh) { overflow: hidden; }
 .pt .canh-vung:hover .canh-nhan, .pt .canh-vung:focus-visible .canh-nhan { opacity: 1; }
 .pt .canh-nhan { opacity: 0; transition: opacity 0.2s; }
 @media (prefers-reduced-motion: reduce) { .pt-suong, .pt-khoi, .pt-den { animation: none; } .pt-khoi { display: none; } }
+
+/* Nội Môn: 4 công trình trên noi_mon.webp, bảng nội dung nổi giữa cảnh. */
+.nm-ban_menh { left: 9%; top: 33%; width: 19%; height: 37%; }
+.nm-bao_kho { left: 36.5%; top: 17%; width: 24.5%; height: 38%; }
+.nm-tran_tong { left: 70%; top: 42%; width: 22%; height: 31%; }
+.nm-cam_dia { left: 63.5%; top: 6%; width: 16%; height: 26%; }
+.nm-khoa { cursor: default; }
+.nm-khoa:hover { border-color: transparent; background: transparent; }
+.nm-khoa .canh-nhan { color: #b9ab8a; border-color: #7d7056; opacity: 0.85; }
+.nm .nm-bang { position: absolute; left: 50%; top: 4rem; bottom: 4.5rem; transform: translateX(-50%); width: min(880px, calc(100% - 2rem)); margin: 0; overflow-y: auto; }

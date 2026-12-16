@@ -1,12 +1,14 @@
 {# Các mục ở Ngoại Môn và Nội Môn: nhiệm vụ, đấu tập, đổi cống hiến. #}
 {% set goc = "/ban-do/" ~ (bd.noi_muc | replace("_", "-")) %}
 {% set q = "?noi=" ~ bd.noi_muc ~ "&muc=" ~ bd.muc %}
+{% if bd.noi_muc != "noi_mon" %}
 <div class="filters" role="group" aria-label="Khu vực">
   {% if bd.noi_muc == "ngoai_mon" %}<button hx-get="{{ goc }}" hx-target="#main" hx-push-url="true" data-may>← Ngoại Môn</button>{% endif %}
   {% for m, t in bd.cac_muc %}
   <button hx-get="{{ goc }}?muc={{ m }}" hx-target="#main" aria-pressed="{{ 'true' if m == bd.muc else 'false' }}">{{ t }}</button>
   {% endfor %}
 </div>
+{% endif %}
 <p class="hint">Cống hiến khả dụng: {{ bd.tm.cong_hien_kha_dung }} · Lượt tông môn: {{ bd.tm.luot }}/{{ bd.luot_toi_da }} · Danh tiếng: {{ bd.danh_tieng }}</p>
 
 {% if bd.muc == "dien_vo" %}

@@ -1,5 +1,5 @@
 {% set bd = ban_do %}
-{% set canh = bd.chon and (bd.muc == "tang_kinh" or bd.chon.ma in ("ngoai_mon", "phuong_thi") and bd.muc in (None, "nhiem_vu", "dien_vo")) %}
+{% set canh = bd.chon and (bd.muc == "tang_kinh" or bd.noi_muc is defined and bd.noi_muc == "noi_mon" or bd.chon.ma in ("ngoai_mon", "phuong_thi") and bd.muc in (None, "nhiem_vu", "dien_vo")) %}
 {% if not bd.chon and not bd.dai %}
 <section class="canh" aria-label="Bản đồ">
   <div class="canh-stage" style="background-image: url('{{ url_for('static', filename='hinh/ban_do.webp') }}')">
@@ -43,7 +43,7 @@
 </section>
 {% endif %}
 
-{% if canh %}{% include "tu_tien_trang/_phuong_thi_canh.html" if bd.chon.ma == "phuong_thi" else "tu_tien_trang/_canh.html" %}{% endif %}
+{% if canh %}{% include {"phuong_thi": "tu_tien_trang/_phuong_thi_canh.html", "noi_mon": "tu_tien_trang/_noi_mon.html"}.get(bd.chon.ma, "tu_tien_trang/_canh.html") %}{% endif %}
 {% if bd.chon and not canh %}
 {% set ma = bd.chon.ma %}
 <section class="panel">
