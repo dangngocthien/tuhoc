@@ -375,7 +375,7 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 - [x] Bí cảnh: bảng cổng (kịch bản, độ hiếm, tháng xuất hiện, tháng hết hạn), chu kỳ và tỉ lệ hiếm ở `data/chi_so/`, cổng hiện trên bản đồ kèm đếm ngược, trừ 1 lượt hành động khi vào
 - [x] Chế độ đấu tập trong `combat.py` (thua không hậu quả, không rơi đồ, không kết thù)
 - [x] Hệ thống thương tích (thương nhẹ / nặng) nếu code hiện tại chưa có; kiểm tra khi làm (đã có sẵn: `ChienDau.duong_thuong` tính bằng tháng, không làm thêm)
-- [x] Tạo file rỗng cho nội dung, soạn `PROMPT_5C.md` để AI khác viết kịch bản (13 cặp tệp rỗng đã tạo; chờ người dùng dán nội dung)
+- [x] Tạo file rỗng cho nội dung, soạn `PROMPT_5C.md` để AI khác viết kịch bản (13 cặp tệp rỗng đã tạo; người dùng đã dán nội dung)
 - **Kiểm tra:** khảo hạch Nội môn chạy được; cổng bí cảnh xuất hiện và hết hạn đúng tháng; đóng trang giữa chừng rồi vào lại vẫn ở đúng nút
 
 **5c-2:**
@@ -478,7 +478,7 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 
 ## 13. Tiến độ hiện tại
 
-- **Đang ở:** phần hình ảnh (2026-12-15). Vừa xong code Tàng Kinh Các 4 tầng, chờ xem trên trình duyệt.
+- **Đang ở:** phần hình ảnh (2026-12-15). Vừa làm lại Lịch Luyện (2026-12-16).
 - Các việc trước đó người dùng đã làm xong.
 
 ---
@@ -488,6 +488,8 @@ Mục đích: dựng khung và **kiểm chứng engine** bằng chương đơn g
 - (ghi vào đây những ý tưởng mới nảy ra, để không làm lệch giai đoạn đang làm)
 
 ---
+
+- [ ] (Làm ở gần cuối, trước phần nhân vật nữ) Sửa 5 test lỗi trong `tests/test_app.py` do đổi thông số.
 
 ## 15. Nhân vật nữ duy nhất, cơ chế hảo cảm [Còn mở]
 

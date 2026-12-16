@@ -155,3 +155,17 @@ class DaiBiKy(db.Model):
     thang = db.Column(db.Integer, nullable=False)              # tháng tu luyện lúc diễn ra
     tham_gia = db.Column(db.Boolean, nullable=False, default=False)
     xep_hang = db.Column(db.JSON, nullable=False, default=list)
+
+
+class ChamMat(db.Model):
+    """Tối đa một dòng (id=1): đối thủ đang chạm mặt ở Lịch Luyện, lưu lại để tải trang không bốc lại được."""
+    id = db.Column(db.Integer, primary_key=True)
+    vung = db.Column(db.String(20), nullable=False)
+    hang = db.Column(db.String(20), nullable=False)
+    ke_thu_id = db.Column(db.Integer)
+    ten = db.Column(db.String(120), nullable=False)
+    he = db.Column(db.String(20), nullable=False)
+    level = db.Column(db.Integer, nullable=False)
+    bac = db.Column(db.Integer, nullable=False)
+    seed = db.Column(db.Integer, nullable=False)
+    da_do = db.Column(db.Boolean, nullable=False, default=False)

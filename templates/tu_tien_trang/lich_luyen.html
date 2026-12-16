@@ -1,25 +1,31 @@
-{% macro khu(c, k, nhan, dang) %}<button type="button" class="khu{% if dang %} dang{% endif %}" hx-get="/tu-tien/lich-luyen?khu={{ c }}-{{ k }}" hx-target="#main">{{ nhan }}</button>{% endmacro %}
-{% macro nut(url) %}<button type="button" class="primary" hx-post="{{ url }}" hx-target="#main" {% if not cd.luot or cd.duong_thuong %}disabled{% endif %}>Đánh</button>{% endmacro %}
-<section class="panel">
-  <h2>Lịch Luyện</h2>
+{% macro nut(viec, nhan, lop) %}<button type="button" class="{{ lop }}" hx-post="/tu-tien/lich-luyen/{{ viec }}" hx-target="#main" hx-disabled-elt="this">{{ nhan }}</button>{% endmacro %}
+{% set g = ll.gap %}
+<div class="ll-nen" style="background-image: url('{{ url_for('static', filename='hinh/canh/' ~ (g.vung if g else 'ngoai_vi') ~ '.webp') }}')" aria-hidden="true"></div>
+<section class="panel ll-panel">
+  <h2>{{ g.ten_vung if g else "Lịch Luyện" }}</h2>
   <p>Lượt: <strong>{{ cd.luot }}/{{ ll.toi_da }}</strong>{% if cd.duong_thuong %} · Đang dưỡng thương, cần tu luyện thêm {{ cd.duong_thuong }} tháng (dùng đan dược ở Kho Đồ để rút ngắn){% endif %}</p>
   <p class="hint">Phù mang theo: {{ phu_mang.ten if phu_mang else "không có" }}</p>
-  <div class="hang-khu">{% for ten in ll.canh_gioi %}{{ khu(loop.index0, ll.ky, ten, loop.index0 == ll.cr) }}{% endfor %}</div>
-  <div class="hang-khu">{% for ten in ll.ky_ten %}{{ khu(ll.cr, loop.index0, ten|capitalize, loop.index0 == ll.ky) }}{% endfor %}</div>
-  <table class="stats">
-    {% for d in ll.dich %}
-    <tr><th scope="row">{{ d.ten }}<br><small>{{ d.tu_vi }} · hệ {{ d.he }}</small></th>
-      <td>{{ nut("/tu-tien/lich-luyen/danh/%d/%d/%s" % (ll.cr, ll.ky, d.ma)) }}</td></tr>
+  {% if g %}
+  <p>Có người chặn đường ngươi.</p>
+  <p class="ll-dau-hieu">{{ g.dau_hieu }}</p>
+  {% if g.quen %}<p class="ll-dau-hieu">Khí tức này... hình như ngươi đã từng gặp.</p>{% endif %}
+  {% if g.da_do %}<p class="hint">Dò được: hệ {{ g.he }} · tu vi khoảng {{ g.tu_vi }}</p>{% endif %}
+  <div class="ll-nut">
+    {{ nut("danh", "Đánh", "primary") }}
+    {% if not g.da_do %}{{ nut("do-xet", "Dò xét", "ghost") }}{% endif %}
+    {{ nut("rut-lui", "Rút lui", "ghost") }}
+  </div>
+  <p class="hint">Dò xét có thể bị phát hiện và bị ra tay trước. Rút lui vẫn mất lượt, chưa chắc thoát được.</p>
+  {% else %}
+  <div class="ll-vung">
+    {% for ma, v in ll.vung.items() %}
+    <button type="button" class="ll-o" hx-post="/tu-tien/lich-luyen/xuat-phat/{{ ma }}" hx-target="#main" hx-disabled-elt="this" {% if not cd.luot or cd.duong_thuong %}disabled{% endif %}>
+      <img src="{{ url_for('static', filename='hinh/canh/' ~ ma ~ '.webp') }}" alt="">
+      <strong>{{ v.ten }}</strong><small>{{ v.mo_ta }}</small>
+    </button>
     {% endfor %}
-  </table>
-  {% if ll.ke_thu %}
-  <h3>Kẻ thù cũ</h3>
-  <table class="stats">
-    {% for k in ll.ke_thu %}
-    <tr><th scope="row">{{ k.ten }}<br><small>{{ k.tu_vi }} · hệ {{ k.he }}</small></th>
-      <td>{{ nut("/tu-tien/lich-luyen/bao-thu/%d" % k.id) }}</td></tr>
-    {% endfor %}
-  </table>
-  {% endif %}
+  </div>
   <p class="hint">Mỗi {{ ll.thang_moi_luot }} tháng tu luyện được một lượt.</p>
+  {% endif %}
 </section>
+{% if tran_dau %}<div id="tran-dau" data-tran="{{ tran_dau | tojson | forceescape }}" hidden></div>{% endif %}

@@ -18,5 +18,6 @@
 @keyframes cd-bay { 0% { margin-top: 0; opacity: 1; } 60% { margin-top: -5cqw; opacity: 1; } 100% { margin-top: -7cqw; opacity: 0; } }
 .cd-bo { position: absolute; right: 2%; bottom: 3%; }
 .cd-kq { position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); width: min(90%, 30rem); padding: 1rem; text-align: center; color: #3b2a18; background: #e8d9b0; border: 6px solid #5a3b22; box-shadow: 0 0 0 3px #2a1c10; }
+.cd-kq p { white-space: pre-line; }
 .cd-kq h3 { margin: 0 0 0.5rem; font-size: 2rem; color: #a8321f; }
 .cd-kq[hidden], .cd-bo[hidden] { display: none; }

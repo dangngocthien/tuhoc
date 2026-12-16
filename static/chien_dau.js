@@ -49,7 +49,7 @@
     napTieng();
     const [px, mod, nen, ...hinh] = await Promise.all([
       import(goc + "pixelfx/core/index.js"), import(goc + "pixelfx/fx/dien_vo/chieu.js"),
-      anh(goc + "hinh/canh/dien_vo_truong.webp"), anh(tran.ta.hinh), anh(tran.dich.hinh)]);
+      anh(tran.nen || goc + "hinh/canh/dien_vo_truong.webp"), anh(tran.ta.hinh), anh(tran.dich.hinh)]);
     const { createFrame, clearFrame, createFx, PAL } = px;
     const ben = [tran.ta, tran.dich];
 

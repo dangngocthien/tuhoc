@@ -23,12 +23,20 @@ def so_huu(app, ma, deo=False):
         db.session.commit()
 
 
+def cham(app):
+    from models import ChamMat
+    with app.app_context():
+        db.session.add(ChamMat(id=1, vung="ngoai_vi", hang="yeu", ten="Sói", he="Mộc", level=1, bac=0, seed=1))
+        db.session.commit()
+
+
 def cong_khi_danh(app, monkeypatch):
     """Chỉ số công của ta lúc vào một trận Lịch Luyện."""
     thay = []
     monkeypatch.setattr(combat, "danh", lambda ta, *a: thay.append(ta["cong"]) or True)
     dat(app, ChienDau, luot=1, duong_thuong=0)
-    app.test_client().post("/tu-tien/lich-luyen/danh/0/0/yeu")
+    cham(app)
+    app.test_client().post("/tu-tien/lich-luyen/danh")
     return thay[-1]
 
 
@@ -147,8 +155,8 @@ def test_thua_co_phu_ho_menh_khong_thuong_khong_ket_thu(app_ct, monkeypatch, deo
     monkeypatch.setattr(vp, "load", lambda *a: ({**ds, "phu_ho_menh": PHU}, loi))
     monkeypatch.setattr(combat, "danh", lambda *a: False)
     so_huu(app_ct, "phu_ho_menh", deo=deo)
-    dat(app_ct, ChienDau, luot=1)
-    app_ct.test_client().post("/tu-tien/lich-luyen/danh/0/0/yeu")
+    cham(app_ct)
+    app_ct.test_client().post("/tu-tien/lich-luyen/danh")
     with app_ct.app_context():
         assert (db.session.get(ChienDau, 1).duong_thuong == 0) is deo
         assert (KeThu.query.count() == 0) is deo
