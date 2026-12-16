@@ -114,3 +114,5 @@ Bảng tự tạo bằng `db.create_all()` (giai đoạn 2 chỉ thêm bảng m�
 Lịch Luyện: không hiện tỉ lệ thắng; địch hiện tu vi và hệ, linh căn ẩn; thua thì kết thù (tối đa 3).
 
 **Ảnh bản đồ (2026-12-15), chờ xem trên trình duyệt:** bản đồ tổng quan chạy toàn màn hình như Ngoại Môn (`.canh` + `.canh-stage`, ảnh `static/hinh/ban_do.webp`, 16:9); `.ban-do` nằm trong stage, nút `.noi` đặt theo % ảnh (toạ độ trong `ban_do.py` `NOI`, đã căn theo ảnh). Cổng bí cảnh (`CHO_CONG`) giữ nguyên.
+
+**Phường Thị Chân Núi toàn màn hình (2026-12-16), chờ xem trên trình duyệt:** `/ban-do/phuong-thi` là cảnh thủy mặc (`static/hinh/canh/phuong_thi.webp`), ba gian bấm được: Vạn Bảo Lâu (phù lục), Bách Thảo Đường (đan dược), Quầy Thu Mua; bảng hàng nằm trong popup `?loai=phu|dan_duoc|thu_mua` (tách ra `_phuong_thi_hang.html`). Dân làng bóng mực đi lại ở `static/phuong_thi.js` (đi chéo theo bậc đá, ghé gian, gà đi quanh; dải khung ở `static/hinh/phuong_thi/dai/`); sương, khói, đèn lồng và đổi màu theo giờ thật ở cuối `static/canh.css` (`.pt-*`). Test `test_hai_shop_ban_hang_khac_nhau` đã sửa theo popup.

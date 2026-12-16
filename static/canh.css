@@ -106,3 +106,27 @@ body:has(.canh) { overflow: hidden; }
 /* Mặt quầy cắt từ chính ảnh nền, phủ lên tiểu thương để mép dưới sprite chìm sau quầy. --x --y --w --h là % của ảnh nền. */
 .tt-qua { --x: 74; --y: 72.1; --w: 19.9; --h: 7.7; position: absolute; pointer-events: none; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
   background: url("hinh/tien_thanh/nen.webp") no-repeat; background-size: calc(10000% / var(--w)) calc(10000% / var(--h)); background-position: calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%); }
+
+/* Phường Thị Chân Núi: làng chợ yên tĩnh. Tọa độ % theo ảnh static/hinh/canh/phuong_thi.webp 16:9; dân phố do static/phuong_thi.js thêm vào .pt-lop. */
+.pt-lop, .pt-sac { position: absolute; inset: 0; pointer-events: none; }
+.pt-sp { position: absolute; background: no-repeat; pointer-events: none; }
+.pt-g1 { left: 5.6%; top: 45%; width: 33%; height: 41%; }
+.pt-g2 { left: 38.8%; top: 53%; width: 20%; height: 28%; }
+.pt-g3 { left: 73.6%; top: 54%; width: 22%; height: 32%; }
+.pt-suong { position: absolute; left: -30%; width: 160%; pointer-events: none; filter: blur(14px); background: radial-gradient(ellipse at 50% 50%, rgba(240, 238, 228, 0.55), rgba(240, 238, 228, 0) 65%); animation: pt-troi 70s linear infinite alternate; }
+.pt-suong.s1 { top: 14%; height: 26%; }
+.pt-suong.s2 { top: 44%; height: 18%; opacity: 0.7; animation-duration: 95s; animation-direction: alternate-reverse; }
+@keyframes pt-troi { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+.pt-khoi { position: absolute; width: 1.6%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: rgba(225, 225, 225, 0.5); filter: blur(3px); animation: pt-bay 4.2s ease-out infinite; }
+.pt-khoi.k1 { left: 38.6%; top: 70%; } .pt-khoi.k2 { left: 38.6%; top: 70%; animation-delay: -1.4s; } .pt-khoi.k3 { left: 60.4%; top: 67%; animation-delay: -2.6s; }
+@keyframes pt-bay { from { transform: translate(0, 0) scale(0.6); opacity: 0.6; } to { transform: translate(1rem, -4.5rem) scale(2.4); opacity: 0; } }
+.pt-den { position: absolute; width: 4%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 3s; background: radial-gradient(circle, rgba(255, 200, 100, 0.85), rgba(255, 160, 60, 0) 65%); animation: tt-lap 3.2s steps(4) infinite; }
+.pt-den.l1 { left: 18%; top: 63%; } .pt-den.l2 { left: 37%; top: 64%; animation-delay: -0.8s; } .pt-den.l3 { left: 59.6%; top: 65%; animation-delay: -1.6s; } .pt-den.l4 { left: 75.2%; top: 67%; animation-delay: -2.2s; }
+.pt-sac { mix-blend-mode: multiply; opacity: 0; transition: opacity 3s, background-color 3s; }
+.pt-stage.gio-sang .pt-sac { background: #f6d9b0; opacity: 0.35; }
+.pt-stage.gio-chieu .pt-sac { background: #e8a06a; opacity: 0.45; }
+.pt-stage.gio-toi .pt-sac { background: #3a4670; opacity: 0.7; }
+.pt-stage.gio-chieu .pt-den, .pt-stage.gio-toi .pt-den { opacity: 1; }
+.pt .canh-vung:hover .canh-nhan, .pt .canh-vung:focus-visible .canh-nhan { opacity: 1; }
+.pt .canh-nhan { opacity: 0; transition: opacity 0.2s; }
+@media (prefers-reduced-motion: reduce) { .pt-suong, .pt-khoi, .pt-den { animation: none; } .pt-khoi { display: none; } }

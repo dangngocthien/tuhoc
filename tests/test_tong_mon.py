@@ -169,5 +169,10 @@ def test_dia_diem_co_duong_dan_rieng_va_an_tab(client):
 def test_hai_shop_ban_hang_khac_nhau(client):
     tien_thanh = client.get("/tu-tien/phuong-thi?loai=cong_phap").get_data(as_text=True)
     assert "Tàng Thư Lâu" in tien_thanh and "Trận Pháp Các" in tien_thanh and "Đan Dược" not in tien_thanh and "Phù Lục" not in tien_thanh
-    phuong_thi = client.get("/ban-do/phuong-thi").get_data(as_text=True)
-    assert "Đan Dược" in phuong_thi and "Phù Lục" in phuong_thi and "Thu Mua" in phuong_thi and "Trận Pháp" not in phuong_thi
+    canh = client.get("/ban-do/phuong-thi").get_data(as_text=True)  # cảnh toàn màn hình, bảng hàng chỉ hiện khi bấm một gian
+    assert "Vạn Bảo Lâu" in canh and "Bách Thảo Đường" in canh and "Quầy Thu Mua" in canh and 'id="tt-popup"' not in canh
+    for loai in ("phu", "dan_duoc", "thu_mua"):
+        assert 'id="tt-popup"' in client.get(f"/ban-do/phuong-thi?loai={loai}").get_data(as_text=True)
+    phuong_thi = client.get("/ban-do/phuong-thi?loai=dan_duoc").get_data(as_text=True)
+    assert "Trận Pháp" not in phuong_thi and "Mục hàng" not in phuong_thi  # popup chỉ có hàng của gian vừa bấm, không có thanh chuyển sang gian khác
+    assert "Hồi Xuân Đan" in phuong_thi or "Giảm" in phuong_thi

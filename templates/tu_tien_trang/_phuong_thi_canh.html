@@ -1,0 +1,27 @@
+{# Cảnh Phường Thị Chân Núi toàn màn hình: ba gian bấm được, dân phố đi lại do static/phuong_thi.js. Tọa độ ở cuối static/canh.css (.pt-*). #}
+{% set mo = request.args.get("loai") %}
+{% set goc = "/ban-do/phuong-thi" %}
+{% set gian = [("phu", "Vạn Bảo Lâu", "pt-g1"), ("dan_duoc", "Bách Thảo Đường", "pt-g2"), ("thu_mua", "Quầy Thu Mua", "pt-g3")] %}
+<section class="canh pt" aria-label="Phường Thị Chân Núi">
+  <div class="canh-stage pt-stage" style="background-image: url('{{ url_for('static', filename='hinh/canh/phuong_thi.webp') }}')" data-hinh="{{ url_for('static', filename='hinh/phuong_thi/dai/') }}">
+    <div class="pt-suong s1"></div><div class="pt-suong s2"></div>
+    {% for l in ["l1", "l2", "l3", "l4"] %}<i class="pt-den {{ l }}"></i>{% endfor %}
+    <i class="pt-khoi k1"></i><i class="pt-khoi k2"></i><i class="pt-khoi k3"></i>
+    <div class="pt-lop"></div>
+    <div class="pt-sac"></div>
+    {% for loai, ten, cl in gian %}
+    <a class="canh-vung {{ cl }}" href="{{ goc }}?loai={{ loai }}" hx-get="{{ goc }}?loai={{ loai }}" hx-target="#main" aria-label="{{ ten }}"><span class="canh-nhan">{{ ten }}</span></a>
+    {% endfor %}
+  </div>
+  <div class="canh-hud"><img class="px-ico" src="{{ url_for('static', filename='hinh/bt/linh_thach.png') }}" alt="Linh thạch"> {{ ho_so.linh_thach }}</div>
+  <a class="canh-lui" href="/ban-do" hx-get="/ban-do" hx-target="#main" hx-push-url="true" data-may>← Bản đồ</a>
+</section>
+{% if mo %}
+<div class="nv-popup tt-popup" id="tt-popup">
+<section class="panel tt-panel">
+  <a class="ghost tt-dong" href="{{ goc }}" hx-get="{{ goc }}" hx-target="#main">Đóng</a>
+  <h2>{{ {"phu": "Vạn Bảo Lâu", "dan_duoc": "Bách Thảo Đường", "thu_mua": "Quầy Thu Mua"}[mo] }}</h2>
+  {% include "tu_tien_trang/_phuong_thi_hang.html" %}
+</section>
+</div>
+{% endif %}
